@@ -366,6 +366,26 @@ for v in 1.0.08+1 1.0.9+09 01.2.3 1.07.0; do
         fail "bump_version.sh refuses $v before touching pubspec.yaml (exit $rc: $out; now $(grep '^version:' "$dir/pubspec.yaml"))"
     fi
 done
+# An explicit build number is written verbatim, so `007` would produce a
+# version the next bump refuses.
+dir="$WORK/bump-zero-arg"
+mkdir -p "$dir/scripts/ci"
+cp "$SCRIPTS"/bump_version.sh "$dir/scripts/ci/"
+printf 'name: fixture\nversion: 1.0.0+1\n' > "$dir/pubspec.yaml"
+cp "$dir/pubspec.yaml" "$dir/before.yaml"
+out=$(cd "$dir" && bash scripts/ci/bump_version.sh patch 007 2>&1); rc=$?
+if [ $rc -ne 0 ] && printf '%s' "$out" | grep -q "leading zero" \
+    && cmp -s "$dir/pubspec.yaml" "$dir/before.yaml"; then
+    pass "bump_version.sh refuses build number 007 before touching pubspec.yaml"
+else
+    fail "bump_version.sh refuses build number 007 before touching pubspec.yaml (exit $rc: $out; now $(grep '^version:' "$dir/pubspec.yaml"))"
+fi
+out=$(cd "$dir" && bash scripts/ci/bump_version.sh patch 0 2>&1); rc=$?
+if [ $rc -eq 0 ] && grep -q '^version: 1.0.1+0$' "$dir/pubspec.yaml"; then
+    pass "bump_version.sh still accepts build number 0"
+else
+    fail "bump_version.sh still accepts build number 0 (exit $rc: $out; now $(grep '^version:' "$dir/pubspec.yaml"))"
+fi
 got=$(bump_fixture 'version: 1.0.10+100')
 if [ "$got" = 'version: 1.0.11+101' ]; then
     pass "bump_version.sh still bumps a version whose parts contain zeros"

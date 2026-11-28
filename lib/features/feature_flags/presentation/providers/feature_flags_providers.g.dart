@@ -153,7 +153,7 @@ final class FeatureFlagsRepositoryProvider
 }
 
 String _$featureFlagsRepositoryHash() =>
-    r'6e10a57ee934b44c50961e37292ac69acb232626';
+    r'1ab2381ff25a58f18143e4a6ad43e240d956557c';
 
 @ProviderFor(featureFlagsManager)
 final featureFlagsManagerProvider = FeatureFlagsManagerProvider._();

@@ -54,6 +54,12 @@ if [ -n "$CUSTOM_BUILD" ] && ! [[ "$CUSTOM_BUILD" =~ ^[0-9]+$ ]]; then
     die "Build number must be a non-negative integer, got '$CUSTOM_BUILD'"
 fi
 
+# Written verbatim, so a leading zero here would produce a version the next
+# run refuses (see the leading-zero check on the pubspec version below).
+if [[ "$CUSTOM_BUILD" =~ ^0[0-9] ]]; then
+    die "Build number must not have a leading zero, got '$CUSTOM_BUILD'; pubspec.yaml left untouched"
+fi
+
 # --- Read and validate the current version ---------------------------------
 [ -f "$PUBSPEC" ] || die "pubspec.yaml not found at $PUBSPEC"
 
