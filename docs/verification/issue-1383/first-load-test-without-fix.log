@@ -1,0 +1,36 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_error_announcement_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: a failed first load is announced
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: has semantics with label: Can't reach the server. Check your connection and try again.
+with flags: isLiveRegion
+  Actual: SemanticsNode:<SemanticsNode#5(Rect.fromLTRB(0.0, 260.0, 800.0, 300.0), label: "Can't
+reach the server. Check your connection and try again.", textDirection: ltr)>
+   Which: missing flags: isLiveRegion unexpected flags:
+
+When the exception was thrown, this was the stack:
+#4      main.expectLiveRegion (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_error_announcement_test.dart:52:5)
+#5      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_error_announcement_test.dart:93:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_error_announcement_test.dart line 52
+The test description was:
+  a failed first load is announced
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: a failed first load is announced [E]
+  Test failed. See exception logs above.
+  The test description was: a failed first load is announced
+  
+00:01 +0 -1: (tearDownAll)
+00:01 +0 -1: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_error_announcement_test.dart: a failed first load is announced

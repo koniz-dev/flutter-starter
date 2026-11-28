@@ -1,0 +1,9 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_error_announcement_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_error_announcement_test.dart: LoginScreen: the loading button keeps its label
+00:01 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_error_announcement_test.dart: LoginScreen: the loading button keeps its label
+00:01 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_error_announcement_test.dart: LoginScreen: the loading button keeps its label
+00:01 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_error_announcement_test.dart: a failed save on the detail screen is announced
+00:02 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_error_announcement_test.dart: a failed save on the detail screen is announced
+00:02 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_error_announcement_test.dart: RegisterScreen: the loading button keeps its label
+00:02 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_error_announcement_test.dart: RegisterScreen: a failure is a live region
+00:02 +7: All tests passed!
