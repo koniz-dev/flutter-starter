@@ -284,13 +284,21 @@ class _FeatureFlagsDebugScreenState
       FeatureFlagSource.compileTime => Colors.grey,
     };
 
+    // The swatch tints an opaque background and the label keeps the
+    // theme's text colour: the swatch itself as the label, on a tint of
+    // itself, measured under 3:1 in both themes.
+    final scheme = Theme.of(context).colorScheme;
     return Chip(
       label: Text(
         source.name.toUpperCase(),
         style: const TextStyle(fontSize: 10),
       ),
-      backgroundColor: color.withValues(alpha: 0.2),
-      labelStyle: TextStyle(color: color),
+      backgroundColor: Color.alphaBlend(
+        color.withValues(alpha: 0.2),
+        scheme.surface,
+      ),
+      labelStyle: TextStyle(color: scheme.onSurface),
+      side: BorderSide(color: color),
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       padding: const EdgeInsets.symmetric(horizontal: 4),
     );

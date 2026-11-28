@@ -155,8 +155,13 @@ an absolute purity the code has never had.
 
 **Dependencies:**
 - Domain layer (implements repository interfaces)
-- Core layer (ApiClient, Storage)
-- Dio, SharedPreferences, etc.
+- Core layer: `ApiClient` for HTTP, and the storage contracts
+  `IKeyValueStore` and `ITokenStore` from `lib/core/contracts/`
+
+A feature's data layer never imports `package:dio` or a storage plugin
+directly: dio is confined to `lib/core/network/` (enforced by the
+`dio_outside_core_network` rule in `test/tooling/import_rules_test.dart`), and
+storage is reached through the contracts.
 
 **Should NOT:**
 - Contain business logic
@@ -225,22 +230,25 @@ Clear boundaries make it easy to:
 
 ### 3. **Scalability**
 
-Adding new features follows a consistent pattern:
+Adding new features follows a consistent pattern - the tree
+`./scripts/dev/create_feature.sh` generates ([ADR 0006](adr/0006-contract-status-and-slice-shape.md) makes `di/` and
+`routing/` part of the canonical shape):
 
 ```
 lib/features/new_feature/
-├── domain/
-│   ├── entities/
-│   ├── repositories/
-│   └── usecases/
 ├── data/
 │   ├── datasources/
 │   ├── models/
 │   └── repositories/
-└── presentation/
-    ├── screens/
-    ├── widgets/
-    └── providers/
+├── di/
+├── domain/
+│   ├── entities/
+│   ├── repositories/
+│   └── usecases/
+├── presentation/
+│   ├── providers/
+│   └── screens/
+└── routing/
 ```
 
 Each feature is self-contained and doesn't affect others.

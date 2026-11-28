@@ -99,6 +99,10 @@ iOS, macOS, Linux, Windows and web runners, the Patrol and fastlane configs,
 and the ids FreeRASP checks the running app against - left at the template
 values, a wired RASP flags your renamed app as repackaged.
 
+`ANDROID_ID` is also the package of `MainActivity.kt` and the Java Patrol
+test runner, so no segment of it may be a Kotlin or Java keyword:
+`in.acme.shop`, `com.acme.when` or `com.acme.new` does not compile.
+
 ```bash
 export NAME='My App'                    # display name
 export PACKAGE=my_app                   # the package name from section 1

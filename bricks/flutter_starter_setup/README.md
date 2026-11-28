@@ -128,7 +128,8 @@ manual, like the rest of that workflow. Run it after touching the hook.
 
 Invalid input is refused before anything is written: `hooks/pre_gen.dart`
 checks `package_name` (a pub name, not a Dart reserved word),
-`application_id` (two or more segments of letters, digits and underscores),
+`application_id` (two or more segments of letters, digits and underscores,
+none of them a Kotlin or Java keyword such as `in`, `is`, `when` or `new`),
 `ios_bundle_id` (letters, digits and hyphens) and `app_display_name` (see the
 table above) through `hooks/input_rules.dart`.
 

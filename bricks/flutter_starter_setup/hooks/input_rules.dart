@@ -76,15 +76,39 @@ Set<String> lockedPackages(String lockText) => {
     match.group(1)!,
 };
 
+/// Kotlin's hard keywords and Java's reserved words. The applicationId is
+/// also the package `MainActivity.kt` and the Java Patrol test runner
+/// declare, so a segment from either list (`in.acme.shop`, `com.acme.new`)
+/// does not compile.
+const _jvmKeywords = <String>{
+  // Kotlin hard keywords.
+  'as', 'break', 'class', 'continue', 'do', 'else', 'false', 'for', 'fun',
+  'if', 'in', 'interface', 'is', 'null', 'object', 'package', 'return',
+  'super', 'this', 'throw', 'true', 'try', 'typealias', 'typeof', 'val',
+  'var', 'when', 'while',
+  // Java reserved words and literals.
+  'abstract', 'assert', 'boolean', 'byte', 'case', 'catch', 'char', 'const',
+  'default', 'double', 'enum', 'extends', 'final', 'finally', 'float',
+  'goto', 'implements', 'import', 'instanceof', 'int', 'long', 'native',
+  'new', 'private', 'protected', 'public', 'short', 'static', 'strictfp',
+  'switch', 'synchronized', 'throws', 'transient', 'void', 'volatile',
+};
+
 /// Why [id] is not a valid Android applicationId, or `null` if it is: at
-/// least two dot-separated segments, each starting with a letter and holding
-/// only letters, digits and underscores.
+/// least two dot-separated segments, each starting with a letter, holding
+/// only letters, digits and underscores, and not a Kotlin or Java keyword.
 String? applicationIdProblem(String id) {
   const segment = '[A-Za-z][A-Za-z0-9_]*';
   if (!RegExp('^$segment(\\.$segment)+\$').hasMatch(id)) {
     return 'application_id "$id" must be at least two dot-separated '
         'segments of letters, digits and underscores, each starting with a '
         'letter (for example com.example.my_app)';
+  }
+  final keywords = id.split('.').where(_jvmKeywords.contains).toList();
+  if (keywords.isNotEmpty) {
+    return 'application_id "$id" has a segment that is a Kotlin or Java '
+        'keyword (${keywords.join(', ')}); MainActivity.kt and the Patrol '
+        'test runner use it as their package, which would not compile';
   }
   return null;
 }
