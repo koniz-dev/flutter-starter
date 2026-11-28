@@ -112,6 +112,16 @@ void main() {
   final noRecipe = File(_recipeDoc).existsSync()
       ? null
       : 'no $_recipeDoc: there is no rename recipe to run';
+  // The recipe renames `flutter_starter`. In a tree already renamed (by the
+  // setup brick, or by the recipe itself) nothing imports it any more, so
+  // there is nothing left for the recipe to rename.
+  final package = RegExp(
+    r'^name:\s*(\S+)',
+    multiLine: true,
+  ).firstMatch(File('pubspec.yaml').readAsStringSync())?.group(1);
+  final renamed = package == 'flutter_starter'
+      ? null
+      : 'the package is $package, not flutter_starter: it is already renamed';
 
   Directory? current;
   tearDown(() {
@@ -176,7 +186,7 @@ bash -euo pipefail "$RECIPE"
           '$_oldImport, so a renamed tree fails `flutter pub get`. Add their '
           'directory to the recipe.',
     );
-  }, skip: skip ?? noRecipe);
+  }, skip: skip ?? noRecipe ?? renamed);
 
   // Each Strip job that runs check_docs.dart after its strip.
   for (final flags in [
