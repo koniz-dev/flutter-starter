@@ -461,7 +461,7 @@ the app renders nothing. A starting point that allows them:
 <!-- web/index.html, inside <head> -->
 <meta http-equiv="Content-Security-Policy"
       content="default-src 'self';
-               script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com;
+               script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com;
                style-src 'self' 'unsafe-inline';
                img-src 'self' data: https:;
                font-src 'self' data: https://fonts.gstatic.com;
@@ -470,9 +470,17 @@ the app renders nothing. A starting point that allows them:
 ```
 
 Replace `https://api.example.com` with your `BASE_URL` origin. If you build
-with `--no-web-resources-cdn`, drop `https://www.gstatic.com`. Then tighten it
-(`'unsafe-inline'`, `'unsafe-eval'`) only as far as your target browsers still
-render the app - test the built app, not `flutter run`.
+with `--no-web-resources-cdn`, drop `https://www.gstatic.com`.
+
+`script-src` allows neither `'unsafe-inline'` nor `'unsafe-eval'`: either
+would let an injected script run, which is what this policy is for when
+tokens live in `localStorage`. The default `web/index.html` loads only
+script files from your origin, so it needs neither. CanvasKit is
+WebAssembly, and compiling it needs `'wasm-unsafe-eval'`; without it Chrome
+refuses `WebAssembly.compileStreaming()` and the page stays blank. If you add
+an inline `<script>` to `index.html`, move it into a file rather than
+loosening `script-src`. Test the built app (`flutter build web`), not
+`flutter run`.
 
 #### Step 2: The headers that must come from the server
 
