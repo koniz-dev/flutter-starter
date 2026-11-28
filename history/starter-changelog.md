@@ -49,6 +49,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [Renaming a test file a doc runs now fails `flutter test`](https://github.com/koniz-dev/flutter-starter/issues/1381): the check that every `flutter test <path>` in README.md, CONTRIBUTING.md, CLAUDE.md and `docs/` names a real file ran only in Docs check, which a pull request triggers only when markdown changes, so renaming or deleting such a test file passed every check. `test/docs/doc_test_paths_test.dart` now runs the check over the real tree, so `flutter test` (and the Quality gate) fails with the document and line to fix. If you rename a test that your docs run, update the doc in the same change.
 
+- [P3 findings from the 2026-11-24 audit](https://github.com/koniz-dev/flutter-starter/issues/1361):
+  - `.githooks/pre-push` used to consume git's ref lines from stdin, so a command chained after it (`git lfs pre-push "$@"`) got none and uploaded nothing. The hook now replays the lines on stdin for anything appended to it, and its tags-only and no-Flutter skips no longer exit early, so appended commands run on those pushes too.
+  - `mason make flutter_starter_setup` now refuses an `application_id` with a segment that is a Kotlin or Java keyword (`in.acme.shop`, `com.acme.when`, `com.acme.new`) before changing anything. `MainActivity.kt` and the Patrol runner would not compile under such a package. The fork-and-customize Option B recipe now carries the same rule.
+  - The feature-flags debug screen's source chips reach 4.5:1 in both themes (they were 1.76-2.61:1): an opaque tint, the theme's text colour for the label, and the swatch as the border.
+  - `AccessibleProgressIndicator` exposes one semantics node, with its label and localised value, instead of adding the indicator's unlabelled one. It now excludes its child's semantics.
+  - The architecture overview, ADR 0006 and ADR 0001 now match the code: feature data layers use `ApiClient`, `IKeyValueStore` and `ITokenStore`; the slice tree is the generator's; and the feature_flags `di/` move is recorded as an open follow-up.
+
 ## [5.0.3] - 2026-11-24
 
 ### Fixed
