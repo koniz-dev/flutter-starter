@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [`flutter test` stays green after the setup brick renames the package](https://github.com/koniz-dev/flutter-starter/issues/1411): `test/tooling/strip_markdown_inputs_test.dart`'s "the documented rename recipe renames every package import" ran the fork-and-customize section 1 recipe on a copy of the tree. In a tree `mason make flutter_starter_setup` had renamed, no file imports `package:flutter_starter/`, so the recipe's `git grep` exited 1 and the test failed. Now it skips, with a reason, when `pubspec.yaml`'s `name:` is not `flutter_starter`. If you ran the brick and kept the strip tool, take this change, or delete that test.
+
 - [UI sign-in examples publish the router session](https://github.com/koniz-dev/flutter-starter/issues/1372): widgets call AuthNotifier.login and observe AuthState; domain use-case examples are explicitly non-UI. A Markdown/Dartdoc guard and real session-graph tests prevent the direct-use-case navigation regression.
 
 - [RASP starts inside the startup guard](https://github.com/koniz-dev/flutter-starter/issues/1358): `bootstrap()` now awaits `raspServiceProvider`'s `startProtection()` inside the guarded startup sequence, so a RASP SDK that throws shows `StartupFailureApp` instead of a black window (the default `NoOpRaspService` does nothing). The freeRASP recipe overrides the provider on Android and iOS only, and the adapter template starts freeRASP once per process, so Try again no longer re-starts it. If you applied the old recipe, delete your `startProtection()` call after `createContainer()` (bootstrap now makes it), move any `onThreatDetected` subscription to just above the new call, and add the platform guard.
