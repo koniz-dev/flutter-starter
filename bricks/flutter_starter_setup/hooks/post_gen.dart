@@ -27,26 +27,12 @@ Future<void> run(HookContext context) async {
   await removeHookPlaceholder(rootPath, logger);
 
   if (shouldStripAll || shouldStripTasksOnly || shouldStripFeatureFlagsOnly) {
-    logger.info('Running strip_sample_features...');
-    final stripArgs = <String>[
-      'run',
-      'tool/strip_sample_features.dart',
-      '--apply',
-      if (shouldStripTasksOnly) '--tasks-only',
-      if (shouldStripFeatureFlagsOnly) '--feature-flags-only',
-    ];
-    final result = await Process.run(
-      'dart',
-      stripArgs,
-      workingDirectory: rootPath,
-      runInShell: Platform.isWindows,
+    await runSampleStrip(
+      rootPath,
+      logger,
+      tasksOnly: shouldStripTasksOnly,
+      featureFlagsOnly: shouldStripFeatureFlagsOnly,
     );
-    if (result.exitCode != 0) {
-      logger.err(result.stderr.toString());
-      throw Exception(
-        'strip_sample_features failed with exit ${result.exitCode}',
-      );
-    }
   }
 
   await _renameDartPackage(rootPath, packageName, logger);
@@ -72,6 +58,53 @@ Future<void> run(HookContext context) async {
   await _repairRenamedSources(rootPath, logger);
 
   logger.alert('Setup complete. Next: flutter analyze && flutter test');
+}
+
+/// Where the strip tool lives, relative to the project root.
+const stripToolPath = 'tool/strip_sample_features.dart';
+
+/// Runs the sample strip in [rootPath], or skips it with a notice when the
+/// strip tool is gone.
+///
+/// Every strip deletes the tool itself, but keeps this brick unless it was
+/// run with `--remove-bricks`. Running the brick again afterwards and
+/// answering "no" to a sample then failed with "Could not find file
+/// tool/strip_sample_features.dart". Skipping instead leaves the samples as
+/// the earlier strip left them and lets the rename go ahead.
+Future<void> runSampleStrip(
+  String rootPath,
+  Logger logger, {
+  required bool tasksOnly,
+  required bool featureFlagsOnly,
+}) async {
+  if (!File('$rootPath/$stripToolPath').existsSync()) {
+    logger.warn(
+      '$stripToolPath is not in this project (a previous strip removes it), '
+      'so the sample features are left as they are. Remove any that remain '
+      'by hand.',
+    );
+    return;
+  }
+  logger.info('Running strip_sample_features...');
+  final stripArgs = <String>[
+    'run',
+    stripToolPath,
+    '--apply',
+    if (tasksOnly) '--tasks-only',
+    if (featureFlagsOnly) '--feature-flags-only',
+  ];
+  final result = await Process.run(
+    'dart',
+    stripArgs,
+    workingDirectory: rootPath,
+    runInShell: Platform.isWindows,
+  );
+  if (result.exitCode != 0) {
+    logger.err(result.stderr.toString());
+    throw Exception(
+      'strip_sample_features failed with exit ${result.exitCode}',
+    );
+  }
 }
 
 /// The one file under `__brick__/`, there only because Mason refuses a brick

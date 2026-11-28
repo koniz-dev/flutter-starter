@@ -2,6 +2,7 @@
 //
 // An empty list must not look the same whether the load succeeded with no
 // results or failed outright.
+import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/localization/localization_service.dart';
 import 'package:flutter_starter/l10n/app_localizations.dart';
 import 'package:flutter_starter/shared/widgets/optimized_list_view.dart';
@@ -138,7 +139,8 @@ void main() {
         isA<StateError>(),
         reason: 'the parent must be told the prefetch failed',
       );
-      expect(find.textContaining('PREFETCH BOOM'), findsOneWidget);
+      expect(find.text(en.failureUnknown), findsOneWidget);
+      expect(find.textContaining('PREFETCH BOOM'), findsNothing);
       expect(find.text(en.retry), findsOneWidget);
     });
 
@@ -170,14 +172,44 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(attempts, 1);
-      expect(find.textContaining('PREFETCH BOOM'), findsOneWidget);
+      expect(find.text(en.failureUnknown), findsOneWidget);
       expect(find.text(en.loadMore), findsNothing);
 
       await tester.tap(find.text(en.retry));
       await tester.pumpAndSettle();
 
       expect(attempts, 2);
-      expect(find.textContaining('PREFETCH BOOM'), findsNothing);
+      expect(find.text(en.failureUnknown), findsNothing);
+    });
+
+    testWidgets('a failed load-more reads in the active locale, without the '
+        "exception's text or the request URL", (tester) async {
+      final vi = lookupAppLocalizations(const Locale('vi'));
+
+      await tester.pumpWidget(
+        _wrap(
+          OptimizedListView<String>(
+            items: const ['Item 0', 'Item 1'],
+            hasMore: true,
+            enablePrefetch: false,
+            onLoadMore: () async => throw const NetworkException(
+              'Connection error: GET https://api.example.com/tasks?page=2',
+              code: 'CONNECTION_ERROR',
+            ),
+            itemBuilder: (context, item, index) => Text(item),
+          ),
+          locale: const Locale('vi'),
+        ),
+      );
+
+      await tester.tap(find.text(vi.loadMore));
+      await tester.pumpAndSettle();
+
+      expect(find.text(vi.failureNoConnection), findsOneWidget);
+      expect(vi.failureNoConnection, isNot(en.failureNoConnection));
+      expect(find.textContaining('NetworkException'), findsNothing);
+      expect(find.textContaining('api.example.com'), findsNothing);
+      expect(find.textContaining('CONNECTION_ERROR'), findsNothing);
     });
   });
 }

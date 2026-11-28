@@ -186,6 +186,17 @@ Future<void> _bootstrap({
         'out of pinning explicitly.',
       );
     }
+    if (AppConfig.releasePinningFingerprintsMalformed(
+      releaseMode: releaseMode,
+    )) {
+      final entry = _shown(AppConfig.malformedSslFingerprints.first);
+      throw StartupConfigurationError(
+        'API_SSL_FINGERPRINTS holds "$entry", which is not a SHA-256 '
+        'fingerprint (64 hex digits, colons allowed). Pinning against it '
+        'would refuse every connection. Build it with only the value after '
+        '"=" in `openssl x509 -fingerprint -sha256` output.',
+      );
+    }
 
     // RASP starts here, inside the guard, because a vendor SDK can throw: a
     // platform its plugin does not support, or a configuration it rejects.

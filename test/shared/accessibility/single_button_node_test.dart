@@ -88,6 +88,13 @@ void main() {
       final data = nodes.single.getSemanticsData();
       expect(data.flagsCollection.isEnabled, Tristate.isFalse);
       expect(data.hasAction(SemanticsAction.tap), isFalse);
+      expect(
+        data.label,
+        'Retry',
+        reason:
+            'the enabled flag announces the disabled state; the label '
+            'must not say it a second time',
+      );
       handle.dispose();
     });
 

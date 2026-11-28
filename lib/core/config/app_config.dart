@@ -260,6 +260,31 @@ class AppConfig {
       (isStaging || isProduction) &&
       Uri.tryParse(baseUrl)?.scheme.toLowerCase() != 'https';
 
+  /// Entries of [apiSslFingerprints] that are not a SHA-256 fingerprint.
+  ///
+  /// After normalising (colons stripped, lowercased) a SHA-256 fingerprint is
+  /// exactly 64 hex digits. Anything else - the whole line openssl prints
+  /// (`SHA256 Fingerprint=AA:...`), a SHA-1 value, a truncated paste - can
+  /// never match a certificate, so with pinning on every connection is
+  /// refused while [sslPinningEffective] still reads true.
+  static List<String> get malformedSslFingerprints => [
+    for (final fingerprint in apiSslFingerprints)
+      if (!_sha256Hex.hasMatch(fingerprint)) fingerprint,
+  ];
+
+  static final RegExp _sha256Hex = RegExp(r'^[0-9a-f]{64}$');
+
+  /// Whether a pinned release build carries a fingerprint that can never
+  /// match.
+  ///
+  /// See [malformedSslFingerprints]. `main()` refuses to start on it, as for
+  /// [releasePinningMisconfigured]: an app pinned to nothing valid would fail
+  /// every request. Profile and debug builds are allowed.
+  static bool releasePinningFingerprintsMalformed({
+    bool releaseMode = kReleaseMode,
+  }) =>
+      releaseMode && sslPinningEffective && malformedSslFingerprints.isNotEmpty;
+
   /// Whether a release build requests pinning it cannot enforce.
   ///
   /// [sslPinningMisconfigured] in a release build: the assertion that flags it

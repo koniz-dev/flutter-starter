@@ -570,6 +570,65 @@ void main() {
       expect(find.textContaining('API_SSL_FINGERPRINTS'), findsOneWidget);
     });
 
+    // Normalising strips colons and lowercases, nothing more: the whole line
+    // openssl prints, or a SHA-1 value, can never match a certificate, so a
+    // release pinned to it would refuse every connection.
+    for (final (label, value) in [
+      ('the whole openssl line', 'SHA256 Fingerprint=${'AB:' * 31}AB'),
+      ('a SHA-1 fingerprint', 'a' * 40),
+      ('one bad entry beside a good one', '${'a' * 64},not-a-fingerprint'),
+    ]) {
+      testWidgets('a pinned release build with $label in '
+          'API_SSL_FINGERPRINTS boots into the failure screen', (tester) async {
+        installSecureBackend(<String, String>{});
+        installEnvAsset(
+          'ENVIRONMENT=production\nAPI_SSL_FINGERPRINTS=$value\n',
+        );
+
+        await bootRealMain(
+          tester,
+          entry: () => app.bootstrap(releaseMode: true),
+        );
+
+        expect(find.byKey(StartupFailureApp.bodyKey), findsOneWidget);
+        expectConfigurationRefusal();
+        expect(
+          find.textContaining('API_SSL_FINGERPRINTS holds'),
+          findsOneWidget,
+        );
+      });
+    }
+
+    testWidgets('a release build with colon-separated SHA-256 fingerprints '
+        'starts', (tester) async {
+      installSecureBackend(<String, String>{});
+      installEnvAsset(
+        'ENVIRONMENT=production\n'
+        'API_SSL_FINGERPRINTS=${'AB:' * 31}AB, ${'c' * 64}\n',
+      );
+
+      await bootRealMain(
+        tester,
+        entry: () => app.bootstrap(releaseMode: true),
+      );
+
+      expect(find.byKey(StartupFailureApp.bodyKey), findsNothing);
+      expect(find.byType(app.MyApp), findsOneWidget);
+    });
+
+    testWidgets('a debug build with a malformed fingerprint starts', (
+      tester,
+    ) async {
+      installSecureBackend(<String, String>{});
+      installEnvAsset(
+        'ENVIRONMENT=production\nAPI_SSL_FINGERPRINTS=${'a' * 40}\n',
+      );
+
+      await bootRealMain(tester);
+
+      expect(find.byKey(StartupFailureApp.bodyKey), findsNothing);
+    });
+
     testWidgets('a release build with an unrecognised ENABLE_SSL_PINNING '
         'boots into the failure screen, naming the value', (tester) async {
       installSecureBackend(<String, String>{});

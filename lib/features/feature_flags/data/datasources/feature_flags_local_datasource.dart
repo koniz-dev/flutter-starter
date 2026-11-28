@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_starter/core/contracts/storage_contracts.dart';
+import 'package:flutter_starter/core/errors/exceptions.dart';
 
 /// Local data source for feature flags
 ///
@@ -62,15 +63,30 @@ class FeatureFlagsLocalDataSourceImpl implements FeatureFlagsLocalDataSource {
     return value == 'true';
   }
 
+  /// Throws a [CacheException] when the store reports that [write] did not
+  /// happen.
+  ///
+  /// [IKeyValueStore] answers `false` instead of throwing; ignoring it made a
+  /// rejected write report success, so the debug screen showed an override
+  /// that was never stored. The tasks slice treats `false` the same way.
+  static Future<void> _require(Future<bool> write, String what) async {
+    if (!await write) {
+      throw CacheException('Storage rejected the feature flag $what');
+    }
+  }
+
   @override
   Future<void> setLocalOverride(String key, {required bool value}) async {
-    await _storageService.setString('$_prefix$key', value.toString());
+    await _require(
+      _storageService.setString('$_prefix$key', value.toString()),
+      'override write',
+    );
     await _addOverrideKey(key);
   }
 
   @override
   Future<void> clearLocalOverride(String key) async {
-    await _storageService.remove('$_prefix$key');
+    await _require(_storageService.remove('$_prefix$key'), 'override removal');
     await _removeOverrideKey(key);
   }
 
@@ -79,9 +95,12 @@ class FeatureFlagsLocalDataSourceImpl implements FeatureFlagsLocalDataSource {
     final keysList =
         await _storageService.getStringList('${_prefix}keys') ?? [];
     for (final key in keysList) {
-      await _storageService.remove('$_prefix$key');
+      await _require(
+        _storageService.remove('$_prefix$key'),
+        'override removal',
+      );
     }
-    await _storageService.remove('${_prefix}keys');
+    await _require(_storageService.remove('${_prefix}keys'), 'index removal');
   });
 
   @override
@@ -106,7 +125,10 @@ class FeatureFlagsLocalDataSourceImpl implements FeatureFlagsLocalDataSource {
         await _storageService.getStringList('${_prefix}keys') ?? [];
     if (!keysList.contains(key)) {
       keysList.add(key);
-      await _storageService.setStringList('${_prefix}keys', keysList);
+      await _require(
+        _storageService.setStringList('${_prefix}keys', keysList),
+        'index write',
+      );
     }
   });
 
@@ -116,9 +138,15 @@ class FeatureFlagsLocalDataSourceImpl implements FeatureFlagsLocalDataSource {
         final keysList =
             await _storageService.getStringList('${_prefix}keys') ?? [];
         if ((keysList..remove(key)).isEmpty) {
-          await _storageService.remove('${_prefix}keys');
+          await _require(
+            _storageService.remove('${_prefix}keys'),
+            'index removal',
+          );
         } else {
-          await _storageService.setStringList('${_prefix}keys', keysList);
+          await _require(
+            _storageService.setStringList('${_prefix}keys', keysList),
+            'index write',
+          );
         }
       });
 }

@@ -28,17 +28,23 @@ class ImageCacheHelper {
   /// and then stalls never calls either callback, so without a timeout the
   /// returned future never completes.
   ///
+  /// [image] is the provider to warm, `NetworkImage(url)` when omitted. Pass
+  /// the provider the widget will display: a resized image (`ResizeImage`,
+  /// `cacheWidth`) has its own cache key, so warming the full-size image
+  /// instead fetches and caches the image a second time.
+  ///
   /// Returns true if successful, false otherwise.
   static Future<bool> preloadImage(
     String url, {
     BuildContext? context,
     Duration timeout = defaultPreloadTimeout,
+    ImageProvider<Object>? image,
   }) async {
     if (url.isEmpty) {
       return false;
     }
 
-    final imageProvider = NetworkImage(url);
+    final imageProvider = image ?? NetworkImage(url);
     try {
       if (context != null) {
         // precacheImage swallows the failure through onError, so the only

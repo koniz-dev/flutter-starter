@@ -95,6 +95,18 @@ void main() {
       expect(response.refreshToken, isNotEmpty);
     });
 
+    test('the email is matched without regard to case or surrounding '
+        'space', () async {
+      final source = DemoAuthRemoteDataSource();
+      final demo = await source.login(' Demo@Example.COM ', DemoAuth.password);
+      expect(demo.user.email, DemoAuth.email);
+
+      await source.register('New@Example.com', 'secret123', 'New');
+      final registered = await source.login('NEW@example.com', 'secret123');
+      expect(registered.user.email, 'new@example.com');
+      expect(registered.user.name, 'New');
+    });
+
     test('a wrong password is an AuthException, like a 401', () {
       expect(
         () => DemoAuthRemoteDataSource().login(DemoAuth.email, 'wrong-pass'),

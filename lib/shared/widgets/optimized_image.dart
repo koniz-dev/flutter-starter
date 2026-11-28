@@ -68,10 +68,15 @@ class OptimizedImage extends StatefulWidget {
 
   /// Test seam for observing preloads without touching the network.
   ///
-  /// When non-null it replaces [ImageCacheHelper.preloadImage]. Tests must
-  /// reset it, and nothing in `lib/` may set it.
+  /// When non-null it replaces [ImageCacheHelper.preloadImage]. `image` is
+  /// the provider the widget displays, so the preload warms that cache entry.
+  /// Tests must reset it, and nothing in `lib/` may set it.
   @visibleForTesting
-  static Future<bool> Function(String url, {BuildContext? context})?
+  static Future<bool> Function(
+    String url, {
+    BuildContext? context,
+    ImageProvider<Object>? image,
+  })?
   debugPreloader;
 
   @override
@@ -105,13 +110,27 @@ class _OptimizedImageState extends State<OptimizedImage> {
     // Recorded before awaiting so a rebuild during the load does not re-fire
     // it - the old `StatelessWidget` retried a failing URL on every rebuild.
     _preloadedUrl = widget.imageUrl;
-    final preloader =
-        OptimizedImage.debugPreloader ?? ImageCacheHelper.preloadImage;
-    unawaited(preloader(widget.imageUrl, context: context));
+    // The provider build() displays, not a plain NetworkImage: a sized image
+    // shows a ResizeImage, whose cache key differs, so preloading the
+    // full-size image fetched it twice and cached it twice.
+    final image = _imageProvider(context);
+    final preloader = OptimizedImage.debugPreloader;
+    if (preloader != null) {
+      unawaited(preloader(widget.imageUrl, context: context, image: image));
+    } else {
+      unawaited(
+        ImageCacheHelper.preloadImage(
+          widget.imageUrl,
+          context: context,
+          image: image,
+        ),
+      );
+    }
   }
 
-  @override
-  Widget build(BuildContext context) {
+  /// The provider this widget displays: the network image, resized for the
+  /// box when it has a size.
+  ImageProvider<Object> _imageProvider(BuildContext context) {
     // `cacheWidth`/`cacheHeight` are in PHYSICAL pixels while `width`/`height`
     // are logical, so decoding at the logical size alone produced a bitmap
     // `devicePixelRatio` times too small - visibly blurry on any modern phone.
@@ -120,14 +139,29 @@ class _OptimizedImageState extends State<OptimizedImage> {
     final cacheWidth = _physicalPixels(widget.width, devicePixelRatio);
     final cacheHeight = _physicalPixels(widget.height, devicePixelRatio);
     final networkImage = NetworkImage(widget.imageUrl);
+    if (cacheWidth == null && cacheHeight == null) return networkImage;
+    return _AspectPreservingResizeImage(
+      networkImage,
+      width: cacheWidth,
+      height: cacheHeight,
+      fillsBox: _fillsBox(widget.fit),
+    );
+  }
+
+  /// Whether [fit] can paint the image larger than its fit-inside size.
+  ///
+  /// `cover` (and `fill`, `fitWidth`, `fitHeight`) scales the image until the
+  /// box is covered on both axes, so a decode that only fits inside the box
+  /// was upscaled on its short axis.
+  static bool _fillsBox(BoxFit fit) => switch (fit) {
+    BoxFit.cover || BoxFit.fill || BoxFit.fitWidth || BoxFit.fitHeight => true,
+    BoxFit.contain || BoxFit.scaleDown || BoxFit.none => false,
+  };
+
+  @override
+  Widget build(BuildContext context) {
     return Image(
-      image: cacheWidth == null && cacheHeight == null
-          ? networkImage
-          : _AspectPreservingResizeImage(
-              networkImage,
-              width: cacheWidth,
-              height: cacheHeight,
-            ),
+      image: _imageProvider(context),
       width: widget.width,
       height: widget.height,
       fit: widget.fit,
@@ -168,12 +202,24 @@ class _OptimizedImageState extends State<OptimizedImage> {
 // ResizeImage keeps the provider/cache/loading machinery. Its fit decoder can
 // round an extreme aspect ratio down to a zero-sized axis, so supply a bounded
 // target size directly from the intrinsic dimensions and keep each axis >= 1.
+//
+// With [fillsBox] the decode covers the box (the larger of the two scales)
+// instead of fitting inside it (the smaller). The two need different cache
+// entries, and ResizeImageKey holds only width, height and policy, so the
+// policy carries the difference: `exact` keys a covering decode, `fit` a
+// fitting one. The policy does nothing else here - loadImage below replaces
+// the target size ResizeImage would compute from it.
 class _AspectPreservingResizeImage extends ResizeImage {
   const _AspectPreservingResizeImage(
     super.imageProvider, {
+    required this.fillsBox,
     super.width,
     super.height,
-  }) : super(policy: ResizeImagePolicy.fit);
+  }) : super(
+         policy: fillsBox ? ResizeImagePolicy.exact : ResizeImagePolicy.fit,
+       );
+
+  final bool fillsBox;
 
   @override
   ImageStreamCompleter loadImage(
@@ -184,13 +230,16 @@ class _AspectPreservingResizeImage extends ResizeImage {
       return decode(
         buffer,
         getTargetSize: (intrinsicWidth, intrinsicHeight) {
-          var scale = 1.0;
-          if (width != null) {
-            scale = math.min(scale, width! / intrinsicWidth);
-          }
-          if (height != null) {
-            scale = math.min(scale, height! / intrinsicHeight);
-          }
+          final scales = [
+            if (width != null) width! / intrinsicWidth,
+            if (height != null) height! / intrinsicHeight,
+          ];
+          // Never decode above the intrinsic size: that costs memory and
+          // adds no detail.
+          final scale = math.min(
+            1,
+            fillsBox ? scales.reduce(math.max) : scales.reduce(math.min),
+          );
           return ui.TargetImageSize(
             width: math.max(1, (intrinsicWidth * scale).floor()),
             height: math.max(1, (intrinsicHeight * scale).floor()),
