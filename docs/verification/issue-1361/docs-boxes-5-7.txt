@@ -1,0 +1,79 @@
+# Docs boxes 5-7 of #1361, checked against main 7eb3e2e4fd5
+
+## Box 5: overview.md names the contracts and confines dio
+$ grep -n "ApiClient\|IKeyValueStore\|ITokenStore\|dio_outside_core_network\|lib/core/network/" docs/architecture/overview.md
+81:   |  Network (ApiClient, Dio)     Storage (SharedPrefs, Secure)        |
+158:- Core layer: `ApiClient` for HTTP, and the storage contracts
+159:  `IKeyValueStore` and `ITokenStore` from `lib/core/contracts/`
+162:directly: dio is confined to `lib/core/network/` (enforced by the
+163:`dio_outside_core_network` rule in `test/tooling/import_rules_test.dart`), and
+
+$ grep -rln "package:dio\|package:shared_preferences\|package:flutter_secure_storage" lib/features   (expect nothing)
+(exit 1)
+
+## Box 5: the overview tree vs the generator's mkdir list
+$ sed -n "/mkdir -p/,/TEST_DIR/p" scripts/dev/create_feature.sh
+mkdir -p \
+    "$BASE_DIR/data/datasources" \
+    "$BASE_DIR/data/models" \
+    "$BASE_DIR/data/repositories" \
+    "$BASE_DIR/di" \
+    "$BASE_DIR/domain/entities" \
+    "$BASE_DIR/domain/repositories" \
+    "$BASE_DIR/domain/usecases" \
+    "$BASE_DIR/presentation/providers" \
+    "$BASE_DIR/presentation/screens" \
+    "$BASE_DIR/routing" \
+    "$TEST_DIR"
+
+$ overview.md tree
+lib/features/new_feature/
+├── data/
+│   ├── datasources/
+│   ├── models/
+│   └── repositories/
+├── di/
+├── domain/
+│   ├── entities/
+│   ├── repositories/
+│   └── usecases/
+├── presentation/
+│   ├── providers/
+│   └── screens/
+└── routing/
+
+## Box 6: ADR 0006 edges match the grep
+$ grep -rn "features/[a-z_]*/data/" lib/features/*/presentation
+lib/features/feature_flags/presentation/providers/feature_flags_providers.dart:7:import 'package:flutter_starter/features/feature_flags/data/datasources/feature_flags_local_datasource.dart';
+lib/features/feature_flags/presentation/providers/feature_flags_providers.dart:8:import 'package:flutter_starter/features/feature_flags/data/datasources/feature_flags_remote_datasource.dart';
+lib/features/feature_flags/presentation/providers/feature_flags_providers.dart:9:import 'package:flutter_starter/features/feature_flags/data/repositories/feature_flags_repository_impl.dart';
+lib/features/tasks/presentation/providers/tasks_provider.dart:9:import 'package:flutter_starter/features/tasks/data/datasources/tasks_local_datasource.dart';
+
+$ grep -n "should conform\|three of the four\|TasksSessionWipe\|Move the feature_flags wiring\|ADR 0004, which is" docs/architecture/adr/0006-contract-status-and-slice-shape.md
+130:the contract is the stated decision of ADR 0004, which is Accepted and not
+159:| `di/` | A slice's wiring lives in `di/<slice>_providers.dart`. | conforms: its wiring is `di/tasks_providers.dart`. `TasksSessionWipe` (`presentation/providers/tasks_provider.dart`) imports `data/datasources/tasks_local_datasource.dart` to type the data source it clears on sign-out, the one `p
+163:| Wiring location | Same as `di/`. | conforms | **should conform; not carried out** (see `di/`) |
+257:| Move the feature_flags wiring to `di/` | feature_flags slice | **Open.** Move `presentation/providers/feature_flags_providers.dart` to `di/feature_flags_providers.dart` and repoint its importers; `grep -rn "features/[a-z_]*/data/" lib/features/*/presentation` then lists only the tasks edge |
+
+$ sed -n 3p docs/architecture/adr/0004-theme-token-boundary.md
+- Status: Accepted (implemented: `AppTheme` is typed on `AppDesignTokens` and builds its themes from it)
+
+## Box 7: ADR 0001 compatibility criteria
+## Compatibility Criteria
+- Feature code depends on `ApiClient`, whose verbs return the
+  transport-agnostic `NetworkResponse`; `ApiClient` routes every request
+  through `INetworkClient`, which no provider exposes to features on its own.
+- `ApiClient.dio` stays as a documented escape hatch that is on no request
+  path; [ADR 0006](0006-contract-status-and-slice-shape.md), Decision 3,
+  records why it is kept.
+
+$ grep -n "Future<NetworkResponse" lib/core/network/api_client.dart
+211:  Future<NetworkResponse<dynamic>> get(
+237:  Future<NetworkResponse<dynamic>> post(
+265:  Future<NetworkResponse<dynamic>> put(
+293:  Future<NetworkResponse<dynamic>> patch(
+321:  Future<NetworkResponse<dynamic>> delete(
+340:  Future<NetworkResponse<dynamic>> _send(
+
+$ dart run tool/check_docs.dart | tail -1
+OK: documentation checks passed.

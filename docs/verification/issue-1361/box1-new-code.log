@@ -1,0 +1,13 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/pre_push_refs_test.dart
+00:00 +0: pre-push branch update
+00:00 +1: pre-push tag only
+00:00 +2: pre-push deletion only
+00:00 +3: pre-push tag and deletion
+00:00 +4: pre-push branch mixed with tag
+00:00 +5: pre-push tag pushed to a branch
+00:01 +6: pre-push manual invocation without refs
+00:01 +7: a command appended to pre-push receives the branch update refs
+00:01 +8: a command appended to pre-push receives the tag only refs
+00:02 +9: a command appended to pre-push receives the branch mixed with tag and deletion refs
+00:02 +10: All tests passed!
+exit 0

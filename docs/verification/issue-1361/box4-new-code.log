@@ -1,0 +1,7 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart
+00:00 +0: value 0.5 is one node with the label and the ar percentage
+00:01 +1: value 0.5 is one node with the label and the en percentage
+00:01 +2: value 0.5 is one node with the label and the es percentage
+00:01 +3: value 0.5 is one node with the label and the vi percentage
+00:01 +4: All tests passed!
+exit 0

@@ -1,0 +1,61 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_source_chip_contrast_test.dart
+00:00 +0: every source chip label reaches 4.5:1 in the light theme
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than or equal to <4.5>
+  Actual: <2.1603290978787304>
+   Which: is not a value greater than or equal to <4.5>
+COMPILETIME: 2.16:1
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_source_chip_contrast_test.dart:79:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_source_chip_contrast_test.dart line 79
+The test description was:
+  every source chip label reaches 4.5:1 in the light theme
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -1: every source chip label reaches 4.5:1 in the light theme [E]
+  Test failed. See exception logs above.
+  The test description was: every source chip label reaches 4.5:1 in the light theme
+  
+00:02 +0 -1: every source chip label reaches 4.5:1 in the dark theme
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than or equal to <4.5>
+  Actual: <2.610297788607724>
+   Which: is not a value greater than or equal to <4.5>
+BUILDMODE: 2.61:1
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_source_chip_contrast_test.dart:79:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_source_chip_contrast_test.dart line 79
+The test description was:
+  every source chip label reaches 4.5:1 in the dark theme
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -2: every source chip label reaches 4.5:1 in the dark theme [E]
+  Test failed. See exception logs above.
+  The test description was: every source chip label reaches 4.5:1 in the dark theme
+  
+00:02 +0 -2: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_source_chip_contrast_test.dart: every source chip label reaches 4.5:1 in the dark theme
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_source_chip_contrast_test.dart: every source chip label reaches 4.5:1 in the light theme
+exit 1

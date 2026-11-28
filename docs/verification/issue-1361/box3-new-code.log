@@ -1,0 +1,5 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_source_chip_contrast_test.dart
+00:00 +0: every source chip label reaches 4.5:1 in the light theme
+00:02 +1: every source chip label reaches 4.5:1 in the dark theme
+00:02 +2: All tests passed!
+exit 0

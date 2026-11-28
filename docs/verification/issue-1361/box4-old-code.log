@@ -1,0 +1,145 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart
+00:00 +0: value 0.5 is one node with the label and the ar percentage
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: [
+            SemanticsData:SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), label: "Upload", value:
+"50 بالمئة", textDirection: rtl),
+            SemanticsData:SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), value: "50",
+textDirection: rtl, role: progressBar, minValue: "0", maxValue: "100")
+          ]
+   Which: has length of <2>
+[SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), label: "Upload", value: "50 بالمئة",
+textDirection: rtl), SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), value: "50", textDirection:
+rtl, role: progressBar, minValue: "0", maxValue: "100")]
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart:51:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart line 51
+The test description was:
+  value 0.5 is one node with the label and the ar percentage
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: value 0.5 is one node with the label and the ar percentage [E]
+  Test failed. See exception logs above.
+  The test description was: value 0.5 is one node with the label and the ar percentage
+  
+00:01 +0 -1: value 0.5 is one node with the label and the en percentage
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: [
+            SemanticsData:SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), label: "Upload", value:
+"50 percent", textDirection: ltr),
+            SemanticsData:SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), value: "50",
+textDirection: ltr, role: progressBar, minValue: "0", maxValue: "100")
+          ]
+   Which: has length of <2>
+[SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), label: "Upload", value: "50 percent",
+textDirection: ltr), SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), value: "50", textDirection:
+ltr, role: progressBar, minValue: "0", maxValue: "100")]
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart:51:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart line 51
+The test description was:
+  value 0.5 is one node with the label and the en percentage
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -2: value 0.5 is one node with the label and the en percentage [E]
+  Test failed. See exception logs above.
+  The test description was: value 0.5 is one node with the label and the en percentage
+  
+00:01 +0 -2: value 0.5 is one node with the label and the es percentage
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: [
+            SemanticsData:SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), label: "Upload", value:
+"50 por ciento", textDirection: ltr),
+            SemanticsData:SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), value: "50",
+textDirection: ltr, role: progressBar, minValue: "0", maxValue: "100")
+          ]
+   Which: has length of <2>
+[SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), label: "Upload", value: "50 por ciento",
+textDirection: ltr), SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), value: "50", textDirection:
+ltr, role: progressBar, minValue: "0", maxValue: "100")]
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart:51:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart line 51
+The test description was:
+  value 0.5 is one node with the label and the es percentage
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -3: value 0.5 is one node with the label and the es percentage [E]
+  Test failed. See exception logs above.
+  The test description was: value 0.5 is one node with the label and the es percentage
+  
+00:01 +0 -3: value 0.5 is one node with the label and the vi percentage
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: [
+            SemanticsData:SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), label: "Upload", value:
+"50 phần trăm", textDirection: ltr),
+            SemanticsData:SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), value: "50",
+textDirection: ltr, role: progressBar, minValue: "0", maxValue: "100")
+          ]
+   Which: has length of <2>
+[SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), label: "Upload", value: "50 phần trăm",
+textDirection: ltr), SemanticsData(Rect.fromLTRB(0.0, 0.0, 800.0, 4.0), value: "50", textDirection:
+ltr, role: progressBar, minValue: "0", maxValue: "100")]
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart:51:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart line 51
+The test description was:
+  value 0.5 is one node with the label and the vi percentage
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -4: value 0.5 is one node with the label and the vi percentage [E]
+  Test failed. See exception logs above.
+  The test description was: value 0.5 is one node with the label and the vi percentage
+  
+00:01 +0 -4: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart: value 0.5 is one node with the label and the ar percentage
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart: value 0.5 is one node with the label and the en percentage
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart: value 0.5 is one node with the label and the es percentage
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/progress_indicator_single_node_test.dart: value 0.5 is one node with the label and the vi percentage
+exit 1
