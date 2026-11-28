@@ -1,0 +1,28 @@
+# Mutation on branch commit 4db48992: removed 'tool' from the recipe's git grep paths in docs/guides/onboarding/fork-and-customize.md, ran the test, restored the doc (git status clean afterwards). flutter test exit=1.
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_markdown_inputs_test.dart
+00:00 +0: the documented rename recipe renames every package import
+00:03 +0 -1: the documented rename recipe renames every package import [E]
+  Expected: empty
+    Actual: [
+              'tool/golden/no_feature_flags/lib/core/routing/navigation_extensions.dart',
+              'tool/golden/no_feature_flags/lib/core/routing/routes_registry.dart',
+              'tool/golden/no_tasks/lib/core/routing/navigation_extensions.dart',
+              'tool/golden/no_tasks/lib/core/routing/routes_registry.dart',
+              'tool/golden/stripped/integration_test/app_e2e_test.dart',
+              'tool/golden/stripped/lib/core/routing/app_router.dart',
+              'tool/golden/stripped/lib/core/routing/navigation_extensions.dart',
+              'tool/golden/stripped/lib/core/routing/routes_registry.dart',
+              'tool/golden/stripped/lib/features/home/presentation/screens/home_screen.dart',
+              'tool/golden/stripped/lib/main.dart',
+              'tool/strip_sample_features.dart'
+            ]
+  After the rename recipe in docs/guides/onboarding/fork-and-customize.md these files still import package:flutter_starter/, so a renamed tree fails `flutter pub get`. Add their directory to the recipe.
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/strip_markdown_inputs_test.dart 181:5  main.<fn>
+  
+00:03 +0 -1: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_markdown_inputs_test.dart: the documented rename recipe renames every package import
