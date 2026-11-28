@@ -1,0 +1,87 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/task_detail_screen_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: TaskDetailScreen creating new task should display form for new task
+00:01 +1: TaskDetailScreen creating new task should create task when save is tapped
+00:01 +2: TaskDetailScreen creating new task should validate required title field
+00:02 +3: TaskDetailScreen editing existing task should display loading indicator while loading task
+00:02 +4: TaskDetailScreen editing existing task should display task details when loaded
+00:02 +5: TaskDetailScreen editing existing task should display error when task not found
+00:02 +6: TaskDetailScreen editing existing task should display error when loading fails
+00:02 +7: TaskDetailScreen editing existing task should retry loading when retry button is tapped
+00:02 +8: TaskDetailScreen editing existing task should update task when save is tapped
+00:02 +9: TaskDetailScreen editing existing task persists an advanced updatedAt without the screen minting one
+00:02 +10: TaskDetailScreen editing existing task should validate title when updating task
+00:02 +11: TaskDetailScreen editing existing task rejects a whitespace-only title when updating task
+00:02 +12: TaskDetailScreen editing existing task should handle update task failure
+00:02 +13: TaskDetailScreen editing existing task should display task with null description
+00:03 +14: TaskDetailScreen editing existing task should handle create task failure
+00:03 +15: TaskDetailScreen editing existing task a failed create keeps the typed text and shows the error
+00:03 +16: TaskDetailScreen editing existing task should handle cancel button in create mode
+00:03 +17: TaskDetailScreen editing existing task should handle cancel button in edit mode
+00:03 +18: TaskDetailScreen editing existing task should display task details card with all fields
+00:03 +19: TaskDetailScreen editing existing task should display incomplete status for incomplete task
+00:03 +20: TaskDetailScreen editing existing task should clear the description when it is emptied
+00:03 +21: TaskDetailScreen editing existing task should keep a description that was not cleared
+00:03 +22: TaskDetailScreen editing existing task popping before the load resolves throws nothing
+00:03 +23: TaskDetailScreen editing existing task popping before a failed load resolves throws nothing
+00:03 +24: TaskDetailScreen editing existing task leaving while a save is in flight that then fails throws nothing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+setState() called after dispose(): _TaskDetailScreenState#00cc8(lifecycle state: defunct, not
+mounted)
+This error happens if you call setState() on a State object for a widget that no longer appears in
+the widget tree (e.g., whose parent widget no longer includes the widget in its build). This error
+can occur when code calls setState() from a timer, from an animation callback, or after an
+asynchronous operation (such as an awaited network request or other Future) completes after the
+widget has been removed from the tree.
+The preferred solution is to cancel the timer or stop listening to the animation in the dispose()
+callback. Another solution is to check the "mounted" property of this object before calling
+setState() to ensure the object is still in the tree.
+This error might indicate a memory leak if setState() is being called because another object is
+retaining a reference to this State object after it has been removed from the tree. To avoid memory
+leaks, consider breaking the reference to this object during dispose().
+
+When the exception was thrown, this was the stack:
+#0      State.setState.<anonymous closure> (package:flutter/src/widgets/framework.dart:1163:9)
+#1      State.setState (package:flutter/src/widgets/framework.dart:1200:6)
+#2      _TaskDetailScreenState._saveTask (package:flutter_starter/features/tasks/presentation/screens/task_detail_screen.dart:134:7)
+<asynchronous suspension>
+
+The test description was:
+  leaving while a save is in flight that then fails throws nothing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +24 -1: TaskDetailScreen editing existing task leaving while a save is in flight that then fails throws nothing [E]
+  Test failed. See exception logs above.
+  The test description was: leaving while a save is in flight that then fails throws nothing
+  
+00:03 +24 -1: TaskDetailScreen editing existing task leaving while a save is in flight that then succeeds throws nothing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+This widget has been unmounted, so the State no longer has a context (and should be considered
+defunct).
+Consider canceling any active work during "dispose" or using the "mounted" getter to determine if
+the State is still active.
+
+When the exception was thrown, this was the stack:
+#0      State.context.<anonymous closure> (package:flutter/src/widgets/framework.dart:952:9)
+#1      State.context (package:flutter/src/widgets/framework.dart:958:6)
+#2      _TaskDetailScreenState._saveTask (package:flutter_starter/features/tasks/presentation/screens/task_detail_screen.dart:138:9)
+<asynchronous suspension>
+
+The test description was:
+  leaving while a save is in flight that then succeeds throws nothing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +24 -2: TaskDetailScreen editing existing task leaving while a save is in flight that then succeeds throws nothing [E]
+  Test failed. See exception logs above.
+  The test description was: leaving while a save is in flight that then succeeds throws nothing
+  
+00:04 +24 -2: TaskDetailScreen editing existing task should show loading indicator in AppBar when saving
+00:04 +25 -2: TaskDetailScreen editing existing task should handle retry when taskId is null
+00:04 +26 -2: TaskDetailScreen editing existing task formats both detail timestamps for en_US
+00:04 +27 -2: TaskDetailScreen editing existing task formats both detail timestamps for vi_VN
+00:04 +28 -2: (tearDownAll)
+00:04 +28 -2: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/task_detail_screen_test.dart: TaskDetailScreen editing existing task leaving while a save is in flight that then fails throws nothing
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/task_detail_screen_test.dart: TaskDetailScreen editing existing task leaving while a save is in flight that then succeeds throws nothing

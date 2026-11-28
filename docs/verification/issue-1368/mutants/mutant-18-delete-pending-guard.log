@@ -1,0 +1,57 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/providers/tasks_provider_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: TasksNotifier initial state should load tasks on initialization
+00:00 +1: TasksNotifier refresh should reload tasks successfully
+00:00 +2: TasksNotifier refresh should handle refresh failure
+00:00 +3: TasksNotifier taskById returns the task the use case resolved
+00:00 +4: TasksNotifier taskById passes a failure through untouched
+00:00 +5: TasksNotifier taskById leaves the shared list snapshot alone
+00:00 +6: TasksNotifier createTask should create task and reload list
+00:01 +7: TasksNotifier createTask should handle create task failure
+00:01 +8: TasksNotifier createTask should set loading state during creation
+00:01 +9: TasksNotifier updateTask should update task and reload list
+00:01 +10: TasksNotifier updateTask should handle update task failure
+00:01 +11: TasksNotifier mutation results createTask reports a failure to its caller
+00:01 +12: TasksNotifier mutation results updateTask reports a failure to its caller
+00:01 +13: TasksNotifier mutation results createTask and updateTask report success
+00:01 +14: TasksNotifier deleteTask should delete task and reload list
+00:02 +15: TasksNotifier deleteTask should handle delete task failure
+00:02 +16: TasksNotifier toggleTaskCompletion should toggle task completion and reload list
+00:02 +17: TasksNotifier toggleTaskCompletion should handle toggle task completion failure
+00:02 +18: TasksNotifier edge cases should clear error on successful operation after failure
+00:03 +19: TasksNotifier edge cases should handle empty tasks list
+00:03 +20: TasksNotifier edge cases should handle createTask with description
+00:03 +21: TasksNotifier edge cases should handle createTask with null description
+00:04 +22: TasksNotifier edge cases should handle updateTask with null description
+00:04 +23: TasksNotifier edge cases should handle multiple rapid operations
+00:04 +24: TasksNotifier edge cases should handle updateTask loading state
+00:05 +25: TasksNotifier edge cases should handle deleteTask loading state
+00:05 +26: TasksNotifier edge cases should handle toggleTaskCompletion loading state
+00:05 +27: TasksNotifier edge cases should handle large tasks list
+00:05 +28: TasksNotifier TasksState should create state with default values
+00:05 +29: TasksNotifier TasksState should create state with custom values
+00:05 +30: TasksNotifier TasksState should copy state with new values
+00:05 +31: TasksNotifier TasksState should copy state with partial values
+00:05 +32: TasksNotifier TasksState should clear error when clearError is true
+00:05 +33: TasksNotifier TasksState should preserve error when clearError is false
+00:05 +34: TasksNotifier TasksState should override error when new error is provided
+00:05 +35: TasksNotifier ordering and lifecycle createTask resolves only once state.tasks reflects it
+00:05 +36: TasksNotifier ordering and lifecycle a slow earlier reload cannot land after a newer one
+00:05 +37: TasksNotifier ordering and lifecycle a second toggle while one is in flight is ignored
+00:05 +38: TasksNotifier ordering and lifecycle a failed mutation keeps the already-loaded tasks
+00:05 +39: TasksNotifier ordering and lifecycle disposing the provider mid-mutation throws nothing
+00:05 +40: TasksNotifier ordering and lifecycle disposing the provider mid-create throws nothing
+00:05 +41: TasksNotifier guards a delete while a toggle of the same task is pending is ignored
+00:05 +41 -1: TasksNotifier guards a delete while a toggle of the same task is pending is ignored [E]
+  Unexpected calls: MockDeleteTaskUseCase.call(task-1)
+  package:matcher                                                              fail
+  package:mocktail/src/mocktail.dart 734:7                                     _VerifyCall._checkWith
+  package:mocktail/src/mocktail.dart 519:18                                    _makeVerify.<fn>
+  test/features/tasks/presentation/providers/tasks_provider_test.dart 1182:20  main.<fn>.<fn>
+  
+00:05 +41 -1: TasksNotifier guards taskById drops a result that resolves after the session changed
+00:05 +42 -1: (tearDownAll)
+00:06 +42 -1: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/providers/tasks_provider_test.dart: TasksNotifier guards a delete while a toggle of the same task is pending is ignored

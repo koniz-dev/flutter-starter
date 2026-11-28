@@ -1,0 +1,36 @@
+shell: /bin/bash (GNU bash, version 3.2.57(1)-release (x86_64-apple-darwin24))
+--- fragment ---
+set -euo pipefail
+# Pinning is on by default in staging and production. With an empty list,
+# or an entry that is not a SHA-256 fingerprint (64 hex digits once colons
+# are stripped), the release refuses to start, so refuse to build it in the
+# first place.
+pinned=0
+while IFS= read -r entry; do
+  fingerprint=$(printf '%s' "$entry" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | tr -d ':' | tr 'A-F' 'a-f')
+  [ -z "$fingerprint" ] && continue
+  if ! printf '%s\n' "$fingerprint" | grep -Eqx '[0-9a-f]{64}'; then
+    echo "API_SSL_FINGERPRINTS entry '$entry' is not a SHA-256 fingerprint: refusing to build" >&2
+    exit 1
+  fi
+  pinned=$((pinned + 1))
+done <<EOF
+$(printf '%s' "${API_SSL_FINGERPRINTS:-}" | tr ',' '\n')
+EOF
+if [ "$pinned" -eq 0 ]; then
+  echo "API_SSL_FINGERPRINTS is empty: refusing to build an unpinned release" >&2
+  exit 1
+fi
+
+echo "accepted: $pinned fingerprint(s)"
+--- cases ---
+PASS  one lowercase hex fingerprint            exit=0  accepted: 1 fingerprint(s)
+PASS  colon-separated uppercase                exit=0  accepted: 1 fingerprint(s)
+PASS  two, with spaces around                  exit=0  accepted: 2 fingerprint(s)
+PASS  unset                                    exit=1  API_SSL_FINGERPRINTS is empty: refusing to build an unpinned release
+PASS  only commas                              exit=1  API_SSL_FINGERPRINTS is empty: refusing to build an unpinned release
+PASS  whole openssl line                       exit=1  API_SSL_FINGERPRINTS entry 'SHA256 Fingerprint=AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB' is not a SHA-256 fingerprint: refusing to build
+PASS  SHA-1 (40 hex)                           exit=1  API_SSL_FINGERPRINTS entry 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is not a SHA-256 fingerprint: refusing to build
+PASS  one good, one bad                        exit=1  API_SSL_FINGERPRINTS entry 'not-a-fingerprint' is not a SHA-256 fingerprint: refusing to build
+PASS  65 hex digits                            exit=1  API_SSL_FINGERPRINTS entry 'ababababababababababababababababababababababababababababababababa' is not a SHA-256 fingerprint: refusing to build
+PASS  space inside the value                   exit=1  API_SSL_FINGERPRINTS entry 'abababababababababababababababab abababababababababababababababab' is not a SHA-256 fingerprint: refusing to build

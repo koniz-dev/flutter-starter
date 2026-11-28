@@ -1,0 +1,8 @@
+Analyzing 2 items...                                            
+
+   info • Missing documentation explaining why the diagnostic is ignored. Try adding a comment immediately above the ignore comment • lib/core/privacy/consent_manager.dart:1:1 • document_ignores
+   info • Missing documentation explaining why the diagnostic is ignored. Try adding a comment immediately above the ignore comment • lib/snippet_check/common_tasks_endpoint.dart:1:1 • document_ignores
+   info • Missing documentation explaining why the diagnostic is ignored. Try adding a comment immediately above the ignore comment • lib/snippet_check/consent_screen.dart:1:1 • document_ignores
+   info • Missing documentation explaining why the diagnostic is ignored. Try adding a comment immediately above the ignore comment • lib/snippet_check/models_usage.dart:1:1 • document_ignores
+
+4 issues found. (ran in 2.3s)

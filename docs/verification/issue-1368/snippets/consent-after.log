@@ -1,0 +1,5 @@
+00:00 +0: loading /private/tmp/claude-501/-Users-nguyenanhkiet-Playground-flutter-starter/ba9282fc-d36b-4d84-bc84-7771dc4b1bcd/scratchpad/lab2/test/snippet_check/consent_snippet_test.dart
+00:00 +0: Reject All stores every category false, even a ticked one
+00:01 +1: Accept All stores every category true, even an unticked one
+00:01 +2: saving per-category choices is its own action
+00:01 +3: All tests passed!

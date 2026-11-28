@@ -1,0 +1,92 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart
+00:00 +0: OptimizedListView empty vs failed empty + error renders the error and a retry, not the empty state
+00:01 +1: OptimizedListView empty vs failed empty + error still shows the error with no onRetry
+00:01 +2: OptimizedListView empty vs failed empty without an error still shows the empty state
+00:01 +3: OptimizedListView empty vs failed non-empty + error shows the error below the items
+00:01 +4: OptimizedListView prefetch failure a throwing prefetch surfaces inline and to the parent
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Something went wrong. Please try again.":
+[]>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart:142:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart line 142
+The test description was:
+  a throwing prefetch surfaces inline and to the parent
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +4 -1: OptimizedListView prefetch failure a throwing prefetch surfaces inline and to the parent [E]
+  Test failed. See exception logs above.
+  The test description was: a throwing prefetch surfaces inline and to the parent
+  
+00:01 +4 -1: OptimizedListView prefetch failure a failed load-more shows the error inline, and retrying clears it
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Something went wrong. Please try again.":
+[]>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart:175:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart line 175
+The test description was:
+  a failed load-more shows the error inline, and retrying clears it
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +4 -2: OptimizedListView prefetch failure a failed load-more shows the error inline, and retrying clears it [E]
+  Test failed. See exception logs above.
+  The test description was: a failed load-more shows the error inline, and retrying clears it
+  
+00:01 +4 -2: OptimizedListView prefetch failure a failed load-more reads in the active locale, without the exception's text or the request URL
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Không thể kết nối tới máy chủ. Hãy kiểm tra
+kết nối và thử lại.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart:208:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart line 208
+The test description was:
+  a failed load-more reads in the active locale, without the exception's text or the request URL
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +4 -3: OptimizedListView prefetch failure a failed load-more reads in the active locale, without the exception's text or the request URL [E]
+  Test failed. See exception logs above.
+  The test description was: a failed load-more reads in the active locale, without the exception's text or the request URL
+  
+00:01 +4 -3: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart: OptimizedListView prefetch failure a failed load-more reads in the active locale, without the exception's text or the request URL
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart: OptimizedListView prefetch failure a failed load-more shows the error inline, and retrying clears it
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/widgets/optimized_list_view_error_test.dart: OptimizedListView prefetch failure a throwing prefetch surfaces inline and to the parent

@@ -1,0 +1,58 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart
+00:00 +0: a strip of both samples in a tree without the strip tool is skipped with a notice
+00:08 +0 -1: a strip of both samples in a tree without the strip tool is skipped with a notice [E]
+  Expected: <0>
+    Actual: <255>
+  Running strip_sample_features...
+  Could not find file `tool/strip_sample_features.dart`
+  
+  Unhandled exception:
+  Exception: strip_sample_features failed with exit 255
+  #0      runSampleStrip (file:///Users/nguyenanhkiet/Playground/flutter-starter/bricks/flutter_starter_setup/hooks/post_gen.dart:104:5)
+  <asynchronous suspension>
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/setup_brick_strip_skip_test.dart 58:7  main.<fn>
+  
+00:08 +0 -1: a strip of tasks only in a tree without the strip tool is skipped with a notice
+00:17 +0 -2: a strip of tasks only in a tree without the strip tool is skipped with a notice [E]
+  Expected: <0>
+    Actual: <255>
+  Running strip_sample_features...
+  Could not find file `tool/strip_sample_features.dart`
+  
+  Unhandled exception:
+  Exception: strip_sample_features failed with exit 255
+  #0      runSampleStrip (file:///Users/nguyenanhkiet/Playground/flutter-starter/bricks/flutter_starter_setup/hooks/post_gen.dart:104:5)
+  <asynchronous suspension>
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/setup_brick_strip_skip_test.dart 58:7  main.<fn>
+  
+00:17 +0 -2: a strip of feature flags only in a tree without the strip tool is skipped with a notice
+00:26 +0 -3: a strip of feature flags only in a tree without the strip tool is skipped with a notice [E]
+  Expected: <0>
+    Actual: <255>
+  Running strip_sample_features...
+  Could not find file `tool/strip_sample_features.dart`
+  
+  Unhandled exception:
+  Exception: strip_sample_features failed with exit 255
+  #0      runSampleStrip (file:///Users/nguyenanhkiet/Playground/flutter-starter/bricks/flutter_starter_setup/hooks/post_gen.dart:104:5)
+  <asynchronous suspension>
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/setup_brick_strip_skip_test.dart 58:7  main.<fn>
+  
+00:26 +0 -3: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart: a strip of both samples in a tree without the strip tool is skipped with a notice
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart: a strip of feature flags only in a tree without the strip tool is skipped with a notice
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart: a strip of tasks only in a tree without the strip tool is skipped with a notice

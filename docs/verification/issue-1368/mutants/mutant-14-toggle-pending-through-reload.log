@@ -1,0 +1,59 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart
+00:00 +0: TasksListScreen Delete is disabled while a toggle of that task is pending
+00:01 +1: TasksListScreen should display loading indicator when loading
+00:02 +2: TasksListScreen should display empty state when no tasks
+00:02 +3: TasksListScreen should display tasks list
+00:02 +4: TasksListScreen should display error message on error
+00:02 +5: TasksListScreen should show add task dialog when FAB is tapped
+00:02 +6: TasksListScreen should create task when form is submitted
+00:02 +7: TasksListScreen should toggle task completion when checkbox is tapped
+00:02 +8: TasksListScreen should refresh when refresh button is tapped
+00:03 +9: TasksListScreen should show delete confirmation dialog
+00:03 +10: TasksListScreen should handle pull-to-refresh
+00:03 +11: TasksListScreen should disable refresh button when loading
+00:03 +12: TasksListScreen should display completed and incomplete tasks separately
+00:03 +13: TasksListScreen should handle error retry button
+00:03 +14: TasksListScreen should handle canceling add task dialog
+00:03 +15: TasksListScreen should display task with description
+00:03 +16: TasksListScreen should display task without description
+00:03 +17: TasksListScreen should display completed task with strikethrough
+00:03 +18: TasksListScreen should create task with description in dialog
+00:04 +19: TasksListScreen should validate title in add task dialog
+00:04 +20: TasksListScreen rejects a whitespace-only title in add task dialog
+00:04 +21: TasksListScreen mutation races and refresh double-tapping a checkbox toggles exactly once
+00:04 +22: TasksListScreen mutation races and refresh the checkbox stays disabled while the reload after a toggle is in flight
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: <Closure: (bool?) => void>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart:930:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart line 930
+The test description was:
+  the checkbox stays disabled while the reload after a toggle is in flight
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +22 -1: TasksListScreen mutation races and refresh the checkbox stays disabled while the reload after a toggle is in flight [E]
+  Test failed. See exception logs above.
+  The test description was: the checkbox stays disabled while the reload after a toggle is in flight
+  
+00:04 +22 -1: TasksListScreen mutation races and refresh a failed mutation keeps the loaded list on screen
+00:04 +23 -1: TasksListScreen mutation races and refresh pull-to-refresh works in the empty state
+00:04 +24 -1: TasksListScreen mutation races and refresh pull-to-refresh works in the error state
+00:05 +25 -1: TasksListScreen date rendering every task row renders its createdAt using the screen locale
+00:05 +26 -1: TasksListScreen date rendering the date is rendered, not the raw DateTime.toString()
+00:05 +27 -1: TasksListScreen date rendering Vietnamese task dates use the resolved screen locale
+00:05 +28 -1: TasksListScreen date rendering a row without a description still shows its date
+00:05 +29 -1: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen mutation races and refresh the checkbox stays disabled while the reload after a toggle is in flight

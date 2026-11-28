@@ -1,0 +1,2 @@
+CSP violations: 0
+console lines from the app: 74
