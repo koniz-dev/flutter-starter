@@ -1,4 +1,5 @@
-﻿import 'package:flutter_starter/core/performance/i_performance_service.dart';
+﻿import 'package:flutter_starter/core/errors/failures.dart';
+import 'package:flutter_starter/core/performance/i_performance_service.dart';
 import 'package:flutter_starter/core/performance/performance_attributes.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 
@@ -50,6 +51,15 @@ mixin PerformanceRepositoryMixin {
   /// Override this to provide the service
   IPerformanceService? get performanceService => null;
 
+  /// The `error_type` attribute recorded when an operation returns [failure]
+  ///
+  /// Defaults to [PerformanceAttributes.errorTypeOf], which names the
+  /// template's own failures and reports any other subclass as `Failure`.
+  /// Override it to name your own failures - spelled out, not taken from
+  /// `runtimeType`, which an `--obfuscate` build minifies.
+  String performanceErrorType(Failure failure) =>
+      PerformanceAttributes.errorTypeOf(failure);
+
   /// Measure a repository operation with automatic performance tracking
   ///
   /// This method automatically:
@@ -100,7 +110,7 @@ mixin PerformanceRepositoryMixin {
           ..startSync()
           ..putAttribute(
             PerformanceAttributes.errorType,
-            failure.runtimeType.toString(),
+            performanceErrorType(failure),
           )
           ..stopSync();
       }

@@ -363,7 +363,7 @@ See [Security Checklist](./checklist.md) for a comprehensive checklist of all se
 - `flutter_secure_storage` - already in use
 - SSL pinning - already implemented natively with `crypto` + `IOHttpClientAdapter`; no extra package needed
 - `local_auth` - Biometric authentication
-- `root_jailbreak` - Device security checks
+- `freerasp` - Root/jailbreak detection and other device checks; opt-in, not a default dependency ([section 7](./implementation.md#7-rootjailbreak-detection-freerasp))
 - `encrypt` - Additional encryption
 
 ### Compliance Resources

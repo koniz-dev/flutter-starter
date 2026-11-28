@@ -350,6 +350,29 @@ else
     fail "bump_version.sh keeps the comment's spacing exactly, got: $got"
 fi
 
+# A leading zero is octal to $(( )): 08 and 09 are invalid there, and macOS
+# bash 3.2 printed success with the pubspec unchanged or the build not bumped.
+for v in 1.0.08+1 1.0.9+09 01.2.3 1.07.0; do
+    dir="$WORK/bump-zero-$v"
+    mkdir -p "$dir/scripts/ci"
+    cp "$SCRIPTS"/bump_version.sh "$dir/scripts/ci/"
+    printf 'name: fixture\nversion: %s\n' "$v" > "$dir/pubspec.yaml"
+    cp "$dir/pubspec.yaml" "$dir/before.yaml"
+    out=$(cd "$dir" && bash scripts/ci/bump_version.sh patch 2>&1); rc=$?
+    if [ $rc -ne 0 ] && printf '%s' "$out" | grep -q "leading zero" \
+        && cmp -s "$dir/pubspec.yaml" "$dir/before.yaml"; then
+        pass "bump_version.sh refuses $v before touching pubspec.yaml"
+    else
+        fail "bump_version.sh refuses $v before touching pubspec.yaml (exit $rc: $out; now $(grep '^version:' "$dir/pubspec.yaml"))"
+    fi
+done
+got=$(bump_fixture 'version: 1.0.10+100')
+if [ "$got" = 'version: 1.0.11+101' ]; then
+    pass "bump_version.sh still bumps a version whose parts contain zeros"
+else
+    fail "bump_version.sh still bumps a version whose parts contain zeros, got: $got"
+fi
+
 
 # Formatting must refuse before tests or any release mutation.
 repo=$(new_repo format-preflight)

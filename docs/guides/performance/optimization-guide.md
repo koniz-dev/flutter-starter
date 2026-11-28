@@ -42,7 +42,7 @@ await Future.wait([
 **Impact:** Reduces initialization time by running independent tasks in parallel.
 
 #### Image Cache Pre-configuration
-**Before:** Default Flutter image cache settings (unlimited)
+**Before:** Flutter's default image cache limits: 1000 images and 100 MiB
 
 **After:**
 ```dart
@@ -50,7 +50,7 @@ imageCache.maximumSize = 100; // Maximum number of images
 imageCache.maximumSizeBytes = 100 << 20; // 100 MB
 ```
 
-**Impact:** Prevents memory issues during app startup and sets reasonable limits.
+**Impact:** Caps the cache at 100 images instead of 1000; the byte limit stays at Flutter's default 100 MiB.
 
 #### Lazy Provider Initialization
 Providers are initialized only when needed, reducing initial memory footprint.
@@ -455,8 +455,8 @@ What you can record when a real service is wired:
 ### Scripts
 1. **Build Size Analysis Script** (`scripts/ci/build_all.sh --analyze-size`)
    - APK/App Bundle size analysis
-   - Dependency counts and unused asset checks
-   - Optimization recommendations
+   - Dependency count and `assets/` folder size
+   - Optimization recommendations (it suggests removing unused assets and dependencies; it does not detect them)
 
 ## Future Optimizations
 

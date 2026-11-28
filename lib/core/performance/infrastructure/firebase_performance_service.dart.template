@@ -2,13 +2,13 @@
 import 'dart:async';
 
 import 'package:firebase_performance/firebase_performance.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_starter/core/config/app_config.dart';
 import 'package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart';
 import 'package:flutter_starter/core/performance/i_performance_service.dart';
 import 'package:flutter_starter/core/performance/noop_performance_service.dart'
     show NoOpPerformanceService;
-import 'package:flutter_starter/core/performance/performance.dart'
-    show NoOpPerformanceService;
+import 'package:flutter_starter/core/performance/performance_utils.dart';
 
 /// Firebase Performance monitoring service
 ///
@@ -134,9 +134,7 @@ class FirebasePerformanceService implements IPerformanceService {
   IPerformanceTrace? startHttpTrace(String method, String path) {
     if (!isEnabled) return null;
 
-    final sanitizedPath = _sanitizePath(path);
-    final traceName = 'http_${method.toLowerCase()}_$sanitizedPath';
-    final trace = startTrace(traceName);
+    final trace = startTrace(httpTraceName(method, path));
     if (trace != null) {
       // Redacted again here, not only in PerformanceInterceptor: the
       // attribute is sent to Firebase, and a caller that starts a trace
@@ -160,14 +158,15 @@ class FirebasePerformanceService implements IPerformanceService {
     return trace;
   }
 
-  /// Sanitize path to avoid creating too many unique traces
-  String _sanitizePath(String path) {
-    final withoutQuery = path.split('?').first;
-    return withoutQuery
-        .replaceAll(RegExp(r'/\d+'), '/:id')
-        .replaceAll(RegExp('/[a-f0-9-]{36}'), '/:uuid')
-        .replaceAll(RegExp('/[a-zA-Z0-9]{20,}'), '/:token');
-  }
+  /// The trace name [startHttpTrace] uses for [method] and [path].
+  ///
+  /// Ids, UUIDs and tokens in [path] are collapsed by
+  /// [PerformanceUtils.sanitizePath], the same rules `PerformanceUtils`
+  /// names its API traces with, so one endpoint is one trace however many
+  /// records it is called for.
+  @visibleForTesting
+  static String httpTraceName(String method, String path) =>
+      'http_${method.toLowerCase()}_${PerformanceUtils.sanitizePath(path)}';
 }
 
 /// Firebase-backed wrapper around Firebase [Trace]
@@ -225,7 +224,7 @@ class FirebasePerformanceTrace implements IPerformanceTrace {
   @override
   void putMetric(String metricName, int value) {
     try {
-      _trace.incrementMetric(metricName, value);
+      _trace.setMetric(metricName, value);
     } on Exception {
       // Ignore errors if Firebase Performance is not available
     }

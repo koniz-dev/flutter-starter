@@ -101,6 +101,24 @@ class FeatureFlagsRepositoryImpl implements FeatureFlagsRepository {
     }
   }
 
+  /// Reads the remote layer, or returns [orElse] when it is unavailable or
+  /// the read throws.
+  ///
+  /// Remote config is the optional middle layer: a read that fails must fall
+  /// through to the local definitions, exactly as an uninitialized remote
+  /// does, rather than failing the whole lookup.
+  Future<T> _readRemote<T>(
+    Future<T> Function() read, {
+    required T orElse,
+  }) async {
+    if (!_remoteAvailable) return orElse;
+    try {
+      return await read();
+    } on Object {
+      return orElse;
+    }
+  }
+
   @override
   Future<Result<FeatureFlag>> getFlag(String key) async {
     try {
@@ -120,9 +138,10 @@ class FeatureFlagsRepositoryImpl implements FeatureFlagsRepository {
       }
 
       // Priority 2: Remote config
-      final remoteValue = _remoteAvailable
-          ? await remoteDataSource.getRemoteFlag(key)
-          : null;
+      final remoteValue = await _readRemote(
+        () => remoteDataSource.getRemoteFlag(key),
+        orElse: null,
+      );
       if (remoteValue != null) {
         return Success(
           FeatureFlag(
@@ -198,9 +217,10 @@ class FeatureFlagsRepositoryImpl implements FeatureFlagsRepository {
       }
 
       // Get remote flags
-      final remoteFlags = _remoteAvailable
-          ? await remoteDataSource.getAllRemoteFlags()
-          : <String, bool>{};
+      final remoteFlags = await _readRemote(
+        remoteDataSource.getAllRemoteFlags,
+        orElse: const <String, bool>{},
+      );
       for (final entry in remoteFlags.entries) {
         // Only add if not already in flags (local override takes precedence)
         if (!flags.containsKey(entry.key)) {

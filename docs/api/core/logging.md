@@ -46,7 +46,8 @@ logger.info('User logged in');
 // With context
 logger.debug('Fetching data', context: {'id': 123, 'retry': true});
 
-// With errors (automatically captures stack trace if not provided)
+// With errors: pass the caught stack trace. The error reporter receives only
+// the stackTrace you pass - null when you omit it.
 try {
   // ...
 } catch (e, stack) {

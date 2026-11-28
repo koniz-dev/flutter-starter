@@ -4,6 +4,7 @@ import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/feature_flags/data/datasources/feature_flags_local_datasource.dart';
 import 'package:flutter_starter/features/feature_flags/data/datasources/feature_flags_remote_datasource.dart';
 import 'package:flutter_starter/features/feature_flags/data/repositories/feature_flags_repository_impl.dart';
+import 'package:flutter_starter/features/feature_flags/data/services/local_feature_flags_service.dart';
 import 'package:flutter_starter/features/feature_flags/domain/entities/feature_flag.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -519,6 +520,56 @@ void main() {
           expect(result.failureOrNull, isA<UnknownFailure>());
         },
       );
+    });
+
+    // Remote config is the optional middle layer. A read that throws used
+    // to fail getFlag outright and getAllFlags entirely, instead of falling
+    // through to the overrides and local definitions.
+    group('a remote read that throws', () {
+      late String localKey;
+
+      setUp(() {
+        localKey = LocalFeatureFlagsService.instance
+            .getAllLocalFlags()
+            .keys
+            .first;
+        when(
+          () => mockRemoteDataSource.getRemoteFlag(any()),
+        ).thenThrow(Exception('sdk read failed'));
+        when(
+          () => mockRemoteDataSource.getAllRemoteFlags(),
+        ).thenThrow(Exception('sdk read failed'));
+      });
+
+      test('getFlag falls back to the local definition', () async {
+        when(
+          () => mockLocalDataSource.getLocalOverride(any()),
+        ).thenAnswer((_) async => null);
+
+        final result = await repository.getFlag(localKey);
+
+        expect(result.failureOrNull, isNull);
+        expect(
+          result.dataOrNull,
+          LocalFeatureFlagsService.instance.getDefinedFlag(localKey),
+        );
+      });
+
+      test('getAllFlags keeps the overrides and local definitions', () async {
+        when(
+          () => mockLocalDataSource.getAllLocalOverrides(),
+        ).thenAnswer((_) async => {'override_flag': true});
+
+        final result = await repository.getAllFlags();
+
+        expect(result.failureOrNull, isNull);
+        final flags = result.dataOrNull!;
+        expect(flags['override_flag']?.source, FeatureFlagSource.localOverride);
+        expect(
+          flags[localKey],
+          LocalFeatureFlagsService.instance.getDefinedFlag(localKey),
+        );
+      });
     });
 
     group('Object catch blocks', () {

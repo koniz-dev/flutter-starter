@@ -1,3 +1,4 @@
+import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_starter/core/performance/performance_attributes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -294,6 +295,24 @@ void main() {
         PerformanceAttributes.queryType,
         anyOf(contains('query'), startsWith('query_')),
       );
+    });
+  });
+
+  group('PerformanceAttributes.errorTypeOf', () {
+    test("names each of the template's failures by its class", () {
+      const failures = <(Failure, String)>[
+        (ServerFailure('x'), 'ServerFailure'),
+        (NetworkFailure('x'), 'NetworkFailure'),
+        (CacheFailure('x'), 'CacheFailure'),
+        (ValidationFailure('x'), 'ValidationFailure'),
+        (AuthFailure('x'), 'AuthFailure'),
+        (PermissionFailure('x'), 'PermissionFailure'),
+        (UnknownFailure('x'), 'UnknownFailure'),
+        (NotFoundFailure('x'), 'NotFoundFailure'),
+      ];
+      for (final (failure, name) in failures) {
+        expect(PerformanceAttributes.errorTypeOf(failure), name);
+      }
     });
   });
 }

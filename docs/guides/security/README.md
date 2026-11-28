@@ -136,7 +136,7 @@ improvements still needed before production.
 - `flutter_secure_storage` - Already in use
 - SSL pinning - already implemented natively with `crypto` + `IOHttpClientAdapter`; no extra package needed
 - `local_auth` - Biometric authentication
-- `root_jailbreak` - Device security checks
+- `freerasp` - Root/jailbreak detection and other device checks; opt-in, not a default dependency ([section 7](./implementation.md#7-rootjailbreak-detection-freerasp))
 - `encrypt` - Additional encryption
 
 ### Compliance Resources

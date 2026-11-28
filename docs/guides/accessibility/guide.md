@@ -452,9 +452,9 @@ Ensure keyboard navigation follows a logical order:
 FocusTraversalGroup(
   child: Column(
     children: [
-      TextField(keyboardType: TextInputType.emailAddress),
-      TextField(keyboardType: TextInputType.visiblePassword),
-      ElevatedButton(onPressed: () => _submit()),
+      const TextField(keyboardType: TextInputType.emailAddress),
+      const TextField(keyboardType: TextInputType.visiblePassword),
+      ElevatedButton(onPressed: _submit, child: const Text('Sign in')),
     ],
   ),
 )

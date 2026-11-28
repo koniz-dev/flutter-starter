@@ -1,3 +1,5 @@
+import 'package:flutter_starter/core/errors/failures.dart';
+
 /// Common performance attribute keys
 ///
 /// This class provides constants for commonly used performance attribute keys
@@ -48,6 +50,26 @@ class PerformanceAttributes {
   // Error attributes
   /// Error type attribute key
   static const String errorType = 'error_type';
+
+  /// The [errorType] value for [failure]: the name of its class, spelled out.
+  ///
+  /// Not `failure.runtimeType.toString()`: the release builds in
+  /// `docs/guides/security/implementation.md` pass `--obfuscate`, which
+  /// reduces `runtimeType` to a minified token, so every production trace
+  /// would carry an unreadable name. A [Failure] subclass not listed here
+  /// reports `Failure`; override `performanceErrorType` in the performance
+  /// mixins to name your own.
+  static String errorTypeOf(Failure failure) => switch (failure) {
+    ServerFailure() => 'ServerFailure',
+    NetworkFailure() => 'NetworkFailure',
+    CacheFailure() => 'CacheFailure',
+    ValidationFailure() => 'ValidationFailure',
+    AuthFailure() => 'AuthFailure',
+    PermissionFailure() => 'PermissionFailure',
+    UnknownFailure() => 'UnknownFailure',
+    NotFoundFailure() => 'NotFoundFailure',
+    _ => 'Failure',
+  };
 
   /// Error message attribute key
   static const String errorMessage = 'error_message';

@@ -122,6 +122,21 @@ void main() {
       expect(reporter.reports.single.message, 'Operation failed');
     });
 
+    // docs/api/core/logging.md once said error() captures a stack trace when
+    // none is given. It does not: the reporter receives only what the caller
+    // passes.
+    test('the reporter gets no stack trace the caller did not pass', () async {
+      final reporter = _RecordingReporter();
+
+      LoggingService(
+        enableLogging: false,
+        errorReporter: reporter,
+      ).error('Operation failed', error: StateError('boom'));
+      await pumpEventQueue();
+
+      expect(reporter.reports.single.stackTrace, isNull);
+    });
+
     test('a reporter that throws does not break the log call', () async {
       final output = _RecordingOutput();
       final logger = LoggingService(

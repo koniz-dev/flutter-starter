@@ -60,15 +60,13 @@ mixin PerformanceScreenMixin<T extends StatefulWidget> on State<T> {
   DateTime Function() get performanceClock => DateTime.now;
 
   /// The name of the screen for performance tracking
-  /// Override this to provide a custom screen name
-  String get screenName {
-    // Only a trailing `State`: replacing every occurrence turned
-    // `StatementScreen` into `mentScreen`.
-    final name = widget.runtimeType.toString();
-    return name.endsWith('State')
-        ? name.substring(0, name.length - 'State'.length)
-        : name;
-  }
+  ///
+  /// Required, and spelled out rather than derived from
+  /// `widget.runtimeType`: the release builds in
+  /// `docs/guides/security/implementation.md` pass `--obfuscate`, which
+  /// reduces type names to minified tokens, so every screen would be traced
+  /// under a meaningless and build-dependent name.
+  String get screenName;
 
   /// The route name of the screen (optional)
   /// Override this to provide a custom route name

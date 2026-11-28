@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter_starter/core/storage/migration/migration_executor.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A startup refusal caused by how the app was built - its ENVIRONMENT,
@@ -62,10 +63,21 @@ class _StartupFailureAppState extends State<StartupFailureApp> {
     }
   }
 
+  /// Whether [error] means this build cannot read the data on the device.
+  ///
+  /// Storage newer than the build understands, or a build missing a step of
+  /// the migration chain, fails the same way on every attempt. Retrying
+  /// cannot help, and reinstalling is the wrong advice: it is not certain to
+  /// remove the data (iOS Keychain items survive an uninstall), and the fix
+  /// is a build that can read it.
+  static bool _needsAppUpdate(Object error) =>
+      error is StorageDowngradeException || error is MigrationPathException;
+
   @override
   Widget build(BuildContext context) {
     final error = widget.error;
     final onRetry = widget.onRetry;
+    final needsAppUpdate = _needsAppUpdate(error);
     return MaterialApp(
       title: 'Flutter Starter',
       home: Scaffold(
@@ -92,6 +104,11 @@ class _StartupFailureAppState extends State<StartupFailureApp> {
                               'deleted. Trying again or reinstalling this '
                               'build will not help: it has to be rebuilt with '
                               'the setting below corrected.'
+                        : needsAppUpdate
+                        ? 'This version of the app cannot read the data '
+                              'stored on this device. Nothing has been '
+                              'deleted. Trying again will not help: an update '
+                              'to the app is needed.'
                         : 'Local data could not be prepared. Nothing has '
                               'been deleted. Try again, and if this keeps '
                               'happening, reinstalling the app will start '
@@ -101,7 +118,8 @@ class _StartupFailureAppState extends State<StartupFailureApp> {
                   const SizedBox(height: 16),
                   Text('$error', textAlign: TextAlign.center),
                   if (onRetry != null &&
-                      error is! StartupConfigurationError) ...[
+                      error is! StartupConfigurationError &&
+                      !needsAppUpdate) ...[
                     const SizedBox(height: 24),
                     FilledButton(
                       key: StartupFailureApp.retryKey,
