@@ -27,6 +27,9 @@ Keep `Dio` inside a dedicated adapter implementation (`DioNetworkClient`). Retai
 - Requires adapter-level mapping for headers, query params, and exceptions.
 
 ## Compatibility Criteria
-- Existing features continue to work through compatibility facade.
-- New code should depend on `INetworkClient` contract first.
-- Remove direct Dio surface only after all critical features migrate.
+- Feature code depends on `ApiClient`, whose verbs return the
+  transport-agnostic `NetworkResponse`; `ApiClient` routes every request
+  through `INetworkClient`, which no provider exposes to features on its own.
+- `ApiClient.dio` stays as a documented escape hatch that is on no request
+  path; [ADR 0006](0006-contract-status-and-slice-shape.md), Decision 3,
+  records why it is kept.

@@ -4,9 +4,15 @@
 # A manual invocation without stdin refs still tests the working tree.
 set -euo pipefail
 
+# git passes the refs being pushed on stdin. They are read from a copy, and
+# stdin is pointed back at the start of that copy afterwards, so a command
+# appended to this hook (`git lfs pre-push "$@"`, say) receives the same
+# lines git sent. For the same reason the skips below do not exit early.
 saw_ref=false
 has_branch_update=false
 if [[ ! -t 0 ]]; then
+  pushed_refs="$(mktemp)"
+  cat > "$pushed_refs"
   while read -r _pushed_local_ref pushed_local_oid pushed_remote_ref _pushed_remote_oid; do
     saw_ref=true
     case "$pushed_remote_ref" in
@@ -17,18 +23,20 @@ if [[ ! -t 0 ]]; then
         fi
         ;;
     esac
-  done
+  done < "$pushed_refs"
+  exec < "$pushed_refs"
+  rm -f "$pushed_refs"
 fi
+
+run_tests=true
 if $saw_ref && ! $has_branch_update; then
   echo "Skipping tests: push contains only tags or deletions."
-  exit 0
-fi
-
-echo "Running pre-push checks..."
-
-if ! command -v flutter >/dev/null 2>&1; then
+  run_tests=false
+elif ! command -v flutter >/dev/null 2>&1; then
   echo "⚠️  Flutter not found. Skipping tests."
-  exit 0
+  run_tests=false
+else
+  echo "Running pre-push checks..."
 fi
 
 # Git exports its own environment into every hook process. In a plain clone
@@ -71,10 +79,12 @@ case "$app" in
   "$top"/*) cd "$app" ;;
 esac
 
-echo "🧱 Running flutter test (compact reporter, 15m timeout)..."
-if ! "${no_git_env[@]}" flutter test --reporter compact --timeout 15m; then
-  echo "❌ flutter test failed."
-  exit 1
+if $run_tests; then
+  echo "🧱 Running flutter test (compact reporter, 15m timeout)..."
+  if ! "${no_git_env[@]}" flutter test --reporter compact --timeout 15m \
+    < /dev/null; then
+    echo "❌ flutter test failed."
+    exit 1
+  fi
+  echo "✅ Pre-push checks passed."
 fi
-
-echo "✅ Pre-push checks passed."

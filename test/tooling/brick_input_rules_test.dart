@@ -35,7 +35,7 @@ void main() {
   });
 
   group('flutter_starter_setup application_id', () {
-    for (final id in ['com.example.my_app', 'io.acme.Shop2']) {
+    for (final id in ['com.example.my_app', 'io.acme.Shop2', 'com.acme.In']) {
       test('accepts $id', () {
         expect(setup.applicationIdProblem(id), isNull);
       });
@@ -47,6 +47,13 @@ void main() {
       'com.1app',
       '.com.app',
       'com.app.',
+      // Kotlin hard keywords: `package in.acme.shop` does not compile.
+      'in.acme.shop',
+      'is.acme.shop',
+      'com.acme.when',
+      // Java keywords: the Patrol runner is Java.
+      'com.acme.new',
+      'com.default.app',
     ]) {
       test('rejects "$id"', () {
         expect(setup.applicationIdProblem(id), isNotNull);

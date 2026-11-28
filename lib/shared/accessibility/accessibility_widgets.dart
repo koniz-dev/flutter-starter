@@ -337,9 +337,12 @@ class AccessibleProgressIndicator extends StatelessWidget {
             ? AccessibilityHelpers.getProgressSemanticValue(value!, l10n: l10n)
             : null);
 
+    // `excludeSemantics` stops the indicator from adding a second node with
+    // no label and its own unlocalised value.
     return Semantics(
       label: semanticLabel ?? l10n.progressIndicator,
       value: effectiveValue,
+      excludeSemantics: true,
       child: LinearProgressIndicator(
         value: value,
         backgroundColor: backgroundColor,

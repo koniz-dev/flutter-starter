@@ -127,7 +127,7 @@ now also exposes `light(tokens)` and `dark(tokens)`, which build a theme from
 any implementation of the contract.
 
 This one is wired rather than removed because the cost is a type annotation and
-the contract is the stated decision of ADR 0004, which is Proposed but not
+the contract is the stated decision of ADR 0004, which is Accepted and not
 contradicted by anything. Removing it would mean reversing ADR 0004 to save a
 7-line file. The removal verdict applied to `IAuthController` does not transfer:
 there the wiring cost was a rewrite of every auth screen's provider access.
@@ -156,11 +156,11 @@ network boundary. Per axis:
 
 | Axis | Rule | tasks | feature_flags |
 |---|---|---|---|
-| `di/` | A slice's wiring lives in `di/<slice>_providers.dart`. | conforms | **must conform.** the imports at the top of `feature_flags_providers.dart` produce the only `presentation/` -> `data/` import edges in `lib/`; moving the file to `di/` removes them without changing a line of logic |
+| `di/` | A slice's wiring lives in `di/<slice>_providers.dart`. | conforms: its wiring is `di/tasks_providers.dart`. `TasksSessionWipe` (`presentation/providers/tasks_provider.dart`) imports `data/datasources/tasks_local_datasource.dart` to type the data source it clears on sign-out, the one `presentation/` -> `data/` edge outside feature_flags | **should conform; not carried out.** The wiring is still `presentation/providers/feature_flags_providers.dart`, and its imports of the local and remote data sources and the repository implementation are three of the four `presentation/` -> `data/` import edges in `lib/`. Moving the file to `di/` removes them without changing a line of logic, but repoints every importer in `lib/`, `test/` and the docs, so it is a follow-up below rather than done |
 | `domain/usecases/` | A slice exposes its operations as use cases, not as repository calls from a notifier. | conforms (6) | **legitimately differs.** Feature flags has no orchestration to put in a use case: every operation is a single repository read or write, and `FeatureFlagsManager` (`domain/feature_flags_manager.dart`) is the policy layer. A use case per flag read would be a pass-through |
 | `data/models/` | A slice that crosses a serialization boundary has models distinct from its entities. | conforms | **legitimately differs.** `FeatureFlag` is persisted as-is through `IKeyValueStore` with no wire format to map, so a model would duplicate the entity |
 | `routing/` | A slice that owns screens declares them in `routing/<slice>_routes.dart`. | conforms | conforms |
-| Wiring location | Same as `di/`. | conforms | **must conform** |
+| Wiring location | Same as `di/`. | conforms | **should conform; not carried out** (see `di/`) |
 
 `data/services/` is feature_flags-only and is **not** part of the canonical
 shape; nothing in this ADR requires deleting it, but no new slice should grow
@@ -241,7 +241,8 @@ import `lib/features/`, and they have real consumers on both sides.
   Both have been carried out.
 - Declaring `auth` canonical makes `feature_flags` non-conforming on two axes.
   The ADR names which two and why the other two differences are legitimate, so
-  the non-conformance is bounded rather than an open-ended cleanup.
+  the non-conformance is bounded rather than an open-ended cleanup. It has not
+  been closed yet: the move to `di/` is the open follow-up below.
 
 ## Follow-up work this ADR creates
 
@@ -253,6 +254,7 @@ picked up directly.
 | ~~Remove `IAuthController`~~ | auth slice | **Done.** `IAuthController`, `AuthStateSnapshot` and `ControllerStateSnapshot` are gone from `lib/core/contracts/state_boundary_contracts.dart`, as are `authControllerProvider` and the `implements` clause on `AuthNotifier`; contracts-map.md no longer has the row |
 | ~~Wire `AppDesignTokens`~~ | design system | **Done.** `AppTheme._tokens` is typed on `AppDesignTokens` (`lib/shared/theme/app_theme.dart`), with `light(tokens)` / `dark(tokens)` builders; the contracts-map.md row says "Live" |
 | ~~Teach the brick `routing/`~~ | tooling | **Done.** `bricks/feature_clean/__brick__` and both `create_feature` scripts generate `routing/{{feature_name}}_routes.dart` |
+| Move the feature_flags wiring to `di/` | feature_flags slice | **Open.** Move `presentation/providers/feature_flags_providers.dart` to `di/feature_flags_providers.dart` and repoint its importers; `grep -rn "features/[a-z_]*/data/" lib/features/*/presentation` then lists only the tasks edge |
 
 ## Compatibility
 
