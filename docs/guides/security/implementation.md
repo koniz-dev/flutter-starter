@@ -73,7 +73,8 @@ The pin set and the on/off switch come from `AppConfig`
 | `AppConfig.enableSslPinning` | `ENABLE_SSL_PINNING` (`true`/`1`/`yes`/`on` or `false`/`0`/`no`/`off`, any case; any other value keeps the default and a release refuses to start) | `true` in staging and production; in development `true` once `API_SSL_FINGERPRINTS` is set, `false` otherwise |
 
 Fingerprints are normalised on read: comma-separated, colons stripped,
-lowercased. Supply them in either form.
+lowercased. Supply them in either form. After that, each entry must be a
+SHA-256 fingerprint, exactly 64 hex digits.
 
 #### Step 1: Extract your certificate fingerprint
 
@@ -85,6 +86,10 @@ openssl s_client -servername api.example.com -connect api.example.com:443 < /dev
 # Output example:
 # SHA256 Fingerprint=AA:BB:CC:DD:EE:FF:...
 ```
+
+Copy only the value after `=`. The whole line, or a SHA-1 fingerprint, can
+never match a certificate: pinned to it, the app would refuse every
+connection.
 
 Pin at least two values - the certificate you serve today and the one you will
 rotate to - or a rotation will brick every installed client.
@@ -109,13 +114,16 @@ transport. It installs the pinned adapter only when `ENABLE_SSL_PINNING` is on
 <!-- symbol: lib/core/network/ssl_pinning.dart SslPinning -->
 
 <!-- symbol: lib/core/config/app_config.dart AppConfig.releasePinningMisconfigured -->
+<!-- symbol: lib/core/config/app_config.dart AppConfig.releasePinningFingerprintsMalformed -->
 
 Requesting pinning with no fingerprints does not fail quietly:
 `createAdapter()` logs `SSL PINNING MISCONFIGURED: ...` and trips an assertion
 in debug builds. A release build refuses to start on it: `main()` checks
 `AppConfig.releasePinningMisconfigured` and shows the startup failure screen,
 naming `API_SSL_FINGERPRINTS`. Set `ENABLE_SSL_PINNING=false` to ship a
-release without pinning on purpose. `AppConfig.printConfig()` prints `SSL Pinning Requested`,
+release without pinning on purpose. It refuses an entry that is not a
+SHA-256 fingerprint the same way (`AppConfig.releasePinningFingerprintsMalformed`),
+quoting the entry, because nothing could match it. `AppConfig.printConfig()` prints `SSL Pinning Requested`,
 `SSL Pinning Effective` and `SSL Fingerprints Configured`, and adds a
 `!! SSL PINNING MISCONFIGURED` line in that case. `Effective: true` is the only
 reading that means traffic is pinned. Pinning never applies on Flutter web,
@@ -159,8 +167,22 @@ if [ -z "$BASE_URL" ]; then
 fi
 
 # Pinning is on by default in staging and production. With an empty list,
-# the release refuses to start, so refuse to build it in the first place.
-if [ -z "${API_SSL_FINGERPRINTS:-}" ]; then
+# or an entry that is not a SHA-256 fingerprint (64 hex digits once colons
+# are stripped), the release refuses to start, so refuse to build it in the
+# first place.
+pinned=0
+while IFS= read -r entry; do
+  fingerprint=$(printf '%s' "$entry" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | tr -d ':' | tr 'A-F' 'a-f')
+  [ -z "$fingerprint" ] && continue
+  if ! printf '%s\n' "$fingerprint" | grep -Eqx '[0-9a-f]{64}'; then
+    echo "API_SSL_FINGERPRINTS entry '$entry' is not a SHA-256 fingerprint: refusing to build" >&2
+    exit 1
+  fi
+  pinned=$((pinned + 1))
+done <<EOF
+$(printf '%s' "${API_SSL_FINGERPRINTS:-}" | tr ',' '\n')
+EOF
+if [ "$pinned" -eq 0 ]; then
   echo "API_SSL_FINGERPRINTS is empty: refusing to build an unpinned release" >&2
   exit 1
 fi
@@ -439,7 +461,7 @@ the app renders nothing. A starting point that allows them:
 <!-- web/index.html, inside <head> -->
 <meta http-equiv="Content-Security-Policy"
       content="default-src 'self';
-               script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com;
+               script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com;
                style-src 'self' 'unsafe-inline';
                img-src 'self' data: https:;
                font-src 'self' data: https://fonts.gstatic.com;
@@ -448,9 +470,17 @@ the app renders nothing. A starting point that allows them:
 ```
 
 Replace `https://api.example.com` with your `BASE_URL` origin. If you build
-with `--no-web-resources-cdn`, drop `https://www.gstatic.com`. Then tighten it
-(`'unsafe-inline'`, `'unsafe-eval'`) only as far as your target browsers still
-render the app - test the built app, not `flutter run`.
+with `--no-web-resources-cdn`, drop `https://www.gstatic.com`.
+
+`script-src` allows neither `'unsafe-inline'` nor `'unsafe-eval'`: either
+would let an injected script run, which is what this policy is for when
+tokens live in `localStorage`. The default `web/index.html` loads only
+script files from your origin, so it needs neither. CanvasKit is
+WebAssembly, and compiling it needs `'wasm-unsafe-eval'`; without it Chrome
+refuses `WebAssembly.compileStreaming()` and the page stays blank. If you add
+an inline `<script>` to `index.html`, move it into a file rather than
+loosening `script-src`. Test the built app (`flutter build web`), not
+`flutter run`.
 
 #### Step 2: The headers that must come from the server
 

@@ -168,7 +168,7 @@ final _productsProvider = FutureProvider<List<Product>>((ref) async {
    // In ProductRemoteDataSource
    Future<ProductModel> getProductById(String id) async {
      final response = await apiClient.get('/products/$id');
-     return ProductModel.fromJson(response.data);
+     return ProductModel.fromJson(response.data as Map<String, dynamic>);
    }
    ```
 

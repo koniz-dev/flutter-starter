@@ -904,6 +904,42 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    testWidgets('the checkbox stays disabled while the reload after a '
+        'toggle is in flight', (tester) async {
+      final task = createTask(id: 'task-1', title: 'Task 1');
+      final reload = Completer<Result<List<Task>>>();
+      var loads = 0;
+      when(() => mockGetAllTasksUseCase()).thenAnswer((_) {
+        loads++;
+        return loads == 1 ? Future.value(Success([task])) : reload.future;
+      });
+      when(
+        () => mockToggleTaskCompletionUseCase(any()),
+      ).thenAnswer((_) async => Success(task.copyWith(isCompleted: true)));
+      await pumpScreen(tester);
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      await tester.pump();
+
+      // The toggle has resolved; the reload that follows it has not, so the
+      // row still holds the pre-toggle value.
+      expect(loads, 2, reason: 'the reload is in flight');
+      final checkbox = tester.widget<Checkbox>(find.byType(Checkbox));
+      expect(checkbox.value, isFalse);
+      expect(checkbox.onChanged, isNull);
+
+      await tester.tap(find.byType(Checkbox), warnIfMissed: false);
+      await tester.pump();
+      verify(() => mockToggleTaskCompletionUseCase('task-1')).called(1);
+
+      reload.complete(Success([task.copyWith(isCompleted: true)]));
+      await tester.pumpAndSettle();
+      final settled = tester.widget<Checkbox>(find.byType(Checkbox));
+      expect(settled.value, isTrue);
+      expect(settled.onChanged, isNotNull);
+    });
+
     testWidgets('a failed mutation keeps the loaded list on screen', (
       tester,
     ) async {

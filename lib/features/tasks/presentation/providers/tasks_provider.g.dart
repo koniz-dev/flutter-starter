@@ -44,7 +44,7 @@ final class TasksNotifierProvider
   }
 }
 
-String _$tasksNotifierHash() => r'2555574f27981d8f6038c1e57c151ce75ae2cc9b';
+String _$tasksNotifierHash() => r'7ce1e95b6e17b3d36632c818d668cf7bbf1d5f2a';
 
 /// Tasks provider (Riverpod Generator).
 

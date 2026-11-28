@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter_starter/core/utils/image_cache_helper.dart';
 import 'package:flutter_starter/shared/widgets/optimized_image.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -80,6 +81,9 @@ final Uint8List _kTestPng = Uint8List.fromList(<int>[
 
 Uint8List _responsePng = _kTestPng;
 
+/// Every URL fetched through [_TestHttpClient], in order.
+final List<Uri> _requests = <Uri>[];
+
 class _TestHttpOverrides extends HttpOverrides {
   @override
   HttpClient createHttpClient(SecurityContext? context) {
@@ -93,6 +97,7 @@ class _TestHttpClient implements HttpClient {
 
   @override
   Future<HttpClientRequest> getUrl(Uri url) async {
+    _requests.add(url);
     return _TestHttpClientRequest(url);
   }
 
@@ -174,34 +179,48 @@ void main() {
   setUp(() {
     _responsePng = _kTestPng;
     preloaded = <String>[];
-    OptimizedImage.debugPreloader = (url, {context}) async {
+    OptimizedImage.debugPreloader = (url, {context, image}) async {
       preloaded.add(url);
       return true;
     };
   });
   tearDown(() => OptimizedImage.debugPreloader = null);
 
+  // `contain` decodes to fit inside the box. `cover`, the default, paints
+  // the image over the whole box, so it decodes to cover it: fitting inside
+  // left the short axis upscaled 2x on a 2:1 image in a square box. Neither
+  // decodes above the source size.
   for (final (
         sourceWidth,
         sourceHeight,
         boundWidth,
         boundHeight,
+        fit,
         targetWidth,
         targetHeight,
       )
       in [
-        (400, 200, 100, 100, 100, 50),
-        (400, 200, 100, null, 100, 50),
-        (400, 200, null, 100, 200, 100),
-        (400, 1, 100, 100, 100, 1),
-        (400, 1, 100, null, 100, 1),
-        (400, 1, null, 100, 400, 1),
-        (1, 400, 100, 100, 1, 100),
-        (1, 400, 100, null, 1, 400),
-        (1, 400, null, 100, 1, 100),
+        (400, 200, 100, 100, BoxFit.contain, 100, 50),
+        (400, 200, 100, null, BoxFit.contain, 100, 50),
+        (400, 200, null, 100, BoxFit.contain, 200, 100),
+        (400, 1, 100, 100, BoxFit.contain, 100, 1),
+        (400, 1, 100, null, BoxFit.contain, 100, 1),
+        (400, 1, null, 100, BoxFit.contain, 400, 1),
+        (1, 400, 100, 100, BoxFit.contain, 1, 100),
+        (1, 400, 100, null, BoxFit.contain, 1, 400),
+        (1, 400, null, 100, BoxFit.contain, 1, 100),
+        (400, 200, 100, 100, BoxFit.cover, 200, 100),
+        (200, 400, 100, 100, BoxFit.cover, 100, 200),
+        (400, 200, 100, null, BoxFit.cover, 100, 50),
+        (400, 200, null, 100, BoxFit.cover, 200, 100),
+        (400, 1, 100, 100, BoxFit.cover, 400, 1),
+        (1, 400, 100, 100, BoxFit.cover, 1, 400),
+        (400, 200, 800, 800, BoxFit.cover, 400, 200),
       ]) {
     testWidgets('${sourceWidth}x$sourceHeight decode into '
-        '${boundWidth}x$boundHeight respects bounds', (tester) async {
+        '${boundWidth}x$boundHeight with ${fit.name} respects bounds', (
+      tester,
+    ) async {
       _responsePng = (await tester.runAsync(() async {
         final recorder = ui.PictureRecorder();
         ui.Canvas(recorder).drawRect(
@@ -227,9 +246,10 @@ void main() {
           home: Scaffold(
             body: OptimizedImage(
               imageUrl:
-                  'https://example.com/${sourceWidth}x$sourceHeight-${boundWidth}x$boundHeight.png',
+                  'https://example.com/${sourceWidth}x$sourceHeight-${boundWidth}x$boundHeight-${fit.name}.png',
               width: boundWidth?.toDouble(),
               height: boundHeight?.toDouble(),
+              fit: fit,
             ),
           ),
         ),
@@ -255,6 +275,89 @@ void main() {
       expect(decoded.image.height, targetHeight);
     });
   }
+
+  testWidgets('a sized preload warms the entry the widget displays: one '
+      'request, one cache entry, at the resized size', (tester) async {
+    // The real ImageCacheHelper path, through the seam only to prove the
+    // preload ran: otherwise one request would also be what no preload at
+    // all looks like.
+    var preloads = 0;
+    OptimizedImage.debugPreloader = (url, {context, image}) {
+      preloads++;
+      return ImageCacheHelper.preloadImage(url, context: context, image: image);
+    };
+    const url = 'https://example.com/preload-400x200.png';
+    _responsePng = (await tester.runAsync(() async {
+      final recorder = ui.PictureRecorder();
+      ui.Canvas(recorder).drawRect(
+        const ui.Rect.fromLTWH(0, 0, 400, 200),
+        ui.Paint()..color = Colors.blue,
+      );
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(400, 200);
+      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      image.dispose();
+      picture.dispose();
+      return bytes!.buffer.asUint8List();
+    }))!;
+    imageCache
+      ..clear()
+      ..clearLiveImages();
+    _requests.clear();
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: OptimizedImage(
+            imageUrl: url,
+            width: 100,
+            height: 100,
+            preload: true,
+          ),
+        ),
+      ),
+    );
+    final provider = tester.widget<Image>(find.byType(Image)).image;
+    final decoded = await tester.runAsync(() async {
+      final result = Completer<ImageInfo>();
+      final stream = provider.resolve(ImageConfiguration.empty);
+      final listener = ImageStreamListener(
+        (image, synchronousCall) => result.complete(image.clone()),
+        onError: result.completeError,
+      );
+      stream.addListener(listener);
+      try {
+        return await result.future.timeout(const Duration(seconds: 5));
+      } finally {
+        stream.removeListener(listener);
+      }
+    });
+    await tester.pump();
+    addTearDown(decoded!.dispose);
+
+    expect(
+      _requests.where((uri) => uri.toString() == url),
+      hasLength(1),
+      reason: 'the preload and the widget share one fetch',
+    );
+    expect(preloads, 1);
+    expect(
+      imageCache.containsKey(
+        await provider.obtainKey(ImageConfiguration.empty),
+      ),
+      isTrue,
+    );
+    expect(
+      imageCache.containsKey(const NetworkImage(url)),
+      isFalse,
+      reason: 'no full-size entry beside the resized one',
+    );
+    expect(imageCache.currentSize, 1);
+    expect(decoded.image.width, 200, reason: 'cover over a 100x100 box');
+    expect(decoded.image.height, 100);
+  });
 
   group('OptimizedImage', () {
     testWidgets('should display image with URL', (tester) async {

@@ -239,18 +239,41 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
   bool _crashReportingConsent = false;
   bool _marketingConsent = false;
 
-  Future<void> _handleConsent(bool accepted) async {
+  static const _categories = ['analytics', 'crash_reporting', 'marketing'];
+
+  /// Accept All and Reject All set every category, whatever the checkboxes
+  /// show; only Save choices records the checkboxes. Storing the checkboxes
+  /// on Reject All left a ticked category stored as granted.
+  Future<void> _record({
+    required bool accepted,
+    required Map<String, bool> details,
+  }) async {
     final consentManager = ref.read(consentManagerProvider);
     await consentManager.recordConsent(
       accepted: accepted,
-      consentDetails: {
-        'analytics': _analyticsConsent,
-        'crash_reporting': _crashReportingConsent,
-        'marketing': _marketingConsent,
-      },
+      consentDetails: details,
     );
     if (mounted) Navigator.of(context).pop();
   }
+
+  Future<void> _acceptAll() => _record(
+    accepted: true,
+    details: {for (final category in _categories) category: true},
+  );
+
+  Future<void> _rejectAll() => _record(
+    accepted: false,
+    details: {for (final category in _categories) category: false},
+  );
+
+  Future<void> _saveChoices() => _record(
+    accepted: true,
+    details: {
+      'analytics': _analyticsConsent,
+      'crash_reporting': _crashReportingConsent,
+      'marketing': _marketingConsent,
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -283,12 +306,16 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
             ),
             const Spacer(),
             ElevatedButton(
-              onPressed: () => _handleConsent(true),
+              onPressed: _acceptAll,
               child: const Text('Accept All'),
             ),
             OutlinedButton(
-              onPressed: () => _handleConsent(false),
+              onPressed: _rejectAll,
               child: const Text('Reject All'),
+            ),
+            TextButton(
+              onPressed: _saveChoices,
+              child: const Text('Save choices'),
             ),
           ],
         ),

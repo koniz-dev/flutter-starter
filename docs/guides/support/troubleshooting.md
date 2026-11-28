@@ -174,7 +174,7 @@ flutter test
 
 **Quick checks:**
 1. Confirm route constants and registered routes match (see `lib/core/routing/app_routes.dart` and `lib/core/routing/routes_registry.dart`).
-2. Check the auth state provider used by router redirect logic (typically `authNotifierProvider`).
+2. Check the session state the router redirect reads: `sessionStatusProvider` in `lib/core/routing/routes_registry.dart`, bound to `AuthSessionStatusNotifier` (`lib/features/auth/routing/auth_routes.dart`), which follows `authNotifierProvider` and `sessionRestorationProvider`. While it reads `restoring`, the redirect holds the requested location.
 3. In tests, use `MaterialApp.router(routerConfig: router)` and assert `router.routeInformationProvider.value.uri.path`.
 
 ### 11. iOS CocoaPods issues

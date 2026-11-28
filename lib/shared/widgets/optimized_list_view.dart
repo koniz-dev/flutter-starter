@@ -1,9 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_starter/core/errors/exception_to_failure_mapper.dart';
+import 'package:flutter_starter/core/errors/failures.dart';
+import 'package:flutter_starter/core/localization/failure_localizations.dart';
 import 'package:flutter_starter/core/localization/localization_extensions.dart';
 import 'package:flutter_starter/core/utils/pagination_helper.dart'
     show PaginationScrollExtension;
+import 'package:flutter_starter/l10n/app_localizations.dart';
 import 'package:flutter_starter/shared/widgets/error_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -114,8 +118,9 @@ class _OptimizedListViewState<T> extends State<OptimizedListView<T>> {
   /// Failure from the last prefetch, shown inline until a retry succeeds.
   ///
   /// Without this a failed prefetch only cleared the spinner, leaving a list
-  /// that silently stopped growing.
-  String? _loadMoreError;
+  /// that silently stopped growing. Kept as the thrown object and described
+  /// at build time by [_describeLoadMoreError], in the active locale.
+  Object? _loadMoreError;
 
   /// Whether [_scrollController] was created here, and so is disposed here.
   late bool _ownsController;
@@ -213,7 +218,7 @@ class _OptimizedListViewState<T> extends State<OptimizedListView<T>> {
     } on Object catch (error, stackTrace) {
       if (mounted && generation == _generation) {
         setState(() {
-          _loadMoreError = error.toString();
+          _loadMoreError = error;
         });
       }
       if (mounted && generation == _generation) {
@@ -230,7 +235,12 @@ class _OptimizedListViewState<T> extends State<OptimizedListView<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveError = widget.error ?? _loadMoreError;
+    final loadMoreError = _loadMoreError;
+    final effectiveError =
+        widget.error ??
+        (loadMoreError == null
+            ? null
+            : _describeLoadMoreError(loadMoreError, context.l10n));
 
     // An empty list that can still load is not "no items": it falls through
     // to the list, whose trailing slot offers Load More for the first page.
@@ -363,6 +373,21 @@ class _OptimizedListViewState<T> extends State<OptimizedListView<T>> {
 
     return const SizedBox.shrink();
   }
+
+  /// The text shown for a failed load-more, in the language of [l10n].
+  ///
+  /// Never the error's `toString()`: a `NetworkException` prints its code and
+  /// the request URL, in English, and that is what the user saw in every
+  /// locale. A [Failure] or [Exception] gets the same localized message as
+  /// any other failure; anything else gets the generic one.
+  static String _describeLoadMoreError(Object error, AppLocalizations l10n) =>
+      switch (error) {
+        Failure() => error.localizedMessage(l10n),
+        Exception() => ExceptionToFailureMapper.map(
+          error,
+        ).localizedMessage(l10n),
+        _ => l10n.failureUnknown,
+      };
 
   /// The retry affordance to offer next to an error.
   ///

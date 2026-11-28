@@ -55,16 +55,18 @@ Before upgrading, always check:
 
 ### Step 3: Backup Your Project
 
-```bash
-# Create a backup branch. `git add .` is deliberate here - a backup wants
-# everything, including generated files. Do not carry the habit into a
-# feature branch; see CONTRIBUTING.md.
-git checkout -b backup-before-upgrade
-git add .
-git commit -m "Backup before upgrading to vX.Y.Z"
-git checkout main
+Commit or stash your work first: the upgrade should start from a clean
+working tree, and a branch records commits, not uncommitted changes.
 
-# Or create a full backup
+```bash
+# Uncommitted work: commit it, or set it aside (`git stash pop` brings it back)
+git stash push --include-untracked -m "before upgrading to vX.Y.Z"
+
+# Mark the commit you are upgrading from. `git branch` does not switch
+# branches, so the working tree stays as it is.
+git branch backup-before-upgrade
+
+# Or create a full backup, uncommitted files included
 cp -r . ../flutter_starter_backup
 ```
 

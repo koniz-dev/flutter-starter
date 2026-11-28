@@ -52,7 +52,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(calls, 1);
-    expect(find.text('Exception: offline'), findsOneWidget);
+    expect(find.text(_l10n.failureUnknown), findsOneWidget);
 
     await tester.tap(find.text(_l10n.retry));
     await tester.pumpAndSettle();

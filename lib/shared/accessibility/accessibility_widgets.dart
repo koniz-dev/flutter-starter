@@ -56,12 +56,14 @@ class AccessibleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // No `isEnabled` here: the node below already carries `enabled: false`,
+    // and a screen reader announces that state itself. Adding the disabled
+    // word to the label as well made it say the state twice.
     final effectiveLabel =
         semanticLabel ??
         AccessibilityHelpers.getButtonSemanticLabel(
           label,
           l10n: context.l10n,
-          isEnabled: isEnabled,
           isLoading: isLoading,
         );
 

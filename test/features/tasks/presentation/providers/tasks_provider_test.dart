@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
+import 'package:flutter_starter/core/session/session_providers.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/tasks/di/tasks_providers.dart';
 import 'package:flutter_starter/features/tasks/domain/entities/task.dart';
@@ -1129,4 +1130,93 @@ void main() {
       await expectLater(pending, completes);
     });
   });
+
+  group('TasksNotifier guards', () {
+    late MockGetAllTasksUseCase mockGetAllTasksUseCase;
+    late MockGetTaskByIdUseCase mockGetTaskByIdUseCase;
+    late MockDeleteTaskUseCase mockDeleteTaskUseCase;
+    late MockToggleTaskCompletionUseCase mockToggleTaskCompletionUseCase;
+    late ProviderContainer container;
+
+    setUp(() {
+      mockGetAllTasksUseCase = MockGetAllTasksUseCase();
+      mockGetTaskByIdUseCase = MockGetTaskByIdUseCase();
+      mockDeleteTaskUseCase = MockDeleteTaskUseCase();
+      mockToggleTaskCompletionUseCase = MockToggleTaskCompletionUseCase();
+      when(
+        () => mockGetAllTasksUseCase(),
+      ).thenAnswer((_) async => const Success<List<Task>>([]));
+      container = ProviderContainer(
+        overrides: [
+          sessionEpochProvider.overrideWith(_TestSessionEpoch.new),
+          getAllTasksUseCaseProvider.overrideWithValue(mockGetAllTasksUseCase),
+          getTaskByIdUseCaseProvider.overrideWithValue(
+            mockGetTaskByIdUseCase,
+          ),
+          deleteTaskUseCaseProvider.overrideWithValue(mockDeleteTaskUseCase),
+          toggleTaskCompletionUseCaseProvider.overrideWithValue(
+            mockToggleTaskCompletionUseCase,
+          ),
+        ],
+      );
+    });
+
+    tearDown(() => container.dispose());
+
+    test(
+      'a delete while a toggle of the same task is pending is ignored',
+      () async {
+        final notifier = container.read(tasksNotifierProvider.notifier);
+        await pumpEventQueue();
+        final toggle = Completer<Result<Task>>();
+        when(
+          () => mockToggleTaskCompletionUseCase(any()),
+        ).thenAnswer((_) => toggle.future);
+        when(
+          () => mockDeleteTaskUseCase(any()),
+        ).thenAnswer((_) async => const Success<void>(null));
+
+        final pendingToggle = notifier.toggleTaskCompletion('task-1');
+        await notifier.deleteTask('task-1');
+
+        verifyNever(() => mockDeleteTaskUseCase(any()));
+        expect(
+          container.read(tasksNotifierProvider).pendingTaskIds,
+          contains('task-1'),
+          reason: 'the toggle still owns the task',
+        );
+
+        toggle.complete(Success(createTask(id: 'task-1', isCompleted: true)));
+        await pendingToggle;
+      },
+    );
+
+    test('taskById drops a result that resolves after the session '
+        'changed', () async {
+      final notifier = container.read(tasksNotifierProvider.notifier);
+      await pumpEventQueue();
+      final lookup = Completer<Result<Task?>>();
+      when(
+        () => mockGetTaskByIdUseCase(any()),
+      ).thenAnswer((_) => lookup.future);
+
+      final pending = notifier.taskById('task-1');
+      await pumpEventQueue();
+      verify(() => mockGetTaskByIdUseCase('task-1')).called(1);
+
+      // The previous user's task resolves only after the next session began.
+      container.read(sessionEpochProvider.notifier).state++;
+      lookup.complete(Success(createTask(id: 'task-1', title: 'Previous')));
+
+      final result = await pending;
+      expect(result, isA<Success<Task?>>());
+      expect((result as Success<Task?>).data, isNull);
+    });
+  });
+}
+
+/// A session epoch the test advances by hand.
+class _TestSessionEpoch extends SessionEpochNotifier {
+  @override
+  int build() => 0;
 }

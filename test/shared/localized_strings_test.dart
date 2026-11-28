@@ -227,9 +227,13 @@ void main() {
       // Not pumpAndSettle: the loading spinner animates forever.
       await tester.pump();
 
+      // The disabled state is the node's enabled flag, which the screen
+      // reader announces in its own language; the label carries only the
+      // loading word.
+      expect(_semanticsStrings(tester), contains('${vi.stateLoading}, Gui'));
       expect(
-        _semanticsStrings(tester),
-        contains('${vi.stateLoading}, Gui, ${vi.stateDisabled}'),
+        _semanticsStrings(tester).join('\n'),
+        isNot(contains(vi.stateDisabled)),
       );
       _expectNoEnglishLiterals(tester);
       handle.dispose();

@@ -130,7 +130,9 @@ Map<String, dynamic> toJson();
 ```dart
 // From API response
 final response = await apiClient.post('/login', data: {...});
-final authResponse = AuthResponseModel.fromJson(response.data);
+final authResponse = AuthResponseModel.fromJson(
+  response.data as Map<String, dynamic>,
+);
 
 // Access data
 final user = authResponse.user;

@@ -41,6 +41,7 @@ Create a new file in `lib/core/storage/migration/migrations/`:
 import 'package:flutter_starter/core/storage/migration/storage_migration.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
 
+/// Moves user settings to the v3 format.
 class MigrationV2ToV3 extends StorageMigration {
   @override
   int get fromVersion => 2;
@@ -89,6 +90,23 @@ class StorageVersion {
   // ...
 }
 ```
+
+### Step 4: Update the tests that pin the schema
+
+`very_good_analysis` requires the doc comment on the class above
+(`public_member_api_docs`). With Steps 1-3 done, `flutter analyze` is clean,
+and these tests fail because they were written against a v2 schema with a
+single v1 -> v2 step. Update each to the new version and chain:
+
+| Test file | Failing tests | What it pins |
+|---|---|---|
+| `test/core/storage/storage_version_test.dart` | `current version is expected` | `StorageVersion.current` is 2 |
+| `test/core/storage/migration/migration_executor_test.dart` | `sets initial version for first install`, `returns current version when already at target`, `runs migrations when version is behind`, `runs migrations in correct order`, `handles corrupted version gracefully` | the executor ends at version 2 |
+| `test/core/storage/migration/migration_read_failure_test.dart` | `a genuinely empty store is still stamped initial and migrated`, `control: with reads working, a store at v2 is left alone` | a store at v2 is current |
+| `test/core/storage/secure_storage_string_list_test.dart` | the two `MigrationV1ToV2 over secure storage` tests | a v1 store ends at v2 |
+
+`migration_registry_test.dart` keeps passing: it walks whatever chain the
+registry holds, and fails only when that chain has a gap.
 
 ## Migration Patterns
 

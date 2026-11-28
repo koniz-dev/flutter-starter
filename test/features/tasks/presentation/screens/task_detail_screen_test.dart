@@ -1046,6 +1046,56 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
+      for (final (outcome, resolved) in [
+        ('fails', const ResultFailure<Task>(CacheFailure('Storage error'))),
+        ('succeeds', Success(createTask(id: 'task-1'))),
+      ]) {
+        testWidgets('leaving while a save is in flight that then $outcome '
+            'throws nothing', (tester) async {
+          final save = Completer<Result<Task>>();
+          when(
+            () => mockGetTaskByIdUseCase(any<String>()),
+          ).thenAnswer((_) async => Success(createTask(id: 'task-1')));
+          when(
+            () => mockUpdateTaskUseCase(any()),
+          ).thenAnswer((_) => save.future);
+
+          await tester.pumpWidget(
+            createWidgetWithOverrides(
+              const TaskDetailScreen(taskId: 'task-1'),
+              [
+                getTaskByIdUseCaseProvider.overrideWithValue(
+                  mockGetTaskByIdUseCase,
+                ),
+                createTaskUseCaseProvider.overrideWithValue(
+                  mockCreateTaskUseCase,
+                ),
+                updateTaskUseCaseProvider.overrideWithValue(
+                  mockUpdateTaskUseCase,
+                ),
+                getAllTasksUseCaseProvider.overrideWithValue(
+                  mockGetAllTasksUseCase,
+                ),
+              ],
+            ),
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.byIcon(Icons.save));
+          await tester.pump();
+          verify(() => mockUpdateTaskUseCase(any())).called(1);
+
+          // Leave the screen with the save still in flight, then resolve it.
+          await tester.pumpWidget(const SizedBox.shrink());
+          save.complete(resolved);
+          await tester.pump();
+          await tester.pump();
+
+          // Without the mounted check after the await: `setState() called
+          // after dispose()` on a failure, a deactivated context on success.
+          expect(tester.takeException(), isNull);
+        });
+      }
+
       testWidgets('should show loading indicator in AppBar when saving', (
         tester,
       ) async {

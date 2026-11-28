@@ -392,12 +392,20 @@ class TasksNotifier extends _$TasksNotifier {
     final result = await toggleTaskCompletionUseCase(id);
 
     if (!ref.mounted) return;
-    state = _withoutPending(id);
 
     await result.when(
-      success: (_) => _loadTasks(),
+      // Still pending through the reload: until it lands, the row shows the
+      // pre-toggle value, and an enabled checkbox there let a second tap
+      // flip it back.
+      success: (_) async {
+        try {
+          await _loadTasks();
+        } finally {
+          if (ref.mounted) state = _withoutPending(id);
+        }
+      },
       failureCallback: (failure) async {
-        state = state.copyWith(
+        state = _withoutPending(id).copyWith(
           isLoading: false,
           error: failure.message,
           failure: failure,

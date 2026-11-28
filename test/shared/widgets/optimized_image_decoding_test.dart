@@ -106,7 +106,7 @@ void main() {
 
     setUp(() {
       preloaded = <String>[];
-      OptimizedImage.debugPreloader = (url, {context}) async {
+      OptimizedImage.debugPreloader = (url, {context, image}) async {
         preloaded.add(url);
         return true;
       };

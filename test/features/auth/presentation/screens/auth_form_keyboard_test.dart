@@ -287,6 +287,45 @@ void main() {
 
       expect(finished(tester), contains(true));
     });
+
+    Future<void> fillRegistration(WidgetTester tester) async {
+      await tester.enterText(
+        find.widgetWithText(TextFormField, _l10n.name),
+        'Ann',
+      );
+      await fill(tester);
+    }
+
+    testWidgets('a rejected registration, then leaving, saves nothing', (
+      tester,
+    ) async {
+      when(
+        () => register(any(), any(), any()),
+      ).thenAnswer((_) async => const ResultFailure(AuthFailure('no')));
+      await pump(tester, AppRoutes.register);
+      await fillRegistration(tester);
+      await tester.tap(find.widgetWithText(ElevatedButton, _l10n.register));
+      await tester.pumpAndSettle();
+      expect(finished(tester), isEmpty, reason: 'a rejection commits nothing');
+
+      // Leaving disposes the group: it must cancel, not commit (the default).
+      router.go(AppRoutes.login);
+      await tester.pumpAndSettle();
+      expect(find.byType(RegisterScreen), findsNothing);
+
+      expect(finished(tester), [false]);
+    });
+
+    testWidgets('a successful registration commits the credentials', (
+      tester,
+    ) async {
+      await pump(tester, AppRoutes.register);
+      await fillRegistration(tester);
+      await tester.tap(find.widgetWithText(ElevatedButton, _l10n.register));
+      await tester.pumpAndSettle();
+
+      expect(finished(tester), [true]);
+    });
   });
 
   group('keyboard flow', () {
