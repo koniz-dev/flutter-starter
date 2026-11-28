@@ -1,0 +1,45 @@
+# M18: drop context: SecurityContext() from secureConnect  (test at 4979c4d8605)
+diff --git a/lib/core/network/ssl_pinning.dart b/lib/core/network/ssl_pinning.dart
+index b48391e1c95..74877a3b223 100644
+--- a/lib/core/network/ssl_pinning.dart
++++ b/lib/core/network/ssl_pinning.dart
+@@ -148,7 +148,6 @@ class SslPinning {
+       host,
+       port,
+       // Empty trusted roots, as in _pinnedClientFactory.
+-      context: SecurityContext(),
+       onBadCertificate: (cert) => _accepts(cert, host, accepted),
+     );
+   }
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/ssl_pinning_trust_store_test.dart
+00:00 +0: a certificate that chains to a trusted CA (setUpAll)
+00:00 +0: a certificate that chains to a trusted CA an unpinned client accepts it, so the CA really is trusted
+00:00 +1: a certificate that chains to a trusted CA without pinning, secureConnect accepts it
+00:00 +2: a certificate that chains to a trusted CA the pinned client refuses it when it is not pinned
+00:00 +3: a certificate that chains to a trusted CA the release client refuses it when it is not pinned
+00:00 +3 -1: a certificate that chains to a trusted CA the release client refuses it when it is not pinned [E]
+  Expected: throws <Instance of 'HandshakeException'>
+    Actual: <Instance of 'Future<int>'>
+     Which: emitted <200>
+  
+  package:matcher                                             expectLater
+  package:flutter_test/src/widget_tester.dart 507:8           expectLater
+  test/core/network/ssl_pinning_trust_store_test.dart 155:15  main.<fn>.<fn>
+  
+00:00 +3 -1: a certificate that chains to a trusted CA secureConnect refuses it when it is not pinned
+00:00 +3 -2: a certificate that chains to a trusted CA secureConnect refuses it when it is not pinned [E]
+  Expected: throws <Instance of 'HandshakeException'>
+    Actual: <Instance of 'Future<Socket>'>
+     Which: emitted <Instance of '_SecureSocket'>
+  
+  package:matcher                                             expectLater
+  package:flutter_test/src/widget_tester.dart 507:8           expectLater
+  test/core/network/ssl_pinning_trust_store_test.dart 162:15  main.<fn>.<fn>
+  
+00:00 +3 -2: a certificate that chains to a trusted CA both pinned paths accept it once it is pinned
+00:00 +4 -2: a certificate that chains to a trusted CA (tearDownAll)
+00:00 +4 -2: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/ssl_pinning_trust_store_test.dart: a certificate that chains to a trusted CA secureConnect refuses it when it is not pinned
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/ssl_pinning_trust_store_test.dart: a certificate that chains to a trusted CA the release client refuses it when it is not pinned
