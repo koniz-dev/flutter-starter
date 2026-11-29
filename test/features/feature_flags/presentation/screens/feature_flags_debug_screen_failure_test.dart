@@ -22,6 +22,10 @@ class _MockRepository extends Mock implements FeatureFlagsRepository {}
 
 const _failure = ResultFailure<void>(CacheFailure('write failed'));
 
+/// `featureFlagsErrorMessage` around `failureStorage`: the screen shows a
+/// CacheFailure's translated message, never its English log text.
+const _storageError = "Error: Couldn't read or save data on this device.";
+
 const _flag = FeatureFlag(
   key: 'test_flag',
   value: false,
@@ -89,7 +93,7 @@ void main() {
     await tester.tap(find.byType(Switch));
     await tester.pump();
 
-    expect(find.text('Error: write failed'), findsOneWidget);
+    expect(find.text(_storageError), findsOneWidget);
     expect(find.text('test_flag enabled'), findsNothing);
   });
 
@@ -101,7 +105,7 @@ void main() {
     await tester.longPress(find.text('test_flag').last);
     await tester.pump();
 
-    expect(find.text('Error: write failed'), findsOneWidget);
+    expect(find.text(_storageError), findsOneWidget);
     expect(find.text('Override cleared for test_flag'), findsNothing);
   });
 
@@ -115,7 +119,7 @@ void main() {
     await tester.tap(find.text('Clear'));
     await tester.pump();
 
-    expect(find.text('Error: write failed'), findsOneWidget);
+    expect(find.text(_storageError), findsOneWidget);
     expect(find.text('All local overrides cleared'), findsNothing);
   });
 
@@ -130,7 +134,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Error: flag store unavailable'), findsOneWidget);
+    expect(find.text(_storageError), findsOneWidget);
     expect(find.text('Retry'), findsOneWidget);
     expect(find.text('No feature flags found'), findsNothing);
   });
