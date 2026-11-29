@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [P3 fixes from the sixth 2026-11-24 audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1385):
+  - The coverage floors no longer pass on a rounded figure. `scripts/test/calculate_layer_coverage.sh` truncates its per-layer percentages (1999 of 2000 domain lines now reads 99.9 and fails `coverage.yml`'s 100% target), and `scripts/test/test_coverage.sh` compares the covered and total line counts against `--min` exactly, so 93.997% fails `--min=94` and is shown as `93.99%`. A suite sitting just under a floor, which used to pass, now fails it.
+  - `AppErrorWidget` scrolls when its content is taller than the space it gets, so the retry button stays reachable on a phone in landscape at a large text size instead of overflowing. It still centres when it fits.
+
 - [P3 fixes from the fifth 2026-11-24 audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1380):
   - `check_docs`'s link, `--dart-define` and `flutter test` path checks now read every markdown file Git tracks or would add (untracked, not ignored), not a fixed list of roots. They now also cover `ios/**/README.md`, `.github/*.md`, `test/README.md`, and the `--dart-define` keys in `CONTRIBUTING.md` and `CLAUDE.md`, so a broken link or stale key in any of your own docs now fails the Docs check. To skip a file, add it to `docCheckExclusions` in `tool/doc_fences.dart`. The test-path check no longer reads a trailing shell comment as a command.
   - After a sample strip, `CLAUDE.md` no longer keeps a sentence cut short by a strip marker or a paragraph about the Strip check. A new `test/tooling/strip_tool_prose_test.dart` fails when text follows a `strip:* line` marker on the same line.
