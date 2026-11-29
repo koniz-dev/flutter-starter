@@ -20,6 +20,7 @@
 // hard error here - that is what kept the partial variants broken while CI
 // only ever ran the `stripped` one.
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
@@ -99,6 +100,7 @@ const _selfPaths = <String>[
   'tool/strip_sample_features.dart',
   'tool/golden',
   '.github/workflows/strip-smoke.yml',
+  'test/tooling/strip_arb_keys_test.dart',
   'test/tooling/strip_markdown_inputs_test.dart',
   'test/tooling/strip_markers_test.dart',
   'test/tooling/strip_sample_prose_test.dart',
@@ -305,6 +307,11 @@ void main(List<String> args) {
     return;
   }
 
+  // Read before anything is deleted: a key the removed sample read and
+  // nothing kept reads afterwards is the sample's, and goes with it.
+  final arbKeys = _arbKeys(root);
+  final keysReadBefore = _arbKeysRead(root, arbKeys);
+
   if (removeBricks) _removeBricks(root);
   _stripMarkdownRegions(root, [
     if (removeBricks) _bricksTag,
@@ -348,6 +355,11 @@ void main(List<String> args) {
     _patchMockFactories(p.join(root.path, 'test/helpers/mock_factories.dart'));
     _patchProvidersTest(p.join(root.path, 'test/core/di/providers_test.dart'));
   }
+
+  _removeSampleArbKeys(
+    root,
+    keysReadBefore.difference(_arbKeysRead(root, arbKeys)),
+  );
 
   final needles = <String>[
     if (removeTasks) 'package:flutter_starter/features/tasks/',
@@ -720,6 +732,129 @@ void _patchProvidersTest(String path) {
   }
   lines = [...lines.sublist(0, start), ...lines.sublist(end)];
   File(path).writeAsStringSync('${lines.join('\n')}\n');
+}
+
+/// The ARB files under `lib/l10n/`, decoded, keyed by file.
+Map<File, Map<String, dynamic>> _arbFiles(Directory repoRoot) {
+  final dir = Directory(p.join(repoRoot.path, 'lib/l10n'));
+  if (!dir.existsSync()) return {};
+  final files =
+      dir
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.arb'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
+  return {
+    for (final file in files)
+      file: jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
+  };
+}
+
+/// Every message key of every ARB file: not `@@locale`, not `@key` metadata.
+Set<String> _arbKeys(Directory repoRoot) => {
+  for (final arb in _arbFiles(repoRoot).values)
+    ...arb.keys.where((key) => !key.startsWith('@')),
+};
+
+/// The [keys] that some Dart source the analyzer reads takes from an
+/// `AppLocalizations`.
+///
+/// A key is read through `l10n.key` (`context.l10n`, a `_l10n` field),
+/// `AppLocalizations.of(context)!.key`, `lookupAppLocalizations(locale).key`,
+/// or a local named after its locale (`en.key`). Any other receiver does not
+/// count: generic keys such as `add`, `delete` or `cancel` are also list,
+/// repository and timer methods, and counting `items.add` as a read would
+/// keep a sample's `add` forever. The generated `lib/l10n/` sources declare
+/// every key and are skipped.
+Set<String> _arbKeysRead(Directory repoRoot, Set<String> keys) {
+  if (keys.isEmpty) return {};
+  final locales = {
+    for (final arb in _arbFiles(repoRoot).values)
+      if (arb['@@locale'] case final String locale) locale,
+  };
+  final receiver = [
+    r'\b\w*[lL]10n',
+    if (locales.isNotEmpty) '\\b(?:${locales.map(RegExp.escape).join('|')})',
+    r'(?:AppLocalizations\w*(?:\.of)?|lookupAppLocalizations)\((?:[^()]|\([^()]*\))*\)!?',
+  ].join('|');
+  final byLength = keys.toList()..sort((a, b) => b.length.compareTo(a.length));
+  final read = RegExp(
+    '(?:$receiver)\\s*\\??\\.\\s*(${byLength.map(RegExp.escape).join('|')})'
+    r'\b',
+  );
+  final generated = p.join(repoRoot.path, 'lib', 'l10n') + p.separator;
+  final found = <String>{};
+  for (final top in const [
+    'lib',
+    'test',
+    'integration_test',
+    'examples',
+    'docs',
+  ]) {
+    final dir = Directory(p.join(repoRoot.path, top));
+    if (!dir.existsSync()) continue;
+    for (final entity in dir.listSync(recursive: true, followLinks: false)) {
+      if (entity is! File ||
+          !entity.path.endsWith('.dart') ||
+          entity.path.startsWith(generated)) {
+        continue;
+      }
+      for (final match in read.allMatches(entity.readAsStringSync())) {
+        found.add(match.group(1)!);
+      }
+    }
+  }
+  return found;
+}
+
+/// Removes [keys] and their `@key` metadata from every ARB file, then
+/// regenerates the localizations so the generated getters go too.
+///
+/// A key the strip removes is one a deleted or rewritten file read and nothing
+/// kept still reads; translators would otherwise go on translating it. Keys
+/// nothing read before the strip are the project's own and are left alone.
+void _removeSampleArbKeys(Directory repoRoot, Set<String> keys) {
+  if (keys.isEmpty) return;
+  var changed = false;
+  _arbFiles(repoRoot).forEach((file, arb) {
+    final before = arb.length;
+    arb.removeWhere(
+      (key, _) =>
+          keys.contains(key) ||
+          (key.startsWith('@') && keys.contains(key.substring(1))),
+    );
+    if (arb.length == before) return;
+    changed = true;
+    file.writeAsStringSync(
+      '${const JsonEncoder.withIndent('  ').convert(arb)}\n',
+    );
+  });
+  if (!changed) return;
+  stdout.writeln(
+    'Removed ${keys.length} localization key(s) only the removed sample(s) '
+    'read from lib/l10n/*.arb: ${(keys.toList()..sort()).join(', ')}.',
+  );
+
+  // Without this the generated AppLocalizations would keep a getter for every
+  // removed key, and lib/l10n/ would disagree with its ARB files.
+  ProcessResult? result;
+  try {
+    result = Process.runSync(
+      'flutter',
+      ['gen-l10n'],
+      workingDirectory: repoRoot.path,
+      runInShell: Platform.isWindows,
+    );
+  } on ProcessException {
+    result = null;
+  }
+  if (result == null || result.exitCode != 0) {
+    stderr.writeln(
+      'Could not regenerate the localizations; run `flutter gen-l10n`. '
+      '${result == null ? '' : '${result.stdout}${result.stderr}'}',
+    );
+  }
 }
 
 /// Regex for one `<!-- symbol: <path> <name> -->` directive line.
