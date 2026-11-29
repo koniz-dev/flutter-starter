@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [Login defers existing-password validity to the backend](https://github.com/koniz-dev/flutter-starter/issues/1419): the login form applied registration's eight-character minimum, so an existing backend account with a shorter password could not sign in. Login now accepts any non-empty password and forwards it unchanged, including whitespace. Registration retains its eight-character minimum. The onboarding guide explains the two policies, and widget regressions cover short passwords, exact whitespace forwarding, empty-field rejection, localized backend rejection and the registration guard.
+
 - [A sample strip removes the sample's localization keys](https://github.com/koniz-dev/flutter-starter/issues/1414): `tool/strip_sample_features.dart` never touched the ARB files, so a stripped tree kept every sample-only string (`addTask`, `taskTitle`, `featureFlagsDebug`, ...) with its `@` metadata and generated getter, still to be translated. The strip now removes a key that something read through an `AppLocalizations` before the strip and no kept Dart file names in any `.key` access after it, from every ARB file in `l10n.yaml`'s `arb-dir`, and runs `flutter gen-l10n`. On the template that is 19 keys for `--remove-tasks`, 15 for `--remove-feature-flags` and 35 for both. Keys nothing read before the strip are left alone. If `flutter` cannot be run, the strip says so and its closing command line starts with `flutter gen-l10n &&`.
 
 - [P3 fixes from the sixth 2026-11-24 audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1385):
