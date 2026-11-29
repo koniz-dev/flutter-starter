@@ -6,9 +6,8 @@ Maintenance utilities run with `dart run` from the **repository root**.
 
 Documentation integrity checker. Seven checks, all of which had silently rotted:
 
-- **Links and anchors** in `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md` and
-  the markdown under `docs/`, `test/`, `scripts/`, `tool/`, `bricks/`,
-  `examples/`, `integration_test/` and `fastlane/`: every relative path
+- **Links and anchors** in every tracked `*.md` (less the
+  `docCheckExclusions` list in `doc_fences.dart`): every relative path
   resolves inside the repository, and every
   `#fragment` matches a heading slug in the target file (GitHub's slug rules,
   including duplicate `-1` suffixes).
@@ -36,12 +35,12 @@ Documentation integrity checker. Seven checks, all of which had silently rotted:
   ignores the file it just told the reader to fill in. Added after README's
   Quick Start and CONTRIBUTING did exactly that.
 - **`--dart-define` keys** (`doc_dart_defines.dart`): every
-  `--dart-define=<KEY>=` in a fenced block of `README.md` or `docs/` names a
+  `--dart-define=<KEY>=` in a fenced block of any tracked `*.md` names a
   key of `DartDefines.values` (`lib/core/config/dart_defines.dart`), the only
   table a define reaches the app through. Added after the security guide
   built production with a key nothing read.
 - **`flutter test` paths** (`doc_test_paths.dart`): every path argument of
-  `flutter test` in a fenced block of `README.md`, `CONTRIBUTING.md`, `CLAUDE.md` or `docs/`
+  `flutter test` in a fenced block of any tracked `*.md`
   exists, after joining continued lines and skipping flags, `:line` suffixes and
   placeholders (`<...>`, `path/to`). Added after CONTRIBUTING named a test
   file that did not exist.

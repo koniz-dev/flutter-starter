@@ -6,8 +6,8 @@
 // is `login_usecase_test.dart`, so the command failed for everyone who copied
 // it, and nothing noticed.
 //
-// The rule: inside a fenced code block of README.md, CONTRIBUTING.md,
-// CLAUDE.md or `docs/`, every path argument
+// The rule: inside a fenced code block of any tracked markdown file (see
+// `docCheckExclusions` in `doc_fences.dart`), every path argument
 // of `flutter test` must exist as a file or directory. Backslash-continued
 // lines are joined first. Flags are skipped, with the value of a flag that
 // takes one (`--tags golden`, `-r expanded`). A path with a `:<line>` suffix
@@ -119,7 +119,13 @@ List<MissingTestPath> findMissingTestPaths(
       line = '${trimmed.substring(0, trimmed.length - 1)} ${lines[++i]}';
     }
 
-    for (final match in _flutterTest.allMatches(line)) {
+    // A trailing shell comment describes the command before it
+    // (`check_docs.dart --test-paths  # flutter test paths only`); a line
+    // that is all comment may still show a command, so it is read.
+    final code = line.trimLeft().startsWith('#')
+        ? line
+        : line.split(RegExp(r'\s#')).first;
+    for (final match in _flutterTest.allMatches(code)) {
       for (final path in testPathArguments(match.group(1)!)) {
         if (!exists(path.split(':').first)) {
           problems.add(MissingTestPath(file, start + 1, path));
@@ -130,24 +136,9 @@ List<MissingTestPath> findMissingTestPaths(
   return problems;
 }
 
-/// Markdown files the rule covers: README.md, CONTRIBUTING.md, CLAUDE.md
-/// and `docs/`.
-List<File> testPathFiles(Directory root) {
-  final files = <File>[
-    for (final name in const ['README.md', 'CONTRIBUTING.md', 'CLAUDE.md'])
-      if (File('${root.path}/$name').existsSync()) File('${root.path}/$name'),
-  ];
-  final docs = Directory('${root.path}/docs');
-  if (docs.existsSync()) {
-    files.addAll(
-      docs
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((f) => f.path.endsWith('.md')),
-    );
-  }
-  return files..sort((a, b) => a.path.compareTo(b.path));
-}
+/// Markdown files the rule covers: every tracked `*.md` but
+/// [docCheckExclusions].
+List<File> testPathFiles(Directory root) => docMarkdownFiles(root);
 
 /// Runs the rule over [root] and prints a summary; returns the problem count.
 int checkTestPaths(Directory root) {
