@@ -97,7 +97,7 @@ void main() {
     expect(result.stderr, contains('docs/nested.md:1'));
   });
 
-  test('criterion 1: root files and every listed directory are scanned', () {
+  test('every markdown file is scanned, wherever it lives', () {
     const scanned = [
       'README.md',
       'CONTRIBUTING.md',
@@ -110,13 +110,13 @@ void main() {
       'examples/x.md',
       'integration_test/x.md',
       'fastlane/x.md',
+      'ios/Runner/Assets.xcassets/x.md',
+      '.github/x.md',
+      'lib/x.md',
     ];
     for (final path in scanned) {
       write(path, '[gone](missing.md)\n');
     }
-    // Not in scope: lib/ markdown is not documentation for this rule.
-    write('lib/x.md', '[gone](missing.md)\n');
-
     final result = links();
 
     expect(result.exitCode, 1);
@@ -127,7 +127,6 @@ void main() {
         reason: path,
       );
     }
-    expect(result.stderr, isNot(contains('lib/x.md')));
   });
 
   // Only `[t](target)` was read, so a broken link written as a reference

@@ -67,16 +67,44 @@ void main() {
     expect(missing.single.line, 8);
   });
 
-  test('covers README.md, CONTRIBUTING.md and CLAUDE.md as well as docs/', () {
+  test('covers every tracked markdown file, test/README.md included', () {
     final paths = testPathFiles(
       Directory.current,
     ).map((f) => f.path.substring(Directory.current.path.length + 1)).toList();
 
     expect(
       paths,
-      containsAll(<String>['README.md', 'CONTRIBUTING.md', 'CLAUDE.md']),
+      containsAll(<String>[
+        'README.md',
+        'CONTRIBUTING.md',
+        'CLAUDE.md',
+        'test/README.md',
+      ]),
     );
     expect(paths.where((p) => p.startsWith('docs/')), isNotEmpty);
+  });
+
+  test('a trailing shell comment is not read as a command', () {
+    const source =
+        '```bash\n'
+        'dart run tool/check_docs.dart --test-paths  # flutter test paths only\n'
+        '# flutter test test/commented_test.dart\n'
+        '```\n';
+
+    expect(missing(source), ['test/commented_test.dart']);
+  });
+
+  test('a # inside quotes is not a comment', () {
+    const source =
+        '```bash\n'
+        'flutter test --name "a #b" test/missing_test.dart\n'
+        "flutter test --plain-name 'x # y' test/other_missing_test.dart\n"
+        '```\n';
+
+    expect(missing(source), [
+      'test/missing_test.dart',
+      'test/other_missing_test.dart',
+    ]);
   });
 
   test('criterion 2: the path CONTRIBUTING used to name fails', () {

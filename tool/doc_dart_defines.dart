@@ -13,7 +13,8 @@
 // under plain `dart run` with no Flutter toolchain; `test/docs/` pins the
 // parsed set to the real map.
 //
-// Run by `tool/check_docs.dart` over README.md and `docs/`.
+// Run by `tool/check_docs.dart` over every non-ignored markdown file but
+// `docCheckExclusions` (`doc_fences.dart`).
 
 import 'dart:io';
 
@@ -82,21 +83,9 @@ List<UnknownDartDefine> findUnknownDartDefines(
   return problems;
 }
 
-/// Markdown files the rule covers: README.md and `docs/`.
-List<File> dartDefineFiles(Directory root) {
-  final readme = File('${root.path}/README.md');
-  final files = <File>[if (readme.existsSync()) readme];
-  final docs = Directory('${root.path}/docs');
-  if (docs.existsSync()) {
-    files.addAll(
-      docs
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((f) => f.path.endsWith('.md')),
-    );
-  }
-  return files..sort((a, b) => a.path.compareTo(b.path));
-}
+/// Markdown files the rule covers: every non-ignored `*.md` but
+/// [docCheckExclusions].
+List<File> dartDefineFiles(Directory root) => docMarkdownFiles(root);
 
 /// Runs the rule over [root] and prints a summary; returns the problem count.
 int checkDartDefines(Directory root) {
