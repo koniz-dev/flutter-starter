@@ -93,4 +93,35 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Retry'), findsOneWidget);
   });
+
+  // Dialogs and intrinsic-size parents ask their children for intrinsic
+  // dimensions, which a LayoutBuilder cannot answer.
+  for (final (name, wrap) in <(String, Widget Function(Widget))>[
+    ('AlertDialog content', (child) => AlertDialog(content: child)),
+    ('IntrinsicHeight', (child) => IntrinsicHeight(child: child)),
+    ('IntrinsicWidth', (child) => IntrinsicWidth(child: child)),
+    (
+      'SliverFillRemaining(hasScrollBody: false)',
+      (child) => CustomScrollView(
+        slivers: [SliverFillRemaining(hasScrollBody: false, child: child)],
+      ),
+    ),
+  ]) {
+    testWidgets('lays out as $name', (tester) async {
+      var retried = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: wrap(
+              AppErrorWidget(message: _message, onRetry: () => retried++),
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('Retry'));
+      expect(retried, 1);
+    });
+  }
 }
