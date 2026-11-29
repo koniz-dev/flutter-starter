@@ -187,6 +187,36 @@ void main() {
       });
     }
 
+    // Same host, other port: another server, so another origin.
+    test('the same host on another port is sent without the token', () async {
+      buildBare(200);
+
+      await dio.get<dynamic>('https://api.example.com:8443/x');
+
+      expect(adapter.sent.single.$1.port, 8443);
+      expect(adapter.sent.single.$2, isNull);
+    });
+
+    test(
+      'the same host and port over http is sent without the token',
+      () async {
+        buildBare(200);
+
+        await dio.get<dynamic>('http://api.example.com:443/x');
+
+        expect(adapter.sent.single.$1.scheme, 'http');
+        expect(adapter.sent.single.$2, isNull);
+      },
+    );
+
+    test('an explicit default port is still the API origin', () async {
+      buildBare(200);
+
+      await dio.get<dynamic>('https://api.example.com:443/x');
+
+      expect(adapter.sent.single.$2, 'Bearer access-token');
+    });
+
     test('an ordinary path on it carries the token', () async {
       buildBare(200);
 

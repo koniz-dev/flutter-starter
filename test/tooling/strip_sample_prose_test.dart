@@ -71,10 +71,10 @@ Set<String> _declaredIn(Iterable<String> sources) => {
       [m.group(1), m.group(2), m.group(3)].firstWhere((g) => g != null)!,
 }..removeWhere((name) => name.startsWith('_'));
 
+/// Generated `.g.dart` files count: a Riverpod provider such as
+/// `featureFlagsRemoteDataSourceProvider` is declared nowhere else.
 bool _isSource(String path) =>
-    path.endsWith('.dart') &&
-    !path.endsWith('.g.dart') &&
-    !path.endsWith('.freezed.dart');
+    path.endsWith('.dart') && !path.endsWith('.freezed.dart');
 
 /// The sample's sources from the working tree, or from HEAD once stripped.
 /// Null when neither has them (a fork that committed the strip).

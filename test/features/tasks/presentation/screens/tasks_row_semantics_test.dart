@@ -70,6 +70,20 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('the Incomplete and Completed section titles are headers', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await _pumpTasks(tester);
+    final l10n = lookupAppLocalizations(const Locale('en'));
+
+    for (final title in [l10n.incompleteTasks, l10n.completedTasks]) {
+      final node = tester.getSemantics(find.text(title));
+      expect(node.flagsCollection.isHeader, isTrue, reason: title);
+    }
+    semantics.dispose();
+  });
+
   for (final (name, theme) in [
     ('light', AppTheme.lightTheme),
     ('dark', AppTheme.darkTheme),

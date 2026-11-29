@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
+import 'package:flutter_starter/core/localization/failure_localizations.dart';
 import 'package:flutter_starter/core/localization/localization_extensions.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/feature_flags/domain/entities/feature_flag.dart';
@@ -105,9 +106,13 @@ class _FeatureFlagsDebugScreenState
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              // Failure.message is English log text; the screen shows the
+              // translated message, as every other screen does.
               Text(
                 l10n.featureFlagsErrorMessage(
-                  error is Failure ? error.message : error.toString(),
+                  error is Failure
+                      ? error.localizedMessage(l10n)
+                      : l10n.failureUnknown,
                 ),
               ),
               const SizedBox(height: 16),
@@ -222,30 +227,35 @@ class _FeatureFlagsDebugScreenState
           ),
         ],
       ),
-      trailing: Switch(
-        value: flag.value,
-        onChanged: (value) async {
-          final result = await ref
-              .read(featureFlagsManagerProvider)
-              .setLocalOverride(flagKey, value: value);
-          // The screen can be popped while the await above is in flight;
-          // `ref` is unusable past disposal, so guard first.
-          if (!mounted) return;
-          _flagsChanged();
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                _outcome(
-                  result,
-                  value
-                      ? l10n.featureFlagsFlagEnabled(flag.key)
-                      : l10n.featureFlagsFlagDisabled(flag.key),
+      // The switch is the tile's only control, and without a label a
+      // screen reader announced it as an unnamed toggle.
+      trailing: Semantics(
+        label: flag.key,
+        child: Switch(
+          value: flag.value,
+          onChanged: (value) async {
+            final result = await ref
+                .read(featureFlagsManagerProvider)
+                .setLocalOverride(flagKey, value: value);
+            // The screen can be popped while the await above is in flight;
+            // `ref` is unusable past disposal, so guard first.
+            if (!mounted) return;
+            _flagsChanged();
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  _outcome(
+                    result,
+                    value
+                        ? l10n.featureFlagsFlagEnabled(flag.key)
+                        : l10n.featureFlagsFlagDisabled(flag.key),
+                  ),
                 ),
+                duration: const Duration(seconds: 1),
               ),
-              duration: const Duration(seconds: 1),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
       onLongPress: () async {
         // Long press to clear override
@@ -267,12 +277,13 @@ class _FeatureFlagsDebugScreenState
     );
   }
 
-  /// [success] when [result] succeeded, else the failure's message: a
-  /// failed write used to show the success text.
+  /// [success] when [result] succeeded, else the failure's translated
+  /// message: a failed write used to show the success text.
   String _outcome(Result<void> result, String success) => result.when(
     success: (_) => success,
-    failureCallback: (failure) =>
-        context.l10n.featureFlagsErrorMessage(failure.message),
+    failureCallback: (failure) => context.l10n.featureFlagsErrorMessage(
+      failure.localizedMessage(context.l10n),
+    ),
   );
 
   Widget _buildSourceChip(FeatureFlagSource source) {

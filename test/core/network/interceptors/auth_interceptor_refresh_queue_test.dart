@@ -19,8 +19,10 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_starter/core/contracts/storage_contracts.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
+import 'package:flutter_starter/core/session/session_generation.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -112,6 +114,7 @@ class _CountingAuthInterceptor extends AuthInterceptor {
     required super.refreshToken,
     super.tokenStore,
     super.retryDioFactory,
+    super.sessionGeneration,
   });
 
   /// Errors that have been through [onError] so far.
@@ -139,6 +142,55 @@ class _CountingAuthInterceptor extends AuthInterceptor {
     }
     return handled;
   }
+}
+
+/// A token store whose next [getAccessTokenSnapshot], once [holdNext] is
+/// called, waits for [release] before reading - so a test can change the
+/// session while that read is in flight.
+class _HoldingTokenStore extends _InMemoryTokenStore {
+  Completer<void>? _gate;
+
+  /// Completes when the held read has started.
+  final Completer<void> held = Completer<void>();
+
+  /// Holds the next snapshot read.
+  void holdNext() => _gate = Completer<void>();
+
+  /// Lets the held read continue; it reads the store as it is by then.
+  void release() => _gate?.complete();
+
+  @override
+  Future<AccessTokenSnapshot?> getAccessTokenSnapshot() async {
+    final gate = _gate;
+    if (gate != null && !held.isCompleted) {
+      held.complete();
+      await gate.future;
+    }
+    return await super.getAccessTokenSnapshot();
+  }
+}
+
+/// Answers 200 and records each request's `Authorization` header; calls
+/// [onFetch] first.
+class _RecordingAdapter implements HttpClientAdapter {
+  _RecordingAdapter({this.onFetch});
+
+  final void Function()? onFetch;
+  final List<Object?> authorizations = [];
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    onFetch?.call();
+    authorizations.add(options.headers['Authorization']);
+    return _json(200, {'replayed': true})();
+  }
+
+  @override
+  void close({bool force = false}) {}
 }
 
 void main() {
@@ -381,6 +433,56 @@ void main() {
       expect(error, isA<DioException>());
       expect((error! as DioException).type, DioExceptionType.cancel);
       expect(retryAdapter.hits, 0);
+    });
+
+    // The drain re-checks the session after reading the token, because that
+    // read is awaited: a session that ends and a new one that starts while
+    // it is in flight leave a usable token of the *new* user in the store,
+    // and replaying the old session's queued request with it would send
+    // that request as someone else.
+    test('a session replaced while the drain reads the token is not replayed '
+        'with the new token', () async {
+      final store = _HoldingTokenStore();
+      final generation = SessionGeneration();
+      final refreshStarted = Completer<void>();
+      final releaseRefresh = Completer<void>();
+      // The first replay is the refresh's own request; the drain's read for
+      // the queued one comes next, so that is the read to hold.
+      final replays = _RecordingAdapter(onFetch: store.holdNext);
+
+      final interceptor = _CountingAuthInterceptor(
+        tokenStore: store,
+        sessionGeneration: generation,
+        refreshToken: () async {
+          if (!refreshStarted.isCompleted) refreshStarted.complete();
+          await releaseRefresh.future;
+          return const Success<String>('fresh-access-token');
+        },
+        retryDioFactory: () => Dio()..httpClientAdapter = replays,
+      );
+      final dio = clientFor(interceptor);
+
+      final first = _settle(dio.get<dynamic>('/profile'));
+      await _within(refreshStarted.future);
+      final queued = _settle(dio.get<dynamic>('/tasks'));
+      await _within(interceptor.seen(2));
+      releaseRefresh.complete();
+
+      await _within(store.held.future);
+      // The session ends and another user signs in while the read is held.
+      generation.invalidate();
+      store
+        ..accessToken = 'next-user-access-token'
+        ..release();
+
+      expect(await _within(first), isNull);
+      final error = await _within(queued);
+      expect(error, isA<DioException>());
+      expect(replays.authorizations, ['Bearer fresh-access-token']);
+      expect(
+        replays.authorizations,
+        isNot(contains('Bearer next-user-access-token')),
+      );
     });
 
     test(

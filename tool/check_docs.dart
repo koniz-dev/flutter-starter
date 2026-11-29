@@ -3,9 +3,8 @@
 // Seven checks, all of which have silently rotted in this repository before:
 //
 //   1. Relative links and heading anchors resolve, without leaving the
-//      repository, in README.md, CONTRIBUTING.md, CHANGELOG.md and the
-//      markdown under `docs/`, `test/`, `scripts/`, `tool/`, `bricks/`,
-//      `examples/`, `integration_test/` and `fastlane/`.
+//      repository, in every non-ignored `*.md` but `docCheckExclusions`
+//      (`tool/doc_fences.dart`), which checks 6 and 7 read too.
 //   2. No emoji in `docs/`, `CLAUDE.md`, or `.claude/` (the stated convention
 //      in CLAUDE.md; `README.md` and `CONTRIBUTING.md` are deliberately
 //      exempt because they predate it).
@@ -21,11 +20,11 @@
 //   5. Setup steps that `cp .env.example .env` then run `flutter run` or
 //      `flutter build` pass `--dart-define-from-file`, in README.md,
 //      CONTRIBUTING.md and `docs/` (see `tool/doc_env_runs.dart`).
-//   6. Every `--dart-define` key in a fenced block of README.md or `docs/` is
+//   6. Every `--dart-define` key in a fenced block of non-ignored markdown is
 //      a key of `DartDefines.values`, so no guide passes a flag the app never
 //      reads (see `tool/doc_dart_defines.dart`).
-//   7. Every `flutter test <path>` in a fenced block of README.md,
-//      CONTRIBUTING.md or `docs/` names a file or directory that exists
+//   7. Every `flutter test <path>` in a fenced block of non-ignored markdown
+//      names a file or directory that exists
 //      (see `tool/doc_test_paths.dart`).
 //
 // Usage:
@@ -186,43 +185,8 @@ int _checkLinks(Directory root) {
   return broken;
 }
 
-/// Root-level markdown files whose links are checked.
-const List<String> _linkScanRootFiles = [
-  'README.md',
-  'CONTRIBUTING.md',
-  'CHANGELOG.md',
-  // Ships to adopters, and is what a coding agent reads first.
-  'CLAUDE.md',
-];
-
-/// Directories whose markdown, at any depth, has its links checked.
-const List<String> _linkScanDirs = [
-  'docs',
-  'test',
-  'scripts',
-  'tool',
-  'bricks',
-  'examples',
-  'integration_test',
-  'fastlane',
-];
-
-List<File> _linkScanFiles(Directory root) {
-  final files = <File>[
-    for (final name in _linkScanRootFiles) File('${root.path}/$name'),
-  ].where((f) => f.existsSync()).toList();
-  for (final name in _linkScanDirs) {
-    final dir = Directory('${root.path}/$name');
-    if (!dir.existsSync()) continue;
-    files.addAll(
-      dir
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((f) => f.path.endsWith('.md')),
-    );
-  }
-  return files..sort((a, b) => a.path.compareTo(b.path));
-}
+/// Every tracked `*.md` but [docCheckExclusions].
+List<File> _linkScanFiles(Directory root) => docMarkdownFiles(root);
 
 class _Link {
   const _Link(this.target, this.line);

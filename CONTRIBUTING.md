@@ -165,9 +165,7 @@ dart run tool/check_docs.dart
 ```
 
 It verifies every relative link and heading anchor resolves without leaving the
-repository - in `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md` and the markdown
-under `docs/`, `test/`, `scripts/`, `tool/`, `bricks/`, `examples/`,
-`integration_test/` and `fastlane/` - and
+repository - in every markdown file Git does not ignore - and
 that `docs/`, `CLAUDE.md` and `.claude/` stay emoji-free.
 
 ### GitHub branch protection (recommended)
