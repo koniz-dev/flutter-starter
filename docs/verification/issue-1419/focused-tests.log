@@ -1,0 +1,31 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+00:01 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+00:01 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+00:02 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+00:02 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+00:02 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should show validation error for invalid email
+00:02 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show validation error for short name
+00:02 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected registration renders it too
+00:02 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected registration renders it too
+00:02 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show validation error for invalid email
+00:02 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show validation error for invalid email
+00:02 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "x"
+00:02 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "x"
+00:02 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show validation error for short password
+00:02 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (vi): a rejected registration renders it too
+00:02 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (vi): a rejected registration renders it too
+00:02 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should call register use case with correct parameters
+00:02 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should call register use case with correct parameters
+00:02 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should call register use case with correct parameters
+00:03 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password " x "
+00:03 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show loading indicator during registration
+00:03 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show loading indicator during registration
+00:03 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should call login when form is valid
+00:03 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show error message when registration fails
+00:03 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should display error message on login failure
+00:03 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should navigate back to login when back button is tapped
+00:03 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should navigate back to login when back button is tapped
+00:03 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should navigate back to login when back button is tapped
+00:03 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should navigate to RegisterScreen when register button is tapped
+00:04 +29: All tests passed!

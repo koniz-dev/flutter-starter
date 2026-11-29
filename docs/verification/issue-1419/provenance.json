@@ -1,0 +1,18 @@
+{
+  "issue": 1419,
+  "pr": 1427,
+  "reviewed_head": "aad21ce3587987f3688b864af77b91c5d360136a",
+  "merged_commit": "fb4ac949338f29dfc7472c46defb64ac60f5ad83",
+  "reviewed_tree": "0f5c44066b8a742b3857741b8be6535d7b81b256",
+  "merged_tree": "0f5c44066b8a742b3857741b8be6535d7b81b256",
+  "merged_tree_matches_reviewed_head": true,
+  "branch": "main",
+  "tracked_status": "",
+  "local_sdk": "Flutter 3.47.0 / Dart 3.13.0",
+  "ci_sdk": "Flutter 3.50.1",
+  "ci_line_coverage_percent": 97.24,
+  "ci_minimum_coverage_percent": 94,
+  "local_audit_codegen": "Skipped: no annotated source changed; CI codegen check passed",
+  "push_hook": "Duplicate pre-push host suite omitted after a successful full audit of the identical committed tree; pre-commit checks ran normally",
+  "goldens": "Not run or copied: this issue changes validation behavior, not visual layout"
+}

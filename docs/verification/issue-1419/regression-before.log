@@ -1,0 +1,191 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should display email and password fields
+00:01 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should display email and password fields
+00:01 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+00:02 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+00:02 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+00:02 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+00:02 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "That email and password don't match. Check
+them and try again.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart:95:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart line 95
+The test description was:
+  criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +6 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show validation error for invalid email
+00:02 +6 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth [E]
+  Test failed. See exception logs above.
+  The test description was: criterion 2 (en): a rejected login renders failureInvalidCredentials, not failureAuth
+
+00:02 +7 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show validation error for invalid email
+00:02 +8 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected registration renders it too
+00:02 +9 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (en): a rejected registration renders it too
+00:03 +10 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "x"
+00:03 +11 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "x"
+00:03 +12 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "x"
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+No matching calls (actually, no calls at all).
+(If you called `verify(...).called(0);`, please instead use `verifyNever(...);`.)
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _VerifyCall._checkWith (package:mocktail/src/mocktail.dart:728:7)
+#2      _makeVerify.<anonymous closure> (package:mocktail/src/mocktail.dart:519:18)
+#3      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart:130:15)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  submits the exact non-empty password "x"
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +12 -2: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (vi): a rejected login renders failureInvalidCredentials, not failureAuth
+00:03 +12 -2: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "x" [E]
+  Test failed. See exception logs above.
+  The test description was: submits the exact non-empty password "x"
+
+00:03 +12 -2: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (vi): a rejected login renders failureInvalidCredentials, not failureAuth
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Email hoặc mật khẩu không đúng. Vui lòng
+kiểm tra và thử lại.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart:95:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart line 95
+The test description was:
+  criterion 2 (vi): a rejected login renders failureInvalidCredentials, not failureAuth
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +12 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should show loading indicator during registration
+00:03 +12 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (vi): a rejected login renders failureInvalidCredentials, not failureAuth [E]
+  Test failed. See exception logs above.
+  The test description was: criterion 2 (vi): a rejected login renders failureInvalidCredentials, not failureAuth
+
+00:03 +13 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "short"
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+No matching calls (actually, no calls at all).
+(If you called `verify(...).called(0);`, please instead use `verifyNever(...);`.)
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _VerifyCall._checkWith (package:mocktail/src/mocktail.dart:728:7)
+#2      _makeVerify.<anonymous closure> (package:mocktail/src/mocktail.dart:519:18)
+#3      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart:130:15)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  submits the exact non-empty password "short"
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +13 -4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (vi): a rejected registration renders it too
+00:03 +13 -4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "short" [E]
+  Test failed. See exception logs above.
+  The test description was: submits the exact non-empty password "short"
+
+00:03 +14 -4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/rejected_credentials_message_test.dart: criterion 2 (vi): a rejected registration renders it too
+00:03 +15 -4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password " x "
+00:03 +16 -4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password " x "
+00:03 +17 -4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password " x "
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+No matching calls (actually, no calls at all).
+(If you called `verify(...).called(0);`, please instead use `verifyNever(...);`.)
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _VerifyCall._checkWith (package:mocktail/src/mocktail.dart:728:7)
+#2      _makeVerify.<anonymous closure> (package:mocktail/src/mocktail.dart:519:18)
+#3      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart:130:15)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  submits the exact non-empty password " x "
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +17 -5: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/register_screen_test.dart: RegisterScreen should navigate back to login when back button is tapped
+00:04 +17 -5: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password " x " [E]
+  Test failed. See exception logs above.
+  The test description was: submits the exact non-empty password " x "
+
+00:04 +18 -5: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password " "
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+No matching calls (actually, no calls at all).
+(If you called `verify(...).called(0);`, please instead use `verifyNever(...);`.)
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _VerifyCall._checkWith (package:mocktail/src/mocktail.dart:728:7)
+#2      _makeVerify.<anonymous closure> (package:mocktail/src/mocktail.dart:519:18)
+#3      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart:130:15)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  submits the exact non-empty password " "
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +18 -6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password " " [E]
+  Test failed. See exception logs above.
+  The test description was: submits the exact non-empty password " "
+
+00:04 +18 -6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should call login when form is valid
+00:04 +19 -6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should display error message on login failure
+00:04 +20 -6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should show loading indicator during login
+00:04 +21 -6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should disable button during loading
+00:04 +22 -6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen should navigate to RegisterScreen when register button is tapped
+00:05 +23 -6: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password " "
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password " x "
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "short"
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/login_screen_test.dart: LoginScreen submits the exact non-empty password "x"
+  ... and 2 more
