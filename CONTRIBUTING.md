@@ -146,13 +146,18 @@ Before asking for review, make sure:
 
 ### Pre-PR quality gate (non-platform)
 
-Before opening a PR, run (same scope as CI for Dart — no platform builds):
+Before opening a PR, run the local audit (no platform builds):
 
 ```bash
 ./scripts/dev/audit_template.sh
 ```
 
-This runs scoped `dart format --check`, `flutter analyze`, and `flutter test`. On Windows without Bash, run the commands in [docs/guides/testing/testing-summary.md](docs/guides/testing/testing-summary.md) manually.
+This runs the environment asset guard, generated-code check, scoped format
+check, `flutter analyze`, and `flutter test`. CI also randomizes test order,
+enforces the total coverage floor and checks that tracked files stay unchanged;
+the default local audit omits those three checks. On Windows without Bash, run
+the commands in [docs/guides/testing/testing-summary.md](docs/guides/testing/testing-summary.md)
+manually.
 
 If your change touches markdown, also run the docs checker. The **Quality
 gate** runs on every pull request, a markdown-only one included, but for those
@@ -175,7 +180,7 @@ On the default branch (for example `main`), you can require the **Quality gate**
 1. Repository **Settings** → **Rules** → **Rulesets** (or **Branches** → **Branch protection rules**, depending on your org).
 2. Add a rule for `main` (or your default branch).
 3. Enable **Require status checks to pass before merging**.
-4. Add the check named **Quality gate** (the single job in `.github/workflows/ci.yml`: format, analyze, then unit tests on **one** runner to limit Actions minutes).
+4. Add the check named **Quality gate** (the single job in `.github/workflows/ci.yml`; its full scope runs format, analysis and host tests on one runner, while docs-only changes run the markdown-reading tests).
 
 If you later split CI into parallel jobs for speed, you can require each job or add an aggregate job again for one required check.
 
@@ -493,7 +498,7 @@ When adding new features:
 
 ### What to Expect
 
-1. **Automated Checks** - GitHub Actions runs **Quality gate** (format → analyze → tests on one Ubuntu runner) for branch protection
+1. **Automated Checks** - GitHub Actions reports **Quality gate** for branch protection. Code-affecting changes run its full scope; docs-only changes run the markdown-reading tests. The job summary records which ran.
 2. **Code Review** - A teammate reviews your code
 3. **Feedback** - You may receive suggestions for improvements
 4. **Iteration** - You may need to make changes based on feedback
