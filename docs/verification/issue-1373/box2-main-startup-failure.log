@@ -1,0 +1,13 @@
+### main 99247755136 (contains squash 24b207a2514 incl. review fix 5930d84b2c5): flutter test test/core/startup/startup_failure_app_test.dart
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/startup/startup_failure_app_test.dart
+00:00 +0: StartupFailureApp renders a screen instead of an empty window
+00:01 +1: StartupFailureApp names the failure and reassures about local data
+00:01 +2: StartupFailureApp a configuration refusal points at the build and offers no retry
+00:01 +3: StartupFailureApp a StorageDowngradeException says an update is needed and offers no retry
+00:01 +4: StartupFailureApp a MigrationPathException says an update is needed and offers no retry
+00:01 +5: StartupFailureApp a migration step that throws still offers a retry
+00:01 +6: StartupFailureApp offers a retry that calls back
+00:01 +7: StartupFailureApp a second tap while a retry is in flight does not retry again, and the button comes back when it settles
+00:01 +8: StartupFailureApp hides retry when no recovery is offered
+00:01 +9: All tests passed!
+exit=0

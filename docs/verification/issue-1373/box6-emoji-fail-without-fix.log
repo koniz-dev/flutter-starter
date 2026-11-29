@@ -1,0 +1,102 @@
+### box6-emoji-fail-without-fix: new tests with tool/check_docs.dart reverted to origin/main
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_emoji_test.dart
+00:00 +0: a line with U+23F3 fails
+00:00 +0 -1: a line with U+23F3 fails [E]
+  Expected: <1>
+    Actual: <0>
+  emoji: scanned 1 file(s); 0 line(s) with emoji
+  
+  OK: documentation checks passed.
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/docs/check_docs_emoji_test.dart 47:7           main.<fn>
+  
+00:00 +0 -1: a line with U+231B fails
+00:01 +0 -2: a line with U+231B fails [E]
+  Expected: <1>
+    Actual: <0>
+  emoji: scanned 1 file(s); 0 line(s) with emoji
+  
+  OK: documentation checks passed.
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/docs/check_docs_emoji_test.dart 47:7           main.<fn>
+  
+00:01 +0 -2: a line with U+23F0 fails
+00:01 +0 -3: a line with U+23F0 fails [E]
+  Expected: <1>
+    Actual: <0>
+  emoji: scanned 1 file(s); 0 line(s) with emoji
+  
+  OK: documentation checks passed.
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/docs/check_docs_emoji_test.dart 47:7           main.<fn>
+  
+00:01 +0 -3: a line with U+231A fails
+00:02 +0 -4: a line with U+231A fails [E]
+  Expected: <1>
+    Actual: <0>
+  emoji: scanned 1 file(s); 0 line(s) with emoji
+  
+  OK: documentation checks passed.
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/docs/check_docs_emoji_test.dart 47:7           main.<fn>
+  
+00:02 +0 -4: a line with U+23E9 fails
+00:03 +0 -5: a line with U+23E9 fails [E]
+  Expected: <1>
+    Actual: <0>
+  emoji: scanned 1 file(s); 0 line(s) with emoji
+  
+  OK: documentation checks passed.
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/docs/check_docs_emoji_test.dart 47:7           main.<fn>
+  
+00:03 +0 -5: a line with U+25FD fails
+00:03 +0 -6: a line with U+25FD fails [E]
+  Expected: <1>
+    Actual: <0>
+  emoji: scanned 1 file(s); 0 line(s) with emoji
+  
+  OK: documentation checks passed.
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/docs/check_docs_emoji_test.dart 47:7           main.<fn>
+  
+00:03 +0 -6: the diagrams' up and down arrows still pass
+00:04 +1 -6: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_emoji_test.dart: a line with U+231A fails
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_emoji_test.dart: a line with U+231B fails
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_emoji_test.dart: a line with U+23E9 fails
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_emoji_test.dart: a line with U+23F0 fails
+  ... and 2 more
+exit=1
+
+### box6-emoji-fail-without-fix: same tests on this branch (HEAD cbce1b64dbf)
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_emoji_test.dart
+00:00 +0: a line with U+23F3 fails
+00:00 +1: a line with U+231B fails
+00:01 +2: a line with U+23F0 fails
+00:01 +3: a line with U+231A fails
+00:02 +4: a line with U+23E9 fails
+00:02 +5: a line with U+25FD fails
+00:03 +6: the diagrams' up and down arrows still pass
+00:04 +7: All tests passed!
+exit=0

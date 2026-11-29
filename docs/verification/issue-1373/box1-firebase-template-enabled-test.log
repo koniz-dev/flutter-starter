@@ -1,0 +1,72 @@
+### Scratch copy of this branch with the template enabled: flutter pub add firebase_performance (resolved ^0.12.2), both .template files renamed to .dart
+### flutter analyze
+Analyzing 2 items...                                            
+
+   info • The line length exceeds the 80-character limit. Try breaking the line across multiple lines • lib/core/performance/infrastructure/firebase_performance_service.dart:1:81 • lines_longer_than_80_chars
+   info • Returning a 'Future' without 'await'. Try adding an 'await' or making the body non-async • lib/core/performance/infrastructure/firebase_performance_service.dart:59:7 • async_return_with_no_await
+   info • Returning a 'Future' without 'await'. Try adding an 'await' or making the body non-async • lib/core/performance/infrastructure/firebase_performance_service.dart:64:7 • async_return_with_no_await
+   info • The line length exceeds the 80-character limit. Try breaking the line across multiple lines • test/shared/performance/firebase_performance_service_test.dart:1:81 • lines_longer_than_80_chars
+
+4 issues found. (ran in 1.2s)
+exit=1
+### flutter test
+00:00 +0: loading /private/tmp/claude-501/-Users-nguyenanhkiet-Playground-flutter-starter/ba9282fc-d36b-4d84-bc84-7771dc4b1bcd/scratchpad/fbperf/test/shared/performance/firebase_performance_service_test.dart
+00:00 +0: FirebasePerformanceService isEnabled should return value from AppConfig
+00:00 +1: FirebasePerformanceService startTrace should return null when performance monitoring is disabled
+00:00 +2: FirebasePerformanceService startTrace should return IPerformanceTrace when monitoring is enabled
+00:00 +3: FirebasePerformanceService startTrace should handle exceptions gracefully
+00:00 +4: FirebasePerformanceService startTrace should handle exception in _getPerformanceInstance
+00:00 +5: FirebasePerformanceService measureOperation should execute operation when monitoring is disabled
+00:00 +6: FirebasePerformanceService measureOperation should execute operation and return result
+00:00 +7: FirebasePerformanceService measureOperation should handle errors and rethrow
+00:00 +8: FirebasePerformanceService measureOperation should add attributes when provided
+00:00 +9: FirebasePerformanceService measureSyncOperation should execute operation when monitoring is disabled
+00:00 +10: FirebasePerformanceService measureSyncOperation should execute operation and return result
+00:00 +11: FirebasePerformanceService measureSyncOperation should handle errors and rethrow
+00:00 +12: FirebasePerformanceService measureSyncOperation should add attributes when provided
+00:00 +13: FirebasePerformanceService measureSyncComputation should execute computation and return result
+00:00 +14: FirebasePerformanceService measureSyncComputation should add attributes when provided
+00:00 +15: FirebasePerformanceService startHttpTrace should return null when monitoring is disabled
+00:00 +16: FirebasePerformanceService startHttpTrace should create trace with correct name format
+00:00 +17: FirebasePerformanceService startHttpTrace should sanitize path correctly
+00:00 +18: FirebasePerformanceService startScreenTrace should return null when monitoring is disabled
+00:00 +19: FirebasePerformanceService startScreenTrace should create trace with correct name format
+00:00 +20: FirebasePerformanceService httpTraceName drops the query string
+00:00 +21: FirebasePerformanceService httpTraceName replaces a numeric id
+00:00 +22: FirebasePerformanceService httpTraceName gives two digit-leading UUID paths one trace name
+00:00 +23: FirebasePerformanceService httpTraceName lower-cases the method
+00:00 +24: FirebasePerformanceService httpTraceName replaces every id in a multi-segment path
+00:00 +25: FirebasePerformanceService httpTraceName leaves the root path alone
+00:00 +26: FirebasePerformanceService measureOperation - Edge Cases should handle operation that returns void
+00:00 +27: FirebasePerformanceService measureOperation - Edge Cases should handle operation with complex return type
+00:00 +28: FirebasePerformanceService measureOperation - Edge Cases should handle operation with multiple attributes
+00:00 +29: FirebasePerformanceService measureOperation - Edge Cases should handle operation with empty attributes
+00:00 +30: FirebasePerformanceService measureSyncOperation - Edge Cases should handle operation that returns void
+00:00 +31: FirebasePerformanceService measureSyncOperation - Edge Cases should handle operation with complex return type
+00:00 +32: FirebasePerformanceService measureSyncComputation - Edge Cases should handle computation that returns void
+00:00 +33: FirebasePerformanceService measureSyncComputation - Edge Cases should handle computation with complex return type
+00:00 +34: FirebasePerformanceService startScreenTrace - Edge Cases should handle screen names with special characters
+00:00 +35: FirebasePerformanceService startScreenTrace - Edge Cases should handle empty screen name
+00:00 +36: FirebasePerformanceTrace start should call trace.start()
+00:00 +37: FirebasePerformanceTrace start should handle exceptions gracefully
+00:00 +38: FirebasePerformanceTrace startSync should call trace.start()
+00:00 +39: FirebasePerformanceTrace startSync should handle exceptions gracefully
+00:00 +40: FirebasePerformanceTrace stop should call trace.stop()
+00:00 +41: FirebasePerformanceTrace stop should handle exceptions gracefully
+00:00 +42: FirebasePerformanceTrace stopSync should call trace.stop()
+00:00 +43: FirebasePerformanceTrace stopSync should handle exceptions gracefully
+00:00 +44: FirebasePerformanceTrace incrementMetric should increment metric
+00:00 +45: FirebasePerformanceTrace incrementMetric should handle exceptions gracefully
+00:00 +46: FirebasePerformanceTrace putMetric sets the metric rather than incrementing it
+00:00 +47: FirebasePerformanceTrace putMetric should handle exceptions gracefully
+00:00 +48: FirebasePerformanceTrace putAttribute should set attribute
+00:00 +49: FirebasePerformanceTrace putAttribute should handle exceptions gracefully
+00:00 +50: FirebasePerformanceTrace putAttributes should set multiple attributes
+00:00 +51: FirebasePerformanceTrace getAttribute should return attribute value
+00:00 +52: FirebasePerformanceTrace getAttribute should return null on exception
+00:00 +53: FirebasePerformanceTrace getMetric should return metric value
+00:00 +54: FirebasePerformanceTrace getMetric should return null on exception
+00:00 +55: PerformanceService - measureOperation with null trace should execute operation when trace is null
+00:00 +56: PerformanceService - measureOperation with null trace should handle operation errors when trace is null
+00:00 +57: All tests passed!
+exit=0

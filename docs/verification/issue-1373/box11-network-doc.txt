@@ -1,0 +1,18 @@
+### docs/api/core/network.md on this branch
+count 'A fourth step':
+1
+count 'resolving a provider from a disposed container throws':
+0
+count 'resolving a disposed provider throws':
+1
+1256:- **Method signatures.** The `get`/`post`/`put`/`patch`/`delete` blocks above are
+
+### lib/core/network/api_client.dart verbs
+211:  Future<NetworkResponse<dynamic>> get(
+237:  Future<NetworkResponse<dynamic>> post(
+265:  Future<NetworkResponse<dynamic>> put(
+293:  Future<NetworkResponse<dynamic>> patch(
+321:  Future<NetworkResponse<dynamic>> delete(
+
+### origin/main counts
+2

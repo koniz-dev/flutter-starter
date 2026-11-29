@@ -1,0 +1,64 @@
+### Flutter SDK image cache defaults (Flutter 3.47.0 • channel stable • https://github.com/flutter/flutter.git)
+const int _kDefaultSize = 1000;
+const int _kDefaultSizeBytes = 100 << 20; // 100 MiB
+
+/// Class for caching images.
+///
+/// Implements a least-recently-used cache of up to 1000 images, and up to 100
+/// MB. The maximum size can be adjusted using [maximumSize] and
+
+### lib/main.dart
+263:  imageCache.maximumSize = 100;
+264:  imageCache.maximumSizeBytes = 100 << 20;
+
+### scripts/ci/build_all.sh --analyze-size: assets and recommendations
+    # Analyze dependencies
+    echo "📊 Analyzing dependencies..."
+    DEPS_FILE="$(mktemp)"
+    flutter pub deps > "$DEPS_FILE"
+
+    # Count dependencies
+    DEP_COUNT=$(grep -c "├" "$DEPS_FILE" || true)
+    rm -f "$DEPS_FILE"
+    echo "   Total dependencies: $DEP_COUNT"
+    echo ""
+
+    # Analyze assets
+    if [ -d "assets" ]; then
+      ASSET_SIZE=$(du -sh assets 2>/dev/null | cut -f1 || echo "0")
+      echo "   Assets size: $ASSET_SIZE"
+    fi
+
+    # Provide recommendations
+    echo ""
+    echo "💡 Optimization Recommendations:"
+    echo "================================"
+    echo ""
+
+    if [ "$LARGEST_BYTES" -gt 50000000 ]; then  # 50MB
+      echo -e "${YELLOW}⚠️  The Android build is larger than 50MB. Consider:${NC}"
+      echo "   - Using the App Bundle instead of an APK"
+      echo "   - Splitting APKs by ABI: flutter build apk --split-per-abi"
+      echo "   - Removing unused assets"
+      echo "   - Compressing images"
+    elif [ "$LARGEST_BYTES" -gt 25000000 ]; then  # 25MB
+      echo -e "${YELLOW}⚠️  The Android build is larger than 25MB. Consider:${NC}"
+      echo "   - Removing unused dependencies"
+      echo "   - Optimizing images"
+      echo "   - Using deferred imports for large features"
+    else
+      echo -e "${GREEN}✅ Android build size is reasonable${NC}"
+    fi
+
+    echo ""
+    echo "📋 Additional Analysis:"
+    echo "   - Run 'flutter pub deps' to see dependency tree"
+    echo "   - Run 'flutter analyze' to check for unused code"
+    echo "   - Check 'pubspec.yaml' for unused dependencies"
+    echo ""
+
+### docs/guides/performance/optimization-guide.md now
+45:**Before:** Flutter's default image cache limits: 1000 images and 100 MiB
+53:**Impact:** Caps the cache at 100 images instead of 1000; the byte limit stays at Flutter's default 100 MiB.
+458:   - Dependency count and `assets/` folder size
+459:   - Optimization recommendations (it suggests removing unused assets and dependencies; it does not detect them)

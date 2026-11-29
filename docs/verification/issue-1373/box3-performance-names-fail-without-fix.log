@@ -1,0 +1,165 @@
+### box3-performance-names-fail-without-fix: new tests with lib/core/performance/performance_repository_mixin.dart lib/core/performance/performance_usecase_mixin.dart lib/core/performance/performance_attributes.dart reverted to origin/main
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart
+test/core/performance/performance_repository_mixin_test.dart:38:15: Error: Superclass has no method named 'performanceErrorType'.
+      : super.performanceErrorType(failure);
+              ^^^^^^^^^^^^^^^^^^^^
+00:00 +0 -1: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart [E]
+  Failed to load "/Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart":
+  Compilation failed for testPath=/Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: test/core/performance/performance_repository_mixin_test.dart:38:15: Error: Superclass has no method named 'performanceErrorType'.
+        : super.performanceErrorType(failure);
+                ^^^^^^^^^^^^^^^^^^^^
+  .
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 34:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1021:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/zone_root.dart 48:47                  _rootRunUnary
+  dart:async/zone.dart 816:35                      _CustomZone.runUnary
+  dart:async/future_impl.dart 948:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 977:13               Future._propagateToListeners
+  dart:async/future_impl.dart 862:9                Future._propagateToListeners
+  dart:async/future_impl.dart 720:5                Future._completeWithValue
+  dart:async/future_impl.dart 804:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone_root.dart 35:13                  _rootRun
+  dart:async/zone.dart 810:35                      _CustomZone.run
+  dart:async/zone.dart 702:7                       _CustomZone.runGuarded
+  dart:async/zone.dart 743:23                      _CustomZone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+  
+test/core/performance/performance_usecase_mixin_test.dart:38:15: Error: Superclass has no method named 'performanceErrorType'.
+      : super.performanceErrorType(failure);
+              ^^^^^^^^^^^^^^^^^^^^
+00:00 +0 -2: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart [E]
+  Failed to load "/Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart":
+  Compilation failed for testPath=/Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: test/core/performance/performance_usecase_mixin_test.dart:38:15: Error: Superclass has no method named 'performanceErrorType'.
+        : super.performanceErrorType(failure);
+                ^^^^^^^^^^^^^^^^^^^^
+  .
+00:00 +0 -2: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart [E]
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 34:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1021:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/zone_root.dart 48:47                  _rootRunUnary
+  dart:async/zone.dart 816:35                      _CustomZone.runUnary
+  dart:async/future_impl.dart 948:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 977:13               Future._propagateToListeners
+  dart:async/future_impl.dart 862:9                Future._propagateToListeners
+  dart:async/future_impl.dart 720:5                Future._completeWithValue
+  dart:async/future_impl.dart 804:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone_root.dart 35:13                  _rootRun
+  dart:async/zone.dart 810:35                      _CustomZone.run
+  dart:async/zone.dart 702:7                       _CustomZone.runGuarded
+  dart:async/zone.dart 743:23                      _CustomZone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+  
+test/core/performance/performance_attributes_test.dart:314:38: Error: Member not found: 'PerformanceAttributes.errorTypeOf'.
+        expect(PerformanceAttributes.errorTypeOf(failure), name);
+                                     ^^^^^^^^^^^
+00:00 +0 -3: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart [E]
+  Failed to load "/Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart":
+  Compilation failed for testPath=/Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: test/core/performance/performance_attributes_test.dart:314:38: Error: Member not found: 'PerformanceAttributes.errorTypeOf'.
+          expect(PerformanceAttributes.errorTypeOf(failure), name);
+                                       ^^^^^^^^^^^
+  .
+00:00 +0 -3: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart [E]
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 34:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1021:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/zone_root.dart 48:47                  _rootRunUnary
+  dart:async/zone.dart 816:35                      _CustomZone.runUnary
+  dart:async/future_impl.dart 948:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 977:13               Future._propagateToListeners
+  dart:async/future_impl.dart 862:9                Future._propagateToListeners
+  dart:async/future_impl.dart 720:5                Future._completeWithValue
+  dart:async/future_impl.dart 804:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone_root.dart 35:13                  _rootRun
+  dart:async/zone.dart 810:35                      _CustomZone.run
+  dart:async/zone.dart 702:7                       _CustomZone.runGuarded
+  dart:async/zone.dart 743:23                      _CustomZone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+  
+00:00 +0 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:00 +1 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should stop screen trace on dispose
+00:00 +2 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin records the milliseconds elapsed since the trace started 
+00:00 +3 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin a second screen measures its own load time
+00:00 +4 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should record custom metric
+00:00 +5 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should record custom attribute
+00:00 +6 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should not start trace when service is disabled
+00:00 +7 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should use custom screen name
+00:00 +8 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should wrap child widget
+00:01 +9 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should stop trace on dispose
+00:01 +10 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should not start trace when service is disabled
+00:01 +11 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper the documented setter wiring actually starts a trace
+00:01 +12 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper the trace starts exactly once across rebuilds
+00:01 +13 -3: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart
+exit=1
+
+### box3-performance-names-fail-without-fix: same tests on this branch (HEAD cbce1b64dbf)
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin execute operation without performance service
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation with disabled performance service
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin execute operation with disabled performance service
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:00 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:00 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:00 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataSave never executes the wrapped operation twice
+00:00 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataSave never executes the wrapped operation twice
+00:00 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataSave never executes the wrapped operation twice
+00:00 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all database attribute constants
+00:00 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: error_type is spelled out, not taken from runtimeType an unlisted failure class reports Failure
+00:00 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: error_type is spelled out, not taken from runtimeType an unlisted failure class reports Failure
+00:00 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: error_type is spelled out, not taken from runtimeType an unlisted failure class reports Failure
+00:00 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataFetch
+00:00 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataFetch
+00:00 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataFetch
+00:00 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all user attribute constants
+00:00 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataSave
+00:00 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataSave
+00:00 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all unique attribute constants
+00:00 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: error_type is spelled out, not taken from runtimeType an unlisted failure class reports Failure
+00:00 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all non-empty attribute constants
+00:00 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: error_type is spelled out, not taken from runtimeType performanceErrorType names it when overridden
+00:00 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have all success/error metric constants
+00:00 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have all HTTP metric constants
+00:00 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have all database metric constants
+00:00 +31: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have all screen metric constants
+00:00 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have all computation metric constants
+00:00 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have all unique metric constants
+00:00 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have all non-empty metric constants
+00:00 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have consistent naming convention
+00:00 +36: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have consistent naming convention for attributes
+00:00 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceMetrics should have all attributes starting with appropriate prefix
+00:00 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes.errorTypeOf names each of the template's failures by its class
+00:01 +39: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:02 +40: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should stop screen trace on dispose
+00:02 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin records the milliseconds elapsed since the trace started 
+00:02 +42: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin a second screen measures its own load time
+00:02 +43: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should record custom metric
+00:02 +44: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should record custom attribute
+00:02 +45: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should not start trace when service is disabled
+00:02 +46: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should use custom screen name
+00:02 +47: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should wrap child widget
+00:02 +48: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should stop trace on dispose
+00:02 +49: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should not start trace when service is disabled
+00:02 +50: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper the documented setter wiring actually starts a trace
+00:02 +51: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper the trace starts exactly once across rebuilds
+00:02 +52: All tests passed!
+exit=0

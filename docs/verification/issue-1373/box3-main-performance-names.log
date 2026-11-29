@@ -1,0 +1,106 @@
+### main 99247755136 (contains squash 24b207a2514 incl. review fix 5930d84b2c5): flutter test test/core/performance/
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureApiCall should call measureOperation with correct parameters
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureApiCall should call measureOperation with correct parameters
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureApiCall should call measureOperation with correct parameters
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation success
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation success
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation success
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureApiCall sanitizes /users/550e8400-e29b-41d4-a716-446655440000 to api_get_/users/:uuid
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation error
+00:00 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation error
+00:00 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureApiCall sanitizes /users/550e8400-e29b-41d4-a716-446655440000/orders to api_get_/users/:uuid/orders
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation runs the operation exactly once
+00:00 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation runs the operation exactly once
+00:00 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureApiCall sanitizes /users/123/orders/456 to api_get_/users/:id/orders/:id
+00:00 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin instrumentation failure propagates instead of re-running the operation
+00:00 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin instrumentation failure propagates instead of re-running the operation
+00:00 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin instrumentation failure propagates instead of re-running the operation
+00:00 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureApiCall sanitizes /users/123?expand=all to api_get_/users/:id
+00:00 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureApiCall sanitizes /users/123?expand=all to api_get_/users/:id
+00:00 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: error_type is spelled out, not taken from runtimeType performanceErrorType names it when overridden
+00:00 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureDatabaseQuery should call measureOperation with correct parameters
+00:00 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureDatabaseQuery should include additional attributes
+00:00 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureComputation should call measureOperation with correct parameters
+00:00 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureComputation should include attributes
+00:00 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureSyncComputation should call measureSyncOperation with correct parameters
+00:00 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureSyncComputation should include attributes
+00:00 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceServiceExtension measureApiCall should delegate to PerformanceUtils
+00:00 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceServiceExtension measureDatabaseQuery should delegate to PerformanceUtils
+00:00 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceServiceExtension measureComputation should delegate to PerformanceUtils
+00:00 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: performanceServiceProvider should provide IPerformanceService instance
+00:00 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: performanceServiceProvider should provide NoOpPerformanceService by default
+00:00 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: performanceServiceProvider should provide singleton instance
+00:00 +31: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: performanceServiceProvider should be accessible as Provider
+00:00 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: performanceInterceptorProvider should provide PerformanceInterceptor instance
+00:00 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: performanceInterceptorProvider should provide singleton instance
+00:00 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: performanceInterceptorProvider should depend on performanceServiceProvider
+00:00 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: performanceInterceptorProvider should be accessible as Provider
+00:00 +36: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: Provider Integration should work with ProviderContainer
+00:00 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: Provider Integration should handle multiple reads
+00:01 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:01 +39: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all screen attribute constants
+00:01 +40: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all database attribute constants
+00:01 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all computation attribute constants
+00:01 +42: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all error attribute constants
+00:01 +43: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all user attribute constants
+00:01 +44: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all feature attribute constants
+00:01 +45: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all unique attribute constants
+00:01 +46: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +47: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +48: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +49: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +50: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +51: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +52: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +53: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +54: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +55: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +56: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +57: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +58: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:01 +59: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation with disabled performance service
+00:01 +60: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureRepositoryOperation success
+00:01 +61: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureRepositoryOperation error
+00:01 +62: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureRepositoryOperation runs the operation exactly once on failure
+00:01 +63: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataSave never executes the wrapped operation twice
+00:01 +64: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin instrumentation failure propagates instead of re-running the operation
+00:01 +65: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataFetch
+00:01 +66: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataSave
+00:01 +67: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: error_type is spelled out, not taken from runtimeType an unlisted failure class reports Failure
+00:01 +68: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: error_type is spelled out, not taken from runtimeType performanceErrorType names it when overridden
+00:01 +69: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:02 +70: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should stop screen trace on dispose
+00:02 +71: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin records the milliseconds elapsed since the trace started 
+00:02 +72: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin a second screen measures its own load time
+00:02 +73: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should record custom metric
+00:02 +74: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should record custom attribute
+00:02 +75: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/noop_performance_service_test.dart: NoOpPerformanceService startTrace returns null
+00:02 +76: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should not start trace when service is disabled
+00:02 +77: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should not start trace when service is disabled
+00:02 +78: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should not start trace when service is disabled
+00:02 +79: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_api_redaction_test.dart: API performance redacts absolute credentials
+00:02 +80: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_api_redaction_test.dart: API performance redacts absolute credentials
+00:02 +81: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_api_redaction_test.dart: API performance redacts absolute credentials
+00:02 +82: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_api_redaction_test.dart: API performance redacts absolute credentials
+00:02 +83: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_api_redaction_test.dart: API performance redacts absolute credentials
+00:02 +84: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_api_redaction_test.dart: API performance redacts absolute credentials
+00:02 +85: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_api_redaction_test.dart: API performance redacts absolute credentials
+00:02 +86: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_api_redaction_test.dart: API performance redacts absolute credentials
+00:02 +87: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should use custom screen name
+00:02 +88: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should use custom screen name
+00:02 +89: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should use custom screen name
+00:02 +90: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should use custom screen name
+00:02 +91: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should use custom screen name
+00:02 +92: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should use custom screen name
+00:02 +93: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/noop_performance_service_test.dart: NoOpPerformanceTrace putAttributes completes without error
+00:02 +94: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_api_redaction_test.dart: plain API paths retain their recorded attributes
+00:02 +95: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should wrap child widget
+00:02 +96: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should wrap child widget
+00:02 +97: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should wrap child widget
+00:02 +98: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should stop trace on dispose
+00:02 +99: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should not start trace when service is disabled
+00:02 +100: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper the documented setter wiring actually starts a trace
+00:02 +101: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper the trace starts exactly once across rebuilds
+00:02 +102: All tests passed!
+exit=0

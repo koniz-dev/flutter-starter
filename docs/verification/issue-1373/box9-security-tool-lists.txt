@@ -1,0 +1,10 @@
+### pub.dev package lookups (2026-11-28T19:56:37Z)
+root_jailbreak HTTP 404
+freerasp HTTP 200
+
+### grep root_jailbreak docs/ on this branch (expect nothing)
+(none)
+
+### the two list lines now
+docs/guides/security/audit.md:366:- `freerasp` - Root/jailbreak detection and other device checks; opt-in, not a default dependency ([section 7](./implementation.md#7-rootjailbreak-detection-freerasp))
+docs/guides/security/README.md:139:- `freerasp` - Root/jailbreak detection and other device checks; opt-in, not a default dependency ([section 7](./implementation.md#7-rootjailbreak-detection-freerasp))

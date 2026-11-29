@@ -1,0 +1,11 @@
+### main 99247755136 (contains squash 24b207a2514 incl. review fix 5930d84b2c5): flutter test test/docs/check_docs_emoji_test.dart
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_emoji_test.dart
+00:00 +0: a line with U+23F3 fails
+00:00 +1: a line with U+231B fails
+00:01 +2: a line with U+23F0 fails
+00:01 +3: a line with U+231A fails
+00:02 +4: a line with U+23E9 fails
+00:03 +5: a line with U+25FD fails
+00:04 +6: the diagrams' up and down arrows still pass
+00:04 +7: All tests passed!
+exit=0

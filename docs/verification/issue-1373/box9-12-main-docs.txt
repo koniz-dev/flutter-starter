@@ -1,0 +1,33 @@
+### main 99247755136 (contains squash 24b207a2514), 2026-11-29T12:43:51Z
+
+## box 9: root_jailbreak anywhere under docs/ (expect none)
+(none)
+## box 9: pub.dev
+root_jailbreak HTTP 404
+freerasp HTTP 200
+2:docs/guides/security/README.md:139:- `freerasp` - Root/jailbreak detection and other device checks; opt-in, not a default dependency ([section 7](./implementation.md#7-rootjailbreak-detection-freerasp))
+5:docs/guides/security/audit.md:366:- `freerasp` - Root/jailbreak detection and other device checks; opt-in, not a default dependency ([section 7](./implementation.md#7-rootjailbreak-detection-freerasp))
+
+## box 10: optimization-guide.md
+234:- Remove unused assets
+459:   - Optimization recommendations (it suggests removing unused assets and dependencies; it does not detect them)
+**Before:** Flutter's default image cache limits: 1000 images and 100 MiB
+**Impact:** Caps the cache at 100 images instead of 1000; the byte limit stays at Flutter's default 100 MiB.
+1. **Build Size Analysis Script** (`scripts/ci/build_all.sh --analyze-size`)
+   - APK/App Bundle size analysis
+   - Dependency count and `assets/` folder size
+   - Optimization recommendations (it suggests removing unused assets and dependencies; it does not detect them)
+
+## box 11: network.md
+count 'A fourth step': 1
+1256:- **Method signatures.** The `get`/`post`/`put`/`patch`/`delete` blocks above are
+duplicate non-blank lines in network.md (excluding code fences/tables/headings):
+/// - [Future<NetworkResponse<dynamic>>]: transport-agnostic response
+/// - [cancellation]: Optional handle that cancels the request
+<!-- signature: lib/core/network/api_client.dart ApiClient -->
+
+## box 12: logging.md
+(no 'automatically captures' claim)
+48-
+49:// With errors: pass the caught stack trace. The error reporter receives only
+50-// the stackTrace you pass - null when you omit it.

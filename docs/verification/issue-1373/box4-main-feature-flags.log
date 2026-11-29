@@ -1,0 +1,43 @@
+### main 99247755136 (contains squash 24b207a2514 incl. review fix 5930d84b2c5): flutter test test/features/feature_flags/data/repositories/feature_flags_repository_impl_test.dart
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/data/repositories/feature_flags_repository_impl_test.dart
+00:00 +0: FeatureFlagsRepositoryImpl getFlag should return local override when available
+00:00 +1: FeatureFlagsRepositoryImpl getFlag should return remote config when local override not available
+00:00 +2: FeatureFlagsRepositoryImpl getFlag should return local flag when remote and override not available
+00:00 +3: FeatureFlagsRepositoryImpl getFlag should return local flag from LocalFeatureFlagsService when available
+00:00 +4: FeatureFlagsRepositoryImpl getFlag should return NotFoundFailure when flag not found
+00:00 +5: FeatureFlagsRepositoryImpl getFlag should handle exceptions and map to failures
+00:00 +6: FeatureFlagsRepositoryImpl getFlags should return map of flags for multiple keys
+00:00 +7: FeatureFlagsRepositoryImpl getFlags should skip flags that do not exist
+00:00 +8: FeatureFlagsRepositoryImpl getFlags should handle exceptions
+00:00 +9: FeatureFlagsRepositoryImpl getFlags should throw exception when getFlag returns non-NotFoundFailure
+00:00 +10: FeatureFlagsRepositoryImpl getAllFlags should return all flags with correct priority
+00:00 +11: FeatureFlagsRepositoryImpl getAllFlags should handle exceptions
+00:00 +12: FeatureFlagsRepositoryImpl refreshRemoteFlags should fetch and activate remote flags
+00:00 +13: FeatureFlagsRepositoryImpl refreshRemoteFlags should handle exceptions
+00:00 +14: FeatureFlagsRepositoryImpl setLocalOverride should set local override
+00:00 +15: FeatureFlagsRepositoryImpl setLocalOverride should handle exceptions
+00:00 +16: FeatureFlagsRepositoryImpl clearLocalOverride should clear local override
+00:00 +17: FeatureFlagsRepositoryImpl clearLocalOverride should handle exceptions
+00:00 +18: FeatureFlagsRepositoryImpl clearAllLocalOverrides should clear all local overrides
+00:00 +19: FeatureFlagsRepositoryImpl clearAllLocalOverrides should handle exceptions
+00:00 +20: FeatureFlagsRepositoryImpl isEnabled should return true when flag is enabled
+00:00 +21: FeatureFlagsRepositoryImpl isEnabled should return false when flag is disabled
+00:00 +22: FeatureFlagsRepositoryImpl isEnabled should handle exceptions
+00:00 +23: FeatureFlagsRepositoryImpl initialize should initialize remote data source and fetch flags
+00:00 +24: FeatureFlagsRepositoryImpl initialize should handle exceptions during initialization
+00:00 +25: FeatureFlagsRepositoryImpl initialize should handle exceptions during fetch
+00:00 +26: FeatureFlagsRepositoryImpl initialize should handle non-Exception errors during initialization
+00:00 +27: FeatureFlagsRepositoryImpl a remote read that throws getFlag falls back to the local definition
+00:00 +28: FeatureFlagsRepositoryImpl a remote read that throws getAllFlags keeps the overrides and local definitions
+00:00 +29: FeatureFlagsRepositoryImpl a remote read that throws is logged before the fallback
+00:00 +30: FeatureFlagsRepositoryImpl Object catch blocks getFlag should handle non-Exception errors
+00:00 +31: FeatureFlagsRepositoryImpl Object catch blocks getFlags should handle non-Exception errors
+00:00 +32: FeatureFlagsRepositoryImpl Object catch blocks getAllFlags should handle non-Exception errors
+00:00 +33: FeatureFlagsRepositoryImpl Object catch blocks refreshRemoteFlags should handle non-Exception errors
+00:00 +34: FeatureFlagsRepositoryImpl Object catch blocks setLocalOverride should handle non-Exception errors
+00:00 +35: FeatureFlagsRepositoryImpl Object catch blocks clearLocalOverride should handle non-Exception errors
+00:00 +36: FeatureFlagsRepositoryImpl Object catch blocks clearAllLocalOverrides should handle non-Exception errors
+00:00 +37: FeatureFlagsRepositoryImpl Object catch blocks isEnabled should handle non-Exception errors
+00:00 +38: FeatureFlagsRepositoryImpl Object catch blocks initialize should handle non-Exception errors during fetch
+00:00 +39: All tests passed!
+exit=0

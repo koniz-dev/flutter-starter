@@ -1,0 +1,6 @@
+Analyzing performance...                                        
+
+  error • Missing concrete implementation of 'getter PerformanceScreenMixin.screenName'. Try implementing the missing method, or make the class abstract • test/core/performance/performance_screen_mixin_test.dart:352:7 • non_abstract_class_inherits_abstract_member
+  error • Missing concrete implementation of 'getter PerformanceScreenMixin.screenName'. Try implementing the missing method, or make the class abstract • test/core/performance/performance_screen_name_test.dart:16:7 • non_abstract_class_inherits_abstract_member
+
+2 issues found. (ran in 1.8s)

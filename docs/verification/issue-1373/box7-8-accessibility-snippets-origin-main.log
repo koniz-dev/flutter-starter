@@ -1,0 +1,13 @@
+### origin/main snippets, same harness: flutter analyze
+Analyzing 2 items...                                            
+
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • test/shared/accessibility/zz_old_guide_snippet.dart:13:11 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • test/shared/accessibility/zz_old_guide_snippet.dart:14:11 • prefer_const_constructors
+  error • The named parameter 'child' is required, but there's no corresponding argument. Try adding the required argument • test/shared/accessibility/zz_old_guide_snippet.dart:15:11 • missing_required_argument
+   info • Closure should be a tearoff. Try using a tearoff rather than a closure • test/shared/accessibility/zz_old_guide_snippet.dart:15:37 • unnecessary_lambdas
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • test/shared/accessibility/zz_old_snippets_test.dart:15:29 • prefer_const_constructors
+warning • The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' • test/shared/accessibility/zz_old_snippets_test.dart:19:21 • invalid_null_aware_operator
+warning • The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' • test/shared/accessibility/zz_old_snippets_test.dart:33:21 • invalid_null_aware_operator
+
+7 issues found. (ran in 1.8s)
+exit=1

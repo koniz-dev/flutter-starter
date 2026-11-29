@@ -1,0 +1,83 @@
+### box2-startup-failure-fail-without-fix: new tests with lib/core/startup/startup_failure_app.dart reverted to origin/main
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/startup/startup_failure_app_test.dart
+00:00 +0: StartupFailureApp renders a screen instead of an empty window
+00:00 +1: StartupFailureApp names the failure and reassures about local data
+00:00 +2: StartupFailureApp a configuration refusal points at the build and offers no retry
+00:00 +3: StartupFailureApp a StorageDowngradeException says an update is needed and offers no retry
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextContainingWidgetFinder:<Found 0 widgets with text containing an update to the app is
+needed: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/startup/startup_failure_app_test.dart:74:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/startup/startup_failure_app_test.dart line 74
+The test description was:
+  a StorageDowngradeException says an update is needed and offers no retry
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +3 -1: StartupFailureApp a StorageDowngradeException says an update is needed and offers no retry [E]
+  Test failed. See exception logs above.
+  The test description was: a StorageDowngradeException says an update is needed and offers no retry
+  
+00:01 +3 -1: StartupFailureApp a MigrationPathException says an update is needed and offers no retry
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextContainingWidgetFinder:<Found 0 widgets with text containing an update to the app is
+needed: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/startup/startup_failure_app_test.dart:74:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/startup/startup_failure_app_test.dart line 74
+The test description was:
+  a MigrationPathException says an update is needed and offers no retry
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +3 -2: StartupFailureApp a MigrationPathException says an update is needed and offers no retry [E]
+  Test failed. See exception logs above.
+  The test description was: a MigrationPathException says an update is needed and offers no retry
+  
+00:01 +3 -2: StartupFailureApp a migration step that throws still offers a retry
+00:01 +4 -2: StartupFailureApp offers a retry that calls back
+00:01 +5 -2: StartupFailureApp a second tap while a retry is in flight does not retry again, and the button comes back when it settles
+00:01 +6 -2: StartupFailureApp hides retry when no recovery is offered
+00:01 +7 -2: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/startup/startup_failure_app_test.dart: StartupFailureApp a MigrationPathException says an update is needed and offers no retry
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/startup/startup_failure_app_test.dart: StartupFailureApp a StorageDowngradeException says an update is needed and offers no retry
+exit=1
+
+### box2-startup-failure-fail-without-fix: same tests on this branch (HEAD cbce1b64dbf)
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/startup/startup_failure_app_test.dart
+00:00 +0: StartupFailureApp renders a screen instead of an empty window
+00:00 +1: StartupFailureApp names the failure and reassures about local data
+00:00 +2: StartupFailureApp a configuration refusal points at the build and offers no retry
+00:00 +3: StartupFailureApp a StorageDowngradeException says an update is needed and offers no retry
+00:00 +4: StartupFailureApp a MigrationPathException says an update is needed and offers no retry
+00:00 +5: StartupFailureApp a migration step that throws still offers a retry
+00:01 +6: StartupFailureApp offers a retry that calls back
+00:01 +7: StartupFailureApp a second tap while a retry is in flight does not retry again, and the button comes back when it settles
+00:01 +8: StartupFailureApp hides retry when no recovery is offered
+00:01 +9: All tests passed!
+exit=0

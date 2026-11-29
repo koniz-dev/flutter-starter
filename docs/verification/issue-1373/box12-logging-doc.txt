@@ -1,0 +1,28 @@
+### docs/api/core/logging.md now
+// With errors: pass the caught stack trace. The error reporter receives only
+// the stackTrace you pass - null when you omit it.
+try {
+
+### LoggingService.error forwards stackTrace unchanged (lib/core/logging/logging_service.dart)
+226:  void error(
+227-    String message, {
+228-    Map<String, dynamic>? context,
+229-    Object? error,
+230-    StackTrace? stackTrace,
+231-  }) {
+232-    if (_enableLogging) {
+233-      _logger.e(
+234-        _formatMessage(message, context),
+235-        error: error,
+236-        stackTrace: stackTrace,
+237-      );
+238-    }
+239-    _report(message, context, error, stackTrace);
+240-  }
+241-
+242-  void _report(
+
+### test
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/logging/error_reporter_test.dart
+00:00 +0: LoggingService forwarding the reporter gets no stack trace the caller did not pass
+00:00 +1: All tests passed!

@@ -1,0 +1,13 @@
+### flutter analyze (snippets extracted verbatim from the docs on this branch; the guide snippet is wrapped in a widget with a _submit stub, the testing-procedures snippets 2-5 share one main() with their imports)
+Analyzing 3 items...                                            
+No issues found! (ran in 1.9s)
+exit=0
+### flutter test
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/zz_doc_setup_snippet_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/zz_doc_other_snippets_test.dart: contrast ratio calculation
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/zz_doc_setup_snippet_test.dart: accessibility test
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/zz_doc_setup_snippet_test.dart: accessibility test
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/zz_doc_setup_snippet_test.dart: accessibility test
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/zz_doc_setup_snippet_test.dart: accessibility test
+00:01 +5: All tests passed!
+exit=0

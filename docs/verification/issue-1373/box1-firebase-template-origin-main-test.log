@@ -1,0 +1,95 @@
+### Same scratch copy, origin/main template + a shim exposing its own _sanitizePath as httpTraceName (see box1-firebase-template-origin-main-with-shim.dart.txt); same tests
+00:00 +0: loading /private/tmp/claude-501/-Users-nguyenanhkiet-Playground-flutter-starter/ba9282fc-d36b-4d84-bc84-7771dc4b1bcd/scratchpad/fbperf/test/shared/performance/firebase_performance_service_test.dart
+00:00 +0: FirebasePerformanceService isEnabled should return value from AppConfig
+00:00 +1: FirebasePerformanceService startTrace should return null when performance monitoring is disabled
+00:00 +2: FirebasePerformanceService startTrace should return IPerformanceTrace when monitoring is enabled
+00:00 +3: FirebasePerformanceService startTrace should handle exceptions gracefully
+00:00 +4: FirebasePerformanceService startTrace should handle exception in _getPerformanceInstance
+00:00 +5: FirebasePerformanceService measureOperation should execute operation when monitoring is disabled
+00:00 +6: FirebasePerformanceService measureOperation should execute operation and return result
+00:00 +7: FirebasePerformanceService measureOperation should handle errors and rethrow
+00:00 +8: FirebasePerformanceService measureOperation should add attributes when provided
+00:00 +9: FirebasePerformanceService measureSyncOperation should execute operation when monitoring is disabled
+00:00 +10: FirebasePerformanceService measureSyncOperation should execute operation and return result
+00:00 +11: FirebasePerformanceService measureSyncOperation should handle errors and rethrow
+00:00 +12: FirebasePerformanceService measureSyncOperation should add attributes when provided
+00:00 +13: FirebasePerformanceService measureSyncComputation should execute computation and return result
+00:00 +14: FirebasePerformanceService measureSyncComputation should add attributes when provided
+00:00 +15: FirebasePerformanceService startHttpTrace should return null when monitoring is disabled
+00:00 +16: FirebasePerformanceService startHttpTrace should create trace with correct name format
+00:00 +17: FirebasePerformanceService startHttpTrace should sanitize path correctly
+00:00 +18: FirebasePerformanceService startScreenTrace should return null when monitoring is disabled
+00:00 +19: FirebasePerformanceService startScreenTrace should create trace with correct name format
+00:00 +20: FirebasePerformanceService httpTraceName drops the query string
+00:00 +21: FirebasePerformanceService httpTraceName replaces a numeric id
+00:00 +22: FirebasePerformanceService httpTraceName gives two digit-leading UUID paths one trace name
+00:00 +22 -1: FirebasePerformanceService httpTraceName gives two digit-leading UUID paths one trace name [E]
+  Expected: 'http_get_/users/:uuid'
+    Actual: 'http_get_/users/:ide8400-e29b-41d4-a716-446655440000'
+     Which: is different.
+            Expected: ... t_/users/:uuid
+              Actual: ... t_/users/:ide8400-e2 ...
+                                    ^
+             Differ at offset 17
+  
+  package:matcher                                                       expect
+  package:flutter_test/src/widget_tester.dart 473:18                    expect
+  test/shared/performance/firebase_performance_service_test.dart 230:9  main.<fn>.<fn>.<fn>
+  
+00:00 +22 -1: FirebasePerformanceService httpTraceName lower-cases the method
+00:00 +23 -1: FirebasePerformanceService httpTraceName replaces every id in a multi-segment path
+00:00 +24 -1: FirebasePerformanceService httpTraceName leaves the root path alone
+00:00 +25 -1: FirebasePerformanceService measureOperation - Edge Cases should handle operation that returns void
+00:00 +26 -1: FirebasePerformanceService measureOperation - Edge Cases should handle operation with complex return type
+00:00 +27 -1: FirebasePerformanceService measureOperation - Edge Cases should handle operation with multiple attributes
+00:00 +28 -1: FirebasePerformanceService measureOperation - Edge Cases should handle operation with empty attributes
+00:00 +29 -1: FirebasePerformanceService measureSyncOperation - Edge Cases should handle operation that returns void
+00:00 +30 -1: FirebasePerformanceService measureSyncOperation - Edge Cases should handle operation with complex return type
+00:00 +31 -1: FirebasePerformanceService measureSyncComputation - Edge Cases should handle computation that returns void
+00:00 +32 -1: FirebasePerformanceService measureSyncComputation - Edge Cases should handle computation with complex return type
+00:00 +33 -1: FirebasePerformanceService startScreenTrace - Edge Cases should handle screen names with special characters
+00:00 +34 -1: FirebasePerformanceService startScreenTrace - Edge Cases should handle empty screen name
+00:00 +35 -1: FirebasePerformanceTrace start should call trace.start()
+00:00 +36 -1: FirebasePerformanceTrace start should handle exceptions gracefully
+00:00 +37 -1: FirebasePerformanceTrace startSync should call trace.start()
+00:00 +38 -1: FirebasePerformanceTrace startSync should handle exceptions gracefully
+00:00 +39 -1: FirebasePerformanceTrace stop should call trace.stop()
+00:00 +40 -1: FirebasePerformanceTrace stop should handle exceptions gracefully
+00:00 +41 -1: FirebasePerformanceTrace stopSync should call trace.stop()
+00:00 +42 -1: FirebasePerformanceTrace stopSync should handle exceptions gracefully
+00:00 +43 -1: FirebasePerformanceTrace incrementMetric should increment metric
+00:00 +44 -1: FirebasePerformanceTrace incrementMetric should handle exceptions gracefully
+00:00 +45 -1: FirebasePerformanceTrace putMetric sets the metric rather than incrementing it
+00:00 +45 -2: FirebasePerformanceTrace putMetric sets the metric rather than incrementing it [E]
+  No matching calls. All calls: MockTrace.incrementMetric(screen_load_time, 120)
+  (If you called `verify(...).called(0);`, please instead use `verifyNever(...);`.)
+  package:matcher                                                        fail
+  package:mocktail/src/mocktail.dart 728:7                               _VerifyCall._checkWith
+  package:mocktail/src/mocktail.dart 519:18                              _makeVerify.<fn>
+  test/shared/performance/firebase_performance_service_test.dart 471:15  main.<fn>.<fn>.<fn>
+  
+00:00 +45 -2: FirebasePerformanceTrace putMetric should handle exceptions gracefully
+00:00 +45 -3: FirebasePerformanceTrace putMetric should handle exceptions gracefully [E]
+  No matching calls. All calls: MockTrace.incrementMetric(success, 1)
+  (If you called `verify(...).called(0);`, please instead use `verifyNever(...);`.)
+  package:matcher                                                        fail
+  package:mocktail/src/mocktail.dart 728:7                               _VerifyCall._checkWith
+  package:mocktail/src/mocktail.dart 519:18                              _makeVerify.<fn>
+  test/shared/performance/firebase_performance_service_test.dart 484:15  main.<fn>.<fn>.<fn>
+  
+00:00 +45 -3: FirebasePerformanceTrace putAttribute should set attribute
+00:00 +46 -3: FirebasePerformanceTrace putAttribute should handle exceptions gracefully
+00:00 +47 -3: FirebasePerformanceTrace putAttributes should set multiple attributes
+00:00 +48 -3: FirebasePerformanceTrace getAttribute should return attribute value
+00:00 +49 -3: FirebasePerformanceTrace getAttribute should return null on exception
+00:00 +50 -3: FirebasePerformanceTrace getMetric should return metric value
+00:00 +51 -3: FirebasePerformanceTrace getMetric should return null on exception
+00:00 +52 -3: PerformanceService - measureOperation with null trace should execute operation when trace is null
+00:00 +53 -3: PerformanceService - measureOperation with null trace should handle operation errors when trace is null
+00:00 +54 -3: Some tests failed.
+
+Failing tests:
+  /private/tmp/claude-501/-Users-nguyenanhkiet-Playground-flutter-starter/ba9282fc-d36b-4d84-bc84-7771dc4b1bcd/scratchpad/fbperf/test/shared/performance/firebase_performance_service_test.dart: FirebasePerformanceService httpTraceName gives two digit-leading UUID paths one trace name
+  /private/tmp/claude-501/-Users-nguyenanhkiet-Playground-flutter-starter/ba9282fc-d36b-4d84-bc84-7771dc4b1bcd/scratchpad/fbperf/test/shared/performance/firebase_performance_service_test.dart: FirebasePerformanceTrace putMetric sets the metric rather than incrementing it
+  /private/tmp/claude-501/-Users-nguyenanhkiet-Playground-flutter-starter/ba9282fc-d36b-4d84-bc84-7771dc4b1bcd/scratchpad/fbperf/test/shared/performance/firebase_performance_service_test.dart: FirebasePerformanceTrace putMetric should handle exceptions gracefully
+exit=1
