@@ -1,0 +1,15 @@
+# main 99247755136; 24b207a2514 = main before #1417
+
+== 24b207a2514: 1999/2000 domain lines: calculate_layer_coverage.sh --github-output (domain= line; coverage.yml target 100)
+domain=100.0
+== 24b207a2514: 187991/200000 = 93.9955%: test_coverage.sh --no-test --min=94
+  Coverage: 94.00%
+✓ Coverage 94.00% meets minimum threshold of 94%
+exit: 0
+
+== HEAD: 1999/2000 domain lines: calculate_layer_coverage.sh --github-output (domain= line; coverage.yml target 100)
+domain=99.9
+== HEAD: 187991/200000 = 93.9955%: test_coverage.sh --no-test --min=94
+  Coverage: 93.99%
+✗ Coverage 93.99% is below minimum threshold of 94%
+exit: 1

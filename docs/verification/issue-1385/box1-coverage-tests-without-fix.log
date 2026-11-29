@@ -1,0 +1,106 @@
+scripts/test/*.sh from 24b207a2514 (before #1417); tests from 99247755136
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/test_coverage_script_test.dart
+00:00 +0: criterion 2: --exclude removes files without it, generated code drops out as it does in CI
+00:00 +1: criterion 2: --exclude removes files --exclude=lib/generated gives 2/6 = 33.33%
+00:00 +2: criterion 2: --exclude removes files excluding the data file too gives 100%
+00:00 +3: criterion 1: --analyze agrees with calculate_layer_coverage.sh per-layer counts are per file, not spilled
+00:00 +4: criterion 1: --analyze agrees with calculate_layer_coverage.sh the low-coverage list names the right file
+00:00 +5: the floors compare the unrounded ratio 1999 of 2000 domain lines does not read as 100.0
+00:00 +5 -1: the floors compare the unrounded ratio 1999 of 2000 domain lines does not read as 100.0 [E]
+  Expected: contains 'domain=99.9\n'
+              ''
+    Actual: 'domain=100.0\n'
+              'data=0\n'
+              'presentation=0\n'
+              'core=0\n'
+              'domain_display=100.0%\n'
+              'data_display=0%\n'
+              'presentation_display=0%\n'
+              'core_display=0%\n'
+              ''
+     Which: does not contain 'domain=99.9\n'
+              ''
+  domain=100.0
+  data=0
+  presentation=0
+  core=0
+  domain_display=100.0%
+  data_display=0%
+  presentation_display=0%
+  core_display=0%
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/test_coverage_script_test.dart 141:7   main.<fn>.<fn>
+  
+00:00 +5 -1: the floors compare the unrounded ratio an exact whole percentage is not truncated below itself
+00:00 +6 -1: the floors compare the unrounded ratio 93.997% fails --min=94 and does not print 94.00%
+00:00 +6 -2: the floors compare the unrounded ratio 93.997% fails --min=94 and does not print 94.00% [E]
+  Expected: contains 'Coverage: 93.99%'
+    Actual: 'Skipping tests (using existing coverage data)\n'
+              '\n'
+              '✓ Tests completed\n'
+              '\n'
+              'Calculating coverage...\n'
+              'Coverage Statistics:\n'
+              '  Total lines: 1999\n'
+              '  Covered lines: 1879\n'
+              '  Coverage: 94.00%\n'
+              '\n'
+              '✓ Coverage 94.00% meets minimum threshold of 94%\n'
+              '\n'
+              'Coverage report complete!\n'
+              ''
+     Which: does not contain 'Coverage: 93.99%'
+  Skipping tests (using existing coverage data)
+  
+  ✓ Tests completed
+  
+  Calculating coverage...
+  Coverage Statistics:
+    Total lines: 1999
+    Covered lines: 1879
+    Coverage: 94.00%
+  
+  ✓ Coverage 94.00% meets minimum threshold of 94%
+  
+  Coverage report complete!
+  
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/test_coverage_script_test.dart 158:7   main.<fn>.<fn>
+  
+00:00 +6 -2: the floors compare the unrounded ratio exactly 94% passes --min=94
+00:00 +7 -2: the floors compare the unrounded ratio a decimal minimum is compared exactly
+00:00 +7 -3: the floors compare the unrounded ratio a decimal minimum is compared exactly [E]
+  Expected: contains 'below minimum threshold of 93.997%'
+    Actual: 'Skipping tests (using existing coverage data)\n'
+              '\n'
+              '✓ Tests completed\n'
+              '\n'
+              'Calculating coverage...\n'
+              'Coverage Statistics:\n'
+              '  Total lines: 1999\n'
+              '  Covered lines: 1879\n'
+              '  Coverage: 94.00%\n'
+              '\n'
+              '✓ Coverage 94.00% meets minimum threshold of 93.997%\n'
+              '\n'
+              'Coverage report complete!\n'
+              ''
+     Which: does not contain 'below minimum threshold of 93.997%'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/test_coverage_script_test.dart 175:7   main.<fn>.<fn>
+  
+00:00 +7 -3: the floors compare the unrounded ratio no executable lines fails a positive minimum
+00:00 +8 -3: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/test_coverage_script_test.dart: the floors compare the unrounded ratio 1999 of 2000 domain lines does not read as 100.0
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/test_coverage_script_test.dart: the floors compare the unrounded ratio 93.997% fails --min=94 and does not print 94.00%
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/test_coverage_script_test.dart: the floors compare the unrounded ratio a decimal minimum is compared exactly
+exit: 1
