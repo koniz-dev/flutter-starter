@@ -3,7 +3,7 @@
 // Seven checks, all of which have silently rotted in this repository before:
 //
 //   1. Relative links and heading anchors resolve, without leaving the
-//      repository, in every tracked `*.md` but `docCheckExclusions`
+//      repository, in every non-ignored `*.md` but `docCheckExclusions`
 //      (`tool/doc_fences.dart`), which checks 6 and 7 read too.
 //   2. No emoji in `docs/`, `CLAUDE.md`, or `.claude/` (the stated convention
 //      in CLAUDE.md; `README.md` and `CONTRIBUTING.md` are deliberately
@@ -20,10 +20,10 @@
 //   5. Setup steps that `cp .env.example .env` then run `flutter run` or
 //      `flutter build` pass `--dart-define-from-file`, in README.md,
 //      CONTRIBUTING.md and `docs/` (see `tool/doc_env_runs.dart`).
-//   6. Every `--dart-define` key in a fenced block of tracked markdown is
+//   6. Every `--dart-define` key in a fenced block of non-ignored markdown is
 //      a key of `DartDefines.values`, so no guide passes a flag the app never
 //      reads (see `tool/doc_dart_defines.dart`).
-//   7. Every `flutter test <path>` in a fenced block of tracked markdown
+//   7. Every `flutter test <path>` in a fenced block of non-ignored markdown
 //      names a file or directory that exists
 //      (see `tool/doc_test_paths.dart`).
 //

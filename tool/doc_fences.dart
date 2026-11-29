@@ -63,7 +63,7 @@ class FenceTracker {
 /// Each check used to keep its own list of roots, and every list missed
 /// something: `ios/**/README.md` and `.github/*.md` links, `test/README.md`
 /// test paths, `--dart-define` keys in CONTRIBUTING.md and CLAUDE.md. So
-/// the checks read every tracked `*.md` and name what they skip here.
+/// the checks read every non-ignored `*.md` and name what they skip here.
 ///
 /// Nothing is skipped today. Add an entry only with a comment saying why the
 /// file cannot meet the checks.
@@ -81,23 +81,34 @@ const Set<String> _walkSkips = {
   'node_modules',
 };
 
-/// Every markdown file the doc checks read: each `*.md` Git tracks under
-/// [root], minus [docCheckExclusions], sorted by path.
+/// Every markdown file the doc checks read: each `*.md` under [root] that
+/// Git tracks or that is new and not ignored, minus [docCheckExclusions],
+/// sorted by path. A doc not yet staged is checked like a committed one,
+/// and a `.gitignore`d one is not.
 ///
-/// Outside a Git checkout - the checks' own fixture directories - every
-/// `*.md` found by walking [root] stands in for the tracked set.
+/// Outside a Git checkout - the checks' own fixture directories - or with no
+/// `git` on the PATH, every `*.md` found by walking [root] stands in.
 List<File> docMarkdownFiles(Directory root) {
-  final listed = Process.runSync('git', [
-    'ls-files',
-    '-z',
-    '--',
-    '*.md',
-  ], workingDirectory: root.path);
+  ProcessResult? listed;
+  try {
+    listed = Process.runSync('git', [
+      'ls-files',
+      '-z',
+      '--cached',
+      '--others',
+      '--exclude-standard',
+      '--',
+      '*.md',
+    ], workingDirectory: root.path);
+  } on ProcessException {
+    listed = null;
+  }
   final List<String> relative;
-  if (listed.exitCode == 0) {
+  if (listed != null && listed.exitCode == 0) {
     relative = (listed.stdout as String)
         .split('\x00')
         .where((p) => p.isNotEmpty)
+        .toSet()
         .toList();
   } else {
     relative = <String>[];

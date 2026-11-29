@@ -94,6 +94,19 @@ void main() {
     expect(missing(source), ['test/commented_test.dart']);
   });
 
+  test('a # inside quotes is not a comment', () {
+    const source =
+        '```bash\n'
+        'flutter test --name "a #b" test/missing_test.dart\n'
+        "flutter test --plain-name 'x # y' test/other_missing_test.dart\n"
+        '```\n';
+
+    expect(missing(source), [
+      'test/missing_test.dart',
+      'test/other_missing_test.dart',
+    ]);
+  });
+
   test('criterion 2: the path CONTRIBUTING used to name fails', () {
     const before = '''
 ```bash

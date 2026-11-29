@@ -6,7 +6,7 @@
 // is `login_usecase_test.dart`, so the command failed for everyone who copied
 // it, and nothing noticed.
 //
-// The rule: inside a fenced code block of any tracked markdown file (see
+// The rule: inside a fenced code block of any non-ignored markdown file (see
 // `docCheckExclusions` in `doc_fences.dart`), every path argument
 // of `flutter test` must exist as a file or directory. Backslash-continued
 // lines are joined first. Flags are skipped, with the value of a flag that
@@ -40,7 +40,66 @@ class MissingTestPath {
 }
 
 final RegExp _flutterTest = RegExp(r'\b(?:flutter|dart)\s+test\b(.*)');
-final RegExp _commandEnd = RegExp(r'&&|\|\||\||;|\s#');
+
+/// Where an unquoted `#` starting a word opens a shell comment in [line],
+/// or its length when none does.
+int _commentStart(String line) {
+  String? quote;
+  for (var i = 0; i < line.length; i++) {
+    final c = line[i];
+    if (quote != null) {
+      if (c == quote) quote = null;
+    } else if (c == '"' || c == "'") {
+      quote = c;
+    } else if (c == '#' &&
+        (i == 0 || line[i - 1] == ' ' || line[i - 1] == '\t')) {
+      return i;
+    }
+  }
+  return line.length;
+}
+
+/// The words of the first command in [line], quote-aware like a shell: a
+/// quoted word keeps its spaces, `#`, `;` and `|`, and the command ends at
+/// an unquoted `;`, `|`, `&&` or a `#` that starts a word (a comment).
+List<String> _shellWords(String line) {
+  final words = <String>[];
+  final word = StringBuffer();
+  var inWord = false;
+  String? quote;
+  void flush() {
+    if (inWord) words.add(word.toString());
+    word.clear();
+    inWord = false;
+  }
+
+  for (var i = 0; i < line.length; i++) {
+    final c = line[i];
+    if (quote != null) {
+      if (c == quote) {
+        quote = null;
+      } else {
+        word.write(c);
+      }
+      continue;
+    }
+    if (c == '"' || c == "'") {
+      quote = c;
+      inWord = true;
+    } else if (c == ' ' || c == '\t') {
+      flush();
+    } else if (c == ';' || c == '|' || (c == '#' && !inWord)) {
+      break;
+    } else if (c == '&' && i + 1 < line.length && line[i + 1] == '&') {
+      break;
+    } else {
+      word.write(c);
+      inWord = true;
+    }
+  }
+  flush();
+  return words;
+}
 
 /// `flutter test` flags whose value is the next argument.
 const Set<String> _flagsWithValue = {
@@ -74,12 +133,7 @@ bool _isPlaceholder(String arg) =>
 /// The path arguments of one `flutter test` command line [rest] (what
 /// follows `flutter test`).
 List<String> testPathArguments(String rest) {
-  final command = rest.split(_commandEnd).first;
-  final args = command
-      .split(RegExp(r'\s+'))
-      .where((a) => a.isNotEmpty)
-      .map((a) => a.replaceAll(RegExp('^["\']|["\']\$'), ''))
-      .toList();
+  final args = _shellWords(rest);
   final paths = <String>[];
   for (var i = 0; i < args.length; i++) {
     final arg = args[i];
@@ -124,7 +178,7 @@ List<MissingTestPath> findMissingTestPaths(
     // that is all comment may still show a command, so it is read.
     final code = line.trimLeft().startsWith('#')
         ? line
-        : line.split(RegExp(r'\s#')).first;
+        : line.substring(0, _commentStart(line));
     for (final match in _flutterTest.allMatches(code)) {
       for (final path in testPathArguments(match.group(1)!)) {
         if (!exists(path.split(':').first)) {
@@ -136,7 +190,7 @@ List<MissingTestPath> findMissingTestPaths(
   return problems;
 }
 
-/// Markdown files the rule covers: every tracked `*.md` but
+/// Markdown files the rule covers: every non-ignored `*.md` but
 /// [docCheckExclusions].
 List<File> testPathFiles(Directory root) => docMarkdownFiles(root);
 

@@ -13,7 +13,7 @@
 // under plain `dart run` with no Flutter toolchain; `test/docs/` pins the
 // parsed set to the real map.
 //
-// Run by `tool/check_docs.dart` over every tracked markdown file but
+// Run by `tool/check_docs.dart` over every non-ignored markdown file but
 // `docCheckExclusions` (`doc_fences.dart`).
 
 import 'dart:io';
@@ -83,7 +83,7 @@ List<UnknownDartDefine> findUnknownDartDefines(
   return problems;
 }
 
-/// Markdown files the rule covers: every tracked `*.md` but
+/// Markdown files the rule covers: every non-ignored `*.md` but
 /// [docCheckExclusions].
 List<File> dartDefineFiles(Directory root) => docMarkdownFiles(root);
 

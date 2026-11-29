@@ -1,9 +1,9 @@
 // The link, `--dart-define` and `flutter test` path checks each kept their
-// own list of roots, and each list missed tracked markdown: a broken link in
+// own list of roots, and each list missed markdown: a broken link in
 // `ios/**/README.md` or `.github/*.md`, a missing `flutter test` path in
 // test/README.md and `--dart-define=NOT_A_KEY` in CONTRIBUTING.md or
-// CLAUDE.md all passed. They now read every tracked `*.md` but
-// `docCheckExclusions`.
+// CLAUDE.md all passed. They now read every `*.md` Git tracks or would
+// add - untracked but not ignored - minus `docCheckExclusions`.
 
 @TestOn('!windows')
 library;
@@ -22,26 +22,37 @@ final String _packages = File(
 ).absolute.path;
 
 void main() {
-  test('the checks read every tracked markdown file but the exclusions', () {
-    final tracked =
-        (Process.runSync('git', ['ls-files', '-z', '--', '*.md']).stdout
-                as String)
-            .split('\x00')
-            .where((p) => p.isNotEmpty && File(p).existsSync())
-            .where(
-              (p) => !docCheckExclusions.any(
-                (e) => e.endsWith('/') ? p.startsWith(e) : p == e,
-              ),
-            )
-            .toSet();
-    final read = {
-      for (final f in docMarkdownFiles(Directory.current))
-        f.path.substring(Directory.current.path.length + 1),
-    };
+  test(
+    'the checks read every non-ignored markdown file but the exclusions',
+    () {
+      final tracked =
+          (Process.runSync('git', [
+                    'ls-files',
+                    '-z',
+                    '--cached',
+                    '--others',
+                    '--exclude-standard',
+                    '--',
+                    '*.md',
+                  ]).stdout
+                  as String)
+              .split('\x00')
+              .where((p) => p.isNotEmpty && File(p).existsSync())
+              .where(
+                (p) => !docCheckExclusions.any(
+                  (e) => e.endsWith('/') ? p.startsWith(e) : p == e,
+                ),
+              )
+              .toSet();
+      final read = {
+        for (final f in docMarkdownFiles(Directory.current))
+          f.path.substring(Directory.current.path.length + 1),
+      };
 
-    expect(tracked, isNotEmpty);
-    expect(read, tracked);
-  });
+      expect(tracked, isNotEmpty);
+      expect(read, tracked);
+    },
+  );
 
   group('in a Git checkout', () {
     final checker = File('tool/check_docs.dart').absolute.path;
@@ -123,12 +134,19 @@ void main() {
       expect(result.stderr, contains('CLAUDE.md:2'));
     });
 
-    test('untracked markdown is not read', () {
-      write('notes/scratch.md', '[x](gone.md)\n');
+    test('untracked markdown is read, and gitignored markdown is not', () {
+      write('.gitignore', 'ignored/\n');
+      write('notes/new.md', '[x](gone.md)\n');
+      write('ignored/local.md', '[y](also-gone.md)\n');
 
       final result = check('--links');
 
-      expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+      expect(result.exitCode, 1, reason: '${result.stdout}${result.stderr}');
+      expect(
+        result.stderr,
+        contains('notes/new.md:1: missing path -> gone.md'),
+      );
+      expect(result.stderr, isNot(contains('ignored/local.md')));
     });
   });
 }
