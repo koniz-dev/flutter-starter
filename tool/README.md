@@ -155,12 +155,14 @@ Removes sample **`tasks`** and **`feature_flags`** modules (and related tests) a
 
 Guards: after file operations the script scans `lib/`, `test/`, `integration_test/`, and `examples/` for leftover imports of the removed modules and exits with code **3** if any remain.
 
-Localization keys go with the sample that read them: a key that something read
-through an `AppLocalizations` before the strip, and nothing kept reads after
-it, is removed with its `@key` metadata from every `lib/l10n/*.arb` file, and
-`flutter gen-l10n` regenerates `lib/l10n/app_localizations*.dart`. Keys nothing
-read before the strip are left alone. If `flutter` cannot be run, the strip
-says so; run `flutter gen-l10n` yourself.
+Localization keys go with the sample that read them. A key that something read
+through an `AppLocalizations` before the strip, and that no kept Dart file
+names in any `.key` access after it, is removed with its `@key` metadata from
+every ARB file in the `arb-dir` of `l10n.yaml` (default `lib/l10n`), and
+`flutter gen-l10n` regenerates the localizations. Keys nothing read before the
+strip are left alone, and so is a key any kept file still names, even as an
+unrelated `items.add`. If `flutter gen-l10n` cannot run, the strip says so and
+adds it to the commands it prints at the end.
 
 ```bash
 dart run tool/strip_sample_features.dart --apply

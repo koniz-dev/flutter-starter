@@ -1,15 +1,15 @@
-// A sample strip must take the sample's localization keys with it.
+// A sample strip must take the sample's localization keys with it, and only
+// those.
 //
 // strip_sample_features.dart used to leave every ARB file alone, so a
 // stripped tree kept the sample's keys, their `@key` metadata and their
 // generated getters - dozens of strings nothing reads, all still waiting
-// to be translated. The rule: a key some file read before the strip and
-// nothing reads after it was the removed sample's, and goes from every ARB
-// file and from the generated localizations. A key nothing read before is
-// the project's own and stays.
+// to be translated. Removing them has the opposite risk: a key that a kept
+// file still reads, through whatever local it holds the localizations in,
+// must stay, or the stripped tree no longer compiles.
 //
-// Each variant strips a copy of the committed tree, never the repository.
-@Timeout(Duration(minutes: 5))
+// Each case strips a copy of the committed tree, never the repository.
+@Timeout(Duration(minutes: 8))
 library;
 
 import 'dart:convert';
@@ -30,7 +30,8 @@ String _packageName(Directory root) {
 }
 
 /// A git repository holding HEAD's tracked files and the current strip tool.
-Directory _copyOfHead() {
+/// [prepare] edits the copy before its baseline commit.
+Directory _copyOfHead({void Function(Directory root)? prepare}) {
   final root = Directory.systemTemp.createTempSync('strip_arb_');
   final archive = '${root.path}.tar';
   void check(ProcessResult result, String what) {
@@ -61,6 +62,7 @@ Directory _copyOfHead() {
       'package:$fixturePackage/',
     ),
   );
+  prepare?.call(root);
   for (final args in [
     ['init', '-q'],
     ['add', '--all'],
@@ -84,10 +86,28 @@ Directory _copyOfHead() {
   return root;
 }
 
-/// Each ARB file under lib/l10n, by file name, decoded.
-Map<String, Map<String, dynamic>> _arbs(Directory root) => {
+ProcessResult _strip(Directory root, List<String> flags) {
+  final result = Process.runSync('dart', [
+    '--packages=$_packages',
+    'tool/strip_sample_features.dart',
+    '--apply',
+    ...flags,
+  ], workingDirectory: root.path);
+  expect(
+    result.exitCode,
+    0,
+    reason: 'exit ${result.exitCode}\n${result.stdout}${result.stderr}',
+  );
+  return result;
+}
+
+/// Each ARB file in [dir], by file name, decoded.
+Map<String, Map<String, dynamic>> _arbs(
+  Directory root, [
+  String dir = 'lib/l10n',
+]) => {
   for (final file in Directory(
-    '${root.path}/lib/l10n',
+    '${root.path}/$dir',
   ).listSync().whereType<File>())
     if (file.path.endsWith('.arb'))
       file.uri.pathSegments.last:
@@ -97,42 +117,27 @@ Map<String, Map<String, dynamic>> _arbs(Directory root) => {
 Set<String> _messageKeys(Map<String, dynamic> arb) =>
     arb.keys.where((k) => !k.startsWith('@')).toSet();
 
-/// Keys read from an AppLocalizations anywhere the analyzer looks: through an
-/// identifier ending in l10n, a local named after a locale, or an
-/// `AppLocalizations.of(...)` / `lookupAppLocalizations(...)` call. Generic
-/// keys (`add`, `delete`) are list and repository methods too, so a bare
-/// member access is not a read.
-Set<String> _keysRead(Directory root, Set<String> keys) {
-  final locales = {
-    for (final arb in _arbs(root).values) arb['@@locale'] as String,
-  };
+/// Every hand-written Dart source in [root], by relative path. The generated
+/// localizations declare every key and are left out.
+Map<String, String> _dartSources(Directory root) => {
+  for (final top in ['lib', 'test', 'integration_test', 'examples', 'docs'])
+    if (Directory('${root.path}/$top').existsSync())
+      for (final file in Directory(
+        '${root.path}/$top',
+      ).listSync(recursive: true).whereType<File>())
+        if (file.path.endsWith('.dart') &&
+            !file.path.startsWith('${root.path}/lib/l10n/'))
+          file.path.substring(root.path.length + 1): file.readAsStringSync(),
+};
+
+/// The [keys] named by a `.key` member access anywhere in [sources].
+Set<String> _memberAccesses(Iterable<String> sources, Set<String> keys) {
   final names = keys.toList()..sort((a, b) => b.length.compareTo(a.length));
-  final read = RegExp(
-    '(?:'
-    r'\b\w*[lL]10n'
-    '|\\b(?:${locales.join('|')})'
-    r'|(?:AppLocalizations\w*(?:\.of)?|lookupAppLocalizations)'
-    r'\((?:[^()]|\([^()]*\))*\)!?'
-    ')'
-    r'\s*\??\.\s*'
-    '(${names.join('|')})'
-    r'\b',
-  );
-  final found = <String>{};
-  for (final top in ['lib', 'test', 'integration_test', 'examples', 'docs']) {
-    final dir = Directory('${root.path}/$top');
-    if (!dir.existsSync()) continue;
-    for (final file in dir.listSync(recursive: true).whereType<File>()) {
-      if (!file.path.endsWith('.dart') ||
-          file.path.startsWith('${root.path}/lib/l10n/')) {
-        continue;
-      }
-      found.addAll(
-        read.allMatches(file.readAsStringSync()).map((m) => m.group(1)!),
-      );
-    }
-  }
-  return found;
+  final access = RegExp('\\.\\s*(${names.join('|')})\\b');
+  return {
+    for (final source in sources)
+      for (final m in access.allMatches(source)) m.group(1)!,
+  };
 }
 
 /// The generated sources: the base class and one subclass per locale.
@@ -145,6 +150,29 @@ List<File> _generated(Directory root) => [
 
 bool _declares(String source, String key) =>
     RegExp('\\bString\\s+(?:get\\s+)?$key\\b').hasMatch(source);
+
+/// Every generated file declares exactly the [kept] keys of [removed] + kept.
+void _expectGeneratedMatch(
+  Directory root,
+  Set<String> kept,
+  Set<String> removed,
+) {
+  final generated = _generated(root);
+  expect(generated, isNotEmpty);
+  for (final file in generated) {
+    final source = file.readAsStringSync();
+    expect(
+      removed.where((k) => _declares(source, k)),
+      isEmpty,
+      reason: '${file.path} not regenerated',
+    );
+    expect(
+      kept.where((k) => !_declares(source, k)),
+      isEmpty,
+      reason: file.path,
+    );
+  }
+}
 
 class _Variant {
   const _Variant(this.name, this.flags, this.mustRemove, this.mustKeep);
@@ -164,22 +192,38 @@ const _variants = [
   _Variant(
     'tasks',
     ['--remove-tasks'],
-    ['addTask', 'taskTitle', 'save', 'delete', 'tasks', 'updatedAt'],
+    ['addTask', 'taskTitle', 'deleteTask', 'noTasks', 'taskDetails'],
     ['cancel', 'featureFlagsDebug', 'retry', 'signOut', 'loading'],
   ),
   _Variant(
     'feature flags',
     ['--remove-feature-flags'],
     ['featureFlagsDebug', 'featureFlagsEmpty', 'featureFlagsUpdatedAt'],
-    ['cancel', 'addTask', 'save', 'retry', 'signOut', 'loading'],
+    ['cancel', 'addTask', 'taskTitle', 'retry', 'signOut', 'loading'],
   ),
   _Variant(
     'both samples',
     [],
-    ['addTask', 'featureFlagsDebug', 'cancel', 'save', 'refresh'],
+    ['addTask', 'featureFlagsDebug', 'taskTitle', 'featureFlagsEmpty'],
     ['retry', 'signOut', 'loading', 'appTitle', 'failureUnknown'],
   ),
 ];
+
+/// A kept file reading two tasks keys through locals the strip's narrow
+/// reader does not recognise. Built from parts so this file, which the strip
+/// also scans, never holds the accesses itself.
+String _probe(String package) => [
+  "import 'package:flutter/widgets.dart';\n",
+  "import 'package:$package/l10n/app_localizations.dart';\n\n",
+  '/// Reads two tasks strings.\n',
+  'List<String> probe(BuildContext context) {\n',
+  '  final t = AppLocalizations.of(context)!;\n',
+  "  final loc = lookupAppLocalizations(const Locale('en'));\n",
+  '  return [t.',
+  'addTask, loc.',
+  'taskTitle];\n',
+  '}\n',
+].join();
 
 void main() {
   final skip = File('tool/strip_sample_features.dart').existsSync()
@@ -196,59 +240,140 @@ void main() {
   for (final variant in _variants) {
     test(
       'stripping ${variant.name} removes its ARB keys and their getters, '
-      'and keeps every key still read',
+      'and nothing a kept file uses',
       () {
         final root = current = _copyOfHead();
         final arbsBefore = _arbs(root);
-        final allKeys = {
-          for (final arb in arbsBefore.values) ..._messageKeys(arb),
-        };
-        final readBefore = _keysRead(root, allKeys);
+        final sourcesBefore = _dartSources(root);
 
-        final result = Process.runSync('dart', [
-          '--packages=$_packages',
-          'tool/strip_sample_features.dart',
-          '--apply',
-          ...variant.flags,
-        ], workingDirectory: root.path);
-        expect(
-          result.exitCode,
-          0,
-          reason: 'exit ${result.exitCode}\n${result.stdout}${result.stderr}',
-        );
-
-        final readAfter = _keysRead(root, allKeys);
-        final removed = readBefore.difference(readAfter);
-        expect(removed, containsAll(variant.mustRemove));
-        expect(removed.intersection(variant.mustKeep.toSet()), isEmpty);
+        _strip(root, variant.flags);
 
         final arbsAfter = _arbs(root);
         expect(arbsAfter.keys, unorderedEquals(arbsBefore.keys));
+        final removed = _messageKeys(
+          arbsBefore['app_en.arb']!,
+        ).difference(_messageKeys(arbsAfter['app_en.arb']!));
+
+        expect(removed, containsAll(variant.mustRemove));
+        expect(removed.intersection(variant.mustKeep.toSet()), isEmpty);
+
+        // Every ARB file loses the same keys, with their metadata.
         arbsBefore.forEach((name, before) {
           final after = arbsAfter[name]!;
           expect(
             _messageKeys(after),
             _messageKeys(before).difference(removed),
-            reason: '$name keeps exactly the keys the strip did not orphan',
+            reason: name,
           );
           for (final key in removed) {
             expect(after.containsKey('@$key'), isFalse, reason: '$name @$key');
           }
-          expect(readAfter.difference(_messageKeys(after)), isEmpty);
         });
 
-        final generated = _generated(root);
-        expect(generated, hasLength(arbsBefore.length + 1));
-        for (final file in generated) {
-          final source = file.readAsStringSync();
-          final survivors = removed.where((k) => _declares(source, k));
-          expect(survivors, isEmpty, reason: '${file.path} not regenerated');
-          final kept = _messageKeys(arbsAfter.values.first);
-          final missing = kept.where((k) => !_declares(source, k));
-          expect(missing, isEmpty, reason: file.path);
-        }
+        // Removed keys came from what the strip deleted or rewrote...
+        final sourcesAfter = _dartSources(root);
+        final goneOrRewritten = [
+          for (final entry in sourcesBefore.entries)
+            if (sourcesAfter[entry.key] != entry.value) entry.value,
+        ];
+        expect(
+          removed.difference(_memberAccesses(goneOrRewritten, removed)),
+          isEmpty,
+          reason: 'removed keys nothing stripped had read',
+        );
+        // ...and nothing kept names them in any form.
+        expect(_memberAccesses(sourcesAfter.values, removed), isEmpty);
+
+        _expectGeneratedMatch(
+          root,
+          _messageKeys(arbsAfter['app_en.arb']!),
+          removed,
+        );
       },
       skip: skip,
     );
   }
+
+  test(
+    'a key a kept file reads through any local survives, and the tree '
+    'still analyzes',
+    () {
+      const probe = 'lib/core/localization/adopter_probe.dart';
+      final root = current = _copyOfHead(
+        prepare: (root) =>
+            File('${root.path}/$probe')
+                .writeAsStringSync(_probe(_packageName(root))),
+      );
+
+      _strip(root, ['--remove-tasks']);
+
+      final en = _messageKeys(_arbs(root)['app_en.arb']!);
+      expect(en, containsAll(['addTask', 'taskTitle']));
+      expect(en, isNot(contains('noTasks')), reason: 'the strip did run');
+      _expectGeneratedMatch(root, en, {'noTasks'});
+
+      // The fixture has no resolved packages of its own; the repository's
+      // package config resolves the same dependencies.
+      Directory('${root.path}/.dart_tool').createSync();
+      File(_packages).copySync('${root.path}/.dart_tool/package_config.json');
+      final analyze = Process.runSync('flutter', [
+        'analyze',
+        '--no-pub',
+        probe,
+      ], workingDirectory: root.path);
+      expect(
+        analyze.exitCode,
+        0,
+        reason: '${analyze.stdout}${analyze.stderr}',
+      );
+    },
+    skip: skip,
+  );
+
+  test('ARB files come from the arb-dir l10n.yaml names', () {
+    final root = current = _copyOfHead(
+      prepare: (root) {
+        final custom = Directory('${root.path}/lib/i18n')..createSync();
+        for (final arb in Directory(
+          '${root.path}/lib/l10n',
+        ).listSync().whereType<File>().where((f) => f.path.endsWith('.arb'))) {
+          arb.renameSync('${custom.path}/${arb.uri.pathSegments.last}');
+        }
+        final config = File('${root.path}/l10n.yaml');
+        config.writeAsStringSync(
+          config.readAsStringSync().replaceFirst(
+            RegExp(r'^arb-dir:.*$', multiLine: true),
+            'arb-dir: lib/i18n\noutput-dir: lib/l10n',
+          ),
+        );
+      },
+    );
+
+    _strip(root, ['--remove-feature-flags']);
+
+    final en = _messageKeys(_arbs(root, 'lib/i18n')['app_en.arb']!);
+    expect(en, isNot(contains('featureFlagsDebug')));
+    expect(en, contains('addTask'));
+    _expectGeneratedMatch(root, en, {'featureFlagsDebug'});
+  }, skip: skip);
+
+  test('an arb-dir with no ARB files removes nothing, and says so', () {
+    final root = current = _copyOfHead(
+      prepare: (root) {
+        final config = File('${root.path}/l10n.yaml');
+        config.writeAsStringSync(
+          config.readAsStringSync().replaceFirst(
+            RegExp(r'^arb-dir:.*$', multiLine: true),
+            'arb-dir: lib/no_arb_files_here',
+          ),
+        );
+      },
+    );
+    final before = _arbs(root);
+
+    final result = _strip(root, ['--remove-feature-flags']);
+
+    expect('${result.stdout}', contains('no localization keys were removed'));
+    expect(_arbs(root), before);
+  }, skip: skip);
 }
