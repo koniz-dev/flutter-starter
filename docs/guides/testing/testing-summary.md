@@ -4,7 +4,8 @@ Quick reference guide for testing in the Flutter Starter project.
 
 ## Checklist before opening a PR
 
-Run the same gates CI uses for Dart code (no Android/iOS/Web builds):
+Run the local audit for generated code, formatting, analysis and host tests
+(no Android/iOS/Web builds):
 
 ```bash
 ./scripts/dev/audit_template.sh
@@ -19,7 +20,12 @@ flutter analyze
 flutter test
 ```
 
-Optional (slower, counts coverage as the CI gates do): `./scripts/test/test_coverage.sh`, which runs `tool/coverage_helper.dart` before `flutter test --coverage` so untested files count too. See [CONTRIBUTING.md](../../../CONTRIBUTING.md) for full contribution flow.
+CI additionally randomizes test order, enforces its total coverage floor and
+checks that tracked files stay unchanged; the default local audit omits these
+three checks. For local coverage, run `./scripts/test/test_coverage.sh`, which
+runs `tool/coverage_helper.dart` before `flutter test --coverage` so untested
+files count too. See [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the full
+contribution flow.
 
 ## Quick Start
 
@@ -46,6 +52,9 @@ dart pub global activate patrol_cli 4.9.0
 ```
 
 ## Coverage Targets
+
+The manual/weekly per-layer report uses these targets. The full PR gate
+separately enforces the total floor configured in `ci.yml` (currently 94%).
 
 | Layer | Target |
 |-------|--------|
@@ -79,14 +88,19 @@ integration_test/    # At the repository root, not under test/: Patrol E2E
 
 ## CI/CD
 
-- **Quality gate** on every push/PR to `main` ([`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml)): format → analyze → unit tests on **one** runner (keeps GitHub Actions minutes low; branch protection can require **Quality gate**).
-- Every PR's **Quality gate** fails when total line coverage drops below `COVERAGE_MIN_TOTAL` in [`ci.yml`](../../../.github/workflows/ci.yml).
+- **Quality gate** reports on every push/PR to `main` ([`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml)). Code-affecting changes run format, analysis, the full host suite in random order, the total coverage floor and tracked-tree checks on one runner.
+- Docs-only changes (`**/*.md` and `docs/**`, except Dart files) run only the tests that read markdown. They skip format, analysis, the full suite and coverage enforcement; the job summary records the scope.
+- For the full gate, total line coverage must meet `COVERAGE_MIN_TOTAL` in [`ci.yml`](../../../.github/workflows/ci.yml).
+- Acceptance goldens are opt-in and skipped by plain `flutter test` and the default PR host suite.
 - Per-layer thresholds (overall ≥80%, domain 100%, data ≥90%, presentation/core ≥80%) run in [`.github/workflows/coverage.yml`](../../../.github/workflows/coverage.yml) (manual **Run workflow** and weekly schedule), not on every PR.
 - That workflow uploads to Codecov and writes its table to the run's job summary; it posts no PR comment.
 
-### E2E on GitHub Actions (manual only)
+### E2E on GitHub Actions (manual or scheduled)
 
 Patrol E2E **does not block PRs**. To run on CI: open **Actions → [E2E Android (Patrol)](../../../.github/workflows/e2e-android.yml) → Run workflow**. It needs no backend: without `BASE_URL` the login flow signs in through the offline demo account. Integration tests use stable `ValueKey`s from `lib/core/constants/ui_keys.dart`.
+
+The workflow also runs weekly in the template repository. Repositories created
+from the template skip the scheduled run unless its repository guard is changed.
 
 ## Documentation
 

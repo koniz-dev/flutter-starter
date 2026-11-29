@@ -4,7 +4,11 @@ This guide explains how test coverage is measured, enforced, and improved in the
 
 ## Overview
 
-Test coverage measures how much of the codebase is executed during tests. Two gates enforce it: every pull request's **Quality gate** checks total line coverage against `COVERAGE_MIN_TOTAL` in `ci.yml`, and the manual and weekly `coverage.yml` checks a total and a floor per layer (see [Coverage Enforcement](#coverage-enforcement)).
+Test coverage measures how much of the codebase is executed during tests. The
+full **Quality gate** checks total line coverage against `COVERAGE_MIN_TOTAL`
+in `ci.yml` for code-affecting changes; docs-only changes run markdown-reading
+tests without coverage enforcement. The manual and weekly `coverage.yml`
+checks a total and a floor per layer (see [Coverage Enforcement](#coverage-enforcement)).
 
 ## Coverage Goals
 
@@ -128,7 +132,7 @@ straight to `$GITHUB_OUTPUT` without the human text becoming step-output keys.
 
 Two workflows measure coverage, from the same files:
 
-- **`ci.yml`, every push and pull request.** The **Quality gate** runs
+- **`ci.yml`, code-affecting pushes and pull requests.** The full **Quality gate** runs
   `flutter test --coverage`, then its **Enforce minimum coverage** step runs
   `scripts/test/test_coverage.sh --no-test --min="$COVERAGE_MIN_TOTAL"`. Total
   line coverage below `COVERAGE_MIN_TOTAL` fails the PR. It checks the total
@@ -137,6 +141,10 @@ Two workflows measure coverage, from the same files:
   two minutes to the job (the threshold check itself takes under a second).
   To trade the gate back for speed, drop `--coverage` from the **Run tests**
   step and delete **Enforce minimum coverage**.
+- **Docs-only `ci.yml` runs.** Changes limited to `**/*.md` and `docs/**`
+  (except Dart files) run the markdown-reading tests and skip coverage
+  collection and enforcement. The Quality gate still reports a conclusion,
+  and its summary states the narrower scope.
 - **[`coverage.yml`](../../../.github/workflows/coverage.yml), manual plus
   weekly.** Its triggers are `workflow_dispatch` and a `schedule` (Mondays,
   03:00 UTC). It has no `push` / `pull_request` trigger; add `pull_request:`
