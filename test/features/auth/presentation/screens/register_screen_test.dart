@@ -109,6 +109,7 @@ void main() {
         find.text('Password must be at least 8 characters'),
         findsOneWidget,
       );
+      verifyNever(() => mockRegisterUseCase(any(), any(), any()));
     });
 
     testWidgets('should call register use case with correct parameters', (

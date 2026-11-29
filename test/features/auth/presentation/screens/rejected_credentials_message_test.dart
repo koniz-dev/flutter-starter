@@ -86,7 +86,9 @@ void main() {
       await _pump(tester, const LoginScreen(), locale);
 
       await tester.enterText(find.byType(TextFormField).at(0), 'a@b.com');
-      await tester.enterText(find.byType(TextFormField).at(1), 'wrong-pass');
+      // Existing accounts can have short passwords; rejection belongs to the
+      // backend and must still render its localized credential failure.
+      await tester.enterText(find.byType(TextFormField).at(1), 'wrong');
       await tester.tap(find.byKey(UiKeys.loginSubmit));
       await tester.pumpAndSettle();
 
