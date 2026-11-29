@@ -116,4 +116,74 @@ void main() {
       expect(low, isNot(contains('b.g.dart')));
     });
   });
+
+  group('the floors compare the unrounded ratio', () {
+    void writeLcov(List<int> hits) =>
+        File(
+          '${workdir.path}/coverage/lcov.info',
+        ).writeAsStringSync(
+          '${_record('lib/features/auth/domain/a.dart', hits)}\n',
+        );
+
+    List<int> lines(int covered, int total) => [
+      ...List.filled(covered, 1),
+      ...List.filled(total - covered, 0),
+    ];
+
+    test('1999 of 2000 domain lines does not read as 100.0', () async {
+      writeLcov(lines(1999, 2000));
+      final ci = await Process.run('bash', [
+        '$repo/scripts/test/calculate_layer_coverage.sh',
+        '--github-output',
+        '${workdir.path}/coverage/lcov.info',
+      ]);
+      // coverage.yml checks domain= against COVERAGE_MIN_DOMAIN: 100.
+      expect(ci.stdout, contains('domain=99.9\n'), reason: '${ci.stdout}');
+      expect(ci.stdout, isNot(contains('domain=100')));
+    });
+
+    test('an exact whole percentage is not truncated below itself', () async {
+      writeLcov(lines(47, 50));
+      final ci = await Process.run('bash', [
+        '$repo/scripts/test/calculate_layer_coverage.sh',
+        '--github-output',
+        '${workdir.path}/coverage/lcov.info',
+      ]);
+      expect(ci.stdout, contains('domain=94.0\n'), reason: '${ci.stdout}');
+    });
+
+    test('93.997% fails --min=94 and does not print 94.00%', () async {
+      writeLcov(lines(1879, 1999));
+      final out = await run(['--min=94']);
+      expect(out, contains('Coverage: 93.99%'), reason: out);
+      expect(out, contains('below minimum threshold of 94%'), reason: out);
+    });
+
+    test('exactly 94% passes --min=94', () async {
+      writeLcov(lines(47, 50));
+      final out = await run(['--min=94']);
+      expect(out, contains('meets minimum threshold of 94%'), reason: out);
+    });
+
+    test('a decimal minimum is compared exactly', () async {
+      writeLcov(lines(1879, 1999));
+      // 93.99699...% is above 93.996 and below 93.997.
+      expect(
+        await run(['--min=93.996']),
+        contains('meets minimum threshold of 93.996%'),
+      );
+      expect(
+        await run(['--min=93.997']),
+        contains('below minimum threshold of 93.997%'),
+      );
+    });
+
+    test('no executable lines fails a positive minimum', () async {
+      File('${workdir.path}/coverage/lcov.info').writeAsStringSync(
+        'SF:lib/a.dart\nend_of_record\n',
+      );
+      final out = await run(['--min=80']);
+      expect(out, contains('below minimum threshold of 80%'), reason: out);
+    });
+  });
 }

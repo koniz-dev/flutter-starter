@@ -84,7 +84,14 @@ calculate_layer_coverage() {
         exit
       }
       if (total > 0) {
-        printf "%.1f", (covered / total) * 100
+        # Truncated to one decimal, never rounded: coverage.yml compares this
+        # figure against whole-number targets, and rounding made 1999 of 2000
+        # lines print 100.0 and pass a 100% target. A truncated figure is at
+        # most the real ratio, so against a target with at most one decimal
+        # it gives the same verdict the unrounded ratio would. Computed in
+        # integers (tenths of a percent) so floating point cannot push an
+        # exact 94.0 down to 93.9.
+        printf "%.1f", int(covered * 1000 / total) / 10
       } else {
         printf "0"
       }

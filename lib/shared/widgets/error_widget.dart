@@ -24,7 +24,7 @@ class AppErrorWidget extends StatelessWidget {
     // No outer `Semantics` wrapper: the message and the retry button each
     // carry their own node, and wrapping them in a second labelled node made
     // a screen reader announce the error twice.
-    return Center(
+    final content = Center(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -57,6 +57,23 @@ class AppErrorWidget extends StatelessWidget {
           ],
         ),
       ),
+    );
+
+    // Scrolls when the content is taller than the space it gets - a phone in
+    // landscape at a large text size - so the retry button can always be
+    // reached instead of overflowing off-screen. It stays centred when it
+    // fits. In a parent with unbounded height (inside another scroll view)
+    // there is nothing to overflow, and a nested scroll view would throw.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (!constraints.hasBoundedHeight) return content;
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: content,
+          ),
+        );
+      },
     );
   }
 }

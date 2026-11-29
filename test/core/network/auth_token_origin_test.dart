@@ -209,6 +209,26 @@ void main() {
       },
     );
 
+    test(
+      'the same host and port over http: its 401 is not refreshed',
+      () async {
+        buildBare(401);
+        final before = generation.current;
+
+        await expectLater(
+          dio.get<dynamic>('http://api.example.com:443/x'),
+          throwsA(isA<DioException>()),
+        );
+
+        expect(refreshCalls, 0);
+        expect(adapter.sent, hasLength(1));
+        expect(adapter.sent.single.$2, isNull);
+        expect(store.accessToken, 'access-token');
+        expect(store.refreshToken, 'refresh-token');
+        expect(generation.current, before);
+      },
+    );
+
     test('an explicit default port is still the API origin', () async {
       buildBare(200);
 
