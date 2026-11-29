@@ -93,8 +93,8 @@ body.
 
 Two properties worth knowing:
 
-- **Generated output counts.** `goRouterProvider`, `authProvider` and
-  `featureFlagsRemoteDataSourceProvider` exist only in a `.g.dart`, so a
+- **Generated output counts.** `goRouterProvider` and `authProvider`
+  exist only in a `.g.dart`, so a
   checker that skipped generated files would skip the identifiers an adopter is
   most likely to get wrong. Name the `.g.dart` path.
 - **Inline code spans are not scanned, deliberately.** The swap map's cells mix

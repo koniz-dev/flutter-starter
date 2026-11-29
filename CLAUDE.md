@@ -124,17 +124,22 @@ the gate scope"), so the check always posts a conclusion and can be a required s
 a docs-only PR runs only the tests that read markdown (`DOC_TESTS` in `ci.yml`;
 `test/tooling/ci_doc_tests_cover_markdown_readers_test.dart` keeps that list
 complete).
-`strip-smoke.yml` does the same ("Decide the strip scope"). <!-- strip:strip-tool line --> A PR reporting zero checks is the
+`strip-smoke.yml` does the same ("Decide the strip scope"). <!-- strip:strip-tool line -->
+A PR reporting zero checks is the
 registration race, never a path exclusion. Poll until
 `gh pr checks --json name --jq 'length'` is non-zero before
 `gh pr checks --watch`; merging on the "no checks reported" reading skips the
 gate entirely.
 
-**Read a green Quality gate or Strip check carefully on a docs-only PR.** It
-does not mean format, analyze and the full suite passed - on the Quality gate
-only the tests that read markdown ran, and on Strip nothing ran, because no
-other changed path could have affected them. Each job summary states which
-of the two happened and lists every changed path. The skip set is `**/*.md` anywhere plus `docs/**`,
+**Read a green Quality gate carefully on a docs-only PR.** It does not
+mean format, analyze and the full suite passed - only the tests that read
+markdown ran, because no other changed path could have affected them. The
+job summary states which of the two happened and lists every changed path.
+<!-- strip:strip-tool start -->
+A green Strip check on such a PR means even less: nothing ran in it, and its
+job summary says so too.
+<!-- strip:strip-tool end -->
+The skip set is `**/*.md` anywhere plus `docs/**`,
 minus `.dart`: `analysis_options.yaml` does not exclude `docs/`, so a `.dart`
 file committed under `docs/` is analyzed like any other source and forces the
 full gate.

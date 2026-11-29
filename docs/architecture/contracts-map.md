@@ -120,8 +120,8 @@ name it guards moves or disappears.
 <!-- symbol: lib/features/feature_flags/data/datasources/feature_flags_remote_datasource.dart NoOpFeatureFlagsRemoteDataSource -->
 <!-- symbol: lib/features/feature_flags/data/datasources/feature_flags_remote_datasource.dart FeatureFlagsRemoteDataSource -->
 
-Those `.g.dart` paths are intentional. `goRouterProvider`,
-`authProvider` and `featureFlagsRemoteDataSourceProvider` are generated from
+Those `.g.dart` paths are intentional. `goRouterProvider` and
+`authProvider` are generated from
 Riverpod annotations and exist nowhere else, so a checker that skipped
 generated output would skip exactly the identifiers an adopter is most likely
 to mistype.
