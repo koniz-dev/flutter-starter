@@ -16,17 +16,24 @@ This document outlines the procedures for testing accessibility in the Flutter S
 
 ### Enable Semantics in Tests
 
-Before running accessibility tests, ensure semantics are enabled:
+Semantics are enabled by default in `testWidgets`. Pump the widget through
+`pumpApp` from [`test/helpers/pump_app.dart`](../../../test/helpers/pump_app.dart):
+it wraps it in the `ProviderScope`, `MaterialApp` and localizations the app's
+widgets read, so a widget that watches a provider does not fail with
+`No ProviderScope found`. From a test under `test/shared/accessibility/`:
 
 ```dart
+import 'package:flutter_starter/shared/accessibility/accessibility_widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/pump_app.dart';
+
 void main() {
   testWidgets('accessibility test', (tester) async {
-    // Semantics are enabled by default in testWidgets
-    await tester.pumpWidget(MyApp());
-    
-    // Verify semantics
-    final semantics = tester.getSemantics(find.byType(ElevatedButton));
-    expect(semantics?.label, isNotNull);
+    await pumpApp(tester, AccessibleButton(label: 'Submit', onPressed: () {}));
+
+    final semantics = tester.getSemantics(find.byType(AccessibleButton));
+    expect(semantics.label, contains('Submit'));
   });
 }
 ```
@@ -85,7 +92,7 @@ testWidgets('button has semantic label', (tester) async {
   );
 
   final semantics = tester.getSemantics(find.byType(AccessibleButton));
-  expect(semantics?.label, contains('Submit'));
+  expect(semantics.label, contains('Submit'));
 });
 ```
 

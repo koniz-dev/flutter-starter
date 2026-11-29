@@ -41,7 +41,7 @@ class PerformanceUtils {
     };
 
     return await service.measureOperation<T>(
-      name: 'api_${method.toLowerCase()}_${_sanitizePath(safePath)}',
+      name: 'api_${method.toLowerCase()}_${sanitizePath(safePath)}',
       operation: call,
       attributes: attributes,
     );
@@ -147,6 +147,10 @@ class PerformanceUtils {
 
   /// Sanitize path to avoid creating too many unique traces
   ///
+  /// Public so every [IPerformanceService] implementation names its HTTP
+  /// traces with the same rules - the opt-in Firebase template included -
+  /// instead of carrying its own copy that drifts out of date.
+  ///
   /// The order matters. Applying the numeric-id rule first mangled any UUID
   /// that begins with a digit - roughly 62% of v4 UUIDs - into
   /// `/:ide8400-e29b-...`, which is still unique per UUID and so still blew
@@ -155,7 +159,7 @@ class PerformanceUtils {
   ///
   /// Every pattern matches a **whole** segment, so a partial match inside a
   /// longer segment cannot rewrite it.
-  static String _sanitizePath(String path) {
+  static String sanitizePath(String path) {
     // Remove query parameters
     final withoutQuery = path.split('?').first;
     return withoutQuery

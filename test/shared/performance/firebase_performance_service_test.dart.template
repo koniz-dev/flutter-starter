@@ -1,7 +1,7 @@
 // TEMPLATE: For use after copying `firebase_performance_service.dart.template` to a real `.dart` file.
 import 'package:firebase_performance/firebase_performance.dart';
 import 'package:flutter_starter/core/config/app_config.dart';
-import 'package:flutter_starter/shared/performance/firebase_performance_service.dart';
+import 'package:flutter_starter/core/performance/infrastructure/firebase_performance_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -209,47 +209,44 @@ void main() {
       });
     });
 
-    group('_sanitizePath', () {
-      test('should remove query parameters', () {
-        final service = FirebasePerformanceService();
-        // Access private method through reflection or test public methods
-        // that use it
-        final trace = service.startHttpTrace('GET', '/users?page=1&limit=10');
-        expect(trace, anyOf(isNull, isNotNull));
+    group('httpTraceName', () {
+      String name(String path) =>
+          FirebasePerformanceService.httpTraceName('GET', path);
+
+      test('drops the query string', () {
+        expect(name('/users?page=1&limit=10'), 'http_get_/users');
       });
 
-      test('should replace numeric IDs with placeholder', () {
-        final trace = performanceService.startHttpTrace('GET', '/users/123');
-        expect(trace, anyOf(isNull, isNotNull));
+      test('replaces a numeric id', () {
+        expect(name('/users/123'), 'http_get_/users/:id');
       });
 
-      test('should replace UUIDs with placeholder', () {
-        final trace = performanceService.startHttpTrace(
-          'GET',
-          '/users/550e8400-e29b-41d4-a716-446655440000',
+      // The template used to apply the numeric-id rule first, so a UUID
+      // starting with a digit became '/:ide8400-e29b-...': one trace per
+      // UUID instead of one per endpoint.
+      test('gives two digit-leading UUID paths one trace name', () {
+        final first = name('/users/550e8400-e29b-41d4-a716-446655440000');
+        final second = name('/users/123e4567-e89b-42d3-a456-426614174000');
+        expect(first, 'http_get_/users/:uuid');
+        expect(second, first);
+      });
+
+      test('lower-cases the method', () {
+        expect(
+          FirebasePerformanceService.httpTraceName('PATCH', '/api/test'),
+          'http_patch_/api/test',
         );
-        expect(trace, anyOf(isNull, isNotNull));
       });
 
-      test('should handle different HTTP methods', () {
-        final methods = ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'];
-        for (final method in methods) {
-          final trace = performanceService.startHttpTrace(method, '/api/test');
-          expect(trace, anyOf(isNull, isNotNull));
-        }
-      });
-
-      test('should handle paths with multiple segments', () {
-        final trace = performanceService.startHttpTrace(
-          'GET',
-          '/api/v1/users/123/posts/456',
+      test('replaces every id in a multi-segment path', () {
+        expect(
+          name('/api/v1/users/123/posts/456'),
+          'http_get_/api/v1/users/:id/posts/:id',
         );
-        expect(trace, anyOf(isNull, isNotNull));
       });
 
-      test('should handle root path', () {
-        final trace = performanceService.startHttpTrace('GET', '/');
-        expect(trace, anyOf(isNull, isNotNull));
+      test('leaves the root path alone', () {
+        expect(name('/'), 'http_get_/');
       });
     });
 
@@ -466,22 +463,25 @@ void main() {
     });
 
     group('putMetric', () {
-      test('should increment metric', () {
-        when(() => mockTrace.incrementMetric(any(), any())).thenReturn(null);
-        performanceTrace.putMetric('success', 1);
-        verify(() => mockTrace.incrementMetric('success', 1)).called(1);
+      // IPerformanceTrace.putMetric sets a value; it used to increment it, so
+      // a second put added to the first instead of replacing it.
+      test('sets the metric rather than incrementing it', () {
+        when(() => mockTrace.setMetric(any(), any())).thenReturn(null);
+        performanceTrace.putMetric('screen_load_time', 120);
+        verify(() => mockTrace.setMetric('screen_load_time', 120)).called(1);
+        verifyNever(() => mockTrace.incrementMetric(any(), any()));
       });
 
       test('should handle exceptions gracefully', () {
         when(
-          () => mockTrace.incrementMetric(any(), any()),
+          () => mockTrace.setMetric(any(), any()),
         ).thenThrow(Exception('Test error'));
 
         expect(
           () => performanceTrace.putMetric('success', 1),
           returnsNormally,
         );
-        verify(() => mockTrace.incrementMetric('success', 1)).called(1);
+        verify(() => mockTrace.setMetric('success', 1)).called(1);
       });
     });
 

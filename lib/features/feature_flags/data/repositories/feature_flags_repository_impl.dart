@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_starter/core/config/app_config.dart';
 import 'package:flutter_starter/core/errors/exception_to_failure_mapper.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
+import 'package:flutter_starter/core/logging/logging_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/feature_flags/data/datasources/feature_flags_local_datasource.dart';
 import 'package:flutter_starter/features/feature_flags/data/datasources/feature_flags_remote_datasource.dart';
@@ -18,6 +19,7 @@ class FeatureFlagsRepositoryImpl implements FeatureFlagsRepository {
     required this.remoteDataSource,
     required this.localDataSource,
     this.remoteTimeout = const Duration(seconds: 10),
+    this.logger,
   });
 
   /// Remote data source for fetching flags from Firebase Remote Config
@@ -28,6 +30,10 @@ class FeatureFlagsRepositoryImpl implements FeatureFlagsRepository {
 
   /// Upper bound for each remote initialization or refresh attempt.
   final Duration remoteTimeout;
+
+  /// Where a failed remote read is reported before falling back to local
+  /// values, so a misconfigured remote source is visible rather than silent.
+  final LoggingService? logger;
 
   // Direct repository callers may supply an already initialized source.
   // A failed SDK initialization stays local. Once the SDK has initialized it
@@ -101,6 +107,29 @@ class FeatureFlagsRepositoryImpl implements FeatureFlagsRepository {
     }
   }
 
+  /// Reads the remote layer, or returns [orElse] when it is unavailable or
+  /// the read throws an [Exception], which is logged through [logger].
+  ///
+  /// Remote config is the optional middle layer: a read that fails must fall
+  /// through to the local definitions, exactly as an uninitialized remote
+  /// does, rather than failing the whole lookup.
+  Future<T> _readRemote<T>(
+    Future<T> Function() read, {
+    required T orElse,
+  }) async {
+    if (!_remoteAvailable) return orElse;
+    try {
+      return await read();
+    } on Exception catch (error, stackTrace) {
+      logger?.warning(
+        'Remote feature flag read failed; falling back to local values',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return orElse;
+    }
+  }
+
   @override
   Future<Result<FeatureFlag>> getFlag(String key) async {
     try {
@@ -120,9 +149,10 @@ class FeatureFlagsRepositoryImpl implements FeatureFlagsRepository {
       }
 
       // Priority 2: Remote config
-      final remoteValue = _remoteAvailable
-          ? await remoteDataSource.getRemoteFlag(key)
-          : null;
+      final remoteValue = await _readRemote(
+        () => remoteDataSource.getRemoteFlag(key),
+        orElse: null,
+      );
       if (remoteValue != null) {
         return Success(
           FeatureFlag(
@@ -198,9 +228,10 @@ class FeatureFlagsRepositoryImpl implements FeatureFlagsRepository {
       }
 
       // Get remote flags
-      final remoteFlags = _remoteAvailable
-          ? await remoteDataSource.getAllRemoteFlags()
-          : <String, bool>{};
+      final remoteFlags = await _readRemote(
+        remoteDataSource.getAllRemoteFlags,
+        orElse: const <String, bool>{},
+      );
       for (final entry in remoteFlags.entries) {
         // Only add if not already in flags (local override takes precedence)
         if (!flags.containsKey(entry.key)) {

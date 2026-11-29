@@ -19,6 +19,25 @@ class TestRepository with PerformanceRepositoryMixin {
   IPerformanceService? get performanceService => service;
 }
 
+/// A failure class the template does not know about.
+class _PaymentDeclinedFailure extends Failure {
+  const _PaymentDeclinedFailure(super.message);
+
+  @override
+  Failure copyWith({String? message, String? code}) =>
+      _PaymentDeclinedFailure(message ?? this.message);
+}
+
+class _NamingTestTestRepository extends TestRepository {
+  _NamingTestTestRepository(super.service);
+
+  @override
+  String performanceErrorType(Failure failure) =>
+      failure is _PaymentDeclinedFailure
+      ? 'PaymentDeclinedFailure'
+      : super.performanceErrorType(failure);
+}
+
 void main() {
   group('PerformanceRepositoryMixin', () {
     late MockPerformanceService mockService;
@@ -284,6 +303,61 @@ void main() {
             PerformanceAttributes.operationName: 'save_items',
             PerformanceAttributes.queryType: 'save',
           },
+        ),
+      ).called(1);
+    });
+  });
+
+  // error_type used to be `failure.runtimeType.toString()`, which an
+  // `--obfuscate` release build minifies. These pin a name that does not
+  // come from the runtime type.
+  group('error_type is spelled out, not taken from runtimeType', () {
+    late MockPerformanceService service;
+    late MockPerformanceTrace trace;
+
+    setUp(() {
+      service = MockPerformanceService();
+      trace = MockPerformanceTrace();
+      when(() => service.isEnabled).thenReturn(true);
+      when(
+        () => service.measureOperation<Result<String>>(
+          name: any(named: 'name'),
+          operation: any(named: 'operation'),
+          attributes: any(named: 'attributes'),
+        ),
+      ).thenAnswer((invocation) async {
+        final cb =
+            invocation.namedArguments[#operation]
+                as Future<Result<String>> Function();
+        return await cb();
+      });
+      when(() => service.startTrace(any())).thenReturn(trace);
+    });
+
+    test('an unlisted failure class reports Failure', () async {
+      await TestRepository(service).measureRepositoryOperation<String>(
+        operationName: 'pay',
+        operation: () async =>
+            const ResultFailure(_PaymentDeclinedFailure('declined')),
+      );
+
+      verify(
+        () => trace.putAttribute(PerformanceAttributes.errorType, 'Failure'),
+      ).called(1);
+    });
+
+    test('performanceErrorType names it when overridden', () async {
+      await _NamingTestTestRepository(service)
+          .measureRepositoryOperation<String>(
+            operationName: 'pay',
+            operation: () async =>
+                const ResultFailure(_PaymentDeclinedFailure('declined')),
+          );
+
+      verify(
+        () => trace.putAttribute(
+          PerformanceAttributes.errorType,
+          'PaymentDeclinedFailure',
         ),
       ).called(1);
     });

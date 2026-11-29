@@ -335,6 +335,11 @@ shows `StartupFailureApp` instead of leaving a blank window:
 | A migration throws | `MigrationExecutionException` |
 | The version stamp write is rejected | `MigrationException` -> `MigrationExecutionException` |
 
+For `MigrationPathException` and `StorageDowngradeException` the screen offers
+no Try again and says an update to the app is needed: the same build fails the
+same way on every attempt, and only a build that can read the stored data
+fixes it. Every other failure keeps Try again.
+
 The chain is planned in full before the first migration runs, so a gap never
 leaves storage half-migrated. `migration_registry_test.dart` walks the same
 chain, which means bumping `StorageVersion.current` without registering the

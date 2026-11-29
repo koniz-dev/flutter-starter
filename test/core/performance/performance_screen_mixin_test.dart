@@ -38,12 +38,12 @@ void main() {
       );
 
       verify(
-        () => mockPerformanceService.startScreenTrace('_TestScreenWithMixin'),
+        () => mockPerformanceService.startScreenTrace('test_screen_with_mixin'),
       ).called(1);
       verify(
         () => mockTrace.putAttribute(
           PerformanceAttributes.screenName,
-          '_TestScreenWithMixin',
+          'test_screen_with_mixin',
         ),
       ).called(1);
       verify(() => mockTrace.startSync()).called(1);
@@ -353,6 +353,9 @@ class _TestScreenWithMixinState extends State<_TestScreenWithMixin>
     with PerformanceScreenMixin {
   /// The injected clock's current time; a test advances it.
   DateTime now = DateTime.utc(2026);
+
+  @override
+  String get screenName => 'test_screen_with_mixin';
 
   @override
   DateTime Function() get performanceClock =>

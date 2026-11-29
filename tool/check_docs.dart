@@ -315,6 +315,9 @@ String _slug(String text) {
 const List<List<int>> _emojiRanges = [
   [0x1F000, 0x1FAFF], // pictographs, transport, symbols, supplements
   [0x1F1E6, 0x1F1FF], // regional indicators (flags)
+  [0x231A, 0x231B], // watch, hourglass
+  [0x23E9, 0x23FA], // media controls, alarm clock, hourglass flowing
+  [0x25FB, 0x25FE], // medium and small squares; not the diagram arrows
   [0x2600, 0x27BF], // misc symbols and dingbats (includes check marks)
   [0x2B00, 0x2BFF], // misc symbols and arrows (thick/emoji arrows)
   [0xFE0F, 0xFE0F], // variation selector-16 (emoji presentation)

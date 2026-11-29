@@ -54,6 +54,12 @@ if [ -n "$CUSTOM_BUILD" ] && ! [[ "$CUSTOM_BUILD" =~ ^[0-9]+$ ]]; then
     die "Build number must be a non-negative integer, got '$CUSTOM_BUILD'"
 fi
 
+# Written verbatim, so a leading zero here would produce a version the next
+# run refuses (see the leading-zero check on the pubspec version below).
+if [[ "$CUSTOM_BUILD" =~ ^0[0-9] ]]; then
+    die "Build number must not have a leading zero, got '$CUSTOM_BUILD'; pubspec.yaml left untouched"
+fi
+
 # --- Read and validate the current version ---------------------------------
 [ -f "$PUBSPEC" ] || die "pubspec.yaml not found at $PUBSPEC"
 
@@ -69,6 +75,14 @@ CURRENT_VERSION="$(printf '%s' "$VERSION_LINE" \
 
 if ! [[ "$CURRENT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\+[0-9]+)?$ ]]; then
     die "unsupported version '$CURRENT_VERSION' in $PUBSPEC (expected MAJOR.MINOR.PATCH[+BUILD]); pubspec.yaml left untouched"
+fi
+
+# A part with a leading zero (`1.0.08`, `+09`) passes the shape check above, but
+# `$(( ))` reads it as octal: `08` and `09` are invalid there, and under macOS
+# bash 3.2 that error did not stop the script, so it printed success with the
+# number not bumped. Semantic versioning forbids leading zeros anyway.
+if [[ "$CURRENT_VERSION" =~ (^|[.+])0[0-9] ]]; then
+    die "unsupported version '$CURRENT_VERSION' in $PUBSPEC: a part has a leading zero; write it without one (for example 1.0.8, not 1.0.08); pubspec.yaml left untouched"
 fi
 
 VERSION_PART="${CURRENT_VERSION%%+*}"

@@ -37,6 +37,7 @@ FeatureFlagsRepository featureFlagsRepository(Ref ref) {
   return FeatureFlagsRepositoryImpl(
     remoteDataSource: remoteDataSource,
     localDataSource: localDataSource,
+    logger: ref.watch(loggingServiceProvider),
   );
 }
 

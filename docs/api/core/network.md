@@ -774,7 +774,7 @@ Which refresh failures end the session:
 | `CacheFailure`: the token store could not be read during the refresh - the refresh token in `AuthRepositoryImpl`, or the access token as the refresh call goes out (a custom `ITokenStore` whose `getAccessToken` throws `CacheException`) | Ends: forced logout | The original 401 |
 | Anything else: `NO_TOKEN_REFRESHER`, or an untagged auth or unknown failure from a custom refresher | Ends: forced logout | The original 401 |
 
-The rule fails closed. Only failures known to be transport trouble keep the session, because a session that can never refresh would otherwise stay up indefinitely. A token store that cannot be read is not transport trouble: the refresh cannot run without it, so it ends the session too. Outside a refresh, a failed read only fails the request it was reading for, with the store's exception; the session is untouched. A custom refresher should therefore tag a dead refresh token with `REFRESH_TOKEN_EXPIRED`, and return its transport failures as `NetworkFailure` or `ServerFailure`. When the session is kept, queued requests are rejected rather than replayed, and the next 401 starts a fresh refresh. That teardown clears the **same three persisted things** `AuthRepositoryImpl.logout()` clears - the tokens, the cached user blob, and the HTTP response cache (see [CacheInterceptor](#cacheinterceptor)) - so a session that ends by token expiry leaves the device in the same state as one the user ended by tapping "log out". A fourth step then notifies `sessionSink`, so the running app drops the in-memory session too rather than presenting a signed-in UI backed by storage that is now empty.
+The rule fails closed. Only failures known to be transport trouble keep the session, because a session that can never refresh would otherwise stay up indefinitely. A token store that cannot be read is not transport trouble: the refresh cannot run without it, so it ends the session too. Outside a refresh, a failed read only fails the request it was reading for, with the store's exception; the session is untouched. A custom refresher should therefore tag a dead refresh token with `REFRESH_TOKEN_EXPIRED`, and return its transport failures as `NetworkFailure` or `ServerFailure`. When the session is kept, queued requests are rejected rather than replayed, and the next 401 starts a fresh refresh. That teardown clears the **same three persisted things** `AuthRepositoryImpl.logout()` clears - the tokens, the cached user blob, and the HTTP response cache (see [CacheInterceptor](#cacheinterceptor)) - so a session that ends by token expiry leaves the device in the same state as one the user ended by tapping "log out".
 
 The cache reference is supplied by `ApiClient._createDio` through `authInterceptor.attachResponseCache(...)`, because the cache is a `CacheInterceptor` the client builds itself and so does not exist when `authInterceptorProvider` constructs the interceptor. It is optional: an interceptor nobody attaches a cache to simply skips that step, exactly as `httpCache` is optional on `AuthRepositoryImpl`.
 
@@ -782,7 +782,7 @@ A fourth step then tells the **running app**. Clearing storage only fixes the ne
 
 The app is **not** navigated anywhere from here. The interceptor only drops the session; the existing guard in `lib/core/routing/app_router.dart` reacts to the state change through its `refreshListenable` and performs the redirect to `/login`. Keeping navigation in one place is what lets the guard's deep-link round trip and its "no `/login` flash while the session restores" behaviour keep working.
 
-Every step of the teardown is independently guarded and best-effort, and no step is nested inside another's null check: a dependency that was never wired skips only its own step. A step that throws must never leave the 401 handler uncompleted, so the error still surfaces to the caller either way. `sessionSink.onSessionTerminated()` swallowing its errors is load-bearing rather than lazy - a background request can 401 after the app's `ProviderContainer` is gone, and resolving a disposed provider throws. In particular, notifying the sink is wrapped: a background request can 401 after the app's `ProviderContainer` is gone, and resolving a provider from a disposed container throws.
+Every step of the teardown is independently guarded and best-effort, and no step is nested inside another's null check: a dependency that was never wired skips only its own step. A step that throws must never leave the 401 handler uncompleted, so the error still surfaces to the caller either way. `sessionSink.onSessionTerminated()` swallowing its errors is load-bearing rather than lazy - a background request can 401 after the app's `ProviderContainer` is gone, and resolving a disposed provider throws.
 
 **Excluded Endpoints:**
 
@@ -1253,7 +1253,7 @@ Covered here: `ApiClient`, `AuthInterceptor`, `RetryInterceptor`,
 
 What it does **not** cover, stated plainly:
 
-- **Method signatures.** The `get`/`post`/`put`/`delete` blocks above are
+- **Method signatures.** The `get`/`post`/`put`/`patch`/`delete` blocks above are
   checked by hand only.
 - **Prose.** Nothing mechanically ties the behaviour descriptions to the code;
   a wrong sentence about the 401 path still needs a reader.
