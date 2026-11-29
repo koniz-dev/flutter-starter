@@ -87,6 +87,26 @@ below() {
   awk -v a="$1" -v b="$2" 'BEGIN { exit !(a + 0 < b + 0) }'
 }
 
+# Whether $1 covered lines out of $2 is below percentage $3, compared on the
+# counts rather than on the shown percentage: a rounded 94.00% passed
+# --min=94 at 93.9955%. The minimum is read as an exact fraction (79.5 is
+# 795/10), so covered * 100 * 10 < 795 * total is integer arithmetic,
+# exact in awk's doubles for any realistic line count.
+below_ratio() {
+  awk -v c="$1" -v t="$2" -v m="$3" 'BEGIN {
+    n = split(m, part, ".")
+    den = 1
+    num = part[1] + 0
+    if (n > 1) {
+      den = 10 ^ length(part[2])
+      num = num * den + part[2]
+    }
+    # No executable lines measures as 0%, below any positive minimum.
+    if (t == 0) exit !(num > 0)
+    exit !(c * 100 * den < num * t)
+  }'
+}
+
 if ! is_percent "$MIN_COVERAGE"; then
   echo -e "${RED}--min must be a number (e.g. --min=80), got '${MIN_COVERAGE}'${NC}"
   exit 1
@@ -184,7 +204,9 @@ if ! [[ "$COVERED_LINES" =~ ^[0-9]+$ && "$TOTAL_LINES" =~ ^[0-9]+$ ]]; then
   # Left unmeasured rather than 0, which a --min=0 run would pass.
   COVERAGE_PERCENT="unmeasured"
 elif [ "$TOTAL_LINES" -gt 0 ]; then
-  COVERAGE_PERCENT=$(awk "BEGIN {printf \"%.2f\", ($COVERED_LINES / $TOTAL_LINES) * 100}")
+  # Shown truncated to two decimals, never rounded up, so 93.9955% reads
+  # 93.99% rather than a 94.00% that the threshold check below fails.
+  COVERAGE_PERCENT=$(awk "BEGIN {printf \"%.2f\", int($COVERED_LINES * 10000 / $TOTAL_LINES) / 100}")
 else
   COVERAGE_PERCENT=0
 fi
@@ -213,7 +235,7 @@ if [ "$ANALYZE_COVERAGE" = true ]; then
 
     if [ "$total_lines" -gt 0 ]; then
       local percent
-      percent=$(awk "BEGIN {printf \"%.1f\", ($covered_lines / $total_lines) * 100}")
+      percent=$(awk "BEGIN {printf \"%.1f\", int($covered_lines * 1000 / $total_lines) / 10}")
       echo -e "${CYAN}$name:${NC} $covered_lines/$total_lines lines ($percent%)"
 
       # Color code based on coverage
@@ -287,7 +309,7 @@ fi
 if ! is_percent "$COVERAGE_PERCENT"; then
   echo -e "${RED}✗ Could not measure coverage (got '${COVERAGE_PERCENT}'), so the threshold check fails${NC}"
   EXIT_CODE=1
-elif below "$COVERAGE_PERCENT" "$MIN_COVERAGE"; then
+elif below_ratio "$COVERED_LINES" "$TOTAL_LINES" "$MIN_COVERAGE"; then
   echo -e "${RED}✗ Coverage ${COVERAGE_PERCENT}% is below minimum threshold of ${MIN_COVERAGE}%${NC}"
   EXIT_CODE=1
 else

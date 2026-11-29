@@ -24,39 +24,46 @@ class AppErrorWidget extends StatelessWidget {
     // No outer `Semantics` wrapper: the message and the retry button each
     // carry their own node, and wrapping them in a second labelled node made
     // a screen reader announce the error twice.
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Decorative: the message right below it says the same thing.
-            ExcludeSemantics(
-              child: Icon(
-                Icons.error_outline,
-                size: 64,
-                color: Theme.of(context).colorScheme.error,
-              ),
+    final content = Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          // Decorative: the message right below it says the same thing.
+          ExcludeSemantics(
+            child: Icon(
+              Icons.error_outline,
+              size: 64,
+              color: Theme.of(context).colorScheme.error,
             ),
-            const SizedBox(height: 16),
-            AccessibleText(
-              message,
-              style: Theme.of(context).textTheme.bodyLarge,
-              textAlign: TextAlign.center,
-              semanticLabel: '${l10n.error}: $message',
+          ),
+          const SizedBox(height: 16),
+          AccessibleText(
+            message,
+            style: Theme.of(context).textTheme.bodyLarge,
+            textAlign: TextAlign.center,
+            semanticLabel: '${l10n.error}: $message',
+          ),
+          if (onRetry != null) ...[
+            const SizedBox(height: 24),
+            AccessibleButton(
+              label: l10n.retry,
+              onPressed: onRetry,
+              icon: Icons.refresh,
+              semanticHint: l10n.retryHint,
             ),
-            if (onRetry != null) ...[
-              const SizedBox(height: 24),
-              AccessibleButton(
-                label: l10n.retry,
-                onPressed: onRetry,
-                icon: Icons.refresh,
-                semanticHint: l10n.retryHint,
-              ),
-            ],
           ],
-        ),
+        ],
       ),
     );
+
+    // Scrolls when the content is taller than the space it gets - a phone in
+    // landscape at a large text size - so the retry button can always be
+    // reached instead of overflowing off-screen. Centred when it fits: the
+    // scroll view takes only the content's height, up to the space available.
+    // No LayoutBuilder: dialogs and intrinsic-size parents ask for intrinsic
+    // dimensions, which it cannot answer. In a parent with unbounded height
+    // the scroll view simply takes the content's height.
+    return Center(child: SingleChildScrollView(child: content));
   }
 }
