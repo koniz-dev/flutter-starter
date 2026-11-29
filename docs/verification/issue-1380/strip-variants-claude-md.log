@@ -1,0 +1,81 @@
+== variant: --apply  (exit 0)
+-- lines matching Strip|strip-smoke|strip_sample_features|tool/golden|strip: in CLAUDE.md:
+(none)
+-- CLAUDE.md lines 120-140:
+`ci.yml` has no `paths-ignore`; it filters inside the job instead ("Decide
+the gate scope"), so the check always posts a conclusion and can be a required status check, while
+a docs-only PR runs only the tests that read markdown (`DOC_TESTS` in `ci.yml`;
+`test/tooling/ci_doc_tests_cover_markdown_readers_test.dart` keeps that list
+complete).
+A PR reporting zero checks is the
+registration race, never a path exclusion. Poll until
+`gh pr checks --json name --jq 'length'` is non-zero before
+`gh pr checks --watch`; merging on the "no checks reported" reading skips the
+gate entirely.
+
+**Read a green Quality gate carefully on a docs-only PR.** It does not
+mean format, analyze and the full suite passed - only the tests that read
+markdown ran, because no other changed path could have affected them. The
+job summary states which of the two happened and lists every changed path.
+The skip set is `**/*.md` anywhere plus `docs/**`,
+minus `.dart`: `analysis_options.yaml` does not exclude `docs/`, so a `.dart`
+file committed under `docs/` is analyzed like any other source and forces the
+full gate.
+
+**None of these checks gates a merge until you turn on branch protection.**
+-- featureFlagsRemoteDataSourceProvider in docs/architecture/contracts-map.md prose:
+(none)
+== variant: --apply --remove-tasks (exit 0)
+-- lines matching Strip|strip-smoke|strip_sample_features|tool/golden|strip: in CLAUDE.md:
+(none)
+-- CLAUDE.md lines 120-140:
+`ci.yml` has no `paths-ignore`; it filters inside the job instead ("Decide
+the gate scope"), so the check always posts a conclusion and can be a required status check, while
+a docs-only PR runs only the tests that read markdown (`DOC_TESTS` in `ci.yml`;
+`test/tooling/ci_doc_tests_cover_markdown_readers_test.dart` keeps that list
+complete).
+A PR reporting zero checks is the
+registration race, never a path exclusion. Poll until
+`gh pr checks --json name --jq 'length'` is non-zero before
+`gh pr checks --watch`; merging on the "no checks reported" reading skips the
+gate entirely.
+
+**Read a green Quality gate carefully on a docs-only PR.** It does not
+mean format, analyze and the full suite passed - only the tests that read
+markdown ran, because no other changed path could have affected them. The
+job summary states which of the two happened and lists every changed path.
+The skip set is `**/*.md` anywhere plus `docs/**`,
+minus `.dart`: `analysis_options.yaml` does not exclude `docs/`, so a `.dart`
+file committed under `docs/` is analyzed like any other source and forces the
+full gate.
+
+**None of these checks gates a merge until you turn on branch protection.**
+-- featureFlagsRemoteDataSourceProvider in docs/architecture/contracts-map.md prose:
+143:| Remote feature flags | `NoOpFeatureFlagsRemoteDataSource` (`lib/features/feature_flags/data/datasources/feature_flags_remote_datasource.dart`) | **No Firebase implementation ships in this repository.** Write your own `FeatureFlagsRemoteDataSource` (the contract is in the same file) | Override `featureFlagsRemoteDataSourceProvider`, generated from the `@Riverpod(keepAlive: true) featureFlagsRemoteDataSource` function at `lib/features/feature_flags/presentation/providers/feature_flags_providers.dart` |
+== variant: --apply --remove-feature-flags (exit 0)
+-- lines matching Strip|strip-smoke|strip_sample_features|tool/golden|strip: in CLAUDE.md:
+(none)
+-- CLAUDE.md lines 120-140:
+`ci.yml` has no `paths-ignore`; it filters inside the job instead ("Decide
+the gate scope"), so the check always posts a conclusion and can be a required status check, while
+a docs-only PR runs only the tests that read markdown (`DOC_TESTS` in `ci.yml`;
+`test/tooling/ci_doc_tests_cover_markdown_readers_test.dart` keeps that list
+complete).
+A PR reporting zero checks is the
+registration race, never a path exclusion. Poll until
+`gh pr checks --json name --jq 'length'` is non-zero before
+`gh pr checks --watch`; merging on the "no checks reported" reading skips the
+gate entirely.
+
+**Read a green Quality gate carefully on a docs-only PR.** It does not
+mean format, analyze and the full suite passed - only the tests that read
+markdown ran, because no other changed path could have affected them. The
+job summary states which of the two happened and lists every changed path.
+The skip set is `**/*.md` anywhere plus `docs/**`,
+minus `.dart`: `analysis_options.yaml` does not exclude `docs/`, so a `.dart`
+file committed under `docs/` is analyzed like any other source and forces the
+full gate.
+
+**None of these checks gates a merge until you turn on branch protection.**
+-- featureFlagsRemoteDataSourceProvider in docs/architecture/contracts-map.md prose:
+(none)

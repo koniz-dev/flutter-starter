@@ -1,0 +1,18 @@
+== fresh git init, untracked docs/a.md, check_docs --links:
+docs/a.md:1: missing path -> gone.md
+links: checked 1 relative link(s) in 1 file(s); 1 broken
+
+1 problem(s) found.
+exit 1
+== (superseded below: that run had .git removed)
+docs/a.md:1: missing path -> gone.md
+links: checked 1 relative link(s) in 1 file(s); 1 broken
+
+1 problem(s) found.
+exit 1
+== git checkout present, but no git on PATH (PATH=/nonexistent):
+docs/a.md:1: missing path -> gone.md
+links: checked 1 relative link(s) in 1 file(s); 1 broken
+
+1 problem(s) found.
+exit 1

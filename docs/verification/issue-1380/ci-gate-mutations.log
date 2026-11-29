@@ -1,0 +1,13 @@
+== continue-on-error on analyze: KILLED (exit 1)
+   Analyze code does not continue on error
+== continue-on-error on test: KILLED (exit 1)
+   Run tests (random order) does not continue on error
+== analyze gated on run == 'false': KILLED (exit 1)
+   Analyze code runs exactly when the scope says the full gate runs
+== format without --set-exit-if-changed: KILLED (exit 1)
+   formatting fails on unformatted code instead of rewriting it
+== flutter analyze || true: KILLED (exit 1)
+   Analyze code does not swallow a failing exit status
+   analyze runs flutter analyze
+== lib/.* in the inert-path regex: KILLED (exit 1)
+   the docs-only path set holds only markdown and non-Dart files under docs/

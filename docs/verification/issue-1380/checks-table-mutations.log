@@ -1,0 +1,9 @@
+== PR workflow with inline on: [push, pull_request]
+   before (origin/main test): exit 0 - All tests passed!
+   after  (this branch):      exit 1 - criterion 3: the table has one row per PR-triggered workflow
+== job renamed from Quality gate
+   before (origin/main test): exit 0 - All tests passed!
+   after  (this branch):      exit 1 - each row names checks its workflow's jobs post
+== section heading renamed
+   before (origin/main test): exit 0 - All tests skipped.
+   after  (this branch):      exit 1 - the Strip row counts the strip-smoke variants

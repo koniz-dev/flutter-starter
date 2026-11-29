@@ -1,0 +1,42 @@
+Review fixes reverted (tool/doc_fences.dart, tool/doc_test_paths.dart at f9512e31); new tests run against them:
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: the checks read every non-ignored markdown file but the exclusions
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: the checks read every non-ignored markdown file but the exclusions
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: the checks read every non-ignored markdown file but the exclusions
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: the checks read every non-ignored markdown file but the exclusions
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: the checks read every non-ignored markdown file but the exclusions
+00:00 +4 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: the checks read every non-ignored markdown file but the exclusions
+00:00 +5 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout a broken link in ios/**/README.md or .github/*.md fails
+00:00 +5 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_test_paths_test.dart: a # inside quotes is not a comment [E]
+  Expected: ['test/missing_test.dart', 'test/other_missing_test.dart']
+    Actual: []
+     Which: at location [0] is [] which shorter than expected
+  
+  test/docs/doc_test_paths_test.dart 104:5            main.<fn>
+  
+00:00 +6 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout a broken link in ios/**/README.md or .github/*.md fails
+00:00 +7 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout a broken link in ios/**/README.md or .github/*.md fails
+00:00 +8 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout a broken link in ios/**/README.md or .github/*.md fails
+00:00 +9 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout a broken link in ios/**/README.md or .github/*.md fails
+00:00 +10 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout a broken link in ios/**/README.md or .github/*.md fails
+00:00 +11 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout a broken link in ios/**/README.md or .github/*.md fails
+Shell: test paths: scanned 76 file(s); 0 missing
+00:00 +12 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout a broken link in ios/**/README.md or .github/*.md fails
+00:00 +13 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout a missing flutter test path in test/README.md fails
+00:01 +14 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout --dart-define=NOT_A_KEY in CONTRIBUTING.md or CLAUDE.md fails
+00:02 +15 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout untracked markdown is read, and gitignored markdown is not
+00:02 +15 -2: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout untracked markdown is read, and gitignored markdown is not [E]
+  Expected: <1>
+    Actual: <0>
+  links: checked 0 relative link(s) in 0 file(s); 0 broken
+  
+  OK: documentation checks passed.
+  
+  
+  test/docs/doc_markdown_scope_test.dart 144:7        main.<fn>.<fn>
+  
+00:02 +15 -2: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_markdown_scope_test.dart: in a Git checkout untracked markdown is read, and gitignored markdown is not
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_test_paths_test.dart: a # inside quotes is not a comment

@@ -1,0 +1,28 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_tool_prose_test.dart
+00:00 +0: a line marker ends its line in every tracked markdown file
+00:00 +0 -1: a line marker ends its line in every tracked markdown file [E]
+  Expected: empty
+    Actual: ['CLAUDE.md:127']
+  A strip deletes the whole marked line, so text after the marker goes with it. Move it to its own line:
+  CLAUDE.md:127
+  
+  test/tooling/strip_tool_prose_test.dart 60:5        main.<fn>
+  
+00:00 +0 -1: the check flags prose after a line marker, not a table cell end
+00:00 +1 -1: CLAUDE.md names no Strip check once the strip tool is gone
+00:00 +1 -2: CLAUDE.md names no Strip check once the strip tool is gone [E]
+  Expected: empty
+    Actual: [
+              '**Read a green Quality gate or Strip check carefully on a docs-only PR.** It',
+              'only the tests that read markdown ran, and on Strip nothing ran, because no'
+            ]
+  **Read a green Quality gate or Strip check carefully on a docs-only PR.** It
+  only the tests that read markdown ran, and on Strip nothing ran, because no
+  
+  test/tooling/strip_tool_prose_test.dart 92:5        main.<fn>
+  
+00:00 +1 -2: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_tool_prose_test.dart: CLAUDE.md names no Strip check once the strip tool is gone
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_tool_prose_test.dart: a line marker ends its line in every tracked markdown file

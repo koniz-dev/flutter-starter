@@ -1,0 +1,29 @@
+== old --links: exit 0
+   links: checked 0 relative link(s) in 4 file(s); 0 broken
+   
+   OK: documentation checks passed.
+== old --test-paths: exit 0
+   test paths: scanned 3 file(s); 0 missing
+   
+   OK: documentation checks passed.
+== old --dart-defines: exit 0
+   dart-defines: scanned 1 file(s) against 14 known key(s); 0 unknown
+   
+   OK: documentation checks passed.
+== new --links: exit 1
+   .github/PULL_REQUEST_TEMPLATE.md:1: missing path -> gone.md
+   ios/Runner/README.md:1: missing path -> gone.md
+   links: checked 2 relative link(s) in 6 file(s); 2 broken
+   
+   2 problem(s) found.
+== new --test-paths: exit 1
+   test/README.md:2: `flutter test test/gone_test.dart` names no file or directory
+   test paths: scanned 6 file(s); 1 missing
+   
+   1 problem(s) found.
+== new --dart-defines: exit 1
+   CLAUDE.md:2: --dart-define key `NOT_A_KEY` is not in DartDefines.values, so the app never reads it
+   CONTRIBUTING.md:2: --dart-define key `NOT_A_KEY` is not in DartDefines.values, so the app never reads it
+   dart-defines: scanned 6 file(s) against 14 known key(s); 2 unknown
+   
+   2 problem(s) found.
