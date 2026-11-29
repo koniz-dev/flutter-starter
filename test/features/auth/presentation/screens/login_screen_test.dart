@@ -106,28 +106,38 @@ void main() {
 
       // Assert
       expect(find.text('Please enter your password'), findsOneWidget);
+      verifyNever(() => mockLoginUseCase(any(), any()));
     });
 
-    testWidgets('should show validation error for short password', (
-      tester,
-    ) async {
-      // Arrange
-      await tester.pumpWidget(createTestWidget());
-      final emailField = find.byType(TextFormField).first;
-      final passwordField = find.byType(TextFormField).last;
+    for (final password in ['x', 'short', ' x ', ' ']) {
+      testWidgets('submits the exact non-empty password "$password"', (
+        tester,
+      ) async {
+        const user = User(
+          id: '1',
+          email: 'test@example.com',
+          name: 'Test User',
+        );
+        when(
+          () => mockLoginUseCase(any(), any()),
+        ).thenAnswer((_) async => const Success(user));
+        await tester.pumpWidget(createTestWidget());
 
-      // Act
-      await tester.enterText(emailField, 'test@example.com');
-      await tester.enterText(passwordField, 'short');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
-      await tester.pump();
+        await tester.enterText(
+          find.byType(TextFormField).first,
+          'test@example.com',
+        );
+        await tester.enterText(find.byType(TextFormField).last, password);
+        await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+        await tester.pumpAndSettle();
 
-      // Assert
-      expect(
-        find.text('Password must be at least 8 characters'),
-        findsOneWidget,
-      );
-    });
+        verify(() => mockLoginUseCase('test@example.com', password)).called(1);
+        expect(
+          find.text('Password must be at least 8 characters'),
+          findsNothing,
+        );
+      });
+    }
 
     testWidgets('should call login when form is valid', (tester) async {
       // Arrange

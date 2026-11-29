@@ -117,9 +117,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     if (value == null || value.isEmpty) {
                       return l10n.passwordRequired;
                     }
-                    if (!Validators.isValidPassword(value)) {
-                      return l10n.passwordMinLength(8);
-                    }
                     return null;
                   },
                 ),

@@ -211,11 +211,12 @@ particular API. Check two things before the first sign-in:
   which lists the file to change for each difference. A mismatch does not always fail loudly: a camelCase
   `refreshToken` parses as no refresh token, and the session then ends at the
   first access-token expiry.
-- **The forms check passwords before sending them.** Login and register both
-  require at least 8 characters (`Validators.isValidPassword` in
-  `lib/core/utils/validators.dart`). If your backend accepts shorter
-  passwords, existing users with one cannot sign in until you relax the login
-  screen's validator to match your server's rule.
+- **Login accepts any non-empty password.** The password is sent unchanged,
+  including leading and trailing whitespace, and your backend decides whether
+  it is valid for the existing account. Registration requires at least
+  8 characters (`Validators.isValidPassword` in
+  `lib/core/utils/validators.dart`); adapt that new-password policy to match
+  your backend.
 
 <!-- symbol: lib/core/constants/api_endpoints.dart ApiEndpoints.apiVersion -->
 
