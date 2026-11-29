@@ -1,0 +1,4 @@
+$ dart run /Users/nguyenanhkiet/Playground/flutter-starter-maintainers/scripts/check_epic_coverage.dart
+Epic coverage OK: every tracked surface maps to one epic.
+
+exit: 0

@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nREADME.md:50-52 and its Quality gates section say every PR runs format, analysis, the full test suite and the 94% coverage floor. ci.yml actually skips those expensive steps for docs-only changes and runs DOC_TESTS. CLAUDE.md explains the scope accurately. The landing page overstates what a green check proves. Related historical docs corrections: #945, #1112.\n\n## Acceptance criteria\n\n1. README distinguishes code-affecting PRs (full format/analyze/tests/coverage gate) from docs-only PRs (markdown-reading tests).\n2. Its quality-gate and quick-start wording does not imply audit_template.sh is identical to CI; local/CI differences are named or linked.\n3. Documentation consistently states goldens and native E2E are separate from the default per-PR host suite.\n4. dart run tool/check_docs.dart and markdown-reading regression tests pass.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3fdQ",
+      "name": "epic:docs",
+      "description": "docs/, README, CONTRIBUTING, CHANGELOG, CLAUDE.md, examples/",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gOQ",
+      "name": "priority:P1",
+      "description": "Next up: blocks adopters or a documented workflow is wrong",
+      "color": "d93f0b"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1425,
+  "title": "docs(readme): describe the scoped PR gate accurately"
+}

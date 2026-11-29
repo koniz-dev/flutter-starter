@@ -1,0 +1,181 @@
+Quality gate	Set up job	﻿2026-11-29T17:08:07.0887133Z Current runner version: '2.338.2'
+Quality gate	Set up job	2026-11-29T17:08:07.0905993Z ##[group]Runner Image Provisioner
+Quality gate	Set up job	2026-11-29T17:08:07.0906543Z Hosted Compute Agent
+Quality gate	Set up job	2026-11-29T17:08:07.0906889Z Version: 20261111.635
+Quality gate	Set up job	2026-11-29T17:08:07.0907307Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Quality gate	Set up job	2026-11-29T17:08:07.0907762Z Build Date: 2026-11-11T01:49:01Z
+Quality gate	Set up job	2026-11-29T17:08:07.0908180Z Worker ID: {ad11952b-b7ba-444c-8755-fabe6a362464}
+Quality gate	Set up job	2026-11-29T17:08:07.0908628Z Region: westus3
+Quality gate	Set up job	2026-11-29T17:08:07.0908940Z Cloud: Azure
+Quality gate	Set up job	2026-11-29T17:08:07.0909296Z ##[endgroup]
+Quality gate	Set up job	2026-11-29T17:08:07.0910090Z ##[group]Operating System
+Quality gate	Set up job	2026-11-29T17:08:07.0910477Z Ubuntu
+Quality gate	Set up job	2026-11-29T17:08:07.0910801Z 26.04.1
+Quality gate	Set up job	2026-11-29T17:08:07.0911103Z LTS
+Quality gate	Set up job	2026-11-29T17:08:07.0911680Z ##[endgroup]
+Quality gate	Set up job	2026-11-29T17:08:07.0912089Z ##[group]Runner Image
+Quality gate	Set up job	2026-11-29T17:08:07.0912448Z Image: ubuntu-26.04
+Quality gate	Set up job	2026-11-29T17:08:07.0912856Z Version: 20261122.9.1
+Quality gate	Set up job	2026-11-29T17:08:07.0913461Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Quality gate	Set up job	2026-11-29T17:08:07.0914502Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Quality gate	Set up job	2026-11-29T17:08:07.0915039Z ##[endgroup]
+Quality gate	Set up job	2026-11-29T17:08:07.0915751Z ##[group]GITHUB_TOKEN Permissions
+Quality gate	Set up job	2026-11-29T17:08:07.0917011Z Contents: read
+Quality gate	Set up job	2026-11-29T17:08:07.0917402Z Metadata: read
+Quality gate	Set up job	2026-11-29T17:08:07.0917731Z ##[endgroup]
+Quality gate	Set up job	2026-11-29T17:08:07.0919199Z Secret source: Actions
+Quality gate	Set up job	2026-11-29T17:08:07.0919725Z Cache mode: write
+Quality gate	Set up job	2026-11-29T17:08:07.0920205Z Prepare workflow directory
+Quality gate	Set up job	2026-11-29T17:08:07.1134741Z Prepare all required actions
+Quality gate	Set up job	2026-11-29T17:08:07.1166661Z Getting action download info
+Quality gate	Set up job	2026-11-29T17:08:07.3954576Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Quality gate	Set up job	2026-11-29T17:08:07.4581130Z Download action repository 'subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2' (SHA:1a449444c387b1966244ae4d4f8c696479add0b2)
+Quality gate	Set up job	2026-11-29T17:08:07.9077358Z Getting action download info
+Quality gate	Set up job	2026-11-29T17:08:08.0188235Z Download action repository 'actions/cache@v5' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+Quality gate	Set up job	2026-11-29T17:08:08.1384110Z Complete job name: Quality gate
+Quality gate	Checkout code	﻿2026-11-29T17:08:08.1965453Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Quality gate	Checkout code	2026-11-29T17:08:08.1966028Z with:
+Quality gate	Checkout code	2026-11-29T17:08:08.1966254Z   fetch-depth: 0
+Quality gate	Checkout code	2026-11-29T17:08:08.1966512Z   repository: koniz-dev/flutter-starter
+Quality gate	Checkout code	2026-11-29T17:08:08.1969013Z   token: ***
+Quality gate	Checkout code	2026-11-29T17:08:08.1969241Z   ssh-strict: true
+Quality gate	Checkout code	2026-11-29T17:08:08.1969474Z   ssh-user: git
+Quality gate	Checkout code	2026-11-29T17:08:08.1969711Z   persist-credentials: true
+Quality gate	Checkout code	2026-11-29T17:08:08.1969970Z   clean: true
+Quality gate	Checkout code	2026-11-29T17:08:08.1970210Z   sparse-checkout-cone-mode: true
+Quality gate	Checkout code	2026-11-29T17:08:08.1970485Z   fetch-tags: false
+Quality gate	Checkout code	2026-11-29T17:08:08.1970799Z   show-progress: true
+Quality gate	Checkout code	2026-11-29T17:08:08.1971036Z   lfs: false
+Quality gate	Checkout code	2026-11-29T17:08:08.1971255Z   submodules: false
+Quality gate	Checkout code	2026-11-29T17:08:08.1971663Z   set-safe-directory: true
+Quality gate	Checkout code	2026-11-29T17:08:08.1972092Z   allow-unsafe-pr-checkout: false
+Quality gate	Checkout code	2026-11-29T17:08:08.1972479Z ##[endgroup]
+Quality gate	Checkout code	2026-11-29T17:08:08.3846853Z Syncing repository: koniz-dev/flutter-starter
+Quality gate	Checkout code	2026-11-29T17:08:08.3848492Z ##[group]Getting Git version info
+Quality gate	Checkout code	2026-11-29T17:08:08.3849319Z Working directory is '/home/runner/work/flutter-starter/flutter-starter'
+Quality gate	Checkout code	2026-11-29T17:08:08.3850310Z [command]/usr/bin/git version
+Quality gate	Checkout code	2026-11-29T17:08:08.3850786Z git version 2.56.1
+Quality gate	Checkout code	2026-11-29T17:08:08.3858705Z ##[endgroup]
+Quality gate	Checkout code	2026-11-29T17:08:08.3867161Z Temporarily overriding HOME='/home/runner/work/_temp/cf7719d9-d30d-4bb2-9995-f15846f5408a' before making global git config changes
+Quality gate	Checkout code	2026-11-29T17:08:08.3868500Z Adding repository directory to the temporary git global config as a safe directory
+[... 1261 intervening lines omitted; command/source log named above ...]
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:38.6440985Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_ssl_pinning_rb_test.dart: a value that is not an opt-out is still refused
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:38.8168742Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_ssl_pinning_rb_test.dart: an unrecognised flag is refused even with fingerprints
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:38.8753935Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_ssl_pinning_rb_test.dart: development passes through with nothing set
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5425978Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: the job itself does not continue on error
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5446969Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Check generated code is up to date runs exactly when the scope says the full gate runs
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5462186Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Check generated code is up to date does not continue on error
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5478198Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Check generated code is up to date does not swallow a failing exit status
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5492809Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Verify formatting runs exactly when the scope says the full gate runs
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5504925Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Verify formatting does not continue on error
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5516851Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Verify formatting does not swallow a failing exit status
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5527745Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Analyze code runs exactly when the scope says the full gate runs
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5539747Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Analyze code does not continue on error
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5551045Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Analyze code does not swallow a failing exit status
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5563062Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Run tests (random order) runs exactly when the scope says the full gate runs
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5576002Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Run tests (random order) does not continue on error
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5586301Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Run tests (random order) does not swallow a failing exit status
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5597616Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Enforce minimum coverage runs exactly when the scope says the full gate runs
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5609492Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Enforce minimum coverage does not continue on error
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5619784Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Enforce minimum coverage does not swallow a failing exit status
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5629335Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Tracked files are unchanged runs exactly when the scope says the full gate runs
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5639013Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Tracked files are unchanged does not continue on error
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5652399Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: Tracked files are unchanged does not swallow a failing exit status
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5668373Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: formatting fails on unformatted code instead of rewriting it
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5682416Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: analyze runs flutter analyze
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5695262Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: the docs-only path set the scope step declares it
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:39.5966845Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/ci_gate_steps_enforced_test.dart: the docs-only path set holds only markdown and non-Dart files under docs/
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:42.5195084Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_rerun_test.dart: setup pre_gen checks ios-only project before writing
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:43.3613575Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/claude_md_checks_table_test.dart: CLAUDE.md has the "Which checks a PR gets" section
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:43.3694476Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/claude_md_checks_table_test.dart: each row names checks its workflow's jobs post
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:43.3733583Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/claude_md_checks_table_test.dart: the trigger parser reads every form of on:
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:43.3793576Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/claude_md_checks_table_test.dart: the trigger parser expands a matrix check name
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:43.3794892Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/claude_md_checks_table_test.dart: the trigger parser sees the workflows it should
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:43.3814498Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/claude_md_checks_table_test.dart: criterion 3: the table has one row per PR-triggered workflow
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:43.3871196Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/claude_md_checks_table_test.dart: criteria 1-2: each filtered row names every trigger path
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:43.3882654Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/claude_md_checks_table_test.dart: the Strip row counts the strip-smoke variants
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:43.9472991Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/coverage_helper_cleanup_test.dart: the helper test is gone after a run whose tests passes
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:44.0000084Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/coverage_helper_cleanup_test.dart: the helper test is gone after a run whose tests fails
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:44.6172202Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_pinning_test.dart: fastlane/Fastfile loads the pinning helper
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:44.6236705Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_pinning_test.dart: every flutter build in fastlane/Fastfile carries the pinning defines
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:44.6251304Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_pinning_test.dart: every call of a build lane in fastlane/Fastfile forwards the pinning options
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:44.6274982Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_pinning_test.dart: ios/fastlane/Fastfile loads the pinning helper
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:44.6292061Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_pinning_test.dart: every flutter build in ios/fastlane/Fastfile carries the pinning defines
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:44.6304857Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_pinning_test.dart: every call of a build lane in ios/fastlane/Fastfile forwards the pinning options
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:45.2517547Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_ios_ipa_test.dart: the one exported IPA is found, whatever it is called
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:45.3411048Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_ios_ipa_test.dart: no IPA is refused, naming the directory
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:45.4195734Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_ios_ipa_test.dart: more than one IPA is refused, naming them
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:45.5012484Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_ios_ipa_test.dart: clear removes earlier exports
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:45.5078430Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_ios_ipa_test.dart: no lane or upload step names Runner.ipa
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:46.1895649Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/deploy_base_url_test.dart: all five commented deploy builds are exercised
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:46.4023782Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/deploy_base_url_test.dart: .github/workflows/deploy-android.yml:deploy refuses invalid URLs before invoking flutter
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:46.6015303Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/deploy_base_url_test.dart: .github/workflows/deploy-ios.yml:deploy refuses invalid URLs before invoking flutter
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:46.7605217Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/deploy_base_url_test.dart: .github/workflows/deploy-web.yml:deploy-firebase refuses invalid URLs before invoking flutter
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:46.9553399Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/deploy_base_url_test.dart: .github/workflows/deploy-web.yml:deploy-netlify refuses invalid URLs before invoking flutter
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:47.1633297Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/deploy_base_url_test.dart: .github/workflows/deploy-web.yml:deploy-vercel refuses invalid URLs before invoking flutter
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:47.1735955Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/deploy_base_url_test.dart: Vercel deploys the built web directory
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:47.2479952Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart: a strip of both samples in a tree without the strip tool is skipped with a notice
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:48.0405611Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_supply_options_test.dart: every Play upload call uses documented supply options
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:48.0440026Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/fastlane_supply_options_test.dart: the generic upload points supply at the Android metadata root
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:48.5424158Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/config/enable_toggles_have_readers_test.dart: the guide documents the ENABLE_* toggles
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:48.5683603Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/config/enable_toggles_have_readers_test.dart: ENABLE_LOGGING: has a reader of AppConfig.enableLogging
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:48.5823707Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/config/enable_toggles_have_readers_test.dart: ENABLE_ANALYTICS: marked reserved, and nothing reads it
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:48.5923818Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/config/enable_toggles_have_readers_test.dart: ENABLE_CRASH_REPORTING: marked reserved, and nothing reads it
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:48.6024489Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/config/enable_toggles_have_readers_test.dart: ENABLE_PERFORMANCE_MONITORING: has a reader of AppConfig.enablePerformanceMonitoring
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:48.6123419Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/config/enable_toggles_have_readers_test.dart: ENABLE_DEBUG_FEATURES: has a reader of AppConfig.enableDebugFeatures
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:48.6226129Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/config/enable_toggles_have_readers_test.dart: ENABLE_HTTP_LOGGING: has a reader of AppConfig.enableHttpLogging
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:49.4626557Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/errors/http_status_failures_test.dart: criterion 1: the four statuses map to their typed failures 401 -> AuthFailure
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:49.4648532Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/errors/http_status_failures_test.dart: criterion 1: the four statuses map to their typed failures 403 -> PermissionFailure
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:49.4666245Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/errors/http_status_failures_test.dart: criterion 1: the four statuses map to their typed failures 404 -> NotFoundFailure
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:49.4682290Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/errors/http_status_failures_test.dart: criterion 1: the four statuses map to their typed failures 422 -> ValidationFailure
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:49.4722993Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/errors/http_status_failures_test.dart: criterion 1: the four statuses map to their typed failures any other status stays a ServerFailure and keeps its status
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:49.4747215Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/errors/http_status_failures_test.dart: criterion 1: the four statuses map to their typed failures a 500 and a 503 with the same message are no longer equal
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:49.4763377Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/errors/http_status_failures_test.dart: criterion 1: the four statuses map to their typed failures copyWith keeps the status
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:49.4863430Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/errors/http_status_failures_test.dart: criterion 3: every failure type docs/api/core/errors.md documents is reachable from a real producer
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:53.2508437Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart: a strip of tasks only in a tree without the strip tool is skipped with a notice
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:58.5262583Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart: a strip of feature flags only in a tree without the strip tool is skipped with a notice
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:58.5411514Z ##[endgroup]
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:58.5411734Z
+Quality gate	Run the tests that read markdown	2026-11-29T17:11:58.5415251Z 🎉 917 tests passed, 2 skipped.
+Quality gate	Post Setup Flutter	﻿2026-11-29T17:11:58.6838310Z Post job cleanup.
+Quality gate	Post Setup Flutter	2026-11-29T17:11:58.6841011Z ##[start-action display=Cache pub dependencies;id=__ca76ef3f-7f6f-401d-8f47-b223f2e021fc.cache-pub]
+Quality gate	Post Setup Flutter	2026-11-29T17:11:58.7855356Z Post job cleanup.
+Quality gate	Post Setup Flutter	2026-11-29T17:11:58.8839217Z Cache hit occurred on the primary key flutter-pub-linux-stable-3.50.1-x64-ae9b586f34a8443573f82ef57c3bf914a908cbf7-946efd0275169364fc9a0dd104e8e30ca2c09c119a1dde8e85ce83f5c3ad2c2d, not saving cache.
+Quality gate	Post Setup Flutter	2026-11-29T17:11:58.8955676Z ##[end-action id=__ca76ef3f-7f6f-401d-8f47-b223f2e021fc.cache-pub;outcome=success;conclusion=success;duration_ms=211]
+Quality gate	Post Setup Flutter	2026-11-29T17:11:58.8957879Z ##[start-action display=Cache Flutter;id=__ca76ef3f-7f6f-401d-8f47-b223f2e021fc.cache-flutter]
+Quality gate	Post Setup Flutter	2026-11-29T17:11:58.9030785Z Post job cleanup.
+Quality gate	Post Setup Flutter	2026-11-29T17:11:58.9971346Z Cache hit occurred on the primary key flutter-linux-stable-3.50.1-x64-ae9b586f34a8443573f82ef57c3bf914a908cbf7, not saving cache.
+Quality gate	Post Setup Flutter	2026-11-29T17:11:59.0036891Z ##[end-action id=__ca76ef3f-7f6f-401d-8f47-b223f2e021fc.cache-flutter;outcome=success;conclusion=success;duration_ms=107]
+Quality gate	Post Checkout code	﻿2026-11-29T17:11:59.0085425Z Post job cleanup.
+Quality gate	Post Checkout code	2026-11-29T17:11:59.0687751Z [command]/usr/bin/git version
+Quality gate	Post Checkout code	2026-11-29T17:11:59.0725927Z git version 2.56.1
+Quality gate	Post Checkout code	2026-11-29T17:11:59.0759097Z Temporarily overriding HOME='/home/runner/work/_temp/96e3e116-65b3-47e8-bf21-b5f472785727' before making global git config changes
+Quality gate	Post Checkout code	2026-11-29T17:11:59.0773319Z Adding repository directory to the temporary git global config as a safe directory
+Quality gate	Post Checkout code	2026-11-29T17:11:59.0792544Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flutter-starter/flutter-starter
+Quality gate	Post Checkout code	2026-11-29T17:11:59.0842435Z Removing SSH command configuration
+Quality gate	Post Checkout code	2026-11-29T17:11:59.0843095Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Quality gate	Post Checkout code	2026-11-29T17:11:59.0849507Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1173765Z Removing HTTP extra header
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1174158Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1274447Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1603388Z Removing includeIf entries pointing to credentials config files
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1611166Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1674098Z includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1674708Z includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1675095Z includeif.gitdir:/github/workspace/.git.path
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1675412Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1684083Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1709838Z /home/runner/work/_temp/git-credentials-46c232c7-3c59-43c6-a984-677a37c239b7.config
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1720446Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-46c232c7\-3c59\-43c6\-a984\-677a37c239b7\.config
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1758748Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1790509Z /home/runner/work/_temp/git-credentials-46c232c7-3c59-43c6-a984-677a37c239b7.config
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1799463Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-46c232c7\-3c59\-43c6\-a984\-677a37c239b7\.config
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1838112Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1864801Z /github/runner_temp/git-credentials-46c232c7-3c59-43c6-a984-677a37c239b7.config
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1870095Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-46c232c7\-3c59\-43c6\-a984\-677a37c239b7\.config
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1945332Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1967834Z /github/runner_temp/git-credentials-46c232c7-3c59-43c6-a984-677a37c239b7.config
+Quality gate	Post Checkout code	2026-11-29T17:11:59.1974324Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-46c232c7\-3c59\-43c6\-a984\-677a37c239b7\.config
+Quality gate	Post Checkout code	2026-11-29T17:11:59.2008054Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Quality gate	Post Checkout code	2026-11-29T17:11:59.2240897Z Removing credentials config '/home/runner/work/_temp/git-credentials-46c232c7-3c59-43c6-a984-677a37c239b7.config'
+Quality gate	Complete job	﻿2026-11-29T17:11:59.2382103Z Cleaning up orphan processes

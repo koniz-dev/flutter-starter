@@ -1,0 +1,39 @@
+==> format check
+    PASS  (log: /Users/nguyenanhkiet/Playground/flutter-starter/../flutter-starter-evidence/docs/verification/issue-1425/format.log)
+==> flutter analyze
+    PASS  (log: /Users/nguyenanhkiet/Playground/flutter-starter/../flutter-starter-evidence/docs/verification/issue-1425/analyze.log)
+==> flutter test (unit + widget, goldens skipped)
+    PASS  (log: /Users/nguyenanhkiet/Playground/flutter-starter/../flutter-starter-evidence/docs/verification/issue-1425/tests.log)
+
+Evidence written to /Users/nguyenanhkiet/Playground/flutter-starter/../flutter-starter-evidence/docs/verification/issue-1425/
+  analyze.log
+  audit.log
+  before.log
+  ci-jobs.json
+  ci-quality.log
+  commit.log
+  deliverable.log
+  docs.log
+  documented-scope.md
+  epic-coverage.log
+  format.log
+  issue-criteria.json
+  issue-refs.log
+  pr-checks.json
+  pr.json
+  provenance.json
+  strip-jobs.json
+  tests.log
+
+RESULT: all gates passed.
+
+NOT DONE YET. Before writing PASS on issue #1425 you must:
+  1. Open every PNG in /Users/nguyenanhkiet/Playground/flutter-starter/../flutter-starter-evidence/docs/verification/issue-1425/ and confirm it shows the asserted behaviour.
+     Remember: flutter test renders text as opaque blocks (Ahem font), so
+     a golden cannot confirm wording - only layout, colour, and presence.
+  2. Walk each line of the issue's '## Acceptance criteria' and state which
+     artifact proves it.
+  3. Route any criterion this harness cannot drive to status:needs-uat.
+  4. Commit /Users/nguyenanhkiet/Playground/flutter-starter/../flutter-starter-evidence/docs/verification/issue-1425/ in the evidence worktree and push it to the evidence
+     branch (git -C /Users/nguyenanhkiet/Playground/flutter-starter/../flutter-starter-evidence push origin HEAD:refs/heads/evidence
+     --no-verify), then link blob/evidence/docs/verification/issue-1425/...

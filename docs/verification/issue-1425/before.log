@@ -1,0 +1,82 @@
+SOURCE BEFORE CHANGE: README.md
+47: - **Safe release builds.** A staging or production build refuses to start on
+48:   a development configuration, a `BASE_URL` that is not https, or certificate
+49:   pinning with no fingerprints, instead of shipping quietly misconfigured.
+50: - **Verified, not assumed.** Every pull request runs format, analysis with
+51:   `very_good_analysis`, the full test suite under a 94% line coverage floor,
+52:   and checks that the docs' code, paths and commands still match the code
+53:   ([Quality gates](#quality-gates)).
+132: ## Quality gates
+133:
+134: Every pull request runs the Quality gate:
+135:
+136: - format, and `flutter analyze` with `very_good_analysis`;
+137: - the full test suite in random order, with a 94% total line coverage floor;
+138: - a check that `flutter pub get` and code generation leave the tree unchanged.
+139:
+140: Pull requests that touch them also run the docs check (the docs' code samples,
+141: paths, symbols and commands must match the code), action pinning and workflow
+142: lint, the Android toolchain-floor check and debug build on JDK 25, and the git hook and release script
+143: tests. Patrol on an Android emulator, per-layer coverage and the store builds
+144: run manually or weekly, not per pull request. Run the same gate locally:
+145:
+146: ```bash
+147: ./scripts/dev/audit_template.sh
+148: ```
+149:
+150: ## Documentation
+151:
+152: Start with [docs/README.md](docs/README.md). The usual path:
+153:
+SOURCE BEFORE CHANGE: .github/workflows/ci.yml
+112:             relevant="$(
+113:               {
+114:                 printf '%s\n' "$changed" | grep -Ev '^(docs/.*|.*\.md)$' || true
+115:                 printf '%s\n' "$changed" | grep -E '^docs/.*\.dart$' || true
+116:               } | grep -v '^$' | sort -u || true
+117:             )"
+118:             if [ -n "$relevant" ]; then
+119:               run=true
+120:               verdict="$(printf '%s\n' "$relevant" | wc -l | tr -d ' ') changed path(s) can affect this gate. Running format, analyze and test."
+121:             else
+122:               run=false
+123:               verdict="Every changed path matches \`**/*.md\` or \`docs/**\` (and none is a \`.dart\` file). format, analyze and the full suite were NOT run; only the tests that read markdown were."
+124:             fi
+125:           fi
+126:
+127:           # A docs-only change still runs the tests that read markdown.
+128:           doc_tests=false
+129:           if [ "$run" = false ]; then doc_tests=true; fi
+130:
+179:       - name: Run the tests that read markdown
+180:         if: steps.scope.outputs.doc_tests == 'true'
+181:         env:
+182:           DOC_TESTS: >-
+183:             test/docs
+184:             test/tooling
+185:             test/core/config/enable_toggles_have_readers_test.dart
+186:             test/core/errors/http_status_failures_test.dart
+187:         run: |
+188:           # Word splitting is the point: DOC_TESTS is a list of paths.
+189:           # shellcheck disable=SC2086
+190:           flutter test --timeout=5m $DOC_TESTS
+230:       # prints the seed it picked; a failure repeats it with the exact command
+231:       # that reproduces the order.
+232:       - name: Run tests (random order)
+233:         if: steps.scope.outputs.run == 'true'
+234:         timeout-minutes: 15
+235:         shell: bash
+236:         run: |
+237:           set +e
+238:           flutter test --coverage --timeout=5m --test-randomize-ordering-seed random \
+239:             2>&1 | tee "$RUNNER_TEMP/flutter-test.log"
+240:           status=${PIPESTATUS[0]}
+262:       - name: Enforce minimum coverage
+263:         if: steps.scope.outputs.run == 'true'
+264:         env:
+265:           COVERAGE_MIN_TOTAL: 94
+266:         shell: bash
+267:         run: |
+268:           # Actions runs bash with -e: without set +e a failing check exits
+269:           # here, before the summary line and the annotation below.
+270:           set +e
