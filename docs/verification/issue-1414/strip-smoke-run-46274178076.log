@@ -1,0 +1,27 @@
+Strip keep-samples + analyze + test	Analyze stripped tree	2026-11-29T14:42:04.4832753Z No issues found! (ran in 6.3s)
+Strip tasks-removed + analyze + test	Apply strip	2026-11-29T14:42:03.5731077Z Removed 19 localization key(s) only the removed sample(s) read from lib/l10n/*.arb: addTask, addYourFirstTask, completed, 
+Strip tasks-removed + analyze + test	The strip removed itself (sample variants)	2026-11-29T14:42:04.0252082Z ^[[36;1mecho "The strip removed itself and the docs still check."^[[0m
+Strip tasks-removed + analyze + test	The strip removed itself (sample variants)	2026-11-29T14:42:04.9028142Z The strip removed itself and the docs still check.
+Strip tasks-removed + analyze + test	Analyze stripped tree	2026-11-29T14:42:17.9185848Z No issues found! (ran in 9.1s)
+Strip renamed-both + analyze + test	Apply strip	2026-11-29T14:42:45.5163945Z Removed 35 localization key(s) only the removed sample(s) read from lib/l10n/*.arb: addTask, addYourFirstTask, completed, c
+Strip renamed-both + analyze + test	The strip removed itself (sample variants)	2026-11-29T14:42:46.1193537Z ^[[36;1mecho "The strip removed itself and the docs still check."^[[0m
+Strip renamed-both + analyze + test	The strip removed itself (sample variants)	2026-11-29T14:42:46.9061119Z The strip removed itself and the docs still check.
+Strip renamed-both + analyze + test	Analyze stripped tree	2026-11-29T14:42:52.6255957Z No issues found! (ran in 3.4s)
+Strip both-samples-removed + analyze + test	Apply strip	2026-11-29T14:42:06.3965204Z Removed 35 localization key(s) only the removed sample(s) read from lib/l10n/*.arb: addTask, addYourFirstTask, comp
+Strip both-samples-removed + analyze + test	The strip removed itself (sample variants)	2026-11-29T14:42:06.9963870Z ^[[36;1mecho "The strip removed itself and the docs still check."^[[0m
+Strip both-samples-removed + analyze + test	The strip removed itself (sample variants)	2026-11-29T14:42:08.0196037Z The strip removed itself and the docs still check.
+Strip both-samples-removed + analyze + test	Analyze stripped tree	2026-11-29T14:42:21.0322413Z No issues found! (ran in 10.2s)
+Strip feature-flags-removed + analyze + test	Apply strip	2026-11-29T14:42:01.6213012Z Removed 15 localization key(s) only the removed sample(s) read from lib/l10n/*.arb: featureFlagsAllOverridesCleare
+Strip feature-flags-removed + analyze + test	The strip removed itself (sample variants)	2026-11-29T14:42:02.2058039Z ^[[36;1mecho "The strip removed itself and the docs still check."^[[0m
+Strip feature-flags-removed + analyze + test	The strip removed itself (sample variants)	2026-11-29T14:42:03.2365644Z The strip removed itself and the docs still check.
+Strip feature-flags-removed + analyze + test	Analyze stripped tree	2026-11-29T14:42:17.0051041Z No issues found! (ran in 11.0s)
+success Strip keep-samples + analyze + test
+success Strip tasks-removed + analyze + test
+success Strip renamed-both + analyze + test
+success Strip both-samples-removed + analyze + test
+success Strip feature-flags-removed + analyze + test
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-11-29T14:48:14.1248426Z 🎉 4859 tests passed, 59 skipped.
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-11-29T14:48:48.5901569Z 🎉 4503 tests passed, 21 skipped.
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-11-29T14:48:28.9804136Z 🎉 4233 tests passed, 33 skipped.
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-11-29T14:49:10.0093914Z 🎉 4249 tests passed, 20 skipped.
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-11-29T14:49:34.9498216Z 🎉 4663 tests passed, 20 skipped.

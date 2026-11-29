@@ -1,0 +1,18 @@
+00:06 +0 -1: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses [E]
+  Expected: empty
+    Actual: Set:['add', 'delete', 'refresh', 'save', 'tasks']
+00:23 +1 -2: stripping both samples removes its ARB keys and their getters, and nothing a kept file uses [E]
+  Expected: empty
+    Actual: Set:['add', 'cancel', 'delete', 'refresh', 'save']
+00:30 +1 -3: a key a kept file reads through any local survives, and the tree still analyzes [E]
+  Expected: contains all of ['addTask', 'taskTitle']
+    Actual: Set:[
+     Which: has no match for 'addTask' at index 0 along with 1 other unmatched
+00:36 +1 -4: ARB files come from the arb-dir l10n.yaml names [E]
+  Expected: not contains 'featureFlagsDebug'
+    Actual: Set:[
+00:42 +1 -5: an arb-dir with no ARB files removes nothing, and says so [E]
+  Expected: contains 'no localization keys were removed'
+    Actual: 'Dropped 2 marked section(s) or line(s) from docs/README.md.\n'
+     Which: does not contain 'no localization keys were removed'
+00:43 +1 -5: Some tests failed.

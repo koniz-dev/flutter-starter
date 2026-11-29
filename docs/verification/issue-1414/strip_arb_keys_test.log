@@ -1,0 +1,11 @@
+main ce31b7332de
+$ flutter test --reporter expanded test/tooling/strip_arb_keys_test.dart
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart
+00:00 +0: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:08 +1: stripping feature flags removes its ARB keys and their getters, and nothing a kept file uses
+00:16 +2: stripping both samples removes its ARB keys and their getters, and nothing a kept file uses
+00:27 +3: a key a kept file reads through any local survives, and the tree still analyzes
+00:41 +4: ARB files come from the arb-dir l10n.yaml names
+00:51 +5: an arb-dir with no ARB files removes nothing, and says so
+00:57 +6: All tests passed!
+exit: 0

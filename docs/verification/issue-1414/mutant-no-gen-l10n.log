@@ -1,0 +1,11 @@
+00:05 +0 -1: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses [E]
+  /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/strip_arb_f6uzKb/lib/l10n/app_localizations.dart not regenerated
+00:12 +0 -2: stripping feature flags removes its ARB keys and their getters, and nothing a kept file uses [E]
+  /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/strip_arb_WvOg74/lib/l10n/app_localizations.dart not regenerated
+00:21 +0 -3: stripping both samples removes its ARB keys and their getters, and nothing a kept file uses [E]
+  /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/strip_arb_zsApZy/lib/l10n/app_localizations.dart not regenerated
+00:27 +0 -4: a key a kept file reads through any local survives, and the tree still analyzes [E]
+  /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/strip_arb_qTc8m3/lib/l10n/app_localizations.dart not regenerated
+00:34 +0 -5: ARB files come from the arb-dir l10n.yaml names [E]
+  /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/strip_arb_gnLp2A/lib/l10n/app_localizations.dart not regenerated
+00:40 +1 -5: Some tests failed.

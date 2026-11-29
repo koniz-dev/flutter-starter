@@ -1,0 +1,52 @@
+main ce31b7332de
+== dart run tool/strip_sample_features.dart --apply --remove-tasks
+strip exit 0
+Removed 19 localization key(s) only the removed sample(s) read from lib/l10n/*.arb: addTask, addYourFirstTask, completed, completedTasks, createdAt, deleteTask, deleteTaskConfirmation, edit, editTask, incomplete, incompleteTasks, noTasks, taskActions, taskDescription, taskDetails, taskStatus, taskTitle, taskTitleRequired, updatedAt.
+Strip complete. Run: flutter pub get && flutter analyze && flutter test
+changed l10n files:
+ M lib/l10n/app_ar.arb
+ M lib/l10n/app_en.arb
+ M lib/l10n/app_es.arb
+ M lib/l10n/app_localizations.dart
+ M lib/l10n/app_localizations_ar.dart
+ M lib/l10n/app_localizations_en.dart
+ M lib/l10n/app_localizations_es.dart
+ M lib/l10n/app_localizations_vi.dart
+ M lib/l10n/app_vi.arb
+keys removed from app_en.arb (19): addTask editTask taskTitle taskDescription taskTitleRequired noTasks addYourFirstTask incompleteTasks completedTasks completed incomplete edit deleteTask deleteTaskConfirmation taskActions taskDetails taskStatus createdAt updatedAt 
+removed keys still in any ARB or generated file: 0
+flutter analyze: No issues found! (ran in 26.3s)
+== dart run tool/strip_sample_features.dart --apply --remove-feature-flags
+strip exit 0
+Removed 15 localization key(s) only the removed sample(s) read from lib/l10n/*.arb: featureFlagsAllOverridesCleared, featureFlagsCategoryOther, featureFlagsClear, featureFlagsClearAllMessage, featureFlagsClearAllTitle, featureFlagsClearAllTooltip, featureFlagsDebug, featureFlagsEmpty, featureFlagsErrorMessage, featureFlagsFlagDisabled, featureFlagsFlagEnabled, featureFlagsNoDescription, featureFlagsOverrideCleared, featureFlagsRefreshTooltip, featureFlagsUpdatedAt.
+Strip complete. Run: flutter pub get && flutter analyze && flutter test
+changed l10n files:
+ M lib/l10n/app_ar.arb
+ M lib/l10n/app_en.arb
+ M lib/l10n/app_es.arb
+ M lib/l10n/app_localizations.dart
+ M lib/l10n/app_localizations_ar.dart
+ M lib/l10n/app_localizations_en.dart
+ M lib/l10n/app_localizations_es.dart
+ M lib/l10n/app_localizations_vi.dart
+ M lib/l10n/app_vi.arb
+keys removed from app_en.arb (15): featureFlagsDebug featureFlagsRefreshTooltip featureFlagsClearAllTooltip featureFlagsClearAllTitle featureFlagsClearAllMessage featureFlagsClear featureFlagsAllOverridesCleared featureFlagsErrorMessage featureFlagsEmpty featureFlagsNoDescription featureFlagsCategoryOther featureFlagsUpdatedAt featureFlagsFlagEnabled featureFlagsFlagDisabled featureFlagsOverrideCleared 
+removed keys still in any ARB or generated file: 0
+flutter analyze: No issues found! (ran in 20.4s)
+== dart run tool/strip_sample_features.dart --apply 
+strip exit 0
+Removed 35 localization key(s) only the removed sample(s) read from lib/l10n/*.arb: addTask, addYourFirstTask, completed, completedTasks, createdAt, deleteTask, deleteTaskConfirmation, edit, editTask, featureFlagsAllOverridesCleared, featureFlagsCategoryOther, featureFlagsClear, featureFlagsClearAllMessage, featureFlagsClearAllTitle, featureFlagsClearAllTooltip, featureFlagsDebug, featureFlagsEmpty, featureFlagsErrorMessage, featureFlagsFlagDisabled, featureFlagsFlagEnabled, featureFlagsNoDescription, featureFlagsOverrideCleared, featureFlagsRefreshTooltip, featureFlagsUpdatedAt, incomplete, incompleteTasks, noTasks, taskActions, taskDescription, taskDetails, taskStatus, taskTitle, taskTitleRequired, tasks, updatedAt.
+Strip complete. Run: flutter pub get && flutter analyze && flutter test
+changed l10n files:
+ M lib/l10n/app_ar.arb
+ M lib/l10n/app_en.arb
+ M lib/l10n/app_es.arb
+ M lib/l10n/app_localizations.dart
+ M lib/l10n/app_localizations_ar.dart
+ M lib/l10n/app_localizations_en.dart
+ M lib/l10n/app_localizations_es.dart
+ M lib/l10n/app_localizations_vi.dart
+ M lib/l10n/app_vi.arb
+keys removed from app_en.arb (35): featureFlagsDebug tasks addTask editTask taskTitle taskDescription taskTitleRequired noTasks addYourFirstTask incompleteTasks completedTasks completed incomplete edit deleteTask deleteTaskConfirmation taskActions taskDetails taskStatus createdAt updatedAt featureFlagsRefreshTooltip featureFlagsClearAllTooltip featureFlagsClearAllTitle featureFlagsClearAllMessage featureFlagsClear featureFlagsAllOverridesCleared featureFlagsErrorMessage featureFlagsEmpty featureFlagsNoDescription featureFlagsCategoryOther featureFlagsUpdatedAt featureFlagsFlagEnabled featureFlagsFlagDisabled featureFlagsOverrideCleared 
+removed keys still in any ARB or generated file: 0
+flutter analyze: No issues found! (ran in 26.7s)
