@@ -15,6 +15,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'strip_fixture_overlay.dart';
+
 final String _packages = File(
   '.dart_tool/package_config.json',
 ).absolute.path;
@@ -57,11 +59,10 @@ Directory _copyOfHead() {
   // the current tool under test, but use the archived fixture's package name.
   final currentPackage = _packageName(Directory.current);
   final fixturePackage = _packageName(root);
-  File('${root.path}/tool/strip_sample_features.dart').writeAsStringSync(
-    File('tool/strip_sample_features.dart').readAsStringSync().replaceAll(
-      'package:$currentPackage/',
-      'package:$fixturePackage/',
-    ),
+  overlayCurrentStripInputs(
+    root,
+    currentPackage: currentPackage,
+    fixturePackage: fixturePackage,
   );
   check(
     Process.runSync('git', ['init', '-q'], workingDirectory: root.path),
