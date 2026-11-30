@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [Android E2E enables KVM before booting the emulator](https://github.com/koniz-dev/flutter-starter/issues/1430): the Ubuntu workflow now installs the documented KVM device rule, waits for udev to apply it, checks device access and requires hardware acceleration. Current emulator releases refuse the software CPU fallback, which previously caused a ten-minute boot timeout before Patrol ran. Runners without nested virtualization now fail early with an actionable message.
+
 - [The landing page describes the actual PR check scope](https://github.com/koniz-dev/flutter-starter/issues/1425): the README, contribution guide and testing/coverage guides now distinguish code-affecting changes from docs-only runs. The full gate enforces randomized host tests and the total coverage floor; docs-only changes run the markdown-reading tests. The guides also distinguish the default local audit from CI and describe separate opt-in goldens, native E2E and weekly per-layer coverage.
 
 - [Login defers existing-password validity to the backend](https://github.com/koniz-dev/flutter-starter/issues/1419): the login form applied registration's eight-character minimum, so an existing backend account with a shorter password could not sign in. Login now accepts any non-empty password and forwards it unchanged, including whitespace. Registration retains its eight-character minimum. The onboarding guide explains the two policies, and widget regressions cover short passwords, exact whitespace forwarding, empty-field rejection, localized backend rejection and the registration guard.
