@@ -77,6 +77,22 @@ jobs:
       - name: Install Patrol CLI
         run: dart pub global activate patrol_cli 4.9.0
 
+      # Linux hosted runners need device access before the action detects KVM.
+      # Recent emulator releases refuse its software CPU fallback entirely.
+      - name: Enable KVM access
+        run: |
+          if [ ! -c /dev/kvm ]; then
+            echo '::error::This runner has no /dev/kvm. Use an Ubuntu runner with nested virtualization.'
+            exit 1
+          fi
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm --settle
+          if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+            echo '::error::The runner still cannot access /dev/kvm after enabling KVM permissions.'
+            exit 1
+          fi
+
       - name: Run Patrol tests
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
@@ -85,6 +101,7 @@ jobs:
           api-level: ${{ inputs.api_level || '34' }}
           arch: x86_64
           profile: ${{ inputs.emulator_profile || 'pixel_6' }}
+          disable-linux-hw-accel: false
           # `bash -o pipefail` is load-bearing. The emulator-runner executes this
           # via /usr/bin/sh, so a bare `patrol test ... | tee` returns tee's exit
           # status and a FAILING test set reports as a green job. Verified: a run
