@@ -55,6 +55,7 @@ const _goldenOverrides = <String, List<String>>{
     'lib/core/routing/app_routes.dart',
     'lib/core/routing/navigation_extensions.dart',
     'lib/core/routing/routes_registry.dart',
+    'integration_test/app_e2e_test.dart',
   ],
   'no_feature_flags': [
     'lib/core/routing/app_routes.dart',
@@ -322,6 +323,10 @@ void main(List<String> args) {
   if (removeTasks) {
     _deleteDir(Directory(p.join(root.path, 'lib/features/tasks')));
     _deleteDir(Directory(p.join(root.path, 'test/features/tasks')));
+    final tasksScenario = File(
+      p.join(root.path, 'integration_test/tasks_scenario.dart'),
+    );
+    if (tasksScenario.existsSync()) tasksScenario.deleteSync();
   }
   if (removeFeatureFlags) {
     _deleteDir(Directory(p.join(root.path, 'lib/features/feature_flags')));

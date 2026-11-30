@@ -17,6 +17,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'strip_fixture_overlay.dart';
+
 final String _packages = File(
   '.dart_tool/package_config.json',
 ).absolute.path;
@@ -56,11 +58,10 @@ Directory _copyOfHead({void Function(Directory root)? prepare}) {
   File(archive).deleteSync();
   final currentPackage = _packageName(Directory.current);
   final fixturePackage = _packageName(root);
-  File('${root.path}/tool/strip_sample_features.dart').writeAsStringSync(
-    File('tool/strip_sample_features.dart').readAsStringSync().replaceAll(
-      'package:$currentPackage/',
-      'package:$fixturePackage/',
-    ),
+  overlayCurrentStripInputs(
+    root,
+    currentPackage: currentPackage,
+    fixturePackage: fixturePackage,
   );
   prepare?.call(root);
   for (final args in [

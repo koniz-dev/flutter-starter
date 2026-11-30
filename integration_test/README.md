@@ -51,10 +51,26 @@ This is upstream Flutter behaviour, deliberate for live bindings, and not someth
 
 Do not rely on translated button labels for critical steps. Use `ValueKey`s from [`lib/core/constants/ui_keys.dart`](../lib/core/constants/ui_keys.dart) (e.g. `e2e_login_submit`, `e2e_home_content`).
 
-Each file here holds **two** tests, and both run on a fresh clone:
+The single target registers these flows, with setup that also handles a
+previously authenticated installation:
 
 1. **A smoke test** — the app boots to a usable login screen. It is not a token test: reaching a rendered login screen exercises the native Patrol harness, app bootstrap, the Riverpod scope, the router, and localization.
-2. **The authenticated flow** — sign in, reach home. With no backend configured, the debug build Patrol runs signs in through the offline demo account (the login screen's demo card fills it), so no server is needed. Built with a `BASE_URL`, the demo is off and the test sends the sample credentials to that API instead, which must accept them:
+2. **The session lifecycle** — sign in, boot a fresh app container and restore home, sign out, boot again and stay signed out, then sign in again. With no backend configured, the debug build uses the demo account. With `BASE_URL`, it sends the documented sample credentials to that API, which must accept them.
+3. **Task CRUD and persistence** — create, edit and complete a task, boot again and verify its title, description and completion, delete it and boot again to verify deletion. The scenario runs twice on the same installation, exercising rerun cleanup as well as a fresh start. <!-- strip:tasks line -->
+
+The shared [app harness](helpers/app_harness.dart) unmounts the root, disposes
+the provider container, reloads native preferences and runs production bootstrap
+with a new container. This is an in-process persisted boot boundary: Patrol
+keeps running in the native process. The secure store is read again through its
+native backend. A host regression in
+[`test/e2e_app_harness_test.dart`](../test/e2e_app_harness_test.dart) also verifies
+fresh container identity, disposal, session restore and logout.
+
+Actions use `SettlePolicy.noSettle` and poll visible outcomes. The harness
+restores the test runner's exception handlers after bootstrap so test failures
+reach Patrol ([Patrol initialization guidance](https://patrol.leancode.co/documentation)).
+
+Run the same target with either configuration:
 
 ```bash
 # no backend: signs in through the demo account
@@ -64,7 +80,7 @@ patrol test --target integration_test/app_e2e_test.dart
 patrol test --target integration_test/app_e2e_test.dart --dart-define=BASE_URL=https://api.example.com
 ```
 
-**After** `dart run tool/strip_sample_features.dart --apply` (both samples removed), `tool/golden/stripped/integration_test/app_e2e_test.dart` replaces `app_e2e_test.dart` outright, so editing the copy here does not affect that variant. `--remove-tasks` and `--remove-feature-flags` keep this file as it is. <!-- strip:strip-tool line -->
+Removing tasks deletes its scenario and replaces the target with the common auth flows: `tool/golden/stripped/integration_test/app_e2e_test.dart` for both samples, or `tool/golden/no_tasks/integration_test/app_e2e_test.dart` for tasks only. Removing only feature flags keeps the full target. Update these target copies together when changing common flows. <!-- strip:strip-tool line -->
 
 ## CI
 
