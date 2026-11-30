@@ -1,0 +1,19 @@
+Baseline native dispatch: https://github.com/koniz-dev/flutter-starter/actions/runs/46432878065
+Head:80ab7edf42be25eefce3295ff2e3fed255f76542; e2e-android.yml identical to main9ed8d0e before fix.
+Selected causal error lines from full failed job log; no Patrol tests ran and no artifact was produced.
+
+Patrol on Android emulator	Run Patrol tests	2026-11-30T13:53:23.2403189Z ##[group]Configure emulator
+Patrol on Android emulator	Run Patrol tests	2026-11-30T13:53:23.2404748Z You're running a Linux VM where hardware acceleration is not available. Please consider using a macOS VM instead to take advantage of native hardware acceleration support provided by HAXM.
+Patrol on Android emulator	Run Patrol tests	2026-11-30T13:53:23.2405362Z API level: 34
+Patrol on Android emulator	Run Patrol tests	2026-11-30T13:53:23.2410009Z disable spellchecker: false
+Patrol on Android emulator	Run Patrol tests	2026-11-30T13:53:23.2410171Z disable Linux hardware acceleration: true
+Patrol on Android emulator	Run Patrol tests	2026-11-30T13:53:23.2410355Z enable hardware keyboard: false
+Patrol on Android emulator	Run Patrol tests	2026-11-30T13:53:57.6274175Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+Patrol on Android emulator	Run Patrol tests	2026-11-30T13:53:57.7981316Z ERROR        | Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation).
+Patrol on Android emulator	Run Patrol tests	2026-11-30T13:53:57.8108959Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Patrol on Android emulator	Run Patrol tests	2026-11-30T14:03:59.9653968Z ##[endgroup]
+Patrol on Android emulator	Run Patrol tests	2026-11-30T14:03:59.9671027Z ##[error]Timeout waiting for emulator to boot.
+Patrol on Android emulator	Reject an empty, failed or skipped test run	﻿2026-11-30T14:03:59.9754926Z ##[group]Run ./scripts/test/check_patrol_summary.sh patrol-output.log
+Patrol on Android emulator	Reject an empty, failed or skipped test run	2026-11-30T14:03:59.9785004Z ##[endgroup]
+Patrol on Android emulator	Reject an empty, failed or skipped test run	2026-11-30T14:03:59.9836145Z ##[error]patrol-output.log is missing - the test step never produced output.
+Patrol on Android emulator	Reject an empty, failed or skipped test run	2026-11-30T14:03:59.9840191Z ##[error]Process completed with exit code 1.

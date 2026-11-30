@@ -1,0 +1,9 @@
+Native run46437327650 at head39054dc00911be5df4b4c1c5d52275435a0c14a5.
+Selected runtime output; full step conclusions are in native-jobs.json.
+Enable KVM access completed successfully, including character-device/read/write preflight and settled udev event.
+
+Patrol on Android emulator	Run Patrol tests	2026-11-30T14:18:11.4986463Z disable Linux hardware acceleration: false
+Patrol on Android emulator	Run Patrol tests	2026-11-30T14:19:52.6813061Z INFO         | Boot completed in 36381 ms
+Patrol on Android emulator	Run Patrol tests	2026-11-30T14:19:53.1071324Z Emulator booted.
+Patrol on Android emulator	Reject an empty, failed or skipped test run	2026-11-30T14:26:30.0845563Z Patrol reported: total=2 successful=2 failed=0 skipped=0
+Patrol on Android emulator	Reject an empty, failed or skipped test run	2026-11-30T14:26:30.0846381Z OK: 2 test(s) collected, all executed and passed.

@@ -1,0 +1,11 @@
+Root self-QA after merged-main acceptance:
+PASS each acceptance criterion has named inspected artifacts in README.md.
+PASS format/analyze/tests logs end exit0; tests4979pass14skip.
+PASS8 PR checks; native/strip/action/Quality metadata all successful at reviewed head.
+PASS reviewed-head and merged-main source trees identical; final tracked status empty.
+PASS actual native artifact2/2 successful, no failed/skipped test; summary guard rerun passed.
+PASS no PNG copied or relied on; golden layer intentionally omitted for this workflow change.
+PASS raw credential/private-key signature scan and manual evidence scope review.
+PASS independent final-head review, including settled-udev correction, recorded in review.log.
+PASS changelog1c3df6f9e42 pushed to maintainers.
+Evidence publication follows this check; issue closure follows successful publication.

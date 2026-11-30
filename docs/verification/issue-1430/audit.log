@@ -1,0 +1,181 @@
+==> env asset guard
+Running build hooks...Running build hooks...OK: no unacknowledged secrets file in the Flutter asset list, and none inside a declared asset directory.
+==> generated code (skipped: AUDIT_SKIP_CODEGEN=1)
+==> format (lib test integration_test tool examples)
+Formatted 686 files (0 changed) in 2.91 seconds.
+==> flutter analyze
+Analyzing flutter-starter...
+No issues found! (ran in 7.7s)
+==> flutter test
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/text_literal_guard_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/text_literal_guard_test.dart: criterion 1: no string literal is passed to Text( in presentation code
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/text_literal_guard_test.dart: criterion 2: the scan itself catches a planted single-line literal
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/text_literal_guard_test.dart: criterion 2: the scan itself catches a planted multi-line literal, naming its line
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/text_literal_guard_test.dart: criterion 2: the scan itself catches words around an interpolation
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/text_literal_guard_test.dart: criterion 2: the scan itself passes a localized call and punctuation around a localized label
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/text_literal_guard_test.dart: criterion 2: the scan itself honours the allow-list comment on the line or the line above
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/text_literal_guard_test.dart: criterion 2: the scan itself scopes to presentation code and shared widgets
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/fastlane_ssl_pinning_rb_test.dart: staging and production without fingerprints are refused
+00:01 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --keep-sample --remove-bricks exits non-zero, names the flag and deletes nothing
+00:01 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/fastlane_ssl_pinning_rb_test.dart: valid fingerprints pass through as a define
+00:01 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-taks exits non-zero, names the flag and deletes nothing
+00:01 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-taks exits non-zero, names the flag and deletes nothing
+00:01 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-taks exits non-zero, names the flag and deletes nothing
+00:01 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-taks exits non-zero, names the flag and deletes nothing
+00:01 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-taks exits non-zero, names the flag and deletes nothing
+00:01 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-taks exits non-zero, names the flag and deletes nothing
+00:02 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-taks exits non-zero, names the flag and deletes nothing
+00:02 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/fastlane_ssl_pinning_rb_test.dart: the opt-out values the app reads as false build without fingerprints
+00:02 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-feature-flag exits non-zero, names the flag and deletes nothing
+00:02 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-feature-flag exits non-zero, names the flag and deletes nothing
+00:02 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-feature-flag exits non-zero, names the flag and deletes nothing
+00:03 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-feature-flag exits non-zero, names the flag and deletes nothing
+00:03 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --apply --remove-feature-flag exits non-zero, names the flag and deletes nothing
+00:03 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/fastlane_ssl_pinning_rb_test.dart: an unrecognised flag is refused even with fingerprints
+00:03 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --help prints the usage and exits 0
+00:03 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --help prints the usage and exits 0
+00:04 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --help prints the usage and exits 0
+00:04 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --help prints the usage and exits 0
+00:04 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_unknown_flags_test.dart: --help prints the usage and exits 0
+00:05 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/android_kotlin_optout_test.dart: criterion 2: the opt-out lasts exactly as long as a plugin applies KGP
+00:05 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/android_kotlin_optout_test.dart: criterion 2: both directions fail opted out, but no resolved plugin applies KGP: migrate now
+00:05 +31: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/android_kotlin_optout_test.dart: criterion 2: both directions fail opt-out removed while a plugin still applies KGP
+00:05 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/android_kotlin_optout_test.dart: criterion 2: both directions fail agreement either way passes
+00:05 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/android_kotlin_optout_test.dart: detection recognises each way a build script applies KGP
+00:05 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/android_kotlin_optout_test.dart: detection reads the flag only as a real, uncommented assignment
+00:05 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/env_guard_before_build_test.dart: criterion 2: every flutter build in .github/workflows follows the guard in its job
+00:05 +36: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/env_guard_before_build_test.dart: criterion 1: build.yml runs the guard in each job that builds
+00:05 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/env_guard_before_build_test.dart: the scan sees the builds it should
+00:05 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/env_guard_before_build_test.dart: the Fastfiles criterion 2: every flutter build in fastlane/Fastfile follows the guard in its lane
+00:05 +39: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/env_guard_before_build_test.dart: the Fastfiles criterion 2: every flutter build in ios/fastlane/Fastfile follows the guard in its lane
+00:05 +40: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/env_guard_before_build_test.dart: the Fastfiles the lane scan catches an unguarded lane
+00:05 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/gitignore_env_files_test.dart: every .env file is ignored except .env.example
+00:06 +42: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_display_name_test.dart: (setUpAll)
+00:08 +43: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_display_name_test.dart: (setUpAll)
+00:08 +44: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_display_name_test.dart: (setUpAll)
+00:09 +45: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_display_name_test.dart: (setUpAll)
+00:09 +46: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_display_name_test.dart: (setUpAll)
+00:11 +47: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_display_name_test.dart: (setUpAll)
+00:12 +48: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_display_name_test.dart: (setUpAll)
+00:13 +49: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_display_name_test.dart: (setUpAll)
+[... 10693 intervening lines omitted; command/source log named above ...]
+09:40 +4943 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: every // compile doc example in lib/ analyzes with no error or warning
+09:40 +4944 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/testing_guide_snippets_test.dart: criterion 1: every self-contained dart snippet in docs/architecture/overview.md analyzes with no error or warning
+09:40 +4945 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/testing_guide_snippets_test.dart: criterion 1: every self-contained dart snippet in docs/architecture/overview.md analyzes with no error or warning
+09:40 +4946 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/testing_guide_snippets_test.dart: criterion 1: every self-contained dart snippet in docs/architecture/overview.md analyzes with no error or warning
+09:40 +4947 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/testing_guide_snippets_test.dart: criterion 1: every self-contained dart snippet in docs/architecture/overview.md analyzes with no error or warning
+09:42 +4948 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/testing_guide_snippets_test.dart: criterion 1: every self-contained dart snippet in docs/architecture/overview.md analyzes with no error or warning
+09:42 +4949 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/testing_guide_snippets_test.dart: criterion 1: every self-contained dart snippet in docs/architecture/overview.md analyzes with no error or warning
+09:42 +4950 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/testing_guide_snippets_test.dart: criterion 1: every self-contained dart snippet in docs/architecture/overview.md analyzes with no error or warning
+09:42 +4951 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/testing_guide_snippets_test.dart: criterion 1: every self-contained dart snippet in docs/architecture/overview.md analyzes with no error or warning
+09:42 +4952 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/i18n_formatter_outputs_test.dart: the formatCurrency outputs are what it prints for each locale
+09:42 +4953 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/testing_guide_snippets_test.dart: no snippet imports test/ through the package
+09:42 +4954 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/i18n_formatter_outputs_test.dart: the formatCompactNumber outputs are what it prints for each locale
+09:42 +4955 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/i18n_formatter_outputs_test.dart: no output comment is left in the old language-name form
+09:42 +4956 ~6: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/home_screen_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+09:42 +4956 ~7: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/logout_failure_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+09:42 +4956 ~8: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/forced_logout_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+09:42 +4956 ~9: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/login_demo_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+09:42 +4956 ~10: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/list_view_states_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+09:42 +4956 ~11: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/theme_contrast_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+09:42 +4956 ~12: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/session_restore_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+09:42 +4956 ~13: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/startup_failure_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+09:43 +4956 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+09:43 +4957 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+09:43 +4958 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+09:43 +4959 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+09:43 +4960 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+09:43 +4961 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+09:43 +4962 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+09:43 +4963 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:44 +4964 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+09:44 +4964 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: full app reaches an idle frame pumpAndSettle on the whole app does not time out
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:44 +4965 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/widget_test.dart: App displays welcome message
+09:45 +4966 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: full app reaches an idle frame pumpAndSettle on the whole app does not time out
+09:45 +4967 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should build MaterialApp with correct title
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:45 +4968 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp criterion 1: theme is AppTheme.lightTheme
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:45 +4969 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp criterion 1: darkTheme is AppTheme.darkTheme
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:45 +4970 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should configure router correctly
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:45 +4971 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should configure localization delegates
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:45 +4972 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should configure supported locales
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:45 +4973 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp criterion 2: MaterialApp.locale follows localeStateProvider
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:45 +4974 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should configure text direction from provider
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:45 +4975 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should wrap content in RepaintBoundary
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+09:45 +4976 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: HomeScreen should create HomeScreen widget
+09:45 +4977 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: HomeScreen should display welcome message
+09:46 +4978 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: HomeScreen should have app bar with title
+09:46 +4979 ~14: All tests passed!

@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nThe Android E2E workflow cannot boot its emulator on the current Ubuntu runner. Run https://github.com/koniz-dev/flutter-starter/actions/runs/46432878065 (head 80ab7edf42be25eefce3295ff2e3fed255f76542) never reached Patrol: android-emulator-runner detected inaccessible hardware acceleration, added `-accel off`, and emulator 37.3.10.0 exited with `Software CPU emulation (-accel off) is not supported`. After ten minutes the job timed out with no patrol-output artifact. This blocks native acceptance for #1422 and affects the existing workflow on main too.\n\nThe action's official README recommends enabling KVM device permissions before invoking it: https://github.com/ReactiveCircus/android-emulator-runner#running-hardware-accelerated-emulators-on-linux-runners\n\n## Acceptance criteria\n\n1. The Ubuntu E2E workflow enables KVM access before starting the emulator, and reports an actionable failure if accelerated execution is unavailable.\n2. A dispatch on the implementation branch boots the emulator and runs the existing backend-free native target. A named Patrol artifact reports a nonzero total with every test successful and no failures or skips.\n3. Existing nonempty/failed/skipped summary rejection remains active; workflow lint, action pin checks and required local/PR gates pass.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+      "name": "epic:tooling-ci",
+      "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gOQ",
+      "name": "priority:P1",
+      "description": "Next up: blocks adopters or a documented workflow is wrong",
+      "color": "d93f0b"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1430,
+  "title": "ci(e2e): enable KVM before booting the Android emulator"
+}

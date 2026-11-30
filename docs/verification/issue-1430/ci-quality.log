@@ -1,0 +1,181 @@
+Quality gate	Set up job	﻿2026-11-30T14:17:39.6593397Z Current runner version: '2.338.2'
+Quality gate	Set up job	2026-11-30T14:17:39.6622579Z ##[group]Runner Image Provisioner
+Quality gate	Set up job	2026-11-30T14:17:39.6623519Z Hosted Compute Agent
+Quality gate	Set up job	2026-11-30T14:17:39.6624223Z Version: 20261111.635
+Quality gate	Set up job	2026-11-30T14:17:39.6625160Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Quality gate	Set up job	2026-11-30T14:17:39.6625923Z Build Date: 2026-11-11T01:49:01Z
+Quality gate	Set up job	2026-11-30T14:17:39.6626731Z Worker ID: {e7224307-3397-4da7-a005-a6478f3fc5df}
+Quality gate	Set up job	2026-11-30T14:17:39.6627470Z Region: northcentralus
+Quality gate	Set up job	2026-11-30T14:17:39.6628153Z Cloud: Azure
+Quality gate	Set up job	2026-11-30T14:17:39.6628738Z ##[endgroup]
+Quality gate	Set up job	2026-11-30T14:17:39.6630558Z ##[group]Operating System
+Quality gate	Set up job	2026-11-30T14:17:39.6631369Z Ubuntu
+Quality gate	Set up job	2026-11-30T14:17:39.6631934Z 26.04.1
+Quality gate	Set up job	2026-11-30T14:17:39.6632469Z LTS
+Quality gate	Set up job	2026-11-30T14:17:39.6633088Z ##[endgroup]
+Quality gate	Set up job	2026-11-30T14:17:39.6633681Z ##[group]Runner Image
+Quality gate	Set up job	2026-11-30T14:17:39.6634397Z Image: ubuntu-26.04
+Quality gate	Set up job	2026-11-30T14:17:39.6635225Z Version: 20261122.9.1
+Quality gate	Set up job	2026-11-30T14:17:39.6636340Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Quality gate	Set up job	2026-11-30T14:17:39.6638156Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Quality gate	Set up job	2026-11-30T14:17:39.6639212Z ##[endgroup]
+Quality gate	Set up job	2026-11-30T14:17:39.6640418Z ##[group]GITHUB_TOKEN Permissions
+Quality gate	Set up job	2026-11-30T14:17:39.6642810Z Contents: read
+Quality gate	Set up job	2026-11-30T14:17:39.6643469Z Metadata: read
+Quality gate	Set up job	2026-11-30T14:17:39.6644186Z ##[endgroup]
+Quality gate	Set up job	2026-11-30T14:17:39.6646824Z Secret source: Actions
+Quality gate	Set up job	2026-11-30T14:17:39.6647907Z Cache mode: write
+Quality gate	Set up job	2026-11-30T14:17:39.6648763Z Prepare workflow directory
+Quality gate	Set up job	2026-11-30T14:17:39.7006945Z Prepare all required actions
+Quality gate	Set up job	2026-11-30T14:17:39.7059084Z Getting action download info
+Quality gate	Set up job	2026-11-30T14:17:39.9287785Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Quality gate	Set up job	2026-11-30T14:17:40.0222356Z Download action repository 'subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2' (SHA:1a449444c387b1966244ae4d4f8c696479add0b2)
+Quality gate	Set up job	2026-11-30T14:17:40.3320803Z Getting action download info
+Quality gate	Set up job	2026-11-30T14:17:40.4293217Z Download action repository 'actions/cache@v5' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+Quality gate	Set up job	2026-11-30T14:17:40.5655015Z Complete job name: Quality gate
+Quality gate	Checkout code	﻿2026-11-30T14:17:40.6744616Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Quality gate	Checkout code	2026-11-30T14:17:40.6746678Z with:
+Quality gate	Checkout code	2026-11-30T14:17:40.6747366Z   fetch-depth: 0
+Quality gate	Checkout code	2026-11-30T14:17:40.6748152Z   repository: koniz-dev/flutter-starter
+Quality gate	Checkout code	2026-11-30T14:17:40.6758197Z   token: ***
+Quality gate	Checkout code	2026-11-30T14:17:40.6758901Z   ssh-strict: true
+Quality gate	Checkout code	2026-11-30T14:17:40.6759618Z   ssh-user: git
+Quality gate	Checkout code	2026-11-30T14:17:40.6760354Z   persist-credentials: true
+Quality gate	Checkout code	2026-11-30T14:17:40.6761170Z   clean: true
+Quality gate	Checkout code	2026-11-30T14:17:40.6761904Z   sparse-checkout-cone-mode: true
+Quality gate	Checkout code	2026-11-30T14:17:40.6762795Z   fetch-tags: false
+Quality gate	Checkout code	2026-11-30T14:17:40.6763538Z   show-progress: true
+Quality gate	Checkout code	2026-11-30T14:17:40.6764278Z   lfs: false
+Quality gate	Checkout code	2026-11-30T14:17:40.6765053Z   submodules: false
+Quality gate	Checkout code	2026-11-30T14:17:40.6765844Z   set-safe-directory: true
+Quality gate	Checkout code	2026-11-30T14:17:40.6766756Z   allow-unsafe-pr-checkout: false
+Quality gate	Checkout code	2026-11-30T14:17:40.6767913Z ##[endgroup]
+Quality gate	Checkout code	2026-11-30T14:17:40.9149393Z Syncing repository: koniz-dev/flutter-starter
+Quality gate	Checkout code	2026-11-30T14:17:40.9153033Z ##[group]Getting Git version info
+Quality gate	Checkout code	2026-11-30T14:17:40.9155414Z Working directory is '/home/runner/work/flutter-starter/flutter-starter'
+Quality gate	Checkout code	2026-11-30T14:17:40.9158292Z [command]/usr/bin/git version
+Quality gate	Checkout code	2026-11-30T14:17:40.9159569Z git version 2.56.1
+Quality gate	Checkout code	2026-11-30T14:17:40.9192474Z ##[endgroup]
+Quality gate	Checkout code	2026-11-30T14:17:40.9205623Z Temporarily overriding HOME='/home/runner/work/_temp/2a9acfa4-0536-487c-82d2-063500a4a790' before making global git config changes
+Quality gate	Checkout code	2026-11-30T14:17:40.9209782Z Adding repository directory to the temporary git global config as a safe directory
+[... 11042 intervening lines omitted; command/source log named above ...]
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1400727Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers alpha channel composites a translucent foreground over the background
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1417248Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers alpha channel does not score a translucent colour as if it were opaque
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1457207Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers alpha channel white70 clears AA on the dark scaffold, white24 does not
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1487035Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers alpha channel rejects a translucent background
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1497380Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers opaque colours are scored exactly as before button label #FFFFFF on the #0069D9 fill is 5.22:1
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1523615Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers opaque colours are scored exactly as before dark bodyMedium #ADB5BD on the #121212 scaffold is 9.03:1
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1527961Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers opaque colours are scored exactly as before light bodyMedium #5A6268 on the #F8F9FA scaffold is 5.89:1
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1545136Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers opaque colours are scored exactly as before dark appBar label #FFFFFF on the #1E1E1E bar is 16.67:1
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1567355Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers opaque colours are scored exactly as before light bodyLarge/labelLarge #212529 on the #F8F9FA scaffold is 14.63:1
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1587391Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel includes disabled state
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1606431Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel includes all states
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1623829Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel includes loading state
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1657275Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel state words follow the supplied locale
+Quality gate	Run tests (random order)	2026-11-30T14:32:42.1677242Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel returns base label when no state provided
+Quality gate	Run tests (random order)	2026-11-30T14:32:43.2911065Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_direction_test.dart: FocusAnnouncer message localization focus and page announcements follow the locale
+Quality gate	Run tests (random order)	2026-11-30T14:32:43.3387559Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_direction_test.dart: FocusAnnouncer text direction announces left-to-right under en
+Quality gate	Run tests (random order)	2026-11-30T14:32:43.3807651Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_direction_test.dart: FocusAnnouncer text direction announces right-to-left under ar
+Quality gate	Run tests (random order)	2026-11-30T14:32:44.5146299Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce focus change
+Quality gate	Run tests (random order)	2026-11-30T14:32:44.5527953Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce page change
+Quality gate	Run tests (random order)	2026-11-30T14:32:44.5806466Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce with assertiveness
+Quality gate	Run tests (random order)	2026-11-30T14:32:44.6066198Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce action result
+Quality gate	Run tests (random order)	2026-11-30T14:32:44.6341142Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce message
+Quality gate	Run tests (random order)	2026-11-30T14:32:45.4905543Z ##[endgroup]
+Quality gate	Run tests (random order)	2026-11-30T14:32:45.4905849Z
+Quality gate	Run tests (random order)	2026-11-30T14:32:45.4913573Z 🎉 4978 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-11-30T14:32:45.7055059Z Test order seed: 3215547065
+Quality gate	Enforce minimum coverage	﻿2026-11-30T14:32:45.7099515Z ##[group]Run # Actions runs bash with -e: without set +e a failing check exits
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7100105Z ^[[36;1m# Actions runs bash with -e: without set +e a failing check exits^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7100569Z ^[[36;1m# here, before the summary line and the annotation below.^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7100961Z ^[[36;1mset +e^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7101320Z ^[[36;1m./scripts/test/test_coverage.sh --no-test --min="$COVERAGE_MIN_TOTAL" \^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7101776Z ^[[36;1m  | tee "$RUNNER_TEMP/coverage.log"^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7102085Z ^[[36;1mstatus=${PIPESTATUS[0]}^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7102360Z ^[[36;1mset -e^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7102766Z ^[[36;1mtotal=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7103453Z ^[[36;1mecho "- Line coverage: \`${total:-unknown}\` (minimum \`${COVERAGE_MIN_TOTAL}%\`)" >> "$GITHUB_STEP_SUMMARY"^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7103960Z ^[[36;1mif [ "$status" -ne 0 ]; then^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7104668Z ^[[36;1m  echo "::error title=Coverage below minimum::Line coverage ${total:-unknown} is below ${COVERAGE_MIN_TOTAL}%. Add tests, or lower COVERAGE_MIN_TOTAL in ci.yml with a reason."^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7105701Z ^[[36;1mfi^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7105930Z ^[[36;1mexit "$status"^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7142032Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7142443Z env:
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7142758Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7143284Z   PUB_CACHE: /home/runner/.pub-cache
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7143567Z   COVERAGE_MIN_TOTAL: 94
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7143812Z ##[endgroup]
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7241820Z ^[[1;33mSkipping tests (using existing coverage data)^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7242300Z
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7242552Z ^[[0;32m✓ Tests completed^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7242838Z
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7307149Z ^[[1;33mCalculating coverage...^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7426344Z ^[[0;34mCoverage Statistics:^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7426815Z   Total lines: 5870
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7427148Z   Covered lines: 5708
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7427402Z   Coverage: 97.24%
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7427545Z
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7447486Z ^[[0;32m✓ Coverage 97.24% meets minimum threshold of 94%^[[0m
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7447945Z
+Quality gate	Enforce minimum coverage	2026-11-30T14:32:45.7448147Z ^[[0;32mCoverage report complete!^[[0m
+Quality gate	Tracked files are unchanged	﻿2026-11-30T14:32:45.7517514Z ##[group]Run dirty=$(git status --porcelain --untracked-files=no)
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7518034Z ^[[36;1mdirty=$(git status --porcelain --untracked-files=no)^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7518412Z ^[[36;1mif [ -n "$dirty" ]; then^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7518698Z ^[[36;1m  echo "$dirty"^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7518949Z ^[[36;1m  git diff --stat^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7519667Z ^[[36;1m  echo "::error title=pub get / analyze / test changed tracked files::Run flutter pub get on main with this stable and commit the result (usually pubspec.lock or analysis_options.yaml)."^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7520559Z ^[[36;1m  echo "- **Tracked files changed by pub get / analyze / test:**" >> "$GITHUB_STEP_SUMMARY"^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7521156Z ^[[36;1m  # sed prefixes every line; ${dirty//...} cannot anchor at each line start.^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7521581Z ^[[36;1m  # shellcheck disable=SC2001^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7521938Z ^[[36;1m  echo "$dirty" | sed 's/^/  - /' >> "$GITHUB_STEP_SUMMARY"^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7522424Z ^[[36;1m  exit 1^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7522674Z ^[[36;1mfi^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7522903Z ^[[36;1mecho "No tracked file changed."^[[0m
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7559429Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7559791Z env:
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7560108Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7560497Z   PUB_CACHE: /home/runner/.pub-cache
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7560778Z ##[endgroup]
+Quality gate	Tracked files are unchanged	2026-11-30T14:32:45.7674576Z No tracked file changed.
+Quality gate	Post Setup Flutter	﻿2026-11-30T14:32:45.7829814Z Post job cleanup.
+Quality gate	Post Setup Flutter	2026-11-30T14:32:45.7834156Z ##[start-action display=Cache pub dependencies;id=__eea15796-e22e-4716-a6f2-48a5dfb8d4d7.cache-pub]
+Quality gate	Post Setup Flutter	2026-11-30T14:32:45.9419774Z Post job cleanup.
+Quality gate	Post Setup Flutter	2026-11-30T14:32:46.0830656Z Cache hit occurred on the primary key flutter-pub-linux-stable-3.50.1-x64-ae9b586f34a8443573f82ef57c3bf914a908cbf7-946efd0275169364fc9a0dd104e8e30ca2c09c119a1dde8e85ce83f5c3ad2c2d, not saving cache.
+Quality gate	Post Setup Flutter	2026-11-30T14:32:46.0938863Z ##[end-action id=__eea15796-e22e-4716-a6f2-48a5dfb8d4d7.cache-pub;outcome=success;conclusion=success;duration_ms=310]
+Quality gate	Post Setup Flutter	2026-11-30T14:32:46.0941538Z ##[start-action display=Cache Flutter;id=__eea15796-e22e-4716-a6f2-48a5dfb8d4d7.cache-flutter]
+Quality gate	Post Setup Flutter	2026-11-30T14:32:46.0980314Z Post job cleanup.
+Quality gate	Post Setup Flutter	2026-11-30T14:32:46.2366187Z Cache hit occurred on the primary key flutter-linux-stable-3.50.1-x64-ae9b586f34a8443573f82ef57c3bf914a908cbf7, not saving cache.
+Quality gate	Post Setup Flutter	2026-11-30T14:32:46.2445534Z ##[end-action id=__eea15796-e22e-4716-a6f2-48a5dfb8d4d7.cache-flutter;outcome=success;conclusion=success;duration_ms=150]
+Quality gate	Post Checkout code	﻿2026-11-30T14:32:46.2518397Z Post job cleanup.
+Quality gate	Post Checkout code	2026-11-30T14:32:46.3530430Z [command]/usr/bin/git version
+Quality gate	Post Checkout code	2026-11-30T14:32:46.3579354Z git version 2.56.1
+Quality gate	Post Checkout code	2026-11-30T14:32:46.3616618Z Temporarily overriding HOME='/home/runner/work/_temp/7eb7503b-412e-43ee-85fd-6a3fd8dc3386' before making global git config changes
+Quality gate	Post Checkout code	2026-11-30T14:32:46.3618194Z Adding repository directory to the temporary git global config as a safe directory
+Quality gate	Post Checkout code	2026-11-30T14:32:46.3623194Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flutter-starter/flutter-starter
+Quality gate	Post Checkout code	2026-11-30T14:32:46.3665155Z Removing SSH command configuration
+Quality gate	Post Checkout code	2026-11-30T14:32:46.3671943Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Quality gate	Post Checkout code	2026-11-30T14:32:46.3713957Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4060781Z Removing HTTP extra header
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4068160Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4126962Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4491672Z Removing includeIf entries pointing to credentials config files
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4502252Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4580071Z includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4580746Z includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4581244Z includeif.gitdir:/github/workspace/.git.path
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4581649Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4590252Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4619499Z /home/runner/work/_temp/git-credentials-2d1142cf-4c28-4dab-a22f-88fc2589b9b0.config
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4629499Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2d1142cf\-4c28\-4dab\-a22f\-88fc2589b9b0\.config
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4674081Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4703075Z /home/runner/work/_temp/git-credentials-2d1142cf-4c28-4dab-a22f-88fc2589b9b0.config
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4712515Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2d1142cf\-4c28\-4dab\-a22f\-88fc2589b9b0\.config
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4750669Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4777439Z /github/runner_temp/git-credentials-2d1142cf-4c28-4dab-a22f-88fc2589b9b0.config
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4784382Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2d1142cf\-4c28\-4dab\-a22f\-88fc2589b9b0\.config
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4820467Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4846054Z /github/runner_temp/git-credentials-2d1142cf-4c28-4dab-a22f-88fc2589b9b0.config
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4855046Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2d1142cf\-4c28\-4dab\-a22f\-88fc2589b9b0\.config
+Quality gate	Post Checkout code	2026-11-30T14:32:46.4892894Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Quality gate	Post Checkout code	2026-11-30T14:32:46.5196028Z Removing credentials config '/home/runner/work/_temp/git-credentials-2d1142cf-4c28-4dab-a22f-88fc2589b9b0.config'
+Quality gate	Complete job	﻿2026-11-30T14:32:46.5367038Z Cleaning up orphan processes

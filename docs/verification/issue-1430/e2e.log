@@ -1,0 +1,65 @@
+Native dispatch: https://github.com/koniz-dev/flutter-starter/actions/runs/46437327650
+Head:39054dc00911be5df4b4c1c5d52275435a0c14a5
+
+
+Completion files installed. To enable completion, run the following command in your shell:
+source /home/runner/.bashrc
+
+No device specified, using the first one (Android SDK built for x86 64)
+• Building apk with entrypoint test_bundle.dart...
+	WARNING: Your Android app project: app located at: /home/runner/work/flutter-starter/flutter-starter/android/app/build.gradle.kts
+	applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter.
+	Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+	WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): patrol, shared_preferences_android
+	Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+	Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+	If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+	an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+	If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+	WARNING: Your Android app project: app located at: /home/runner/work/flutter-starter/flutter-starter/android/app/build.gradle.kts
+	applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter.
+	Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+	WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): patrol, shared_preferences_android
+	Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+	Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+	If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+	an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+	If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+✓ Completed building apk with entrypoint test_bundle.dart (157.2s)
+• Executing tests of apk with entrypoint test_bundle.dart on emulator-5554...
+🧪 integration_test.app_e2e_test E2E: app boots to a usable login screen
+        ⏳   1. waitUntilVisible widgets with key [<'e2e_login_submit'>].
+        ✅   1. waitUntilVisible widgets with key [<'e2e_login_submit'>].
+        ⏳   2. enterText widgets with type "TextField" (ignoring all but index 0).
+        ✅   2. enterText widgets with type "TextField" (ignoring all but index 0).
+        ⏳   3. enterText widgets with type "TextField" (ignoring all but index 1).
+        ✅   3. enterText widgets with type "TextField" (ignoring all but index 1).
+✅ E2E: app boots to a usable login screen (/integration_test/app_e2e_test.dart) (3s)
+🧪 integration_test.app_e2e_test E2E: auth -> home
+        ⏳   1. tap widgets with key [<'e2e_demo_sign_in_fill'>].
+        ✅   1. tap widgets with key [<'e2e_demo_sign_in_fill'>].
+        ⏳   2. tap widgets with key [<'e2e_login_submit'>].
+        ✅   2. tap widgets with key [<'e2e_login_submit'>].
+        ⏳   3. waitUntilVisible widgets with key [<'e2e_home_content'>].
+        ✅   3. waitUntilVisible widgets with key [<'e2e_home_content'>].
+✅ E2E: auth -> home (/integration_test/app_e2e_test.dart) (4s)
+
+Test summary:
+📝 Total: 2
+✅ Successful: 2
+❌ Failed: 0
+⏩ Skipped: 0
+📊 Report: file:///home/runner/work/flutter-starter/flutter-starter/build/app/reports/androidTests/connected/debug/index.html
+⏱️  Duration: 46s
+
+✓ Completed executing apk with entrypoint test_bundle.dart on emulator-5554 (46.9s)
+
+Summary guard re-run on downloaded artifact:
+Patrol reported: total=2 successful=2 failed=0 skipped=0
+OK: 2 test(s) collected, all executed and passed.

@@ -1,0 +1,9 @@
+Independent reviewer: /root/review_auth_1419, read-only review of the KVM workflow fix.
+
+Finding: an immediate permission check after udevadm trigger could run before udev finished applying the rule. The official recipe did not assert permissions immediately; the added fail-fast check needs a completion barrier.
+
+Resolution: trigger --name-match=kvm --settle, supported since systemd238, waits for the triggered events. Root inspected the primary systemd manual and confirmed the behavior.
+
+Final head39054dc00911be5df4b4c1c5d52275435a0c14a5 re-reviewed: working tree clean, whitespace and actionlint pass, no remaining actionable findings. Native dispatch still required to verify acceleration and actual test execution.
+
+Security: rule and device access are confined to a disposable hosted runner. No workflow token permission, deployment credential or dependency changes. Uses the emulator action's official KVM setup.

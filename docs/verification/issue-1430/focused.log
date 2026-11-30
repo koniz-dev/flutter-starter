@@ -1,0 +1,22 @@
+actionlint .github/workflows/e2e-android.yml: exit0
+
+Missing-KVM preflight (actual workflow run block on macOS, no /dev/kvm):
+::error::This runner has no /dev/kvm. Use an Ubuntu runner with nested virtualization.
+exit: 1 (expected1)
+
+Patrol summary guard regression:
+$ flutter test test/tooling/patrol_summary_guard_test.dart --reporter expanded
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/patrol_summary_guard_test.dart
+00:00 +0: a run where every test passed is accepted
+00:00 +1: a run whose tests were all skipped is refused
+00:00 +2: one skipped test among passing ones is refused
+00:00 +3: an empty run is refused
+00:00 +4: a failed test is refused
+00:00 +5: fewer successes than tests is refused even with no failure or skip reported
+00:00 +6: output with no summary, or no log at all, is refused
+00:00 +7: a summary-shaped line outside the summary block is ignored
+00:00 +8: a NUL byte in the output does not hide the summary
+00:00 +9: the last summary in the log is the one that counts
+00:00 +10: the workflow and the local script both run the check
+00:00 +11: All tests passed!
+exit:0
