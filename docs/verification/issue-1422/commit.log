@@ -1,0 +1,16 @@
+Running pre-commit checks...
+📝 Checking code formatting...
+Formatted 693 files (0 changed) in 3.10 seconds.
+🔍 Running flutter analyze...
+Analyzing flutter-starter...
+No issues found! (ran in 13.7s)
+✅ Pre-commit checks passed.
+[codex/test-e2e-lifecycle-1422 80ab7edf42b] test(e2e): cover persisted session and task lifecycle
+ 13 files changed, 687 insertions(+), 124 deletions(-)
+ create mode 100644 integration_test/helpers/app_harness.dart
+ create mode 100644 integration_test/helpers/auth_actions.dart
+ create mode 100644 integration_test/tasks_scenario.dart
+ create mode 100644 test/e2e_app_harness_test.dart
+ create mode 100644 test/tooling/strip_e2e_scenario_test.dart
+ create mode 100644 test/tooling/strip_fixture_overlay.dart
+ create mode 100644 tool/golden/no_tasks/integration_test/app_e2e_test.dart

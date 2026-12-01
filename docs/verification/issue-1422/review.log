@@ -1,0 +1,11 @@
+Independent reviewer: /root/review_auth_1419, read-only adversarial review of staged implementation.
+
+Initial finding: signOut waited only for login button visibility, but AuthNotifier.logout publishes a signed-out/loading state before native cleanup completes. Restarting immediately could create a fresh session generation and read stale credentials.
+
+Resolution: signOut now polls the keyed ElevatedButton with onPressed != null. The host regression drives the actual helper with a held remote logout across a visible disabled-login frame. The completed helper must observe logout completion before restart. Restoring the old visibility-only helper fails Expected true / Actual false in flutter-starter-1422-logout-mutation.log.
+
+Reviewer follow-up: the staged revision resolves the logout race; no additional actionable findings. Final committed-head review: reviewer confirmed the complete 13-file diff at 80ab7edf42be25eefce3295ff2e3fed255f76542 matches the reviewed revision, including the fix and regression; no additional actionable findings. Native run result is a separate acceptance artifact.
+
+After KVM blocker1430 merged: final rebased head bebba6c968a3b517d42f482beca3e99c9c646e3f re-reviewed independently. git range-diff confirms the13-file implementation is identical to80ab7edf42be25eefce3295ff2e3fed255f76542. No actionable findings; working tree clean and whitespace check passes. Root independently confirmed range-diff and that the only old-head/new-head tree difference is the17-line KVM workflow fix from main. Native three-flow dispatch still pending.
+
+Root runtime follow-up: run46538558637 executed all3 native flows successfully with0 failures/skips and both task iteration markers. Merged main3033df4e7823094bb5cf7f5c51f10475a90f17da has the identical reviewed source tree. Root inspected the downloaded artifact and matched its flow steps to the assertions.

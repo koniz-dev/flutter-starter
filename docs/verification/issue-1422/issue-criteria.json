@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nintegration_test/app_e2e_test.dart currently covers a usable login form and auth -> home. It does not exercise logout or the tasks sample's create/edit/toggle/delete and persistence through an app lifecycle. Existing host acceptance tests provide valuable mechanism coverage; this issue extends the native harness without requiring a live backend. Related: #640, #1219.\n\n## Acceptance criteria\n\n1. Backend-free Patrol flows exercise login -> logout -> login, plus tasks create/edit/toggle/delete, asserting visible outcomes and persistence after a supported restart/relaunch boundary.\n2. The persisted session is restored after relaunch, and a signed-out session stays signed out.\n3. New flows are deterministic on a clean installation and a rerun; the runner fails on zero execution, failures or skips.\n4. Sample stripping removes/adapts tasks-only E2E references; all strip variants remain valid.\n5. The Android workflow is dispatched on the implementation branch and named artifacts show every added flow executed successfully. No production API or store credentials are prerequisites.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZCg",
+      "name": "type:feature",
+      "description": "New capability or user-visible enhancement",
+      "color": "a2eeef"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3e0Q",
+      "name": "epic:testing",
+      "description": "test/, integration_test/, coverage gates, Patrol E2E, golden acceptance",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1422,
+  "title": "test(e2e): cover session lifecycle and task persistence beyond login"
+}

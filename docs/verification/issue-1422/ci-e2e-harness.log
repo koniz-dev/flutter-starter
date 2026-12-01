@@ -1,0 +1,14 @@
+Selected current-head CI execution lines; full suite passed4980/16.
+Quality gate	Run tests (random order)	2026-11-30T23:44:11.5344666Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/strip_e2e_scenario_test.dart: removing tasks drops its native scenario and keeps session E2E
+Quality gate	Run tests (random order)	2026-11-30T23:46:15.9085070Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: fewer successes than tests is refused even with no failure or skip reported
+Quality gate	Run tests (random order)	2026-11-30T23:46:15.9543809Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: a failed test is refused
+Quality gate	Run tests (random order)	2026-11-30T23:46:16.0191874Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: output with no summary, or no log at all, is refused
+Quality gate	Run tests (random order)	2026-11-30T23:46:16.0525035Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: an empty run is refused
+Quality gate	Run tests (random order)	2026-11-30T23:46:16.0562504Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: the workflow and the local script both run the check
+Quality gate	Run tests (random order)	2026-11-30T23:46:16.0908726Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: a NUL byte in the output does not hide the summary
+Quality gate	Run tests (random order)	2026-11-30T23:46:16.1287838Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: a run whose tests were all skipped is refused
+Quality gate	Run tests (random order)	2026-11-30T23:46:16.1668379Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: the last summary in the log is the one that counts
+Quality gate	Run tests (random order)	2026-11-30T23:46:16.2246047Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: a summary-shaped line outside the summary block is ignored
+Quality gate	Run tests (random order)	2026-11-30T23:46:16.2556783Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: one skipped test among passing ones is refused
+Quality gate	Run tests (random order)	2026-11-30T23:46:16.2840750Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/patrol_summary_guard_test.dart: a run where every test passed is accepted
+Quality gate	Run tests (random order)	2026-11-30T23:47:12.0044024Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/e2e_app_harness_test.dart: fresh E2E boot reloads persisted session and logout

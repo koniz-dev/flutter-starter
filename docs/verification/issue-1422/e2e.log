@@ -1,0 +1,181 @@
+Native dispatch: https://github.com/koniz-dev/flutter-starter/actions/runs/46538558637
+Head:bebba6c968a3b517d42f482beca3e99c9c646e3f
+
+
+Completion files installed. To enable completion, run the following command in your shell:
+source /home/runner/.bashrc
+
+No device specified, using the first one (Android SDK built for x86 64)
+• Building apk with entrypoint test_bundle.dart...
+	WARNING: Your Android app project: app located at: /home/runner/work/flutter-starter/flutter-starter/android/app/build.gradle.kts
+	applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter.
+	Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+	WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): patrol, shared_preferences_android
+	Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+	Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+	If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+	an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+	If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+	WARNING: Your Android app project: app located at: /home/runner/work/flutter-starter/flutter-starter/android/app/build.gradle.kts
+	applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter.
+	Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+	WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): patrol, shared_preferences_android
+	Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+	Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+	If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+	an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+	If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+✓ Completed building apk with entrypoint test_bundle.dart (112.5s)
+• Executing tests of apk with entrypoint test_bundle.dart on emulator-5554...
+🧪 integration_test.app_e2e_test E2E: app boots to a usable login screen
+        ⏳   1. waitUntilVisible widgets with widget matching predicate.
+        ✅   1. waitUntilVisible widgets with widget matching predicate.
+        ⏳   2. waitUntilVisible widgets with widget matching predicate.
+        ✅   2. waitUntilVisible widgets with widget matching predicate.
+        ⏳   3. enterText widgets with type "TextField" (ignoring all but index 0).
+        ✅   3. enterText widgets with type "TextField" (ignoring all but index 0).
+        ⏳   4. enterText widgets with type "TextField" (ignoring all but index 1).
+        ✅   4. enterText widgets with type "TextField" (ignoring all but index 1).
+✅ E2E: app boots to a usable login screen (/integration_test/app_e2e_test.dart) (3s)
+🧪 integration_test.app_e2e_test E2E: restored session and persisted logout
+        ⏳   1. waitUntilVisible widgets with widget matching predicate.
+        ✅   1. waitUntilVisible widgets with widget matching predicate.
+        ⏳   2. waitUntilVisible widgets with widget matching predicate.
+        ✅   2. waitUntilVisible widgets with widget matching predicate.
+        ⏳   3. waitUntilVisible widgets with key [<'e2e_login_submit'>].
+        ✅   3. waitUntilVisible widgets with key [<'e2e_login_submit'>].
+        ⏳   4. tap widgets with key [<'e2e_demo_sign_in_fill'>].
+        ✅   4. tap widgets with key [<'e2e_demo_sign_in_fill'>].
+        ⏳   5. tap widgets with key [<'e2e_login_submit'>].
+        ✅   5. tap widgets with key [<'e2e_login_submit'>].
+        ⏳   6. waitUntilVisible widgets with key [<'e2e_home_content'>].
+        ✅   6. waitUntilVisible widgets with key [<'e2e_home_content'>].
+        ⏳   7. waitUntilVisible widgets with widget matching predicate.
+        ✅   7. waitUntilVisible widgets with widget matching predicate.
+[... 63 intervening lines omitted; command/source log named above ...]
+        ⏳  24. waitUntilVisible widgets with widget matching predicate.
+        ✅  24. waitUntilVisible widgets with widget matching predicate.
+        ⏳  25. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ✅  25. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ⏳  26. waitUntilVisible widgets with type "FloatingActionButton".
+        ✅  26. waitUntilVisible widgets with type "FloatingActionButton".
+        ⏳  27. waitUntilVisible widgets with text "Patrol persistence 1 updated".
+        ✅  27. waitUntilVisible widgets with text "Patrol persistence 1 updated".
+        ⏳  28. tap widgets with type "PopupMenuButton<String>" descending from widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 1 updated".
+        ✅  28. tap widgets with type "PopupMenuButton<String>" descending from widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 1 updated".
+        ⏳  29. tap widgets with icon "IconData(U+0E1B9)".
+        ✅  29. tap widgets with icon "IconData(U+0E1B9)".
+        ⏳  30. waitUntilVisible widgets with type "AlertDialog".
+        ✅  30. waitUntilVisible widgets with type "AlertDialog".
+        ⏳  31. tap widgets with type "ElevatedButton" that are ancestors of widgets with text "Delete".
+        ✅  31. tap widgets with type "ElevatedButton" that are ancestors of widgets with text "Delete".
+        ⏳  32. waitUntilVisible widgets with text "No tasks yet".
+        ✅  32. waitUntilVisible widgets with text "No tasks yet".
+        ⏳  33. waitUntilVisible widgets with widget matching predicate.
+        ✅  33. waitUntilVisible widgets with widget matching predicate.
+        ⏳  34. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ✅  34. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ⏳  35. waitUntilVisible widgets with type "FloatingActionButton".
+        ✅  35. waitUntilVisible widgets with type "FloatingActionButton".
+        ⏳  36. waitUntilVisible widgets with text "No tasks yet".
+        ✅  36. waitUntilVisible widgets with text "No tasks yet".
+        ⏳  37. tap widgets with type "BackButton".
+        ✅  37. tap widgets with type "BackButton".
+        ⏳  38. waitUntilVisible widgets with key [<'e2e_home_content'>].
+        ✅  38. waitUntilVisible widgets with key [<'e2e_home_content'>].
+        📝   Task persistence iteration 2
+        ⏳  39. waitUntilVisible widgets with widget matching predicate.
+        ✅  39. waitUntilVisible widgets with widget matching predicate.
+        ⏳  40. tap widgets with key [<'e2e_home_sign_out'>].
+        ✅  40. tap widgets with key [<'e2e_home_sign_out'>].
+        ⏳  41. waitUntilVisible widgets with widget matching predicate.
+        ✅  41. waitUntilVisible widgets with widget matching predicate.
+        ⏳  42. waitUntilVisible widgets with key [<'e2e_login_submit'>].
+        ✅  42. waitUntilVisible widgets with key [<'e2e_login_submit'>].
+        ⏳  43. tap widgets with key [<'e2e_demo_sign_in_fill'>].
+        ✅  43. tap widgets with key [<'e2e_demo_sign_in_fill'>].
+        ⏳  44. tap widgets with key [<'e2e_login_submit'>].
+        ✅  44. tap widgets with key [<'e2e_login_submit'>].
+        ⏳  45. waitUntilVisible widgets with key [<'e2e_home_content'>].
+        ✅  45. waitUntilVisible widgets with key [<'e2e_home_content'>].
+        ⏳  46. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ✅  46. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ⏳  47. waitUntilVisible widgets with type "FloatingActionButton".
+        ✅  47. waitUntilVisible widgets with type "FloatingActionButton".
+        ⏳  48. waitUntilVisible widgets with text "No tasks yet".
+        ✅  48. waitUntilVisible widgets with text "No tasks yet".
+        ⏳  49. tap widgets with type "FloatingActionButton".
+        ✅  49. tap widgets with type "FloatingActionButton".
+        ⏳  50. waitUntilVisible widgets with type "AlertDialog".
+        ✅  50. waitUntilVisible widgets with type "AlertDialog".
+        ⏳  51. enterText widgets with type "TextFormField" descending from widgets with type "AlertDialog" (ignoring all but index 0).
+        ✅  51. enterText widgets with type "TextFormField" descending from widgets with type "AlertDialog" (ignoring all but index 0).
+        ⏳  52. enterText widgets with type "TextFormField" descending from widgets with type "AlertDialog" (ignoring all but index 1).
+        ✅  52. enterText widgets with type "TextFormField" descending from widgets with type "AlertDialog" (ignoring all but index 1).
+        ⏳  53. tap widgets with type "ElevatedButton" that are ancestors of widgets with text "Add".
+        ✅  53. tap widgets with type "ElevatedButton" that are ancestors of widgets with text "Add".
+        ⏳  54. waitUntilVisible widgets with text "Patrol persistence 2".
+        ✅  54. waitUntilVisible widgets with text "Patrol persistence 2".
+        ⏳  55. tap widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 2".
+        ✅  55. tap widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 2".
+        ⏳  56. waitUntilVisible widgets with icon "IconData(U+0E550)".
+        ✅  56. waitUntilVisible widgets with icon "IconData(U+0E550)".
+        ⏳  57. enterText widgets with type "TextFormField" (ignoring all but index 0).
+        ✅  57. enterText widgets with type "TextFormField" (ignoring all but index 0).
+        ⏳  58. enterText widgets with type "TextFormField" (ignoring all but index 1).
+        ✅  58. enterText widgets with type "TextFormField" (ignoring all but index 1).
+        ⏳  59. tap widgets with icon "IconData(U+0E550)".
+        ✅  59. tap widgets with icon "IconData(U+0E550)".
+        ⏳  60. waitUntilVisible widgets with text "Patrol persistence 2 updated".
+        ✅  60. waitUntilVisible widgets with text "Patrol persistence 2 updated".
+        ⏳  61. tap widgets with type "Checkbox" descending from widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 2 updated".
+        ✅  61. tap widgets with type "Checkbox" descending from widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 2 updated".
+        ⏳  62. waitUntilVisible widgets with widget matching predicate descending from widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 2 updated".
+        ✅  62. waitUntilVisible widgets with widget matching predicate descending from widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 2 updated".
+        ⏳  63. waitUntilVisible widgets with widget matching predicate.
+        ✅  63. waitUntilVisible widgets with widget matching predicate.
+        ⏳  64. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ✅  64. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ⏳  65. waitUntilVisible widgets with type "FloatingActionButton".
+        ✅  65. waitUntilVisible widgets with type "FloatingActionButton".
+        ⏳  66. waitUntilVisible widgets with text "Patrol persistence 2 updated".
+        ✅  66. waitUntilVisible widgets with text "Patrol persistence 2 updated".
+        ⏳  67. tap widgets with type "PopupMenuButton<String>" descending from widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 2 updated".
+        ✅  67. tap widgets with type "PopupMenuButton<String>" descending from widgets with type "ListTile" that are ancestors of widgets with text "Patrol persistence 2 updated".
+        ⏳  68. tap widgets with icon "IconData(U+0E1B9)".
+        ✅  68. tap widgets with icon "IconData(U+0E1B9)".
+        ⏳  69. waitUntilVisible widgets with type "AlertDialog".
+        ✅  69. waitUntilVisible widgets with type "AlertDialog".
+        ⏳  70. tap widgets with type "ElevatedButton" that are ancestors of widgets with text "Delete".
+        ✅  70. tap widgets with type "ElevatedButton" that are ancestors of widgets with text "Delete".
+        ⏳  71. waitUntilVisible widgets with text "No tasks yet".
+        ✅  71. waitUntilVisible widgets with text "No tasks yet".
+        ⏳  72. waitUntilVisible widgets with widget matching predicate.
+        ✅  72. waitUntilVisible widgets with widget matching predicate.
+        ⏳  73. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ✅  73. tap widgets with key [<'e2e_home_destination_tasks'>].
+        ⏳  74. waitUntilVisible widgets with type "FloatingActionButton".
+        ✅  74. waitUntilVisible widgets with type "FloatingActionButton".
+        ⏳  75. waitUntilVisible widgets with text "No tasks yet".
+        ✅  75. waitUntilVisible widgets with text "No tasks yet".
+        ⏳  76. tap widgets with type "BackButton".
+        ✅  76. tap widgets with type "BackButton".
+        ⏳  77. waitUntilVisible widgets with key [<'e2e_home_content'>].
+        ✅  77. waitUntilVisible widgets with key [<'e2e_home_content'>].
+✅ E2E: task CRUD persists across repeated app boots (/integration_test/app_e2e_test.dart) (12s)
+
+Test summary:
+📝 Total: 3
+✅ Successful: 3
+❌ Failed: 0
+⏩ Skipped: 0
+📊 Report: file:///home/runner/work/flutter-starter/flutter-starter/build/app/reports/androidTests/connected/debug/index.html
+⏱️  Duration: 50s
+
+✓ Completed executing apk with entrypoint test_bundle.dart on emulator-5554 (50.4s)

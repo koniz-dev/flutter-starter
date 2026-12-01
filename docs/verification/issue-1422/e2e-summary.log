@@ -1,0 +1,17 @@
+Run46538558637 at headbebba6c968a3b517d42f482beca3e99c9c646e3f.
+Selected execution and summary lines from downloaded artifact; full sanitized output retained in native-patrol.log.
+
+🧪 integration_test.app_e2e_test E2E: app boots to a usable login screen
+✅ E2E: app boots to a usable login screen (/integration_test/app_e2e_test.dart) (3s)
+🧪 integration_test.app_e2e_test E2E: restored session and persisted logout
+✅ E2E: restored session and persisted logout (/integration_test/app_e2e_test.dart) (4s)
+🧪 integration_test.app_e2e_test E2E: task CRUD persists across repeated app boots
+        📝   Task persistence iteration 1
+        📝   Task persistence iteration 2
+✅ E2E: task CRUD persists across repeated app boots (/integration_test/app_e2e_test.dart) (12s)
+Test summary:
+📝 Total: 3
+✅ Successful: 3
+❌ Failed: 0
+⏩ Skipped: 0
+Summary guard re-run: total3 successful3 failed0 skipped0, exit0.

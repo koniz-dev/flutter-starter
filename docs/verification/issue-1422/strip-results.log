@@ -1,0 +1,15 @@
+Strip tasks-removed + analyze + test	Analyze stripped tree	2026-11-30T23:40:44.9288122Z No issues found! (ran in 8.0s)
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-11-30T23:43:38.5003766Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/e2e_app_harness_test.dart: fresh E2E boot reloads persisted session and logout
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-11-30T23:46:28.7499331Z 🎉 4507 tests passed, 22 skipped.
+Strip keep-samples + analyze + test	Analyze stripped tree	2026-11-30T23:41:10.3465194Z No issues found! (ran in 9.0s)
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-11-30T23:44:47.8349209Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/e2e_app_harness_test.dart: fresh E2E boot reloads persisted session and logout
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-11-30T23:48:36.9379652Z 🎉 4864 tests passed, 59 skipped.
+Strip renamed-both + analyze + test	Analyze stripped tree	2026-11-30T23:41:11.4267472Z No issues found! (ran in 3.2s)
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-11-30T23:44:11.0725992Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/e2e_app_harness_test.dart: fresh E2E boot reloads persisted session and logout
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-11-30T23:45:32.4450341Z 🎉 4237 tests passed, 34 skipped.
+Strip both-samples-removed + analyze + test	Analyze stripped tree	2026-11-30T23:41:00.7292188Z No issues found! (ran in 9.1s)
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-11-30T23:44:29.6553431Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/e2e_app_harness_test.dart: fresh E2E boot reloads persisted session and logout
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-11-30T23:47:28.4433775Z 🎉 4253 tests passed, 21 skipped.
+Strip feature-flags-removed + analyze + test	Analyze stripped tree	2026-11-30T23:40:35.4427667Z No issues found! (ran in 7.7s)
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-11-30T23:43:27.9886005Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/e2e_app_harness_test.dart: fresh E2E boot reloads persisted session and logout
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-11-30T23:46:31.6731282Z 🎉 4667 tests passed, 21 skipped.

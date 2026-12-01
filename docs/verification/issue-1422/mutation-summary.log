@@ -1,0 +1,21 @@
+before.log (expected negative mutations):
+Mutation: no-op restart; expected behavioral failure.
+Expected: an object with length of <2>
+  Actual: [ProviderContainer:ProviderContainer#06004()]
+   Which: has length of <1>
+00:02 +0 -1: fresh E2E boot reloads persisted session and logout [E]
+00:02 +0 -1: Some tests failed.
+Mutation: missing native reload; expected behavioral failure.
+Expected: 'native-side update'
+  Actual: <null>
+   Which: not an <Instance of 'String'>
+00:02 +0 -1: fresh E2E boot reloads persisted session and logout [E]
+00:02 +0 -1: Some tests failed.
+
+logout-mutation.log (expected negative mutations):
+Expected: true
+  Actual: <false>
+00:02 +0 -1: fresh E2E boot reloads persisted session and logout [E]
+00:02 +0 -1: Some tests failed.
+
+Mutations were restored before final audit/CI/native runs. Final reviewed source and merged tree match (provenance.json).

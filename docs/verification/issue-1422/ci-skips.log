@@ -1,0 +1,33 @@
+Host skips from current Quality run46538560348; native Patrol has0 skips.
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8514027Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/home_screen_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8515211Z Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8518368Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/list_view_states_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8519636Z Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8523473Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/theme_contrast_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8524825Z Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8527291Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/logout_failure_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8528512Z Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8530696Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/session_restore_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8531981Z Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8534039Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/startup_failure_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8535291Z Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8537354Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/login_demo_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8538528Z Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8541341Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/forced_logout_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:42:18.8542461Z Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+Quality gate	Run tests (random order)	2026-11-30T23:44:53.6093500Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_display_name_test.dart: the AndroidManifest parses and carries the name (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:44:53.6094433Z Skip: xmllint is not installed
+Quality gate	Run tests (random order)	2026-11-30T23:44:53.9993030Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_display_name_test.dart: the Info.plist parses and carries the name (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:44:53.9993927Z Skip: xmllint is not installed
+Quality gate	Run tests (random order)	2026-11-30T23:48:11.0255199Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/features/feature_flags/data/services/local_feature_flags_service_test.dart: LocalFeatureFlagsService no unreachable environment source a supplied FEATURE_ define is not presented as a flag source (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:48:11.0257025Z Skip: run with --dart-define=FEATURE_ENABLE_EXPERIMENTAL_FEATURES=true
+Quality gate	Run tests (random order)	2026-11-30T23:50:57.9433348Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/env_typed_getters_test.dart: criterion 1: a .env without the key falls through to the define getInt (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:50:57.9434670Z Skip: run with --dart-define=ENABLE_SSL_PINNING=true --dart-define=API_CONNECT_TIMEOUT=60 --dart-define=API_TIMEOUT=2.5
+Quality gate	Run tests (random order)	2026-11-30T23:50:57.9436271Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/env_typed_getters_test.dart: criterion 1: a .env without the key falls through to the define getDouble (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:50:57.9438048Z Skip: run with --dart-define=ENABLE_SSL_PINNING=true --dart-define=API_CONNECT_TIMEOUT=60 --dart-define=API_TIMEOUT=2.5
+Quality gate	Run tests (random order)	2026-11-30T23:50:57.9439501Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/env_typed_getters_test.dart: criterion 1: a .env without the key falls through to the define getBool (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:50:57.9441091Z Skip: run with --dart-define=ENABLE_SSL_PINNING=true --dart-define=API_CONNECT_TIMEOUT=60 --dart-define=API_TIMEOUT=2.5
+Quality gate	Run tests (random order)	2026-11-30T23:51:03.6327630Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/dart_defines_test.dart: end-to-end with a supplied --dart-define pinning defines reach AppConfig, and web never reports pinning effective (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:51:03.6329113Z Skip: run with --dart-define=ENABLE_SSL_PINNING=true and API_SSL_FINGERPRINTS=<sha256> to exercise this
+Quality gate	Run tests (random order)	2026-11-30T23:51:03.6330214Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/dart_defines_test.dart: end-to-end with a supplied --dart-define BASE_URL reaches EnvConfig and AppConfig (skipped)
+Quality gate	Run tests (random order)	2026-11-30T23:51:03.6331529Z Skip: run with --dart-define=BASE_URL=<url> to exercise this

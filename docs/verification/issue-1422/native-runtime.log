@@ -1,0 +1,8 @@
+Native run46538558637 at bebba6c968a3b517d42f482beca3e99c9c646e3f.
+SDK path from job environment: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+
+Patrol on Android emulator	Run Patrol tests	2026-11-30T23:40:04.2561292Z disable Linux hardware acceleration: false
+Patrol on Android emulator	Run Patrol tests	2026-11-30T23:41:07.2476391Z INFO         | Boot completed in 25065 ms
+Patrol on Android emulator	Run Patrol tests	2026-11-30T23:41:08.5105596Z Emulator booted.
+Patrol on Android emulator	Reject an empty, failed or skipped test run	2026-11-30T23:46:10.4727331Z Patrol reported: total=3 successful=3 failed=0 skipped=0
+Patrol on Android emulator	Reject an empty, failed or skipped test run	2026-11-30T23:46:10.4727805Z OK: 3 test(s) collected, all executed and passed.

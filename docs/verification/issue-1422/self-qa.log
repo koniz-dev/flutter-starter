@@ -1,0 +1,13 @@
+Root self-QA after merged-main acceptance:
+PASS all5 acceptance criteria have named inspected artifacts in README.md.
+PASS format/analyze/tests exit0; postmerge4981 passed14 existing skips.
+PASS7 current-head PR checks; full Quality and5 Strip suites ran.
+PASS native3/3,0 failures/skips, both task iteration1/2 retained in full native-patrol.log.
+PASS actual summary guard rerun on artifact and11 malformed/empty/failed/skipped regressions.
+PASS current CI host lifecycle regression and real-strip fixture; mutation-summary distinguishes expected negative demonstrations from final gates.
+PASS independent final-head review and source parity after rebase/merge.
+PASS reviewed/merged source trees identical; final tracked status clean.
+PASS auth-test/strip-tool security scope review; synthetic data only, no production credential signature or private key found.
+PASS no PNG copied or relied on; --no-goldens intentional for functional/nonvisual verification.
+PASS maintainer changelog893921aa1ee pushed.
+Evidence publication follows this check; issue closure follows publication.
