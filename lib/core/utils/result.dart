@@ -32,20 +32,18 @@ final class Success<T> extends Result<T> {
   /// The successful data value
   final T data;
 
-  /// Two [Success] values are equal when their [data] are equal.
+  /// Two [Success] values are equal when their [data] are equal,
+  /// independently of their generic type arguments.
   ///
-  /// The [Failure] wrapped by [ResultFailure] is `Equatable`, so without
-  /// this `Success(1) == Success(1)` was false while
-  /// `ResultFailure(f) == ResultFailure(f)` was also false - which made
-  /// `expect(result, Success(1))` unusable in tests and surprising anywhere
-  /// a Result is compared. Equality is only as deep as `T`'s own `==`, so a
-  /// `Success<List<int>>` still compares by identity of the list.
+  /// Equality is only as deep as the payload's own `==`, so lists still
+  /// compare by identity. Equal results have equal hashes across generic
+  /// instantiations; use immutable payloads for hash collection keys.
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || other is Success<T> && other.data == data;
+      identical(this, other) || other is Success<dynamic> && other.data == data;
 
   @override
-  int get hashCode => Object.hash(Success<T>, data);
+  int get hashCode => Object.hash(Success, data);
 
   @override
   String toString() => 'Success<$T>($data)';
@@ -94,14 +92,14 @@ final class ResultFailure<T> extends Result<T> {
   /// Two [ResultFailure] values are equal when their [failure] are equal.
   ///
   /// [Failure] is already `Equatable`, so this simply stops the wrapper from
-  /// discarding that.
+  /// discarding that. Generic type arguments do not affect equality or hashes.
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ResultFailure<T> && other.failure == failure;
+      other is ResultFailure<dynamic> && other.failure == failure;
 
   @override
-  int get hashCode => Object.hash(ResultFailure<T>, failure);
+  int get hashCode => Object.hash(ResultFailure, failure);
 
   @override
   String toString() => 'ResultFailure<$T>($failure)';

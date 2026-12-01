@@ -43,6 +43,19 @@ final class ResultFailure<T> extends Result<T> {
 }
 ```
 
+### Value Equality
+
+Results compare by variant and payload, independently of the generic type
+argument. For example, `Success<Object>('same')` equals
+`Success<String>('same')` in both directions and has the same hash code.
+`ResultFailure<Object>(ServerFailure('boom'))` similarly equals
+`ResultFailure<String>(ServerFailure('boom'))`. Equivalent results can be used
+interchangeably as `Set` members and `Map` keys.
+
+A success never equals a failure. Payload equality uses the payload's own `==`;
+collections such as lists retain identity equality rather than deep equality.
+Use immutable payloads when using results as hash collection keys.
+
 ### Extension Methods
 
 #### Properties
