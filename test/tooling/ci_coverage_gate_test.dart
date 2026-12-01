@@ -54,15 +54,34 @@ void main() {
   test('the Quality gate collects coverage while it runs the suite', () {
     expect(tests, isNotNull, reason: 'ci.yml has no "Run tests" step');
     expect(tests, contains('flutter test --coverage'));
+    expect(
+      RegExp(
+        'flutter test --coverage --timeout=5m '
+        r'--test-randomize-ordering-seed random\s*\\\s*\n\s*2>&1 \| tee',
+      ).hasMatch(tests!),
+      isTrue,
+      reason: 'Keep the full-suite flags in step with the local --ci audit.',
+    );
+    expect(
+      _step(ci, 'Import every library for coverage'),
+      contains('run: dart run tool/coverage_helper.dart'),
+    );
   });
 
   test('a coverage step fails the gate below a numeric floor', () {
     expect(gate, isNotNull, reason: 'ci.yml has no "Enforce minimum coverage"');
+    expect(gate, contains('source scripts/test/quality_gate_config.sh'));
+    final config = File('scripts/test/quality_gate_config.sh')
+        .readAsStringSync();
     final floor = RegExp(
-      r'COVERAGE_MIN_TOTAL: (\d+(?:\.\d+)?)',
-    ).firstMatch(gate!)?.group(1);
+      r'readonly COVERAGE_MIN_TOTAL=(\d+(?:\.\d+)?)',
+    ).firstMatch(config)?.group(1);
     expect(floor, isNotNull, reason: 'COVERAGE_MIN_TOTAL is not a number');
     expect(double.parse(floor!), inInclusiveRange(1, 100));
+    expect(
+      File('scripts/dev/audit_template.sh').readAsStringSync(),
+      contains(r'source "$ROOT/scripts/test/quality_gate_config.sh"'),
+    );
     expect(
       gate,
       contains(

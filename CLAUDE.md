@@ -9,7 +9,8 @@ Flutter app built on Clean Architecture: single root `pubspec.yaml`, sources in
 
 ```bash
 flutter pub get
-./scripts/dev/audit_template.sh        # codegen + format + analyze + test (CI adds: random order, coverage floor, clean tree)
+./scripts/dev/audit_template.sh        # codegen + format + analyze + default tests
+./scripts/dev/audit_template.sh --ci   # full CI Quality gate; clean committed tracked tree
 flutter test --timeout=5m              # unit + widget (goldens skipped by default)
 flutter analyze
 dart format lib test integration_test tool examples
@@ -96,7 +97,9 @@ make verification worthless.
   through the offline demo, which proves the flow but not your API; no
   reachable API exists here.
 - **Per-layer coverage thresholds.** The Quality gate enforces only a total
-  line coverage floor (`COVERAGE_MIN_TOTAL` in [`ci.yml`](.github/workflows/ci.yml)).
+  line coverage floor (`COVERAGE_MIN_TOTAL` in
+  [`quality_gate_config.sh`](scripts/test/quality_gate_config.sh), shared with
+  `./scripts/dev/audit_template.sh --ci`).
   The per-layer targets live in [`coverage.yml`](.github/workflows/coverage.yml),
   which is manual plus weekly, not per-PR.
 
