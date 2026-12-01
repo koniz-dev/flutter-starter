@@ -834,6 +834,73 @@ void main() {
     });
 
     group('equality', () {
+      test('Success equality ignores generic widening and nullability', () {
+        const pairs = <(Object, Object)>[
+          (Success<Object>('same'), Success<String>('same')),
+          (Success<Object?>(null), Success<Null>(null)),
+          (Success<String?>(null), Success<Null>(null)),
+          (Success<void>(null), Success<Null>(null)),
+          (Success<num>(1), Success<int>(1)),
+        ];
+        for (final (wide, narrow) in pairs) {
+          expect(wide == narrow, isTrue);
+          expect(narrow == wide, isTrue);
+          expect(wide.hashCode, narrow.hashCode);
+          expect(<Object>{wide}.contains(narrow), isTrue);
+          expect(<Object>{narrow}.contains(wide), isTrue);
+          expect(<Object, String>{wide: 'value'}[narrow], 'value');
+          expect(<Object, String>{narrow: 'value'}[wide], 'value');
+        }
+      });
+
+      test('ResultFailure equality ignores generic instantiation', () {
+        const pairs = <(Object, Object)>[
+          (
+            ResultFailure<Object>(ServerFailure('boom', code: 'E')),
+            ResultFailure<String>(ServerFailure('boom', code: 'E')),
+          ),
+          (
+            ResultFailure<String?>(ServerFailure('boom')),
+            ResultFailure<Null>(ServerFailure('boom')),
+          ),
+          (
+            ResultFailure<void>(ServerFailure('boom')),
+            ResultFailure<int>(ServerFailure('boom')),
+          ),
+        ];
+        for (final (wide, narrow) in pairs) {
+          expect(wide == narrow, isTrue);
+          expect(narrow == wide, isTrue);
+          expect(wide.hashCode, narrow.hashCode);
+          expect(<Object>{wide}.contains(narrow), isTrue);
+          expect(<Object>{narrow}.contains(wide), isTrue);
+          expect(<Object, String>{wide: 'value'}[narrow], 'value');
+          expect(<Object, String>{narrow: 'value'}[wide], 'value');
+        }
+      });
+
+      test(
+        'generic-independent equality preserves payload and variant rules',
+        () {
+          final shared = [1];
+          expect(Success<Object>(shared), Success<List<int>>(shared));
+          final one = [1];
+          final another = [1];
+          expect(Success<Object>(one), isNot(Success<List<int>>(another)));
+          expect(const Success<Object>('a'), isNot(const Success<String>('b')));
+          expect(
+            const ResultFailure<Object>(ServerFailure('boom', code: 'A')),
+            isNot(
+              const ResultFailure<String>(ServerFailure('boom', code: 'B')),
+            ),
+          );
+          const Object success = Success<Object>(ServerFailure('boom'));
+          const Object failure = ResultFailure<Failure>(ServerFailure('boom'));
+          expect(success == failure, isFalse);
+          expect(failure == success, isFalse);
+        },
+      );
+
       test('two Success values with equal data are equal', () {
         // Success(1) == Success(1) used to be false, because neither Success
         // nor ResultFailure defined == while the Failure they wrap is
