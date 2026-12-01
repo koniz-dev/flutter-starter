@@ -4,7 +4,7 @@
 # Does not run Android/iOS/Web builds or Patrol E2E.
 #
 # Usage: ./scripts/dev/audit_template.sh [flutter test arguments]
-#        ./scripts/dev/audit_template.sh --ci [--seed <random|uint32>]
+#        ./scripts/dev/audit_template.sh --ci [--seed <random|1..4294967295>]
 #
 #   AUDIT_SKIP_CODEGEN=1  skip the generated-code check. It runs build_runner,
 #                         which is the slowest step; skip it only when no
@@ -29,27 +29,27 @@ if [ "${1:-}" = --ci ]; then
     case "$1" in
       --seed)
         if [ "$#" -lt 2 ]; then
-          echo '--seed needs random or a 32-bit unsigned integer.' >&2
+          echo '--seed needs random or a positive 32-bit unsigned integer.' >&2
           exit 2
         fi
         AUDIT_SEED="$2"
         shift 2
         ;;
       --help)
-        echo 'Usage: ./scripts/dev/audit_template.sh --ci [--seed <random|uint32>]'
+        echo 'Usage: ./scripts/dev/audit_template.sh --ci [--seed <random|1..4294967295>]'
         echo 'Requires a clean committed tree and the CI SDK; always runs codegen and the full suite.'
         exit 0
         ;;
       *)
-        echo "Unknown --ci argument: $1. Only --seed <random|uint32> is supported." >&2
+        echo "Unknown --ci argument: $1. Only --seed <random|1..4294967295> is supported." >&2
         exit 2
         ;;
     esac
   done
   if [ "$AUDIT_SEED" != random ]; then
     if ! [[ "$AUDIT_SEED" =~ ^[0-9]+$ ]] ||
-       ! awk -v seed="$AUDIT_SEED" 'BEGIN { exit !(seed >= 0 && seed <= 4294967295) }'; then
-      echo '--seed needs random or a 32-bit unsigned integer (0..4294967295).' >&2
+       ! awk -v seed="$AUDIT_SEED" 'BEGIN { exit !(seed > 0 && seed <= 4294967295) }'; then
+      echo '--seed needs random or a positive 32-bit unsigned integer (1..4294967295).' >&2
       exit 2
     fi
   fi
@@ -159,6 +159,11 @@ AUDIT_TEST_STATUS=${PIPESTATUS[0]}
 set -e
 AUDIT_ACTUAL_SEED=$(grep -o -m1 'test-randomize-ordering-seed=[0-9]*' "$AUDIT_TEST_LOG" | cut -d= -f2 || true)
 echo "Test order seed: ${AUDIT_ACTUAL_SEED:-unknown}"
+if [ "$AUDIT_ACTUAL_SEED" = 0 ]; then
+  echo 'Seed 0 disables shuffling; --ci needs a nonzero seed. Retry with --seed 1 or random.' >&2
+  if [ "$AUDIT_TEST_STATUS" -ne 0 ]; then exit "$AUDIT_TEST_STATUS"; fi
+  exit 1
+fi
 echo "Reproduce: ./scripts/dev/audit_template.sh --ci --seed ${AUDIT_ACTUAL_SEED:-$AUDIT_SEED}"
 if [ "$AUDIT_TEST_STATUS" -ne 0 ]; then
   exit "$AUDIT_TEST_STATUS"

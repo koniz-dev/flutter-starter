@@ -243,6 +243,11 @@ jobs:
             "$RUNNER_TEMP/flutter-test.log" | cut -d= -f2 || true)
           echo "Test order seed: ${seed:-unknown}"
           echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+          # The runner does not shuffle with seed 0, even when random chose it.
+          if [ "$seed" = 0 ]; then
+            echo "::error::Seed 0 disables shuffling; rerun with a nonzero random seed."
+            if [ "$status" -eq 0 ]; then status=1; fi
+          fi
           if [ "$status" -ne 0 ]; then
             echo "::error title=flutter test failed (random order seed ${seed:-unknown})::Reproduce with: flutter test --test-randomize-ordering-seed ${seed:-unknown}"
             echo "- **Failed.** Reproduce with \`flutter test --test-randomize-ordering-seed ${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"

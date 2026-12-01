@@ -46,6 +46,7 @@ case "$1" in
       shift
     done
     if [ "$seed" = random ]; then seed=123456789; fi
+    seed="${AUDIT_STUB_REPORTED_SEED:-$seed}"
     if [ -n "$seed" ]; then
       echo "Shuffling test order with --test-randomize-ordering-seed=$seed"
     fi
@@ -173,6 +174,22 @@ void main() {
     expect(output(result), contains('--ci --seed 4294967295'));
   });
 
+  for (final (runnerExit, expected) in [('0', 1), ('23', 23)]) {
+    test('reported seed zero cannot pass (runner exit $runnerExit)', () {
+      final result = run(
+        ['--ci'],
+        environment: {
+          'AUDIT_STUB_REPORTED_SEED': '0',
+          'AUDIT_STUB_TEST_EXIT': runnerExit,
+        },
+      );
+      expect(result.exitCode, expected, reason: output(result));
+      expect(output(result), contains('Seed 0 disables shuffling'));
+      expect(output(result), isNot(contains('==> total line coverage')));
+      expect(helperExists(), isFalse);
+    });
+  }
+
   test('a failed test preserves its exit code across tee and cleans up', () {
     final result = run(['--ci'], environment: {'AUDIT_STUB_TEST_EXIT': '23'});
     expect(result.exitCode, 23, reason: output(result));
@@ -289,6 +306,7 @@ void main() {
   for (final args in [
     ['--ci', '--seed'],
     ['--ci', '--seed', '-1'],
+    ['--ci', '--seed', '0'],
     ['--ci', '--seed', '4294967296'],
     ['--ci', '--seed', '1.5'],
     ['--ci', '--seed', 'oops'],

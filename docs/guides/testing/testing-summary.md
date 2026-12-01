@@ -31,9 +31,10 @@ use the same Flutter SDK as CI:
 This mode installs dependencies, runs codegen, format and analysis, imports
 every library for coverage, randomizes the full host suite, enforces the shared
 total coverage floor and checks tracked files (including staged edits). It
-prints the actual seed and reproduction command on success or test failure and
+reports the actual seed and a reproduction command for valid seeds, and
 removes its generated coverage helper on exit. `--seed` accepts `random` (the
-default) or a 32-bit unsigned integer (0..4294967295). No test filters or extra
+default) or a positive 32-bit unsigned integer (1..4294967295). Seed 0 disables
+shuffling in the runner, so both full gates refuse a run reporting it. No test filters or extra
 runner arguments are accepted in `--ci` mode, and `AUDIT_SKIP_CODEGEN=1` is
 refused there. SDK migrations or dependency changes must be reviewed and
 committed before the full mode can pass. Untracked files are not part of the
