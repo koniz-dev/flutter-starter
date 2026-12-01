@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\n`lib/core/utils/result.dart` compares `other is Success<T>` and hashes `Success<T>`. Dart generic covariance makes this asymmetric across compatible type arguments, and an equality that returns true can have a different hash. `ResultFailure<T>` uses the same pattern.\n\nObserved with a temporary Flutter host probe while implementing #1423 (the probe was removed; no production change is included in that PR):\n\n```dart\nconst wide = Success<Object>('same');\nconst narrow = Success<String>('same');\nprint(wide == narrow); // true\nprint(narrow == wide); // false\n// The observed hashes differed: 26715079 vs 253976374.\n```\n\nThis violates equality symmetry and the equal-values/equal-hash contract, so widening a Result's type can change comparisons and Set/Map behavior. The class documentation promises value equality based on the payload; it does not promise generic-instantiation identity.\n\n## Acceptance criteria\n\n1. Success equality follows payload equality independently of the wrapper's generic instantiation, is symmetric, and equal values have equal hashes. Cover Object/String widening and nullable/null results.\n2. ResultFailure has the same guarantees for an equal Failure across generic instantiations. Success and ResultFailure remain distinct variants; existing same-type equality, unequal payloads/failures and collection identity semantics remain intact.\n3. Regression tests verify Set/Map lookup using equivalent widened/narrowed results, and existing unit/local/PR gates pass. Document the value-equality contract and record the fix in the adopter-facing changelog.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAAC4UveFg",
+      "name": "epic:core-foundation",
+      "description": "lib/core/{utils,errors,logging,performance,constants}: cross-cutting primitives",
+      "color": "5319e7"
+    }
+  ],
+  "number": 1433,
+  "title": "fix(core): make Result value equality symmetric across generic types"
+}

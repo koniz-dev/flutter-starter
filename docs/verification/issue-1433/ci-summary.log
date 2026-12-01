@@ -1,0 +1,18 @@
+Quality gate	Run tests (random order)	2026-12-01T17:35:17.4626882Z ^[[36;1mecho "Test order seed: ${seed:-unknown}"^[[0m
+Quality gate	Run tests (random order)	2026-12-01T17:35:17.4627286Z ^[[36;1mecho "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"^[[0m
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.2998265Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality a Success never equals a ResultFailure
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3071121Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality Success equality ignores generic widening and nullability
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3109314Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality two ResultFailure values wrapping equal failures are equal
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3122414Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality equality is only as deep as T, so lists compare by identity
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3139137Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality ResultFailure equality ignores generic instantiation
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3159172Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality generic-independent equality preserves payload and variant rules
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3172866Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality results are usable directly in expect
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3187586Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality ResultFailure values wrapping different failures differ
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3198935Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality Success values with different data are not equal
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3208993Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality two Success values with equal data are equal
+Quality gate	Run tests (random order)	2026-12-01T17:35:52.3225123Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/utils/result_test.dart: Result equality toString names the variant and its payload
+Quality gate	Run tests (random order)	2026-12-01T17:44:26.2296872Z 🎉 4989 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-01T17:44:26.3307266Z Test order seed: 2859149962
+Quality gate	Enforce minimum coverage	2026-12-01T17:44:26.3599848Z   Coverage: 97.25%
+Quality gate	Tracked files are unchanged	2026-12-01T17:44:26.3661714Z ^[[36;1mecho "No tracked file changed."^[[0m
+Quality gate	Tracked files are unchanged	2026-12-01T17:44:26.3762555Z No tracked file changed.

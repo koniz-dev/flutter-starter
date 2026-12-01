@@ -1,0 +1,10 @@
+Self-QA after postmerge acceptance: PASS
+All3 criteria have named evidence in README.
+RED old code:68 pass/3 expected fail; final focused71 pass.
+Final audit4990/14; acceptance4990/14 exit0; format/analyze/docs pass.
+All7 current-head CI checks SUCCESS; seed2859149962 coverage97.25%.
+All3 new cases execute successfully in each of5 Strip variants (15 lines).
+Reviewed and merged trees identical; tracked status clean. Refs/deliverable/epic logs PASS.
+No PNGs, no visual criterion. No criterion needs backend/device UAT.
+Security phase skipped (utility-only scope); public evidence signature scan0matches.
+No independent QA claim.

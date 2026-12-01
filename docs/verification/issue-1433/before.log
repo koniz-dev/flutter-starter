@@ -1,0 +1,103 @@
+RED verification before production change: expected exit 1; actual exit 1.
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/result_test.dart
+00:00 +0: Result Success should create Success with data
+00:00 +1: Result Success should handle nullable data
+00:00 +2: Result Success should return data from dataOrNull
+00:00 +3: Result Success should return null from errorOrNull
+00:00 +4: Result Success should return null from failureOrNull
+00:00 +5: Result ResultFailure should create ResultFailure with Failure
+00:00 +6: Result ResultFailure should return null from dataOrNull
+00:00 +7: Result ResultFailure should return message from errorOrNull
+00:00 +8: Result ResultFailure should return failure from failureOrNull
+00:00 +9: Result ResultFailure should handle different Failure subtypes
+00:00 +10: Result when() - Pattern Matching should call success callback for Success
+00:00 +11: Result when() - Pattern Matching should call failureCallback for ResultFailure
+00:00 +12: Result when() - Pattern Matching should return value from success callback
+00:00 +13: Result when() - Pattern Matching should return value from failureCallback
+00:00 +14: Result when() - Pattern Matching should handle async callbacks
+00:00 +15: Result when() - Pattern Matching should preserve type information in success callback
+00:00 +16: Result when() - Pattern Matching should preserve Failure subtype information
+00:00 +17: Result when() - Pattern Matching should handle all Failure subtypes
+00:00 +18: Result when() - Pattern Matching should handle nullable T types
+00:00 +19: Result map() should map Success data
+00:00 +20: Result map() should preserve Failure in map
+00:00 +21: Result mapError() should not change Success
+00:00 +22: Result mapError() should map Failure message
+00:00 +23: Result when() - Pattern Matching should call success callback for Success
+00:00 +24: Result when() - Pattern Matching should call failureCallback with message and code
+00:00 +25: Result when() - Pattern Matching should handle null code in failureCallback
+00:00 +26: Result mapError() - Comprehensive Failure Type Coverage should map ServerFailure message
+00:00 +27: Result mapError() - Comprehensive Failure Type Coverage should map NetworkFailure message
+00:00 +28: Result mapError() - Comprehensive Failure Type Coverage should map CacheFailure message
+00:00 +29: Result mapError() - Comprehensive Failure Type Coverage should map AuthFailure message
+00:00 +30: Result mapError() - Comprehensive Failure Type Coverage should map ValidationFailure message
+00:00 +31: Result mapError() - Comprehensive Failure Type Coverage should map PermissionFailure message
+00:00 +32: Result mapError() - Comprehensive Failure Type Coverage should map UnknownFailure message
+00:00 +33: Result Integration with when() should chain map and when
+00:00 +34: Result Integration with when() should handle complex type transformations
+00:00 +35: Result Integration with when() should chain mapError and when
+00:00 +36: Result Edge Cases - Additional Coverage should handle mapError with empty message
+00:01 +37: Result Edge Cases - Additional Coverage should handle mapError with null code
+00:01 +38: Result Edge Cases - Additional Coverage should preserve code when mapping error
+00:01 +39: Result Edge Cases - Additional Coverage should handle map on ResultFailure
+00:01 +40: Result Edge Cases - Additional Coverage should handle mapError on Success
+00:01 +41: Result when() - Legacy Pattern Matching (migrated) should call success callback for Success
+00:01 +42: Result when() - Legacy Pattern Matching (migrated) should call failureCallback with message and code for ResultFailure
+00:01 +43: Result when() - Legacy Pattern Matching (migrated) should handle null code in failureCallback
+00:01 +44: Result when() - Legacy Pattern Matching (migrated) should return value from success callback
+00:01 +45: Result when() - Legacy Pattern Matching (migrated) should return value from failureCallback
+00:01 +46: Result mapError() - NotFoundFailure Coverage should map NotFoundFailure message
+00:01 +47: Result when() - Legacy Pattern Matching should call success callback for Success
+00:01 +48: Result when() - Legacy Pattern Matching should call failureCallback with message and code for ResultFailure
+00:01 +49: Result when() - Legacy Pattern Matching should handle null code in failureCallback
+00:01 +50: Result when() - Legacy Pattern Matching should return value from success callback
+00:01 +51: Result when() - Legacy Pattern Matching should return value from failureCallback
+00:01 +52: Result _createFailureWithMessage - Fallback Case should handle custom Failure type with fallback
+00:01 +53: Result whenLegacy() - Deprecated Pattern Matching should call success callback for Success
+00:01 +54: Result whenLegacy() - Deprecated Pattern Matching should call failureCallback with message and code for ResultFailure
+00:01 +55: Result whenLegacy() - Deprecated Pattern Matching should handle null code in failureCallback
+00:01 +56: Result whenLegacy() - Deprecated Pattern Matching should return value from success callback
+00:01 +57: Result whenLegacy() - Deprecated Pattern Matching should return value from failureCallback
+00:01 +58: Result _createFailureWithMessage - Fallback Path Coverage should use fallback for unknown Failure types
+00:01 +59: Result _createFailureWithMessage - Fallback Path Coverage should handle all if-else branches in _createFailureWithMessage
+00:01 +60: Result equality Success equality ignores generic widening and nullability
+00:01 +60 -1: Result equality Success equality ignores generic widening and nullability [E]
+  Expected: true
+    Actual: <false>
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/core/utils/result_test.dart 847:11             main.<fn>.<fn>.<fn>
+
+00:01 +60 -1: Result equality ResultFailure equality ignores generic instantiation
+00:01 +60 -2: Result equality ResultFailure equality ignores generic instantiation [E]
+  Expected: true
+    Actual: <false>
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/core/utils/result_test.dart 873:11             main.<fn>.<fn>.<fn>
+
+00:01 +60 -2: Result equality generic-independent equality preserves payload and variant rules
+00:01 +60 -3: Result equality generic-independent equality preserves payload and variant rules [E]
+  Expected: Success<List<int>>:<Success<List<int>>([1])>
+    Actual: Success<Object>:<Success<Object>([1])>
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/core/utils/result_test.dart 885:9              main.<fn>.<fn>.<fn>
+
+00:01 +60 -3: Result equality two Success values with equal data are equal
+00:01 +61 -3: Result equality Success values with different data are not equal
+00:01 +62 -3: Result equality two ResultFailure values wrapping equal failures are equal
+00:01 +63 -3: Result equality ResultFailure values wrapping different failures differ
+00:01 +64 -3: Result equality a Success never equals a ResultFailure
+00:01 +65 -3: Result equality equality is only as deep as T, so lists compare by identity
+00:01 +66 -3: Result equality results are usable directly in expect
+00:01 +67 -3: Result equality toString names the variant and its payload
+00:01 +68 -3: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/result_test.dart: Result equality ResultFailure equality ignores generic instantiation
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/result_test.dart: Result equality Success equality ignores generic widening and nullability
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/result_test.dart: Result equality generic-independent equality preserves payload and variant rules

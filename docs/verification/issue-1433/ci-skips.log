@@ -1,0 +1,27 @@
+Quality gate	Run tests (random order)	2026-12-01T17:37:47.3125923Z ##[group]⏭️ Skipped tests
+Quality gate	Run tests (random order)	2026-12-01T17:37:47.3127083Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/env_typed_getters_test.dart: criterion 1: a .env without the key falls through to the define getInt (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:37:47.3335026Z ##[group]⏭️ Skipped tests
+Quality gate	Run tests (random order)	2026-12-01T17:37:47.3335889Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/env_typed_getters_test.dart: criterion 1: a .env without the key falls through to the define getDouble (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:37:47.3338501Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/env_typed_getters_test.dart: criterion 1: a .env without the key falls through to the define getBool (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:37:52.8080706Z ##[group]⏭️ Skipped tests
+Quality gate	Run tests (random order)	2026-12-01T17:37:52.8081445Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/dart_defines_test.dart: end-to-end with a supplied --dart-define pinning defines reach AppConfig, and web never reports pinning effective (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:37:52.8083426Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/core/config/dart_defines_test.dart: end-to-end with a supplied --dart-define BASE_URL reaches EnvConfig and AppConfig (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:38:55.6932970Z ##[group]⏭️ Skipped tests
+Quality gate	Run tests (random order)	2026-12-01T17:38:55.6934663Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/features/feature_flags/data/services/local_feature_flags_service_test.dart: LocalFeatureFlagsService no unreachable environment source a supplied FEATURE_ define is not presented as a flag source (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:08.7256330Z ##[group]⏭️ Skipped tests
+Quality gate	Run tests (random order)	2026-12-01T17:41:08.7257125Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/list_view_states_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:08.7258911Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/login_demo_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:08.7260667Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/startup_failure_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:08.7262329Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/logout_failure_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:08.7264733Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/session_restore_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:08.7266407Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/home_screen_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:08.7268301Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/theme_contrast_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:08.7270013Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/acceptance/forced_logout_acceptance_test.dart: (suite) (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:22.0022445Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_display_name_test.dart: the Info.plist display name is escaped, without xmllint
+Quality gate	Run tests (random order)	2026-12-01T17:41:22.9969211Z ##[group]⏭️ Skipped tests
+Quality gate	Run tests (random order)	2026-12-01T17:41:22.9969930Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_display_name_test.dart: the Info.plist parses and carries the name (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:22.9970519Z Skip: xmllint is not installed
+Quality gate	Run tests (random order)	2026-12-01T17:41:22.9997154Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_display_name_test.dart: the AndroidManifest label is escaped, without xmllint
+Quality gate	Run tests (random order)	2026-12-01T17:41:22.9998615Z ##[group]⏭️ Skipped tests
+Quality gate	Run tests (random order)	2026-12-01T17:41:22.9999229Z ⏭️ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_display_name_test.dart: the AndroidManifest parses and carries the name (skipped)
+Quality gate	Run tests (random order)	2026-12-01T17:41:22.9999832Z Skip: xmllint is not installed
