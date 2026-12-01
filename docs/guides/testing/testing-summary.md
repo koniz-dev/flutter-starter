@@ -20,9 +20,33 @@ flutter analyze
 flutter test
 ```
 
-CI additionally randomizes test order, enforces its total coverage floor and
-checks that tracked files stay unchanged; the default local audit omits these
-three checks. For local coverage, run `./scripts/test/test_coverage.sh`, which
+For the full non-platform **CI Quality gate**, commit your changes first and
+use the same Flutter SDK as CI:
+
+```bash
+./scripts/dev/audit_template.sh --ci
+./scripts/dev/audit_template.sh --ci --seed 123456789  # reproduce a reported seed
+```
+
+This mode installs dependencies, runs codegen, format and analysis, imports
+every library for coverage, randomizes the full host suite, enforces the shared
+total coverage floor and checks tracked files (including staged edits). It
+reports the actual seed and a reproduction command for valid seeds, and
+removes its generated coverage helper on exit. `--seed` accepts `random` (the
+default) or a positive 32-bit unsigned integer (1..4294967295). Seed 0 disables
+shuffling in the runner, so both full gates refuse a run reporting it. No test filters or extra
+runner arguments are accepted in `--ci` mode, and `AUDIT_SKIP_CODEGEN=1` is
+refused there. SDK migrations or dependency changes must be reviewed and
+committed before the full mode can pass. Untracked files are not part of the
+tracked-tree check; generated `.g.dart` and `.freezed.dart` outputs are checked
+against Git too.
+
+The default command still forwards all arguments to `flutter test` and supports
+`AUDIT_SKIP_CODEGEN=1` when no annotated sources changed. It omits randomized
+ordering, coverage enforcement and the tracked-tree check. Neither mode runs
+platform builds, Patrol, acceptance goldens or per-layer coverage gates.
+
+For local coverage alone, run `./scripts/test/test_coverage.sh`, which
 runs `tool/coverage_helper.dart` before `flutter test --coverage` so untested
 files count too. See [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the full
 contribution flow.
@@ -54,7 +78,8 @@ dart pub global activate patrol_cli 4.9.0
 ## Coverage Targets
 
 The manual/weekly per-layer report uses these targets. The full PR gate
-separately enforces the total floor configured in `ci.yml` (currently 94%).
+separately enforces the shared total floor configured in
+[`quality_gate_config.sh`](../../../scripts/test/quality_gate_config.sh) (currently 94%).
 
 | Layer | Target |
 |-------|--------|
@@ -90,7 +115,7 @@ integration_test/    # At the repository root, not under test/: Patrol E2E
 
 - **Quality gate** reports on every push/PR to `main` ([`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml)). Code-affecting changes run format, analysis, the full host suite in random order, the total coverage floor and tracked-tree checks on one runner.
 - Docs-only changes (`**/*.md` and `docs/**`, except Dart files) run only the tests that read markdown. They skip format, analysis, the full suite and coverage enforcement; the job summary records the scope.
-- For the full gate, total line coverage must meet `COVERAGE_MIN_TOTAL` in [`ci.yml`](../../../.github/workflows/ci.yml).
+- For the full gate, total line coverage must meet `COVERAGE_MIN_TOTAL` in [`quality_gate_config.sh`](../../../scripts/test/quality_gate_config.sh), shared with the local `--ci` audit.
 - Acceptance goldens are opt-in and skipped by plain `flutter test` and the default PR host suite.
 - Per-layer thresholds (overall ≥80%, domain 100%, data ≥90%, presentation/core ≥80%) run in [`.github/workflows/coverage.yml`](../../../.github/workflows/coverage.yml) (manual **Run workflow** and weekly schedule), not on every PR.
 - That workflow uploads to Codecov and writes its table to the run's job summary; it posts no PR comment.

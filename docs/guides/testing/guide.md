@@ -503,7 +503,8 @@ below its target without failing. These are targets to keep, not a merge gate.
 
 - **Per pull request:** the Quality gate in
   [`ci.yml`](../../../.github/workflows/ci.yml) fails when total line coverage
-  drops below `COVERAGE_MIN_TOTAL` (currently 94%). This is the only coverage
+  drops below `COVERAGE_MIN_TOTAL` in the shared
+  [`quality_gate_config.sh`](../../../scripts/test/quality_gate_config.sh) (currently 94%). This is the only coverage
   number a PR is held to.
 - **Weekly / manual:** `coverage.yml` also checks the total, against its own,
   lower `COVERAGE_MIN_TOTAL` (80%), alongside the per-layer numbers above.
@@ -578,7 +579,10 @@ Platform builds are **not** part of that PR gate by default; use [`.github/workf
 ### Coverage Enforcement
 
 For code-affecting changes, **Quality gate** fails when total line coverage
-drops below `COVERAGE_MIN_TOTAL` in [`ci.yml`](../../../.github/workflows/ci.yml).
+drops below `COVERAGE_MIN_TOTAL` in
+[`quality_gate_config.sh`](../../../scripts/test/quality_gate_config.sh), shared
+with `./scripts/dev/audit_template.sh --ci`. See the
+[local full-gate command and seed reproduction](testing-summary.md#checklist-before-opening-a-pr).
 Docs-only changes (`**/*.md` and `docs/**`, except Dart files) skip coverage
 enforcement and the full host suite. Layer and overall thresholds (e.g.
 overall **≥80%**) are enforced in

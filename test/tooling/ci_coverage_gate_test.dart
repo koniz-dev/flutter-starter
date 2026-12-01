@@ -9,6 +9,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yaml/yaml.dart';
 
 /// The `- name: <name>` step body in [workflow], up to the next step.
 String? _step(String workflow, String name) => RegExp(
@@ -50,19 +51,83 @@ void main() {
   final ci = File('.github/workflows/ci.yml').readAsStringSync();
   final tests = _step(ci, 'Run tests (random order)');
   final gate = _step(ci, 'Enforce minimum coverage');
+  final workflow = loadYaml(ci) as YamlMap;
+  final job = (workflow['jobs'] as YamlMap)['quality'] as YamlMap;
+  final testRun =
+      (job['steps'] as YamlList).cast<YamlMap>().singleWhere(
+            (step) => step['name'] == 'Run tests (random order)',
+          )['run']
+          as String;
+
+  for (final (seed, runnerExit, expected) in [
+    ('123', 0, 0),
+    ('0', 0, 1),
+    ('0', 23, 23),
+  ]) {
+    test('CI runner seed $seed with exit $runnerExit returns $expected', () {
+      final temporary = Directory.systemTemp.createTempSync('ci_seed_');
+      addTearDown(() => temporary.deleteSync(recursive: true));
+      final bin = Directory('${temporary.path}/bin')..createSync();
+      final flutter = File('${bin.path}/flutter')
+        ..writeAsStringSync(
+          '#!/usr/bin/env bash\n'
+          'echo "Shuffling test order with '
+          '--test-randomize-ordering-seed=$seed"\n'
+          'exit $runnerExit\n',
+        );
+      expect(Process.runSync('chmod', ['+x', flutter.path]).exitCode, 0);
+      final result = Process.runSync(
+        '/bin/bash',
+        ['-c', testRun],
+        environment: {
+          'PATH': '${bin.path}:${Platform.environment['PATH']}',
+          'RUNNER_TEMP': temporary.path,
+          'GITHUB_STEP_SUMMARY': '${temporary.path}/summary.log',
+        },
+      );
+      expect(
+        result.exitCode,
+        expected,
+        reason: '${result.stdout}${result.stderr}',
+      );
+      expect(result.stdout, contains('Test order seed: $seed'));
+      if (seed == '0') {
+        expect(result.stdout, contains('Seed 0 disables shuffling'));
+      }
+    });
+  }
 
   test('the Quality gate collects coverage while it runs the suite', () {
     expect(tests, isNotNull, reason: 'ci.yml has no "Run tests" step');
     expect(tests, contains('flutter test --coverage'));
+    expect(
+      RegExp(
+        'flutter test --coverage --timeout=5m '
+        r'--test-randomize-ordering-seed random\s*\\\s*\n\s*2>&1 \| tee',
+      ).hasMatch(tests!),
+      isTrue,
+      reason: 'Keep the full-suite flags in step with the local --ci audit.',
+    );
+    expect(
+      _step(ci, 'Import every library for coverage'),
+      contains('run: dart run tool/coverage_helper.dart'),
+    );
   });
 
   test('a coverage step fails the gate below a numeric floor', () {
     expect(gate, isNotNull, reason: 'ci.yml has no "Enforce minimum coverage"');
+    expect(gate, contains('source scripts/test/quality_gate_config.sh'));
+    final config = File('scripts/test/quality_gate_config.sh')
+        .readAsStringSync();
     final floor = RegExp(
-      r'COVERAGE_MIN_TOTAL: (\d+(?:\.\d+)?)',
-    ).firstMatch(gate!)?.group(1);
+      r'readonly COVERAGE_MIN_TOTAL=(\d+(?:\.\d+)?)',
+    ).firstMatch(config)?.group(1);
     expect(floor, isNotNull, reason: 'COVERAGE_MIN_TOTAL is not a number');
     expect(double.parse(floor!), inInclusiveRange(1, 100));
+    expect(
+      File('scripts/dev/audit_template.sh').readAsStringSync(),
+      contains(r'source "$ROOT/scripts/test/quality_gate_config.sh"'),
+    );
     expect(
       gate,
       contains(

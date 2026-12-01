@@ -243,6 +243,11 @@ jobs:
             "$RUNNER_TEMP/flutter-test.log" | cut -d= -f2 || true)
           echo "Test order seed: ${seed:-unknown}"
           echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+          # The runner does not shuffle with seed 0, even when random chose it.
+          if [ "$seed" = 0 ]; then
+            echo "::error::Seed 0 disables shuffling; rerun with a nonzero random seed."
+            if [ "$status" -eq 0 ]; then status=1; fi
+          fi
           if [ "$status" -ne 0 ]; then
             echo "::error title=flutter test failed (random order seed ${seed:-unknown})::Reproduce with: flutter test --test-randomize-ordering-seed ${seed:-unknown}"
             echo "- **Failed.** Reproduce with \`flutter test --test-randomize-ordering-seed ${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
@@ -261,10 +266,11 @@ jobs:
       # targets.
       - name: Enforce minimum coverage
         if: steps.scope.outputs.run == 'true'
-        env:
-          COVERAGE_MIN_TOTAL: 94
         shell: bash
         run: |
+          # Shared with scripts/dev/audit_template.sh --ci.
+          # shellcheck source=scripts/test/quality_gate_config.sh
+          source scripts/test/quality_gate_config.sh
           # Actions runs bash with -e: without set +e a failing check exits
           # here, before the summary line and the annotation below.
           set +e
@@ -275,7 +281,7 @@ jobs:
           total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
           echo "- Line coverage: \`${total:-unknown}\` (minimum \`${COVERAGE_MIN_TOTAL}%\`)" >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" -ne 0 ]; then
-            echo "::error title=Coverage below minimum::Line coverage ${total:-unknown} is below ${COVERAGE_MIN_TOTAL}%. Add tests, or lower COVERAGE_MIN_TOTAL in ci.yml with a reason."
+            echo "::error title=Coverage below minimum::Line coverage ${total:-unknown} is below ${COVERAGE_MIN_TOTAL}%. Add tests, or lower COVERAGE_MIN_TOTAL in scripts/test/quality_gate_config.sh with a reason."
           fi
           exit "$status"
 

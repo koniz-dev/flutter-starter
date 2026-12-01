@@ -6,7 +6,8 @@ This guide explains how test coverage is measured, enforced, and improved in the
 
 Test coverage measures how much of the codebase is executed during tests. The
 full **Quality gate** checks total line coverage against `COVERAGE_MIN_TOTAL`
-in `ci.yml` for code-affecting changes; docs-only changes run markdown-reading
+in the shared [`quality_gate_config.sh`](../../../scripts/test/quality_gate_config.sh)
+for code-affecting changes; docs-only changes run markdown-reading
 tests without coverage enforcement. The manual and weekly `coverage.yml`
 checks a total and a floor per layer (see [Coverage Enforcement](#coverage-enforcement)).
 
@@ -27,7 +28,9 @@ Domain, data, presentation and core are the `COVERAGE_MIN_*` values in
 
 ### Overall Target
 
-The per-PR floor is `COVERAGE_MIN_TOTAL` in `ci.yml`, which starts a little
+The per-PR floor is `COVERAGE_MIN_TOTAL` in
+[`quality_gate_config.sh`](../../../scripts/test/quality_gate_config.sh), shared
+with `./scripts/dev/audit_template.sh --ci`. It starts a little
 below what this starter measures. `coverage.yml` checks its own, lower total.
 
 ## Measuring Coverage
@@ -193,7 +196,7 @@ drops below any of them, that workflow run fails.
 Because that workflow is manual plus weekly, a per-layer target it misses does
 **not** block a pull request. What does block one is the **Quality gate**'s
 total floor, `COVERAGE_MIN_TOTAL` in
-[`ci.yml`](../../../.github/workflows/ci.yml). It starts a little below what
+[`quality_gate_config.sh`](../../../scripts/test/quality_gate_config.sh). It starts a little below what
 this starter measures with and without its sample features, so a fresh project
 is green; raise it as your suite grows.
 
@@ -201,7 +204,7 @@ is green; raise it as your suite grows.
 
 To increase the minimum threshold:
 
-1. **Update the per-PR floor** (`.github/workflows/ci.yml`), step **Enforce minimum coverage** — raise `COVERAGE_MIN_TOTAL`.
+1. **Update the shared full-gate floor** (`scripts/test/quality_gate_config.sh`) — raise `COVERAGE_MIN_TOTAL`. Both CI and the local `--ci` audit read it.
 
 2. **Update coverage workflow** (`.github/workflows/coverage.yml`) — change the `COVERAGE_MIN_*` values in its `env:` block (e.g. `COVERAGE_MIN_TOTAL: 80`, `COVERAGE_MIN_DOMAIN: 100`); the **Enforce coverage thresholds** step reads them.
 
