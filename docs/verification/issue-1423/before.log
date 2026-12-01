@@ -1,0 +1,27 @@
+Mutation: wrong refresh wire key
+Command: flutter test test/features/auth/integration/auth_flow_test.dart --plain-name 'HTTP login, protected request, refresh/replay and logout wire contract'
+Expected nonzero exit; actual: 1
+00:00 +0 -1: HTTP login, protected request, refresh/replay and logout wire contract [E]
+  Expected: {'refresh_token': 'refresh-v1'}
+    Actual: {'refreshToken': 'refresh-v1'}
+     Which: is missing map key 'refresh_token'
+00:00 +0 -1: Some tests failed.
+
+Mutation: stale refresh credential write
+Command: flutter test test/features/auth/integration/auth_flow_test.dart --plain-name 'logout during HTTP refresh cannot revive or replay the ended session'
+Expected nonzero exit; actual: 1
+00:00 +0 -1: logout during HTTP refresh cannot revive or replay the ended session [E]
+  Expected: null
+    Actual: 'access-v2'
+00:00 +0 -1: Some tests failed.
+
+Both mutations restored byte-for-byte before final verification.
+
+Mutation: dropped production API version prefix.
+Fixture replaces only origin, so the missing path reaches the server and gets404.
+Expected nonzero exit; actual: 1
+│ ⛔ API Error: DioExceptionType.badResponse /public | Context: {"type":"DioExceptionType.badResponse","path":"/public","method":"GET","statusCode":404,"responseBody":{"message":"unexpected fixture route"}}
+00:00 +0 -1: HTTP login, protected request, refresh/replay and logout wire contract [E]
+  ServerException: unexpected fixture route
+00:00 +0 -1: Some tests failed.
+Production source restored byte-for-byte before final verification.

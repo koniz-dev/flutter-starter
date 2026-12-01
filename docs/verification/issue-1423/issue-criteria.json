@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nThe offline demo bypasses HTTP. Unit/interceptor tests exist, but adopters need an inspectable test of the default auth wire contract through the assembled HTTP/session flow. This should prove the mechanism with a local fixture, not require production credentials.\n\n## Acceptance criteria\n\n1. A host integration test starts an ephemeral loopback HTTP fixture and drives login, protected request, expired access token -> refresh -> replay, and logout through the default client/repository wiring.\n2. It asserts endpoint prefixes, request/response field mapping, authorization headers and credential/cache cleanup; invalid/malformed responses produce the expected failures.\n3. Concurrent 401 responses result in the intended single refresh, and logout during refresh cannot restore the signed-out session.\n4. Tests clean up server sockets and use deterministic barriers instead of sleeps.\n5. The documented test command, flutter analyze and required local/PR gates pass.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZCg",
+      "name": "type:feature",
+      "description": "New capability or user-visible enhancement",
+      "color": "a2eeef"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3e0Q",
+      "name": "epic:testing",
+      "description": "test/, integration_test/, coverage gates, Patrol E2E, golden acceptance",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1423,
+  "title": "test(auth): verify backend integration against a local HTTP fixture"
+}

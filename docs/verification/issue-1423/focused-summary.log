@@ -1,0 +1,15 @@
+Final fixture at head393e805a8c83986e651b5960b3c5da8ffa56eddd.
+$ flutter test test/features/auth/integration/auth_flow_test.dart --reporter expanded --timeout=30s
+Selected runner progress/verdict lines from the full passing log:
+
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart
+00:00 +0: HTTP login, protected request, refresh/replay and logout wire contract
+00:00 +1: concurrent HTTP401 requests share one refresh and both replay
+00:00 +2: logout during HTTP refresh cannot revive or replay the ended session
+00:00 +3: HTTP login rejected credentials fails without storing credentials
+00:00 +4: HTTP login malformed auth fields fails without storing credentials
+00:00 +5: HTTP login malformed JSON fails without storing credentials
+00:00 +6: HTTP rejected refresh terminates the session and clears cached bodies
+00:00 +7: HTTP malformed refresh terminates the session and clears cached bodies
+00:00 +8: All tests passed!
+exit:0

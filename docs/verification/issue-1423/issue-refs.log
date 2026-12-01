@@ -1,0 +1,7 @@
+$ /Users/nguyenanhkiet/Playground/flutter-starter-maintainers/scripts/check_issue_refs.sh --range HEAD^..HEAD
+Commits in HEAD^..HEAD
+  ok    eda40c31 test(auth): verify HTTP session flow with a loopback fixture (#1432)
+
+OK: every message links with 'Refs koniz-dev/flutter-starter#N' and closes nothing.
+
+exit: 0
