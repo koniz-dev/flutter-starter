@@ -180,6 +180,18 @@ must be adapted in the models' `@JsonKey` names or in
 never stored. `test/features/auth/data/auth_wire_format_test.dart` pins every
 key above.
 
+When an access token is stored, the client attaches its bearer header to
+API-origin auth calls too; a refresh request can therefore carry an expired
+access token alongside its `refresh_token` body. Excluding auth endpoints from
+401 refresh handling prevents recursion; it does not remove that header.
+Logout supplies its captured access token after local credentials are cleared.
+
+The [host HTTP fixture](../../../../test/features/auth/integration/auth_flow_test.dart)
+checks login, protected requests, refresh/replay and logout through the default
+client/repository wiring, including concurrent 401s, logout during refresh and
+invalid responses.
+See [the test command and fixture scope](../../../guides/testing/guide.md#auth-http-contract-on-the-host).
+
 <!-- symbol: lib/features/auth/data/models/auth_response_model.dart AuthResponseModel -->
 <!-- symbol: lib/features/auth/data/models/user_model.dart UserModel -->
 <!-- symbol: lib/features/auth/data/datasources/auth_remote_datasource.dart AuthRemoteDataSourceImpl -->

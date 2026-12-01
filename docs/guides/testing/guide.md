@@ -7,12 +7,13 @@ This guide covers testing practices, patterns, and best practices for the Flutte
 1. [Overview](#overview)
 2. [Testing Strategy](#testing-strategy)
 3. [Test Structure](#test-structure)
-4. [Writing Tests](#writing-tests)
-5. [Mocking with Riverpod](#mocking-with-riverpod)
-6. [Test Fixtures](#test-fixtures)
-7. [Coverage Goals](#coverage-goals)
-8. [Running Tests](#running-tests)
-9. [CI/CD Integration](#cicd-integration)
+4. [Auth HTTP contract on the host](#auth-http-contract-on-the-host)
+5. [Writing Tests](#writing-tests)
+6. [Mocking with Riverpod](#mocking-with-riverpod)
+7. [Test Fixtures](#test-fixtures)
+8. [Coverage Goals](#coverage-goals)
+9. [Running Tests](#running-tests)
+10. [CI/CD Integration](#cicd-integration)
 
 ## Overview
 
@@ -83,6 +84,36 @@ test/
 
 integration_test/               # At the repository root, not under test/: Patrol E2E
 ```
+
+## Auth HTTP contract on the host
+
+Run the [loopback auth fixture](../../../test/features/auth/integration/auth_flow_test.dart)
+without a backend, emulator or production credentials:
+
+```bash
+flutter test test/features/auth/integration/auth_flow_test.dart
+```
+
+The fixture binds an ephemeral IPv4 loopback port and sends real HTTP through
+the app's `ApiClient`, auth data sources, repository and session wiring. Only
+platform storage is replaced with in-memory stores. Dio's destination origin
+becomes the fixture's; the `/v1` path assembled by the production factory is
+preserved. It checks login, a protected request, expired-token
+refresh and replay, logout, field/header mapping and credential/cache cleanup.
+Additional cases cover concurrent 401s, logout while refresh is held open,
+rejected credentials, invalid auth fields, malformed JSON and a rejected or
+unreadable refresh response.
+
+The concurrent case uses an `AuthInterceptor` subclass that calls `super` and
+counts when the single-flight guard has processed both 401s. It changes no auth
+decisions; the other flows use the default interceptor binding. Completer
+barriers control the race boundaries without sleeps. Teardown releases held
+responses, closes both Dio pools and the server, disposes the container and
+restores the test binding's HTTP override.
+
+This verifies the default wire contract and lifecycle against a local server.
+An adopter still needs to check their own API's responses against the
+[auth wire format](../../api/features/auth/models.md#wire-format).
 
 ## Writing Tests
 
