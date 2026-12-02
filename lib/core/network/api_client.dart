@@ -11,7 +11,6 @@ import 'package:flutter_starter/core/constants/api_endpoints.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/logging/logging_service.dart';
 import 'package:flutter_starter/core/network/adapters/dio_network_client.dart';
-import 'package:flutter_starter/core/network/request_cancellation.dart';
 import 'package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/cache_interceptor.dart';
@@ -55,24 +54,43 @@ class ApiClient {
     @visibleForTesting Duration? retryInitialDelay,
     @visibleForTesting Duration? retryMaxJitter,
     @visibleForTesting bool releaseMode = kReleaseMode,
-  }) : _dio = _createDio(
-         storageService,
-         secureStorageService,
-         authInterceptor,
-         loggingService,
-         performanceService,
-         sslPinning ?? SslPinning.fromConfig(),
-         cacheConfig,
-         retryInitialDelay,
-         retryMaxJitter,
-         releaseMode,
-       ) {
-    _networkClient = DioNetworkClient(
-      _dio,
-      deadline: Duration(seconds: AppConfig.apiTimeout),
-    );
-    _cacheInterceptor = _dio.interceptors.whereType<CacheInterceptor>().single;
-  }
+  }) : this._fromDio(
+         _createDio(
+           storageService,
+           secureStorageService,
+           authInterceptor,
+           loggingService,
+           performanceService,
+           sslPinning ?? SslPinning.fromConfig(),
+           cacheConfig,
+           retryInitialDelay,
+           retryMaxJitter,
+           releaseMode,
+         ),
+       );
+
+  ApiClient._fromDio(Dio dio)
+    : _dio = dio,
+      _networkClient = DioNetworkClient(
+        dio,
+        deadline: Duration(seconds: AppConfig.apiTimeout),
+      ),
+      _responseCache = dio.interceptors.whereType<CacheInterceptor>().single;
+
+  /// Creates the facade over an explicitly configured alternate transport.
+  ///
+  /// [networkClient] owns serialization, status validation, HTTPS/pinning,
+  /// authentication/refresh, retry, deadlines and cancellation. It must
+  /// preserve session isolation, including a logout during refresh.
+  /// [responseCache] must clear the bodies that this transport actually caches;
+  /// the existing auth repository resolves this same port for logout.
+  /// This constructor does not install Dio or its interceptors.
+  ApiClient.withTransport({
+    required INetworkClient networkClient,
+    required IHttpResponseCache responseCache,
+  }) : _dio = null,
+       _networkClient = networkClient,
+       _responseCache = responseCache;
 
   static Dio _createDio(
     StorageService storageService,
@@ -175,9 +193,9 @@ class ApiClient {
     return dio;
   }
 
-  final Dio _dio;
-  late final DioNetworkClient _networkClient;
-  late final CacheInterceptor _cacheInterceptor;
+  final Dio? _dio;
+  final INetworkClient _networkClient;
+  final IHttpResponseCache _responseCache;
 
   /// Escape hatch onto the underlying Dio instance.
   ///
@@ -189,7 +207,13 @@ class ApiClient {
   /// [Dio.interceptors], reading [BaseOptions]. Typing a data source on what
   /// it returns puts `package:dio` back in the feature layer, which is the
   /// leak the typed verbs closed.
-  Dio get dio => _dio;
+  /// Available on the default Dio constructor only. An injected transport has
+  /// no Dio instance; accessing this getter then throws [UnsupportedError].
+  Dio get dio =>
+      _dio ??
+      (throw UnsupportedError(
+        'The injected transport has no Dio instance; use networkClient.',
+      ));
 
   /// Getter for transport-agnostic network contract.
   INetworkClient get networkClient => _networkClient;
@@ -198,7 +222,7 @@ class ApiClient {
   ///
   /// Session teardown calls `clearCache()` on it so cached bodies do not
   /// survive a logout.
-  IHttpResponseCache get responseCache => _cacheInterceptor;
+  IHttpResponseCache get responseCache => _responseCache;
 
   /// GET request
   ///
@@ -215,12 +239,12 @@ class ApiClient {
     RequestCancellation? cancellation,
   }) async {
     return await _send(
-      cancellation: cancellation,
       NetworkRequest(
         path: path,
         method: NetworkMethod.get,
         queryParameters: queryParameters ?? const <String, dynamic>{},
         headers: headers ?? const <String, String>{},
+        cancellation: cancellation,
       ),
     );
   }
@@ -242,13 +266,13 @@ class ApiClient {
     RequestCancellation? cancellation,
   }) async {
     return await _send(
-      cancellation: cancellation,
       NetworkRequest(
         path: path,
         method: NetworkMethod.post,
         body: data,
         queryParameters: queryParameters ?? const <String, dynamic>{},
         headers: headers ?? const <String, String>{},
+        cancellation: cancellation,
       ),
     );
   }
@@ -270,13 +294,13 @@ class ApiClient {
     RequestCancellation? cancellation,
   }) async {
     return await _send(
-      cancellation: cancellation,
       NetworkRequest(
         path: path,
         method: NetworkMethod.put,
         body: data,
         queryParameters: queryParameters ?? const <String, dynamic>{},
         headers: headers ?? const <String, String>{},
+        cancellation: cancellation,
       ),
     );
   }
@@ -298,13 +322,13 @@ class ApiClient {
     RequestCancellation? cancellation,
   }) async {
     return await _send(
-      cancellation: cancellation,
       NetworkRequest(
         path: path,
         method: NetworkMethod.patch,
         body: data,
         queryParameters: queryParameters ?? const <String, dynamic>{},
         headers: headers ?? const <String, String>{},
+        cancellation: cancellation,
       ),
     );
   }
@@ -326,25 +350,26 @@ class ApiClient {
     RequestCancellation? cancellation,
   }) async {
     return await _send(
-      cancellation: cancellation,
       NetworkRequest(
         path: path,
         method: NetworkMethod.delete,
         body: data,
         queryParameters: queryParameters ?? const <String, dynamic>{},
         headers: headers ?? const <String, String>{},
+        cancellation: cancellation,
       ),
     );
   }
 
   Future<NetworkResponse<dynamic>> _send(
-    NetworkRequest request, {
-    RequestCancellation? cancellation,
-  }) async {
+    NetworkRequest request,
+  ) async {
     try {
-      return await _networkClient.send(request, cancellation: cancellation);
+      return await _networkClient.send(request);
     } on AppException {
       rethrow;
+    } on NetworkError catch (e) {
+      throw NetworkException(e.toString(), code: e.code);
     } on Exception catch (e) {
       throw NetworkException(e.toString());
     }

@@ -25,18 +25,18 @@ abstract class AuthRemoteDataSource {
 
 /// Implementation of remote data source
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
-  /// Creates an [AuthRemoteDataSourceImpl] using the shared [ApiClient] (Dio +
-  /// interceptors). To use a different transport, rebind the auth remote data
-  /// source in `lib/features/auth/di/auth_providers.dart` with your own
-  /// [AuthRemoteDataSource] implementation.
+  /// Creates the data source using the shared request facade.
+  /// An `apiClientProvider` override using [ApiClient.withTransport] preserves
+  /// this data source; the alternate client must reject non-success statuses
+  /// and supply the documented authentication/session policies.
   AuthRemoteDataSourceImpl(this._apiClient);
 
   final ApiClient _apiClient;
 
   @override
   Future<AuthResponseModel> login(String email, String password) async {
-    // Error interceptor handles DioException conversion automatically
-    // Dio throws for non-2xx status codes, so we don't need status code checks
+    // The transport rejects non-success statuses and normalizes errors.
+    // The default Dio stack supplies this through ErrorInterceptor.
     final response = await _post(ApiEndpoints.login, <String, dynamic>{
       'email': email,
       'password': password,
@@ -52,8 +52,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     String password,
     String name,
   ) async {
-    // Error interceptor handles DioException conversion automatically
-    // Dio throws for non-2xx status codes, so we don't need status code checks
+    // The transport rejects non-success statuses and normalizes errors.
+    // The default Dio stack supplies this through ErrorInterceptor.
     final response = await _post(ApiEndpoints.register, <String, dynamic>{
       'email': email,
       'password': password,
@@ -70,7 +70,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   /// valid after sign-out. `ApiLoggingInterceptor` redacts the field.
   @override
   Future<void> logout({String? refreshToken, String? accessToken}) async {
-    // Error interceptor handles DioException conversion automatically
+    // The transport supplies status validation and error normalization.
     await _apiClient.post(
       ApiEndpoints.logout,
       data: refreshToken == null
@@ -84,8 +84,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<AuthResponseModel> refreshToken(String refreshToken) async {
-    // Error interceptor handles DioException conversion automatically
-    // Dio throws for non-2xx status codes, so we don't need status code checks
+    // The transport rejects non-success statuses and normalizes errors.
+    // The default Dio stack supplies this through ErrorInterceptor.
     final response = await _post(ApiEndpoints.refreshToken, <String, dynamic>{
       'refresh_token': refreshToken,
     });
