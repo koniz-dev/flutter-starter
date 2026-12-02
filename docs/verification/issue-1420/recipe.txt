@@ -1,0 +1,58 @@
+### Replace the HTTP transport
+
+Keep feature datasources and override the request facade at the composition
+root. The default constructor supplies the Dio policy stack; a replacement must
+supply the policies below through its own implementation. The same cache port
+is required explicitly so the existing auth repository can clear it on logout.
+
+```dart
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_starter/core/contracts/network_contracts.dart';
+import 'package:flutter_starter/core/di/providers.dart';
+import 'package:flutter_starter/core/network/api_client.dart';
+
+List<Override> transportOverrides({
+  required INetworkClient Function(Ref ref) createClient,
+  required IHttpResponseCache responseCache,
+  required void Function(INetworkClient client) disposeClient,
+}) {
+  return [
+    apiClientProvider.overrideWith((ref) {
+      final client = createClient(ref);
+      ref.onDispose(() => disposeClient(client));
+      return ApiClient.withTransport(
+        networkClient: client,
+        responseCache: responseCache,
+      );
+    }),
+  ];
+}
+```
+
+In `main.dart`, pass this override list to `createAppContainer(overrides: ...)`.
+Its existing auth module bindings are applied first. `networkClientProvider`
+remains an alias of the facade, so `AuthRemoteDataSourceImpl` and the auth
+repository use the supplied client/cache without a new datasource. The factory
+receives `Ref` to obtain the same token, refresh, session and logging ports as
+other app services. The resource owner supplies disposal; `INetworkClient` has
+no close method. `ApiClient.dio` throws `UnsupportedError` for this constructor.
+
+| Policy | Responsibility of the replacement |
+|---|---|
+| Endpoint and wire contract | Resolve `AppConfig.baseUrl` plus the API version and request path; encode bodies/JSON headers and decode responses. Reject non-success HTTP statuses with appropriate core exceptions before a feature parses the body. |
+| HTTPS and pinning | Preserve the native staging/production HTTPS requirement on every redirect, configured fingerprints and origin restrictions. The reusable `SslPinning` helpers are documented in [Network APIs](../core/network.md); browser TLS remains browser-owned. |
+| Credentials and refresh | Use the same `tokenStoreProvider`, delegate refresh to `tokenRefresherProvider`, coalesce concurrent 401s, exclude auth endpoints from refresh recursion and replay only authorized origins. |
+| Session termination | Use the shared `sessionGenerationProvider` (`core/session/session_providers.dart`) so logout/replacement invalidates pending refresh and cache writes. Failed refresh must clear credentials, cached user and HTTP bodies and notify `sessionTerminationSinkProvider`. |
+| HTTP cache | Pass the exact cache used by the client as `responseCache`. Make `clearCache()` evict these bodies; the existing repository awaits it before remote logout. Prevent late writes from restoring another session's data. Preserve the default exclusion of authenticated bodies, or equivalent session isolation. A stateless client can supply an explicit cache implementation with nothing to clear. |
+| Retry and time budgets | Preserve bounded retry for safe/idempotent requests and the configured per-attempt/total timeouts, including backoff and refresh/replay. |
+| Cancellation | Observe `NetworkRequest.cancellation`, stop the underlying request and every retry/replay, and report `REQUEST_CANCELLED`. The handle is in the contract file, so the adapter needs no Dio type. |
+| Observability | Preserve the app's configured logging/performance behavior with credential, query and body redaction. Own and release connection pools and other resources. |
+
+This recipe injects an already policy-aware client; it does not provide a
+production HTTP adapter. The default Dio stack retains these policies and its
+regression tests. A replacement should carry its own conformance tests for the
+same guarantees. Returning a core `AppException` keeps its classification;
+`NetworkError` is normalized to `NetworkException` with its code and diagnostic
+description preserved.
+

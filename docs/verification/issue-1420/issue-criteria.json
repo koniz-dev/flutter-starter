@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nApiClient constructs DioNetworkClient internally and cannot accept an INetworkClient. AuthRemoteDataSourceImpl consumes the concrete facade. The boundary is used, but the replacement path still requires editing the facade or writing a new datasource. docs/architecture/contracts-map.md currently records this limitation accurately. Related historical guidance: #1360.\n\n## Scope\n\nProvide an explicit transport-injection seam while retaining the existing Dio default and security/session behavior. Do not treat replacing a transport as permission to discard pinning, refresh, retry, or cache session isolation.\n\n## Acceptance criteria\n\n1. A test constructs the request facade with an alternate INetworkClient without changing production source and proves public verbs route through it.\n2. The default path retains interceptor ordering, token refresh, HTTPS/pinning, retry, cancellation and session-cache tests.\n3. The replacement recipe states which policy responsibilities the alternate implementation must provide; the contracts map names the real injection surface.\n4. flutter analyze, focused network tests, and required local/PR gates pass.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZZg",
+      "name": "type:task",
+      "description": "Chore, refactor, docs, or tooling work with no new capability",
+      "color": "c5def5"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZwQ",
+      "name": "epic:core-network",
+      "description": "lib/core/network: Dio ApiClient, interceptors, realtime/WebSocket",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1420,
+  "title": "refactor(network): make the transport dependency replaceable without editing ApiClient"
+}

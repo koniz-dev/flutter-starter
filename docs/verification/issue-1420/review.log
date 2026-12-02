@@ -1,0 +1,18 @@
+Independent G1b review for issue #1420
+Reviewed head: 66f71351e58a37e04acb82499e6b55dc30d398fd
+Base: a346cd0fd3d93646e3a265347410932c8a2f453f
+Result: no actionable findings.
+
+Read the issue and complete committed production/test/documentation changes.
+Default Dio construction/policy ordering remains unchanged; the alternate
+constructor requires an explicit cache port and documents policy ownership.
+Reviewed all facade verbs, error normalization, generic/legacy cancellation,
+provider/auth cache wiring, resource-disposal recipe and regression coverage.
+Working tree clean; git diff --check passed.
+No Flutter/Dart commands run during the shared full audit.
+Final PR identity: https://github.com/koniz-dev/flutter-starter/pull/1436
+GitHub reports head 66f71351e58a37e04acb82499e6b55dc30d398fd and base
+a346cd0fd3d93646e3a265347410932c8a2f453f, matching the reviewed commit pair.
+All eleven changed paths match the reviewed diff. PR context introduces no
+additional scope or policy claims requiring a finding. No actionable findings.
+Final CI/merge gates remain the implementing session's responsibility.

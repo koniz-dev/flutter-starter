@@ -1,0 +1,80 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: redacts the nested credential in https://h/cb?redirect=https://x/?code=SECRET
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: redacts the nested credential in https://h/cb?next=/y?token=SECRET
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: redacts the nested credential in https://h/cb#/route?a=1;token=SECRET
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: redacts the nested credential in https://h/cb?redirect=https://x/?code=SECRET&page=2
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: non-sensitive nested parameters are kept as they were
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: a percent-encoded nested URL is decoded, redacted and re-encoded
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: an encoded value without a nested secret is kept byte for byte
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: a long query of secrets is redacted in linear time
+00:00 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: a long query of secrets is redacted in linear time
+00:00 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/nested_query_redaction_test.dart: an undecodable nested URL is redacted whole, not skipped
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/cache_rule_version_test.dart: the key rules match their version
+00:00 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/cache_rule_version_test.dart: entries cached under an older rule are dropped on the first request
+00:00 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/cache_rule_version_test.dart: entries with no recorded rule are dropped too
+00:00 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/cache_rule_version_test.dart: a purge that fails runs again on the next request
+Cache legacy purge error: Exception: storage busy
+00:00 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/cache_rule_version_test.dart: the first cached entry records the current rule, and survives a new interceptor
+00:01 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/api_logging_redaction_rules_test.dart: criterion 1: every key rule redacts its realistic key password -> "user_password"
+00:01 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/api_logging_redaction_rules_test.dart: criterion 1: every key rule redacts its realistic key passwd -> "db_passwd"
+00:01 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/interceptors/api_logging_redaction_rules_test.dart: criterion 1: every key rule redacts its realistic key passphrase -> "wallet_passphrase"
+[... intervening routine progress omitted ...]
+00:20 +406: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: every facade verb routes its complete request to the injected port
+00:20 +407: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: a generic transport receives cancellation through the request
+00:20 +408: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: an alternate client keeps domain exceptions unchanged
+00:20 +409: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: boundary errors keep their code and readable status description
+00:20 +410: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: unclassified exceptions retain the existing normalization
+00:20 +411: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: programming errors from an adapter are not hidden
+00:20 +412: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: provider replacement reuses auth datasource and its logout cache port
+00:20 +413: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: provider replacement reuses auth datasource and its logout cache port
+00:37 +695: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login, protected request, refresh/replay and logout wire contract
+00:37 +696: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: concurrent HTTP401 requests share one refresh and both replay
+00:37 +697: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: logout during HTTP refresh cannot revive or replay the ended session
+│ #5   main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart:448:38)
+00:37 +698: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login rejected credentials fails without storing credentials
+00:37 +699: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login malformed auth fields fails without storing credentials
+00:37 +700: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login malformed JSON fails without storing credentials
+00:37 +701: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP rejected refresh terminates the session and clears cached bodies
+│ #5   main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart:530:30)
+00:37 +702: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP malformed refresh terminates the session and clears cached bodies
+│ #5   main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart:530:30)
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   ApiLoggingInterceptor.onResponse (package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart:80:23)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 API Response: 200 /auth/login | Context: {"statusCode":200,"path":"/auth/login","headers":{"x-frame-options":["SAMEORIGIN"],"content-type":["application/json; charset=utf-8"],"x-xss-protection":["1; mode=block"],"x-content-type-options":["nosniff"],"transfer-encoding":["chunked"]},"body":{"user":{"id":"fixture-user","email":"fixture@example.test","name":"HTTP fixture user","avatar_url":"https://assets.example.test/avatar.png"},"token":"***REDACTED***","refresh_token":"***REDACTED***"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.debug (package:flutter_starter/core/logging/logging_service.dart:185:13)
+│ #1   ApiLoggingInterceptor.onRequest (package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart:47:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 🐛 API Request: GET /protected | Context: {"method":"GET","path":"/protected","baseUrl":"http://127.0.0.1:53899/v1","headers":{"Content-Type":"application/json","Accept":"application/json","Authorization":"***REDACTED***"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.debug (package:flutter_starter/core/logging/logging_service.dart:185:13)
+│ #1   ApiLoggingInterceptor.onRequest (package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart:47:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 🐛 API Request: POST /auth/refresh | Context: {"method":"POST","path":"/auth/refresh","baseUrl":"http://127.0.0.1:53899/v1","headers":{"Content-Type":"application/json","Accept":"application/json","Authorization":"***REDACTED***"},"body":{"refresh_token":"***REDACTED***"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   ApiLoggingInterceptor.onResponse (package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart:80:23)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 API Response: 200 /auth/refresh | Context: {"statusCode":200,"path":"/auth/refresh","headers":{"x-frame-options":["SAMEORIGIN"],"content-type":["application/json; charset=utf-8"],"x-xss-protection":["1; mode=block"],"x-content-type-options":["nosniff"],"transfer-encoding":["chunked"]},"body":{"token":"***REDACTED***"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ DioException [DioExceptionType.badResponse] /protected (status 401)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   DioMixin.request (package:dio/src/dio_mixin.dart:404:36)
+│ #1   DioNetworkClient._send (package:flutter_starter/core/network/adapters/dio_network_client.dart:73:35)
+│ #2   DioNetworkClient.send (package:flutter_starter/core/network/adapters/dio_network_client.dart:48:21)
+│ #3   ApiClient._send (package:flutter_starter/core/network/api_client.dart:368:35)
+│ #4   ApiClient.get (package:flutter_starter/core/network/api_client.dart:241:18)
+│ #5   main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart:530:30)
+│ #6   <asynchronous suspension>
+│ #7   Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ API Error: DioExceptionType.badResponse /protected | Context: {"type":"DioExceptionType.badResponse","path":"/protected","method":"GET","statusCode":401,"responseBody":{"message":"access token expired"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+00:37 +703: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/api_integration_snippets_test.dart: every self-contained dart snippet in api-integration.md analyzes with no error or warning
+00:41 +704: All tests passed!

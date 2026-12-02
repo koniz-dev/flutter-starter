@@ -1,0 +1,22 @@
+Mutation patch-method
+Expected nonzero test exit; actual 1
+00:00 +0 -1: every facade verb routes its complete request to the injected port [E]
+  Expected: NetworkMethod:<NetworkMethod.patch>
+    Actual: NetworkMethod:<NetworkMethod.post>
+00:00 +0 -1: Some tests failed.
+
+Mutation dropped-cancellation
+Expected nonzero test exit; actual 1
+00:00 +0 -1: every facade verb routes its complete request to the injected port [E]
+  Expected: same instance as <Instance of 'RequestCancellation'>
+    Actual: <null>
+00:00 +0 -1: Some tests failed.
+
+Mutation dropped-logout-cache
+Expected nonzero test exit; actual 1
+00:00 +0 -1: provider replacement reuses auth datasource and its logout cache port [E]
+  Expected: true
+    Actual: <false>
+00:00 +0 -1: Some tests failed.
+
+All mutations restored byte-for-byte before final gates.

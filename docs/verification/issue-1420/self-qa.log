@@ -1,0 +1,9 @@
+Self-QA after acceptance, before closure: PASS
+All four issue criteria have named inspected artifacts in README.md. All JSON parses and exact reviewed/merged trees match.
+Local full audit PASS5028/14; PR7/7PASS with quality5026/16 and same97.31% coverage; postmerge acceptance PASS5027/14 exit0.
+Mutations fail for wrong method, lost cancellation and lost logout cache; byte-for-byte restoration recorded.
+No human-only criterion deferred. No PNGs, no standing goldens copied, no visual claims.
+Refs check, deliverable and epic mapping PASS. Live issue has only status:in-progress and only koniz-dev assigned.
+Credential scan of all public artifacts: zero strong-pattern matches (GitHub/provider keys, private-key blocks, credential-bearing URLs). Checkout credential values masked; fixture credentials synthetic.
+Independent premerge review and independent postmerge security review: no actionable findings.
+No pending verdicts; evidence must be committed/pushed before closing.

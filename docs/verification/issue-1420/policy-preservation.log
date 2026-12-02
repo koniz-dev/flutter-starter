@@ -1,0 +1,5 @@
+Base: a346cd0fd3d93646e3a265347410932c8a2f453f
+Head: 66f71351e58a37e04acb82499e6b55dc30d398fd
+PASS: complete _createDio factory byte-for-byte unchanged (endpoint, timeouts, TLS adapter, redirect HTTPS guard, replay attachment, shared cache, interceptor order).
+PASS: RequestCancellation class implementation byte-for-byte unchanged when moved into contract file; old path exports the same declaration.
+No dependency changes. Alternate constructor intentionally installs no implicit policies; caller supplies policy-aware transport and its cache port.

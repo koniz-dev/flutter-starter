@@ -1,0 +1,24 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: every facade verb routes its complete request to the injected port
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: a generic transport receives cancellation through the request
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: an alternate client keeps domain exceptions unchanged
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: boundary errors keep their code and readable status description
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: unclassified exceptions retain the existing normalization
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: programming errors from an adapter are not hidden
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_transport_test.dart: provider replacement reuses auth datasource and its logout cache port
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 1: patch sends a PATCH through the full chain
+00:00 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation every verb accepts the handle; cancelled up front, nothing is sent
+00:00 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: (setUpAll)
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: (setUpAll)
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during the retry backoff stops the re-send reaching the transport
+00:00 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during the retry backoff stops the re-send reaching the transport
+00:00 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during the retry backoff stops the re-send reaching the transport
+00:00 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during the retry backoff stops the re-send reaching the transport
+00:00 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during the retry backoff stops the re-send reaching the transport
+00:00 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during the retry backoff stops the re-send reaching the transport
+00:00 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during the retry backoff stops the re-send reaching the transport
+00:00 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during the retry backoff stops the re-send reaching the transport
+00:00 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during the retry backoff stops the re-send reaching the transport
+00:01 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a cancel during a 401 refresh stops the replay reaching the transport
+00:01 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/api_client_patch_and_cancel_test.dart: criterion 2: cancellation a handle that is never cancelled changes nothing
+00:02 +21: All tests passed!

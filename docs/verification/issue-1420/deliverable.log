@@ -1,0 +1,4 @@
+$ /Users/nguyenanhkiet/Playground/flutter-starter-maintainers/scripts/check_deliverable.sh HEAD
+Deliverable: HEAD carries nothing that only serves the upstream process.
+
+exit: 0

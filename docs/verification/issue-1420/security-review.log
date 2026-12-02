@@ -1,0 +1,24 @@
+G3 security review: issue #1420 / PR #1436
+Merged commit: 98d2c748bd55795828d8602eaa1f150014ff9f46
+Base: a346cd0fd3d93646e3a265347410932c8a2f453f
+Premerge reviewed head: 66f71351e58a37e04acb82499e6b55dc30d398fd
+
+Result: no actionable security findings.
+Merge tree is identical to the independently reviewed premerge head.
+Reviewed changed contracts, facade construction/error forwarding, cancellation,
+auth datasource/provider documentation, regression tests and adopter recipe.
+The default Dio policy factory/interceptor order, HTTPS/pinning configuration,
+token store/session bindings and cache construction are unchanged. The new
+constructor explicitly supplies an alternate client and its actual cache port;
+the recipe assigns origin restrictions, pinning, refresh/session generation,
+forced logout/cache clearing, redaction and disposal to the alternate client.
+No claim says these policies are installed automatically by withTransport.
+No dependency, RASP, deployment, environment or production secret changes.
+Available issue evidence logs were inspected for credential-bearing output;
+observed checkout tokens were masked and test credentials are synthetic.
+
+Limits: source-level review only; no Flutter commands during acceptance.
+No real-device, Keychain/Keystore, RASP, certificate-handshake or production
+backend properties were verified. No production alternate adapter ships in this
+change; an adopter's implementation still needs the documented conformance
+tests. No issue filing required because no concrete exposure was identified.

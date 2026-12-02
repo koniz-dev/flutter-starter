@@ -1,0 +1,25 @@
+Quality gate	Run tests (random order)	2026-12-02T00:47:27.5763758Z ^[[36;1mecho "Test order seed: ${seed:-unknown}"^[[0m
+Quality gate	Run tests (random order)	2026-12-02T00:47:27.5763990Z ^[[36;1mecho "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"^[[0m
+Quality gate	Run tests (random order)	2026-12-02T00:56:17.4791212Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/api_client_transport_test.dart: a generic transport receives cancellation through the request
+Quality gate	Run tests (random order)	2026-12-02T00:56:17.4808171Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/api_client_transport_test.dart: an alternate client keeps domain exceptions unchanged
+Quality gate	Run tests (random order)	2026-12-02T00:56:17.4828952Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/api_client_transport_test.dart: boundary errors keep their code and readable status description
+Quality gate	Run tests (random order)	2026-12-02T00:56:17.4845858Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/api_client_transport_test.dart: unclassified exceptions retain the existing normalization
+Quality gate	Run tests (random order)	2026-12-02T00:56:17.4871140Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/api_client_transport_test.dart: every facade verb routes its complete request to the injected port
+Quality gate	Run tests (random order)	2026-12-02T00:56:17.5365620Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/api_client_transport_test.dart: provider replacement reuses auth datasource and its logout cache port
+Quality gate	Run tests (random order)	2026-12-02T00:56:17.5379841Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/api_client_transport_test.dart: programming errors from an adapter are not hidden
+Quality gate	Run tests (random order)	2026-12-02T00:57:12.4401292Z 🎉 5026 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-02T00:57:12.6024411Z Test order seed: 2822000025
+Quality gate	Enforce minimum coverage	2026-12-02T00:57:12.6075843Z ^[[36;1mtotal=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)^[[0m
+Quality gate	Enforce minimum coverage	2026-12-02T00:57:12.6322139Z   Total lines: 5877
+Quality gate	Enforce minimum coverage	2026-12-02T00:57:12.6322367Z   Covered lines: 5719
+Quality gate	Enforce minimum coverage	2026-12-02T00:57:12.6322590Z   Coverage: 97.31%
+Quality gate	Enforce minimum coverage	2026-12-02T00:57:12.6337819Z ^[[0;32m✓ Coverage 97.31% meets minimum threshold of 94%^[[0m
+
+Quality gate	Run tests (random order)	2026-12-02T00:55:55.1065074Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: NetworkError.toString carries the code, the status and the message
+Quality gate	Run tests (random order)	2026-12-02T00:55:55.1078062Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: NetworkError.toString never falls back to the default Object.toString
+Quality gate	Run tests (random order)	2026-12-02T00:55:55.1086746Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: NetworkError.toString omits the parts it does not have
+Quality gate	Run tests (random order)	2026-12-02T00:55:55.1215326Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: DioNetworkClient should map NetworkRequest to dio.request and return NetworkResponse
+Quality gate	Run tests (random order)	2026-12-02T00:55:55.1280746Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: DioNetworkClient the interface request signal cancels Dio without extra arguments
+Quality gate	Run tests (random order)	2026-12-02T00:55:55.1298546Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: DioNetworkClient should wrap DioException into NetworkError when error is not Exception
+Quality gate	Run tests (random order)	2026-12-02T00:55:55.1314492Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: DioNetworkClient should rethrow app exception when DioException.error is an Exception
+Quality gate	Run tests (random order)	2026-12-02T00:55:55.1327256Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/adapters/dio_network_client_test.dart: DioNetworkClient legacy named cancellation takes precedence over request signal
