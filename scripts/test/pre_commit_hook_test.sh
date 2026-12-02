@@ -175,6 +175,12 @@ git -C "$WS" init -q
 git -C "$MONO" reset -q
 git -C "$MONO" checkout -q -- app/lib/main.dart
 cp -R "$MONO/app" "$WS/app"
+# A workspace keeps one lock at its root. Moving the app must not turn this
+# hook fixture into an upgrade of every dependency allowed by the constraints.
+# In particular, a newer lint package would test a different graph from the
+# clean app above, even though the Flutter SDK is the same.
+cp "$WS/app/pubspec.lock" "$WS/pubspec.lock"
+sed '/^    dependency:/d' "$WS/pubspec.lock" >"$WORK/workspace-lock.expected"
 rm -rf "$WS/app/.dart_tool" "$WS/app/pubspec.lock"
 env_block="$(sed -n '/^environment:/,/^[^[:space:]]/p' "$WS/app/pubspec.yaml" | sed '$d')"
 {
@@ -191,6 +197,16 @@ awk '
   { print }
 ' "$WS/app/pubspec.yaml" >"$WS/app/pubspec.yaml.new" && mv "$WS/app/pubspec.yaml.new" "$WS/app/pubspec.yaml"
 (cd "$WS/app" && flutter pub get >/dev/null 2>&1) || fail "flutter pub get failed in the workspace member"
+# Pub reclassifies app dependencies as transitive from the workspace root.
+# Ignore only that classification; package versions, sources, hashes and SDK
+# constraints must remain identical to the committed resolution.
+sed '/^    dependency:/d' "$WS/pubspec.lock" >"$WORK/workspace-lock.actual"
+if diff -u "$WORK/workspace-lock.expected" "$WORK/workspace-lock.actual" >"$WORK/workspace-lock.diff"; then
+  pass "the workspace fixture preserves locked versions and hashes"
+else
+  fail "the workspace fixture changed the committed dependency resolution"
+  cat "$WORK/workspace-lock.diff"
+fi
 if [ -f "$WS/.dart_tool/package_config.json" ] && [ ! -f "$WS/app/.dart_tool/package_config.json" ] \
   && [ -f "$WS/app/.dart_tool/pub/workspace_ref.json" ]; then
   pass "the workspace fixture resolves at its root only (the layout under test)"
