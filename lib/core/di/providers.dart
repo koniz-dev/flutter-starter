@@ -48,7 +48,8 @@ final tokenStoreProvider = Provider<ITokenStore>((ref) {
 });
 
 /// Backward-compat alias: same instance as [apiClientProvider], typed for auth
-/// remote datasources that depend on the Dio façade (interceptors, SSL, etc.).
+/// remote datasources that depend on the request facade. Its default is the
+/// Dio policy stack; an override may use ApiClient.withTransport.
 final Provider<ApiClient> networkClientProvider = Provider<ApiClient>((ref) {
   return ref.watch(apiClientProvider);
 });

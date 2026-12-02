@@ -16,7 +16,7 @@ For feature and core code that only need types:
 
 | Contract | File |
 | --- | --- |
-| HTTP transport | `lib/core/contracts/network_contracts.dart` (`INetworkClient`, `IHttpResponseCache`, `NetworkRequest`, `NetworkResponse`) |
+| HTTP transport | `lib/core/contracts/network_contracts.dart` (`INetworkClient`, `IHttpResponseCache`, `NetworkRequest`, `NetworkResponse`, `RequestCancellation`) |
 | Storage | `lib/core/contracts/storage_contracts.dart` (`IKeyValueStore`, `ITokenStore`) |
 | Design tokens | `lib/core/contracts/design_tokens_contracts.dart` (`AppDesignTokens`) |
 | Presentation controllers | `lib/core/contracts/state_boundary_contracts.dart` (`ISessionTerminationSink`) |
@@ -54,9 +54,9 @@ documentation of one.
 
 | Contract / surface | Status | Default implementation | Wired in / consumed by | To replace |
 | --- | --- | --- | --- | --- |
-| `INetworkClient` | **Live** | `DioNetworkClient` (`lib/core/network/adapters/dio_network_client.dart`) | Field typed on the contract in `ApiClient` (`lib/core/network/api_client.dart`), bound to `DioNetworkClient`; every `ApiClient` verb method routes through `_send`, which calls `_networkClient.send`. The public `networkClient` getter has no readers. | No provider binds it: edit `ApiClient`, or supply your own `AuthRemoteDataSource` |
-| `ApiClient` (concrete class, not a contract) | **Live** | Dio + interceptors | `apiClientProvider` (`lib/core/di/providers.dart`); `networkClientProvider` is a typed alias of the same instance, read at `lib/features/auth/di/auth_providers.dart` | Override `apiClientProvider`, or replace feature datasources if you drop Dio |
-| `IHttpResponseCache` | **Live** | `CacheInterceptor` (`lib/core/network/interceptors/cache_interceptor.dart`) | Exposed as `ApiClient.responseCache` (`lib/core/network/api_client.dart`); held by `AuthInterceptor` (`lib/core/network/interceptors/auth_interceptor.dart`) and by `AuthRepositoryImpl` (`lib/features/auth/data/repositories/auth_repository_impl.dart`), wired at `lib/features/auth/di/auth_providers.dart` | Implement the contract and pass it where `CacheInterceptor` is constructed |
+| `INetworkClient` | **Live** | `DioNetworkClient` (`lib/core/network/adapters/dio_network_client.dart`) | Field typed on the contract in `ApiClient` (`lib/core/network/api_client.dart`); every verb routes through `_send` to `_networkClient.send`. The default binds `DioNetworkClient`. | Pass your configured client and its cache to `ApiClient.withTransport`, then override `apiClientProvider`; existing feature datasources keep working. See the [replacement recipe](../api/examples/api-integration.md#replace-the-http-transport) for required policies. |
+| `ApiClient` (concrete class, not a contract) | **Live** | Dio + interceptors | `apiClientProvider` (`lib/core/di/providers.dart`); `networkClientProvider` is a typed alias of the same instance, read at `lib/features/auth/di/auth_providers.dart` | Override `apiClientProvider` with `ApiClient.withTransport`; the default constructor retains its Dio policy stack. |
+| `IHttpResponseCache` | **Live** | `CacheInterceptor` (`lib/core/network/interceptors/cache_interceptor.dart`) | Exposed as `ApiClient.responseCache` (`lib/core/network/api_client.dart`); held by `AuthInterceptor` (`lib/core/network/interceptors/auth_interceptor.dart`) and by `AuthRepositoryImpl` (`lib/features/auth/data/repositories/auth_repository_impl.dart`), wired at `lib/features/auth/di/auth_providers.dart` | Supply the actual transport cache as `responseCache` to `ApiClient.withTransport`. Auth logout resolves this same port; the custom transport must also use it on forced logout. |
 | `IKeyValueStore` | **Live** | `StorageService` (`lib/core/storage/storage_service.dart`) | `keyValueStoreProvider` (`lib/core/di/providers.dart`), read at `lib/features/auth/di/auth_providers.dart` and by each feature's DI; fields typed on the contract at `lib/features/auth/data/datasources/auth_local_datasource.dart` and each feature's local data source | Provider override to your store |
 | `ITokenStore` | **Live** | `SecureTokenStore` (`lib/core/storage/adapters/secure_token_store.dart`) | `tokenStoreProvider` (`lib/core/di/providers.dart`), read at `lib/features/auth/di/auth_providers.dart` and `lib/core/di/providers.dart`; fields typed on the contract at `lib/core/network/interceptors/auth_interceptor.dart` and `lib/features/auth/data/datasources/auth_local_datasource.dart` | Provider override |
 | `ISessionTerminationSink` | **Live** | `RiverpodSessionTerminationSink` (`lib/features/auth/presentation/providers/auth_provider.dart`) | Bound to `sessionTerminationSinkProvider` by `authModuleOverrides` (`lib/features/auth/di/auth_providers.dart`) and read into `AuthInterceptor` at `lib/core/di/providers.dart`; held at `lib/core/network/interceptors/auth_interceptor.dart` and invoked on forced logout | Implement the contract and pass it in the same place |
@@ -99,6 +99,9 @@ name it guards moves or disappears.
 <!-- symbol: lib/core/network/api_client.dart ApiClient._networkClient -->
 <!-- symbol: lib/core/network/api_client.dart ApiClient._send -->
 <!-- symbol: lib/core/network/api_client.dart ApiClient.networkClient -->
+<!-- symbol: lib/core/network/api_client.dart ApiClient.withTransport -->
+<!-- symbol: lib/core/contracts/network_contracts.dart RequestCancellation -->
+<!-- symbol: lib/core/contracts/network_contracts.dart NetworkRequest.cancellation -->
 <!-- symbol: lib/core/network/api_client.dart ApiClient.responseCache -->
 <!-- symbol: lib/core/network/interceptors/cache_interceptor.dart CacheInterceptor -->
 <!-- symbol: lib/core/network/interceptors/auth_interceptor.dart AuthInterceptor._responseCache -->

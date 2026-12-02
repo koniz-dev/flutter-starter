@@ -21,14 +21,36 @@ The network layer provides:
 
 ## ApiClient
 
-HTTP client for making API requests using Dio.
+HTTP request facade with a default Dio policy stack and an explicit transport-injection constructor.
 
 **Location:** `lib/core/network/api_client.dart`
 
-`ApiClient` delegates transport calls to `INetworkClient` (`DioNetworkClient`).
+`ApiClient` delegates transport calls to `INetworkClient` (`DioNetworkClient` by default).
 Feature code that needs the full interceptor stack (auth, retry, logging, etc.)
 should inject `ApiClient` via `apiClientProvider` or the typed alias
 `networkClientProvider` (same instance).
+
+### Alternate transport constructor
+
+<!-- symbol: lib/core/network/api_client.dart ApiClient.withTransport -->
+```dart
+ApiClient.withTransport({
+  required INetworkClient networkClient,
+  required IHttpResponseCache responseCache,
+});
+```
+
+Override `apiClientProvider` with this facade to reuse the existing feature
+datasources. Both arguments are explicit: the adapter must supply the app's
+HTTP/security/session policies, and the cache port must clear its actual cached
+bodies on logout. The named constructor installs no Dio interceptors. Follow the
+[replacement recipe and policy checklist](../examples/api-integration.md#replace-the-http-transport).
+
+All verbs forward the method, path, body, headers, query and cancellation signal
+in `NetworkRequest`. Core `AppException`s pass through; `NetworkError` becomes a
+`NetworkException` retaining its code and readable description (including a
+status code when present). Other `Exception`s retain the existing generic
+normalization. Adapter programming errors remain errors.
 
 ### Where dio is allowed to appear
 
@@ -55,13 +77,14 @@ grep -rn "package:dio" lib | grep -v "^lib/core/network/"
 is impossible; it would only move the import somewhere less obvious. Nothing
 under `lib/features/` may import it.
 
-`ApiClient.dio` is **kept** as a deliberate escape hatch for transport-level
+`ApiClient.dio` is available on the **default constructor** as a deliberate escape hatch for transport-level
 work - swapping `httpClientAdapter` in a test, inspecting `interceptors`,
 reading `BaseOptions`. It is no longer on any request path, so using it is an
 explicit opt-out of the contract rather than something an ordinary `post()`
 forces on the caller. Typing a data source on what it returns puts
 `package:dio` back in the feature layer, which is the leak the typed surface
-closed.
+closed. `ApiClient.withTransport` exposes no Dio instance; its `.dio` getter
+throws `UnsupportedError`. Use its `networkClient` and `responseCache` ports.
 
 ### Constructor
 
@@ -292,7 +315,13 @@ Future<NetworkResponse<dynamic>> delete(
 
 #### Cancelling a request
 
-<!-- symbol: lib/core/network/request_cancellation.dart RequestCancellation -->
+<!-- symbol: lib/core/contracts/network_contracts.dart RequestCancellation -->
+
+`RequestCancellation` lives in `core/contracts/network_contracts.dart`; the old
+`core/network/request_cancellation.dart` import remains a compatible export.
+Generic clients observe `NetworkRequest.cancellation`. The Dio adapter also
+retains its optional named `cancellation:` argument for direct callers; it takes
+precedence over a signal on the request when both are supplied.
 
 Every verb takes an optional `cancellation:`, a `RequestCancellation`. It is a
 plain Dart handle - no dio type crosses into the feature layer - that

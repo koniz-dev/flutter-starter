@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/contracts/network_contracts.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
-import 'package:flutter_starter/core/network/request_cancellation.dart';
 
 /// Dio adapter for [INetworkClient].
 class DioNetworkClient implements INetworkClient {
@@ -23,8 +22,9 @@ class DioNetworkClient implements INetworkClient {
 
   /// Sends [request]; [cancellation], when given, cancels it on demand.
   ///
-  /// The [INetworkClient] contract has no cancellation parameter, so it is an
-  /// optional extra here, used by `ApiClient`.
+  /// Generic callers pass [NetworkRequest.cancellation]. The optional named
+  /// [cancellation] argument is retained for existing direct adapter callers
+  /// and takes precedence when both are supplied.
   /// One dio [CancelToken] backs both the caller's cancellation and the
   /// deadline, and every re-send of the request - a retry, a 401 replay -
   /// carries it.
@@ -35,9 +35,10 @@ class DioNetworkClient implements INetworkClient {
   }) async {
     final deadline = _deadline;
     final cancelToken = CancelToken();
-    if (cancellation != null) {
+    final signal = cancellation ?? request.cancellation;
+    if (signal != null) {
       unawaited(
-        cancellation.whenCancelled.then((reason) {
+        signal.whenCancelled.then((reason) {
           if (!cancelToken.isCancelled) {
             cancelToken.cancel(reason ?? 'Cancelled by the caller');
           }

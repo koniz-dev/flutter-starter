@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/contracts/network_contracts.dart';
 import 'package:flutter_starter/core/network/adapters/dio_network_client.dart';
@@ -20,6 +22,60 @@ void main() {
       dio = _MockDio();
       client = DioNetworkClient(dio);
     });
+
+    for (final legacyArgument in [false, true]) {
+      test(
+        legacyArgument
+            ? 'legacy named cancellation takes precedence over request signal'
+            : 'the interface request signal cancels Dio '
+                  'without extra arguments',
+        () async {
+          final requestSignal = RequestCancellation();
+          final legacySignal = RequestCancellation();
+          final sent = Completer<CancelToken>();
+          when(
+            () => dio.request<dynamic>(
+              any(),
+              data: any<dynamic>(named: 'data'),
+              queryParameters: any<Map<String, dynamic>>(
+                named: 'queryParameters',
+              ),
+              options: any<Options>(named: 'options'),
+              cancelToken: any<CancelToken?>(named: 'cancelToken'),
+            ),
+          ).thenAnswer((invocation) async {
+            final token =
+                invocation.namedArguments[#cancelToken]! as CancelToken;
+            sent.complete(token);
+            throw await token.whenCancel;
+          });
+          final request = NetworkRequest(
+            path: '/held',
+            method: NetworkMethod.get,
+            cancellation: requestSignal,
+          );
+          final INetworkClient port = client;
+          final pending = legacyArgument
+              ? client.send(request, cancellation: legacySignal)
+              : port.send(request);
+          final check = expectLater(
+            pending,
+            throwsA(
+              isA<NetworkError>().having((e) => e.code, 'code', 'cancel'),
+            ),
+          );
+          final token = await sent.future;
+          if (legacyArgument) {
+            requestSignal.cancel('ignored request signal');
+            await requestSignal.whenCancelled;
+            expect(token.isCancelled, isFalse);
+          }
+          (legacyArgument ? legacySignal : requestSignal).cancel('cancelled');
+          await check.timeout(const Duration(seconds: 2));
+          expect(token.isCancelled, isTrue);
+        },
+      );
+    }
 
     test(
       'should map NetworkRequest to dio.request and return NetworkResponse',

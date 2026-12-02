@@ -1,6 +1,8 @@
 // Lightweight boundary contract file; repetitive per-member docs are omitted.
 // ignore_for_file: public_member_api_docs
 
+import 'dart:async';
+
 /// Supported HTTP methods for transport-agnostic requests.
 enum NetworkMethod { get, post, put, patch, delete }
 
@@ -13,6 +15,7 @@ class NetworkRequest {
     this.headers = const <String, String>{},
     this.queryParameters = const <String, dynamic>{},
     this.timeout,
+    this.cancellation,
   });
 
   final String path;
@@ -21,6 +24,9 @@ class NetworkRequest {
   final Map<String, String> headers;
   final Map<String, dynamic> queryParameters;
   final Duration? timeout;
+
+  /// The transport must observe this signal and stop the underlying work.
+  final RequestCancellation? cancellation;
 }
 
 /// Generic network response contract.
@@ -66,6 +72,11 @@ class NetworkError implements Exception {
 }
 
 /// Transport-agnostic network client contract.
+///
+/// Implementations resolve endpoint paths, encode bodies and reject
+/// unsuccessful HTTP statuses before returning. They must honor
+/// [NetworkRequest.cancellation]. Application-specific authentication, retry,
+/// TLS and cache policies belong to the configured implementation.
 abstract class INetworkClient {
   Future<NetworkResponse<dynamic>> send(NetworkRequest request);
 }
@@ -76,4 +87,26 @@ abstract class INetworkClient {
 /// layer importing `ApiClient` or any dio type.
 abstract class IHttpResponseCache {
   Future<void> clearCache();
+}
+
+/// A transport-agnostic signal for cancelling one or several requests.
+///
+/// Pass it on [NetworkRequest] (or an ApiClient verb). Implementations must
+/// stop the underlying operation as well as any retry or refresh replay.
+/// The default Dio adapter reports a NetworkException with code
+/// `REQUEST_CANCELLED`. Alternate transports must preserve that cancellation
+/// contract. Cancelling repeatedly does not change the first reason.
+class RequestCancellation {
+  final Completer<String?> _cancelled = Completer<String?>();
+
+  /// Whether [cancel] has been called.
+  bool get isCancelled => _cancelled.isCompleted;
+
+  /// Completes with the reason given to [cancel], once it is called.
+  Future<String?> get whenCancelled => _cancelled.future;
+
+  /// Cancels every request this handle was passed to.
+  void cancel([String? reason]) {
+    if (!_cancelled.isCompleted) _cancelled.complete(reason);
+  }
 }
