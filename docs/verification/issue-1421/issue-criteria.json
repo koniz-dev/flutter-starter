@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nFeature datasources accept storage contracts, but StorageMigrationService and startup initialization still take/read concrete StorageService and SecureStorageService. Overriding feature-facing stores alone does not redirect startup migrations. This limits the configure-and-adapt goal.\n\n## Scope\n\nMake the migration/startup storage boundary explicit, preserving schema versions, secure credential semantics and failure recovery. Avoid adding unused interfaces.\n\n## Acceptance criteria\n\n1. A bootstrap/migration test supplies alternate regular and secure stores and records migration reads/writes against those stores rather than the defaults.\n2. Existing migration ordering, rejected-write, wrong-type, downgrade and startup-failure tests remain green.\n3. One documented wiring recipe identifies all overrides needed for replacement storage, including startup initialization.\n4. flutter analyze, focused storage/startup tests, and required local/PR gates pass.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZZg",
+      "name": "type:task",
+      "description": "Chore, refactor, docs, or tooling work with no new capability",
+      "color": "c5def5"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3aXg",
+      "name": "epic:core-storage",
+      "description": "lib/core/storage: key-value + secure adapters, token store, migrations",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1421,
+  "title": "refactor(storage): allow startup migrations to run against replacement stores"
+}

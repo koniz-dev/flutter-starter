@@ -1,0 +1,27 @@
+G3 postmerge security review: issue #1421 / PR #1437
+Merged commit: 11455331e592e69ad79e817e354ca88493a5d783
+Base: 98d2c748bd55795828d8602eaa1f150014ff9f46
+Reviewed premerge head: ec421520adae524574e8e98afd38bed362a8d9b8
+Both source trees: fb9de264b9f46831584d08b2b34b7c471a7a61c4
+
+Result: no actionable security findings.
+Confirmed exact merge-tree parity and inspected the merged migration/startup
+and localization changes, replacement recipe and security-relevant regressions.
+Replacement initializers are awaited before accessing their stores; failures
+propagate into the existing retryable startup guard. MigrationExecutor still
+receives the original store instances, preserving IStrictStringRead detection,
+version/downgrade checks, rejected-write handling and existing recovery logic.
+The native default vault and token-store implementation are unchanged.
+The recipe explicitly requires protected credential storage, shared backing
+data and token mutation/revision/clear guarantees; it does not claim a generic
+preferences/string adapter supplies those protections. Retained native imports,
+resource ownership and the independent default HTTP cache path are disclosed.
+No new dependencies, deployment credentials, RASP claims or environment assets.
+Inspected currently available issue evidence logs for credential-bearing output;
+observed startup URL is the development localhost default and fixture data is
+synthetic. No production secret exposure identified.
+
+Limits: read-only source/artifact inspection; no Flutter/Dart commands during
+acceptance. No real-device vault, Keychain/Keystore, RASP or production backend
+properties were verified or claimed. Replacement adapters still require their
+own documented conformance checks. No security issue filing required.

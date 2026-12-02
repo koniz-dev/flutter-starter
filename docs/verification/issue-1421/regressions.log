@@ -1,0 +1,121 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_migration_service_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService String operations should store and retrieve string
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/secure_storage_service_test.dart: SecureStorageService String Operations should store and retrieve string value
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/secure_storage_service_test.dart: SecureStorageService String Operations should store and retrieve string value
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService Int operations should store and retrieve int
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/secure_storage_service_test.dart: SecureStorageService String Operations should return null for non-existent key
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService Bool operations should store and retrieve bool
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/secure_storage_service_test.dart: SecureStorageService String Operations should overwrite existing value
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService Double operations should store and retrieve double
+00:00 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService StringList operations should store and retrieve string list
+00:00 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService StringList operations should store and retrieve string list
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/secure_storage_service_test.dart: SecureStorageService Integer Operations should return null for non-existent integer key
+00:00 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/secure_storage_service_test.dart: SecureStorageService Integer Operations should return null for non-existent integer key
+00:00 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService Clear operations should clear all values
+00:00 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService Clear operations should clear all values
+00:00 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/secure_storage_service_test.dart: SecureStorageService Boolean Operations should store and retrieve boolean value (true)
+00:00 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/secure_storage_service_test.dart: SecureStorageService Boolean Operations should store and retrieve boolean value (true)
+00:00 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService ContainsKey operations should return false for non-existent key
+00:00 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/secure_storage_service_test.dart: SecureStorageService Boolean Operations should store and retrieve boolean value (false)
+00:00 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/storage_service_test.dart: StorageService Edge Cases should handle empty string values
+[... routine progress elided; command is recorded in README ...]
+00:09 +173: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: startup migrates both alternate stores in order after initialization
+00:10 +174: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: migration waits for asynchronous initialization (secure: false)
+00:10 +175: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: migration waits for asynchronous initialization (secure: true)
+00:10 +176: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: a rejected replacement write preserves the migration source
+00:10 +177: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: a hidden secure read failure does not stamp or rewrite its data
+00:10 +178: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: single-store migration initializes only its own backend (secure: false)
+00:10 +179: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: single-store migration initializes only its own backend (secure: true)
+00:10 +180: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +181: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +182: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +183: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +184: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +185: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +186: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +187: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +188: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +189: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +190: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +191: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +192: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +193: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +194: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +195: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:10 +196: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +197: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +198: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +199: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +200: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +201: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +202: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +203: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +204: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +205: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +206: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +207: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +208: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +209: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +210: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +211: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +212: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +213: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +214: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +215: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +216: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +217: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+00:11 +218: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage initialization failure reaches the retryable startup screen
+00:31 +535: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login, protected request, refresh/replay and logout wire contract
+00:31 +536: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login, protected request, refresh/replay and logout wire contract
+00:31 +537: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login, protected request, refresh/replay and logout wire contract
+00:31 +538: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login, protected request, refresh/replay and logout wire contract
+00:31 +539: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: concurrent HTTP401 requests share one refresh and both replay
+00:31 +540: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: logout during HTTP refresh cannot revive or replay the ended session
+│ #5   main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart:448:38)
+00:31 +541: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login rejected credentials fails without storing credentials
+00:31 +542: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login malformed auth fields fails without storing credentials
+00:31 +543: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP login malformed JSON fails without storing credentials
+00:32 +544: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP rejected refresh terminates the session and clears cached bodies
+│ #5   main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart:530:30)
+00:32 +545: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart: HTTP malformed refresh terminates the session and clears cached bodies
+│ #5   main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart:530:30)
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   ApiLoggingInterceptor.onResponse (package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart:80:23)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 API Response: 200 /auth/login | Context: {"statusCode":200,"path":"/auth/login","headers":{"x-frame-options":["SAMEORIGIN"],"content-type":["application/json; charset=utf-8"],"x-xss-protection":["1; mode=block"],"x-content-type-options":["nosniff"],"transfer-encoding":["chunked"]},"body":{"user":{"id":"fixture-user","email":"fixture@example.test","name":"HTTP fixture user","avatar_url":"https://assets.example.test/avatar.png"},"token":"***REDACTED***","refresh_token":"***REDACTED***"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.debug (package:flutter_starter/core/logging/logging_service.dart:185:13)
+│ #1   ApiLoggingInterceptor.onRequest (package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart:47:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 🐛 API Request: GET /protected | Context: {"method":"GET","path":"/protected","baseUrl":"http://127.0.0.1:62285/v1","headers":{"Content-Type":"application/json","Accept":"application/json","Authorization":"***REDACTED***"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.debug (package:flutter_starter/core/logging/logging_service.dart:185:13)
+│ #1   ApiLoggingInterceptor.onRequest (package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart:47:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 🐛 API Request: POST /auth/refresh | Context: {"method":"POST","path":"/auth/refresh","baseUrl":"http://127.0.0.1:62285/v1","headers":{"Content-Type":"application/json","Accept":"application/json","Authorization":"***REDACTED***"},"body":{"refresh_token":"***REDACTED***"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   ApiLoggingInterceptor.onResponse (package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart:80:23)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 API Response: 200 /auth/refresh | Context: {"statusCode":200,"path":"/auth/refresh","headers":{"x-frame-options":["SAMEORIGIN"],"content-type":["application/json; charset=utf-8"],"x-xss-protection":["1; mode=block"],"x-content-type-options":["nosniff"],"transfer-encoding":["chunked"]},"body":{"token":"***REDACTED***"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ DioException [DioExceptionType.badResponse] /protected (status 401)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   DioMixin.request (package:dio/src/dio_mixin.dart:404:36)
+│ #1   DioNetworkClient._send (package:flutter_starter/core/network/adapters/dio_network_client.dart:73:35)
+│ #2   DioNetworkClient.send (package:flutter_starter/core/network/adapters/dio_network_client.dart:48:21)
+│ #3   ApiClient._send (package:flutter_starter/core/network/api_client.dart:368:35)
+│ #4   ApiClient.get (package:flutter_starter/core/network/api_client.dart:241:18)
+│ #5   main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/integration/auth_flow_test.dart:530:30)
+│ #6   <asynchronous suspension>
+│ #7   Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ API Error: DioExceptionType.badResponse /protected | Context: {"type":"DioExceptionType.badResponse","path":"/protected","method":"GET","statusCode":401,"responseBody":{"message":"access token expired"}}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+00:32 +546: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:34 +547: All tests passed!

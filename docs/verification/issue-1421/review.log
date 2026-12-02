@@ -1,0 +1,30 @@
+Final independent G1b review: issue #1421
+Reviewed commit: ec421520adae524574e8e98afd38bed362a8d9b8
+Base: 98d2c748bd55795828d8602eaa1f150014ff9f46
+Changed paths: ten, matching the initial working-diff scope.
+
+Result: no actionable findings.
+Re-read the final production changes, documentation, replacement-storage tests
+and snippet test. Production code matches the initially reviewed implementation.
+The default constructor retains native storage and lazy secure initialization;
+replacement initializers run in migration order before reads. The executor
+receives the original stores, preserving strict-read capability and existing
+version/order/failure behavior. Startup uses the new migration provider, while
+locale restoration reads the replacement preferences contract. The complete
+recipe explicitly addresses shared backing data, token-vault guarantees,
+initialization/retry, API/cache replacement, disposal ownership and retained
+native imports. Public store-property type guidance covers concrete-only calls.
+Real bootstrap tests exercise successful locale restoration and retry after
+secure initialization failure without resolving default native backends.
+
+Working tree clean; git diff --check passed. No Flutter/Dart commands run during
+the shared audit. No real-device or production replacement-store guarantees
+claimed. PR identity/final gate outcomes remain the implementing session's
+responsibility and will be linked when the PR exists.
+
+Final PR identity: https://github.com/koniz-dev/flutter-starter/pull/1437
+Verified GitHub head ec421520adae524574e8e98afd38bed362a8d9b8 and base
+98d2c748bd55795828d8602eaa1f150014ff9f46 match the reviewed commit pair.
+All ten paths and their changes match. PR description accurately identifies
+the native defaults, public-property type change, policy ownership and test
+scope. No additional actionable findings from PR context. No tests repeated.

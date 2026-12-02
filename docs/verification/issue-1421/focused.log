@@ -1,0 +1,89 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+═══════════════════════════════════════════════════════════
+📱 App Configuration
+═══════════════════════════════════════════════════════════
+Environment: development
+Debug Mode: true
+Release Mode: false
+
+🌐 API Configuration:
+  Base URL: http://localhost:3000
+  Timeout: 30s
+  Connect Timeout: 10s
+  Receive Timeout: 30s
+  Send Timeout: 30s
+  SSL Pinning Requested: false
+  SSL Pinning Effective: false
+  SSL Fingerprints Configured: 0
+
+🚩 Feature Flags:
+  Logging: true
+  Analytics: false
+  Crash Reporting: false
+  Performance Monitoring: false
+  Debug Features: true
+  HTTP Logging: true
+═══════════════════════════════════════════════════════════
+00:02 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:02 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage initialization failure reaches the retryable startup screen
+═══════════════════════════════════════════════════════════
+📱 App Configuration
+═══════════════════════════════════════════════════════════
+Environment: development
+Debug Mode: true
+Release Mode: false
+
+🌐 API Configuration:
+  Base URL: http://localhost:3000
+  Timeout: 30s
+  Connect Timeout: 10s
+  Receive Timeout: 30s
+  Send Timeout: 30s
+  SSL Pinning Requested: false
+  SSL Pinning Effective: false
+  SSL Fingerprints Configured: 0
+
+🚩 Feature Flags:
+  Logging: true
+  Analytics: false
+  Crash Reporting: false
+  Performance Monitoring: false
+  Debug Features: true
+  HTTP Logging: true
+═══════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════
+📱 App Configuration
+═══════════════════════════════════════════════════════════
+Environment: development
+Debug Mode: true
+Release Mode: false
+
+🌐 API Configuration:
+  Base URL: http://localhost:3000
+  Timeout: 30s
+  Connect Timeout: 10s
+  Receive Timeout: 30s
+  Send Timeout: 30s
+  SSL Pinning Requested: false
+  SSL Pinning Effective: false
+  SSL Fingerprints Configured: 0
+
+🚩 Feature Flags:
+  Logging: true
+  Analytics: false
+  Crash Reporting: false
+  Performance Monitoring: false
+  Debug Features: true
+  HTTP Logging: true
+═══════════════════════════════════════════════════════════
+00:02 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+00:02 +10: All tests passed!

@@ -1,0 +1,19 @@
+Quality gate	Run tests (random order)	2026-12-02T13:14:02.7993827Z echo "Test order seed: ${seed:-unknown}"
+Quality gate	Run tests (random order)	2026-12-02T13:14:02.7994162Z echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	Run tests (random order)	2026-12-02T13:15:14.9346763Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/docs/storage_wiring_snippets_test.dart: the complete storage replacement recipe analyzes
+Quality gate	Run tests (random order)	2026-12-02T13:23:03.0344217Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/storage/startup_storage_override_test.dart: a hidden secure read failure does not stamp or rewrite its data
+Quality gate	Run tests (random order)	2026-12-02T13:23:03.9242348Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage healthy startup restores locale without default backends
+Quality gate	Run tests (random order)	2026-12-02T13:23:04.1023020Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/storage/startup_storage_override_test.dart: real bootstrap with replacement storage initialization failure reaches the retryable startup screen
+Quality gate	Run tests (random order)	2026-12-02T13:23:04.1123603Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/storage/startup_storage_override_test.dart: migration waits for asynchronous initialization (secure: false)
+Quality gate	Run tests (random order)	2026-12-02T13:23:04.1177618Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/storage/startup_storage_override_test.dart: migration waits for asynchronous initialization (secure: true)
+Quality gate	Run tests (random order)	2026-12-02T13:23:04.1215321Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/storage/startup_storage_override_test.dart: single-store migration initializes only its own backend (secure: false)
+Quality gate	Run tests (random order)	2026-12-02T13:23:04.1284453Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/storage/startup_storage_override_test.dart: startup migrates both alternate stores in order after initialization
+Quality gate	Run tests (random order)	2026-12-02T13:23:04.1310194Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/storage/startup_storage_override_test.dart: single-store migration initializes only its own backend (secure: true)
+Quality gate	Run tests (random order)	2026-12-02T13:23:04.1353643Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/storage/startup_storage_override_test.dart: a rejected replacement write preserves the migration source
+Quality gate	Run tests (random order)	2026-12-02T13:26:17.5288725Z 🎉 5036 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-02T13:26:17.7004285Z Test order seed: 2592872123
+Quality gate	Enforce minimum coverage	2026-12-02T13:26:17.7044808Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	Enforce minimum coverage	2026-12-02T13:26:17.7312035Z   Total lines: 5883
+Quality gate	Enforce minimum coverage	2026-12-02T13:26:17.7312226Z   Covered lines: 5725
+Quality gate	Enforce minimum coverage	2026-12-02T13:26:17.7312420Z   Coverage: 97.31%
+Quality gate	Enforce minimum coverage	2026-12-02T13:26:17.7329855Z ✓ Coverage 97.31% meets minimum threshold of 94%

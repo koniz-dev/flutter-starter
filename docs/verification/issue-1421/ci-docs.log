@@ -1,0 +1,131 @@
+Docs check	Set up job	﻿2026-12-02T13:12:24.6308176Z Current runner version: '2.338.2'
+Docs check	Set up job	2026-12-02T13:12:24.6342624Z ##[group]Runner Image Provisioner
+Docs check	Set up job	2026-12-02T13:12:24.6344139Z Hosted Compute Agent
+Docs check	Set up job	2026-12-02T13:12:24.6345329Z Version: 20261111.635
+Docs check	Set up job	2026-12-02T13:12:24.6346202Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Docs check	Set up job	2026-12-02T13:12:24.6347157Z Build Date: 2026-11-11T01:49:01Z
+Docs check	Set up job	2026-12-02T13:12:24.6347968Z Worker ID: {7fc06a4e-7314-4364-b647-34175135ed16}
+Docs check	Set up job	2026-12-02T13:12:24.6348698Z Region: northcentralus
+Docs check	Set up job	2026-12-02T13:12:24.6349379Z Cloud: Azure
+Docs check	Set up job	2026-12-02T13:12:24.6349964Z ##[endgroup]
+Docs check	Set up job	2026-12-02T13:12:24.6351491Z ##[group]Operating System
+Docs check	Set up job	2026-12-02T13:12:24.6352274Z Ubuntu
+Docs check	Set up job	2026-12-02T13:12:24.6352814Z 26.04.1
+Docs check	Set up job	2026-12-02T13:12:24.6353370Z LTS
+Docs check	Set up job	2026-12-02T13:12:24.6353949Z ##[endgroup]
+Docs check	Set up job	2026-12-02T13:12:24.6354540Z ##[group]Runner Image
+Docs check	Set up job	2026-12-02T13:12:24.6355204Z Image: ubuntu-26.04
+Docs check	Set up job	2026-12-02T13:12:24.6355779Z Version: 20261122.9.1
+Docs check	Set up job	2026-12-02T13:12:24.6357158Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Docs check	Set up job	2026-12-02T13:12:24.6358961Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Docs check	Set up job	2026-12-02T13:12:24.6359981Z ##[endgroup]
+Docs check	Set up job	2026-12-02T13:12:24.6361105Z ##[group]GITHUB_TOKEN Permissions
+Docs check	Set up job	2026-12-02T13:12:24.6363137Z Contents: read
+Docs check	Set up job	2026-12-02T13:12:24.6363775Z Metadata: read
+Docs check	Set up job	2026-12-02T13:12:24.6364424Z ##[endgroup]
+Docs check	Set up job	2026-12-02T13:12:24.6367872Z Secret source: Actions
+Docs check	Set up job	2026-12-02T13:12:24.6369372Z Cache mode: write
+Docs check	Set up job	2026-12-02T13:12:24.6372151Z Prepare workflow directory
+Docs check	Set up job	2026-12-02T13:12:24.7019170Z Prepare all required actions
+Docs check	Set up job	2026-12-02T13:12:24.7133257Z Getting action download info
+[... routine setup elided ...]
+Docs check	Install dependencies	2026-12-02T13:12:46.1881615Z   glob 2.1.3 (2.2.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1882081Z   go_router 18.1.4 (18.1.5 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1882562Z   hooks 1.0.2 (2.2.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1883015Z   html 0.15.6 (0.15.7 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1883500Z   http_multi_server 3.2.2 (3.2.3 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1884016Z   image 4.8.0 (4.13.1 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1884478Z   io 1.0.5 (1.1.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1884981Z   material_color_utilities 0.13.0 (0.13.1 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1885674Z   material_ui 1.11.1 (1.12.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1886164Z   mime 2.0.0 (2.1.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1886793Z   mustache_template 2.0.4 (2.0.6 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1887205Z   native_toolchain_c 0.17.6 (0.19.6 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1887571Z   objective_c 9.3.0 (9.6.4 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1887928Z   package_config 2.2.0 (3.0.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1888315Z   path_provider_android 2.2.22 (2.3.1 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1888704Z   path_provider_linux 2.2.1 (2.2.2 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1889125Z   path_provider_platform_interface 2.1.2 (2.1.3 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1889530Z   patrol 4.11.0 (4.12.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1889852Z   patrol_finders 3.7.0 (3.7.1 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1890197Z   petitparser 7.0.2 (7.1.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1890526Z   platform 3.1.6 (3.2.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1890818Z   pool 1.5.2 (1.5.3 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1891068Z   posix 6.5.0 (6.5.4 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1891322Z   process 5.0.5 (5.0.6 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1891575Z   pub_semver 2.2.0 (2.2.1 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1891867Z   pubspec_parse 1.5.0 (1.7.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1892174Z   shared_preferences_android 2.4.21 (2.5.5 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1892563Z   shared_preferences_foundation 2.5.6 (2.6.2 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1893243Z   shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1893610Z   shelf 1.4.2 (1.4.3 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1893876Z   stream_transform 2.1.1 (2.1.2 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1894161Z   test_api 0.7.14 (0.7.15 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1894417Z   uuid 4.5.3 (4.6.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1894670Z   vector_math 2.4.3 (2.4.4 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1894950Z   very_good_analysis 11.0.0 (11.1.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1895244Z   vm_service 15.0.2 (15.4.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1895499Z   web 1.1.1 (1.1.2 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1895736Z   webdriver 3.1.0 (3.2.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1895994Z   xml 6.6.1 (7.1.0 available)
+Docs check	Install dependencies	2026-12-02T13:12:46.1896237Z Got dependencies!
+Docs check	Install dependencies	2026-12-02T13:12:46.1896812Z 48 packages have newer versions incompatible with dependency constraints.
+Docs check	Install dependencies	2026-12-02T13:12:46.1897267Z Try `flutter pub outdated` for more information.
+Docs check	Check documentation links, anchors and emoji	﻿2026-12-02T13:12:46.8552901Z ##[group]Run dart run tool/check_docs.dart
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:46.8553299Z dart run tool/check_docs.dart
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:46.8585693Z shell: /usr/bin/bash -e {0}
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:46.8585966Z env:
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:46.8586294Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:46.8586918Z   PUB_CACHE: /home/runner/.pub-cache
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:46.8587188Z ##[endgroup]
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:48.4977759Z links: checked 727 relative link(s) in 76 file(s); 0 broken
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:48.5395140Z emoji: scanned 62 file(s); 0 line(s) with emoji
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:48.6217568Z signatures: checked 13 documented constructor(s); 0 mismatched
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:48.7773938Z symbols: checked 127 directive(s); 0 unresolved
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:48.7970261Z env runs: scanned 64 file(s); 0 run(s) ignoring the copied .env
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:48.8294193Z dart-defines: scanned 76 file(s) against 14 known key(s); 0 unknown
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:48.8727308Z test paths: scanned 76 file(s); 0 missing
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:48.8727734Z
+Docs check	Check documentation links, anchors and emoji	2026-12-02T13:12:48.8727962Z OK: documentation checks passed.
+Docs check	Post Setup Flutter	﻿2026-12-02T13:12:48.9187971Z Post job cleanup.
+Docs check	Post Setup Flutter	2026-12-02T13:12:48.9192143Z ##[start-action display=Cache pub dependencies;id=__057c9577-2665-49b3-8b2c-ebfb7a84f85f.cache-pub]
+Docs check	Post Setup Flutter	2026-12-02T13:12:49.0914856Z Post job cleanup.
+Docs check	Post Setup Flutter	2026-12-02T13:12:49.2428817Z Cache hit occurred on the primary key flutter-pub-linux-stable-3.50.1-x64-ae9b586f34a8443573f82ef57c3bf914a908cbf7-946efd0275169364fc9a0dd104e8e30ca2c09c119a1dde8e85ce83f5c3ad2c2d, not saving cache.
+Docs check	Post Setup Flutter	2026-12-02T13:12:49.2533439Z ##[end-action id=__057c9577-2665-49b3-8b2c-ebfb7a84f85f.cache-pub;outcome=success;conclusion=success;duration_ms=334]
+Docs check	Post Setup Flutter	2026-12-02T13:12:49.2536110Z ##[start-action display=Cache Flutter;id=__057c9577-2665-49b3-8b2c-ebfb7a84f85f.cache-flutter]
+Docs check	Post Setup Flutter	2026-12-02T13:12:49.2575615Z Post job cleanup.
+Docs check	Post Setup Flutter	2026-12-02T13:12:49.3981667Z Cache hit occurred on the primary key flutter-linux-stable-3.50.1-x64-ae9b586f34a8443573f82ef57c3bf914a908cbf7, not saving cache.
+Docs check	Post Setup Flutter	2026-12-02T13:12:49.4057338Z ##[end-action id=__057c9577-2665-49b3-8b2c-ebfb7a84f85f.cache-flutter;outcome=success;conclusion=success;duration_ms=152]
+Docs check	Post Checkout code	﻿2026-12-02T13:12:49.4132608Z Post job cleanup.
+Docs check	Post Checkout code	2026-12-02T13:12:49.4982224Z [command]/usr/bin/git version
+Docs check	Post Checkout code	2026-12-02T13:12:49.5032394Z git version 2.56.1
+Docs check	Post Checkout code	2026-12-02T13:12:49.5077342Z Temporarily overriding HOME='/home/runner/work/_temp/63f74fab-8182-4b79-b288-20db97e269d8' before making global git config changes
+Docs check	Post Checkout code	2026-12-02T13:12:49.5079419Z Adding repository directory to the temporary git global config as a safe directory
+Docs check	Post Checkout code	2026-12-02T13:12:49.5083472Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flutter-starter/flutter-starter
+Docs check	Post Checkout code	2026-12-02T13:12:49.5135485Z Removing SSH command configuration
+Docs check	Post Checkout code	2026-12-02T13:12:49.5144148Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Docs check	Post Checkout code	2026-12-02T13:12:49.5201450Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Docs check	Post Checkout code	2026-12-02T13:12:49.5606422Z Removing HTTP extra header
+Docs check	Post Checkout code	2026-12-02T13:12:49.5607884Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Docs check	Post Checkout code	2026-12-02T13:12:49.5668047Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Docs check	Post Checkout code	2026-12-02T13:12:49.6053095Z Removing includeIf entries pointing to credentials config files
+Docs check	Post Checkout code	2026-12-02T13:12:49.6063319Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Docs check	Post Checkout code	2026-12-02T13:12:49.6090536Z includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path
+Docs check	Post Checkout code	2026-12-02T13:12:49.6091763Z includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path
+Docs check	Post Checkout code	2026-12-02T13:12:49.6092930Z includeif.gitdir:/github/workspace/.git.path
+Docs check	Post Checkout code	2026-12-02T13:12:49.6093891Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Docs check	Post Checkout code	2026-12-02T13:12:49.6100764Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path
+Docs check	Post Checkout code	2026-12-02T13:12:49.6129134Z /home/runner/work/_temp/git-credentials-381832bf-ac7f-47fc-b2ba-f6f748cc86bb.config
+Docs check	Post Checkout code	2026-12-02T13:12:49.6140842Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-381832bf\-ac7f\-47fc\-b2ba\-f6f748cc86bb\.config
+Docs check	Post Checkout code	2026-12-02T13:12:49.6184224Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path
+Docs check	Post Checkout code	2026-12-02T13:12:49.6209070Z /home/runner/work/_temp/git-credentials-381832bf-ac7f-47fc-b2ba-f6f748cc86bb.config
+Docs check	Post Checkout code	2026-12-02T13:12:49.6219854Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-381832bf\-ac7f\-47fc\-b2ba\-f6f748cc86bb\.config
+Docs check	Post Checkout code	2026-12-02T13:12:49.6253754Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Docs check	Post Checkout code	2026-12-02T13:12:49.6278020Z /github/runner_temp/git-credentials-381832bf-ac7f-47fc-b2ba-f6f748cc86bb.config
+Docs check	Post Checkout code	2026-12-02T13:12:49.6285578Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-381832bf\-ac7f\-47fc\-b2ba\-f6f748cc86bb\.config
+Docs check	Post Checkout code	2026-12-02T13:12:49.6319849Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Docs check	Post Checkout code	2026-12-02T13:12:49.6343319Z /github/runner_temp/git-credentials-381832bf-ac7f-47fc-b2ba-f6f748cc86bb.config
+Docs check	Post Checkout code	2026-12-02T13:12:49.6350757Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-381832bf\-ac7f\-47fc\-b2ba\-f6f748cc86bb\.config
+Docs check	Post Checkout code	2026-12-02T13:12:49.6385323Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Docs check	Post Checkout code	2026-12-02T13:12:49.6659697Z Removing credentials config '/home/runner/work/_temp/git-credentials-381832bf-ac7f-47fc-b2ba-f6f748cc86bb.config'
+Docs check	Complete job	﻿2026-12-02T13:12:49.6813674Z Cleaning up orphan processes

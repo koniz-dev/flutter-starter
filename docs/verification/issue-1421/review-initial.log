@@ -1,0 +1,18 @@
+Initial independent adversarial review: issue #1421
+Branch: codex/refactor-startup-storage-1421
+Base: 98d2c748bd55795828d8602eaa1f150014ff9f46
+Scope: current eight changed files plus startup_storage_override_test.dart
+and storage_wiring_snippets_test.dart.
+
+Result: no actionable findings.
+Read issue criteria and complete working changes. Inspected ordered async
+initialization, regular/secure migration sequencing, preservation of the actual
+IStrictStringRead store instance, native constructor defaults, startup failure
+and retry behavior, locale reads through the replacement preferences port,
+replacement API/cache dependency explanation, ownership and token-vault policy
+requirements, and regression/snippet tests. Default secure token logic and
+migration executor/recovery implementation are unchanged.
+git diff --check passed. No Flutter/Dart commands run while focused tests shared
+the build cache. Real-device vault properties and production replacement
+adapters remain unverified; no such claims made.
+Final committed-head and PR identity review remain pending.

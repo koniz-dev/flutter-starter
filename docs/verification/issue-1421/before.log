@@ -1,0 +1,23 @@
+Mutation default-startup; expected failure, actual exit 1
+00:00 +0 -1: startup migrates both alternate stores in order after initialization [E]
+  Bad state: Default preferences must not be resolved
+00:00 +0 -1: Some tests failed.
+
+Mutation unawaited-init; expected failure, actual exit 1
+00:00 +0 -1: migration waits for asynchronous initialization (secure: false) [E]
+  Original exception: Bad state: regular used before initialization
+00:00 +0 -1: Some tests failed.
+
+Mutation lost-strict-read; expected failure, actual exit 1
+00:00 +0 -1: a hidden secure read failure does not stamp or rewrite its data [E]
+  Expected: {'_storage_version': '2', 'user_name': 'keep-secure-data'}
+    Actual: {'_storage_version': '1', 'user_name': 'keep-secure-data'}
+00:00 +0 -1: Some tests failed.
+
+Mutation default-locale; expected failure, actual exit 1
+Expected: exactly one matching candidate
+  Actual: _TypeWidgetFinder:<Found 0 widgets with type "MyApp": []>
+00:01 +0 -1: real bootstrap with replacement storage healthy startup restores locale without default backends [E]
+00:01 +0 -1: Some tests failed.
+
+All source mutations restored byte-for-byte.

@@ -1,0 +1,6 @@
+Base 98d2c748bd55795828d8602eaa1f150014ff9f46
+Head ec421520adae524574e8e98afd38bed362a8d9b8
+PASS: migration executor, registry, migration bodies, version/recovery handling, native storage implementations, secure token adapter and bootstrap guard unchanged byte-for-byte in Git diff.
+The service now supplies alternate store instances directly to the same executors after awaited initializers. Regular initialization runs once through the coordinator rather than once in the startup provider plus once in the coordinator. Default secure initializer is an explicit no-op (native backend remains lazy).
+Locale restoration now follows the same IKeyValueStore as feature preferences. Native API/cache remains default unless explicitly overridden.
+No dependency, environment, platform-vault or transport-policy changes.
