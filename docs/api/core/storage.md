@@ -16,6 +16,105 @@ Both implement the `IStorageService` interface for consistent API.
 The decoupled runtime path now uses `IKeyValueStore` and `ITokenStore` in
 auth/network boundaries to avoid direct concrete coupling.
 
+## Replace storage, including startup migrations
+
+Overriding only `keyValueStoreProvider` or `tokenStoreProvider` changes feature
+storage, but does not replace startup migrations. Override
+`storageMigrationServiceProvider` with `StorageMigrationService.withStores` and
+keep awaiting `storageInitializationProvider.future` in the existing bootstrap.
+The service accepts `IStorageService` for both stores and requires explicit
+initializers. Each initializer is awaited before that store's migration; regular
+storage migrates before secure storage. The original constructor retains the
+SharedPreferences/secure-storage defaults. The service's public store properties
+are now typed as `IStorageService`; code calling concrete-only methods through
+those properties should retain its adapter reference or use the initialization
+callbacks and migration methods instead.
+
+The following helper wires all storage ports in one composition-root override
+list. `preferences` and `regularStorage` must use the same backing data;
+`tokens` must use the same protected vault as `secureStorage`. A regular adapter
+can implement both `IStorageService` and `IKeyValueStore`. The existing
+localization provider also consumes `keyValueStoreProvider`, so startup locale
+restoration follows the replacement preferences.
+
+```dart
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_starter/core/contracts/storage_contracts.dart';
+import 'package:flutter_starter/core/di/providers.dart';
+import 'package:flutter_starter/core/logging/logging_providers.dart';
+import 'package:flutter_starter/core/network/api_client.dart';
+import 'package:flutter_starter/core/storage/storage_migration_service.dart';
+import 'package:flutter_starter/core/storage/storage_service.dart';
+
+List<Override> replacementStorageOverrides({
+  required IStorageService regularStorage,
+  required IKeyValueStore preferences,
+  required IStorageService secureStorage,
+  required ITokenStore tokens,
+  required Future<void> Function() initializeRegular,
+  required Future<void> Function() initializeSecure,
+  required ApiClient Function(Ref ref) createApiClient,
+}) {
+  return [
+    keyValueStoreProvider.overrideWithValue(preferences),
+    tokenStoreProvider.overrideWithValue(tokens),
+    iStorageServiceProvider.overrideWithValue(regularStorage),
+    storageMigrationServiceProvider.overrideWith((ref) {
+      return StorageMigrationService.withStores(
+        storageService: regularStorage,
+        secureStorageService: secureStorage,
+        loggingService: ref.read(loggingServiceProvider),
+        initializeRegularStorage: initializeRegular,
+        initializeSecureStorage: initializeSecure,
+      );
+    }),
+    apiClientProvider.overrideWith(createApiClient),
+  ];
+}
+```
+
+Pass this list to `createAppContainer(overrides: ...)` in `main.dart`; its auth
+module bindings remain in place. `iStorageServiceProvider` serves legacy callers;
+the live preferences and locale path uses `keyValueStoreProvider`. The API
+factory is needed when eliminating default backends entirely: the default Dio
+HTTP cache still reads `StorageService` and the default API provider resolves
+the concrete services. Use the
+[alternate transport recipe](../examples/api-integration.md#replace-the-http-transport)
+with the replacement cache, token/session ports and documented policies. Keep
+ownership and disposal of these externally supplied stores explicit; `IStorageService`
+has no close method. For startup-only migration replacement, override just the
+migration service; the remaining defaults still exist by design.
+
+Replacement stores must preserve these rules:
+
+- Initialization can be asynchronous and must fail by throwing. A ready/lazy
+  store supplies an explicit no-op. Startup catches failures and offers the
+  same retry flow; initializers must tolerate a later retry against the same
+  persisted data. A successful regular migration may precede a secure failure.
+- Reads must distinguish missing data from read failures and wrong types.
+  If `getString` hides vault errors, implement `IStrictStringRead` on that same
+  instance. Migration executors use `getStringOrThrow` for version/data reads;
+  do not wrap away that capability or map a failed read to a fresh install.
+- Return `false` or throw on rejected writes/deletes. Keep schema version and
+  migration-status keys in each store; do not stamp success before data has
+  persisted or bypass downgrade/order checks. A retry resumes the existing
+  executor's recovery behavior.
+- The secure backend must protect credentials. Implement `ITokenStore`'s
+  mutation ordering, certified snapshots/revisions and conditional writes,
+  including clear failures and late writes during logout. A preferences store
+  or a plain string adapter does not supply those guarantees automatically.
+
+Neither a provider override nor this recipe removes imports/native packages
+from the template. Remove default implementation files only after all remaining
+consumers and tests have been adapted. The
+[storage migration guide](../../guides/features/storage-migration-guide.md)
+explains schema changes and recovery.
+
+<!-- symbol: lib/core/storage/storage_migration_service.dart StorageMigrationService.withStores -->
+<!-- symbol: lib/core/di/providers.dart storageMigrationServiceProvider -->
+<!-- symbol: lib/core/di/providers.dart storageInitializationProvider -->
+
 ---
 
 ## IStorageService

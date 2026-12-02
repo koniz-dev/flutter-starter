@@ -145,14 +145,14 @@ calls working without a rewrite of every screen and shared consumer.
 Secure storage is also load-bearing in the default app. Keep
 `secure_storage_service.dart`, `secureStorageServiceProvider` and
 `flutter_secure_storage` while core DI, `ApiClient`, `AuthInterceptor`,
-`SecureTokenStore` and `StorageMigrationService` still depend on the service.
+`SecureTokenStore` and the default `StorageMigrationService` factory still depend
+on the service.
 Removing just the file, provider and package breaks these consumers.
 
 If your app uses another credential vault, provide an `ITokenStore` adapter at
 the composition root and preserve its mutation ordering, certified snapshots
 and failure/clear semantics. An adapter override alone does not remove the
-remaining concrete-service imports or the storage migration path: migrate those
-consumers deliberately before deleting the default implementation or package.
+remaining concrete-service imports. Follow the [complete replacement wiring](../../api/core/storage.md#replace-storage-including-startup-migrations) to redirect startup initialization/migrations and the HTTP-cache path, then migrate any remaining consumers before deleting the default implementation or package.
 Do not replace credential storage with ordinary preferences to make the build
 pass. See the [storage contracts and replacement requirements](../../api/core/storage.md)
 and [storage migration guide](../features/storage-migration-guide.md), then run

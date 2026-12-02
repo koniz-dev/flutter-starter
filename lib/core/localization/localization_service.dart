@@ -1,5 +1,5 @@
 import 'package:flutter_starter/core/constants/app_constants.dart';
-import 'package:flutter_starter/core/storage/storage_service.dart';
+import 'package:flutter_starter/core/contracts/storage_contracts.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Supported locales in the application
@@ -69,10 +69,10 @@ enum SupportedLocale {
 /// Service for managing application localization
 class LocalizationService {
   /// Creates a [LocalizationService] with the given [storageService]
-  LocalizationService({required StorageService storageService})
+  LocalizationService({required IKeyValueStore storageService})
     : _storageService = storageService;
 
-  final StorageService _storageService;
+  final IKeyValueStore _storageService;
 
   /// Storage key for language preference
   static const String _languageKey = AppConstants.languageKey;

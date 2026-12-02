@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// This provider creates a singleton instance of [LocalizationService] that
 /// manages application localization and language preferences.
 final localizationServiceProvider = Provider<LocalizationService>((ref) {
-  final storageService = ref.watch(storageServiceProvider);
+  final storageService = ref.watch(keyValueStoreProvider);
   return LocalizationService(storageService: storageService);
 });
 
