@@ -54,6 +54,7 @@ jobs:
 
       - name: Android toolchain compatibility
         run: |
+          dart run tool/check_env_assets.dart
           dart run tool/check_android_toolchain.dart
           flutter build apk --debug
           git diff --exit-code
