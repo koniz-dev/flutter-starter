@@ -26,16 +26,47 @@ class StorageMigrationService {
   /// [secureStorageService] - Service for sensitive data
   /// [loggingService] - Service for logging migration activities
   StorageMigrationService({
+    required StorageService storageService,
+    required SecureStorageService secureStorageService,
+    required LoggingService loggingService,
+  }) : this.withStores(
+         storageService: storageService,
+         secureStorageService: secureStorageService,
+         loggingService: loggingService,
+         initializeRegularStorage: storageService.init,
+         initializeSecureStorage: _alreadyInitialized,
+       );
+
+  /// Coordinates migrations over replacement stores without native backends.
+  ///
+  /// Each initializer is awaited before its store is read or migrated. An
+  /// already ready or lazy store supplies an explicit no-op. Initialization
+  /// and migration failures propagate to the startup failure handler.
+  ///
+  /// Reads must distinguish missing values from failures. A store whose
+  /// getString hides errors must also implement [IStrictStringRead]; the
+  /// migration executor preserves that capability on the original instance.
+  /// Writes/deletes returning false are failures. The secure store must keep
+  /// credentials in an appropriately protected backend.
+  StorageMigrationService.withStores({
     required this.storageService,
     required this.secureStorageService,
     required this.loggingService,
-  });
+    required Future<void> Function() initializeRegularStorage,
+    required Future<void> Function() initializeSecureStorage,
+  }) : _initializeRegularStorage = initializeRegularStorage,
+       _initializeSecureStorage = initializeSecureStorage;
 
-  /// Service for non-sensitive data (SharedPreferences)
-  final StorageService storageService;
+  /// Store for non-sensitive data; SharedPreferences by default.
+  final IStorageService storageService;
 
-  /// Service for sensitive data (flutter_secure_storage)
-  final SecureStorageService secureStorageService;
+  /// Store for sensitive data; flutter_secure_storage by default.
+  final IStorageService secureStorageService;
+
+  final Future<void> Function() _initializeRegularStorage;
+  final Future<void> Function() _initializeSecureStorage;
+
+  static Future<void> _alreadyInitialized() async {}
 
   /// Logging service for migration activities
   final LoggingService loggingService;
@@ -43,9 +74,9 @@ class StorageMigrationService {
   /// Execute migrations for both storage services
   ///
   /// This method:
-  /// 1. Initializes both storage services
-  /// 2. Executes migrations for regular storage
-  /// 3. Executes migrations for secure storage
+  /// 1. Initializes and migrates regular storage
+  /// 2. Initializes and migrates secure storage
+  /// 3. Verifies both schema versions through the migration executor
   /// 4. Handles errors gracefully
   ///
   /// Returns a map with migration results for each storage type
@@ -54,7 +85,7 @@ class StorageMigrationService {
 
     try {
       // Initialize storage services
-      await storageService.init();
+      await _initializeRegularStorage();
 
       // Migrate regular storage
       loggingService.info('Starting regular storage migration');
@@ -65,6 +96,9 @@ class StorageMigrationService {
         migrations: regularMigrations,
       );
       results['regular'] = await regularExecutor.execute();
+
+      // Initialize secure storage only after regular migration succeeds.
+      await _initializeSecureStorage();
 
       // Migrate secure storage
       loggingService.info('Starting secure storage migration');
@@ -96,7 +130,7 @@ class StorageMigrationService {
 
   /// Execute migrations for regular storage only
   Future<int> migrateRegular() async {
-    await storageService.init();
+    await _initializeRegularStorage();
     final migrations = MigrationRegistry.regularStorageMigrations;
     final executor = MigrationExecutor(
       storage: storageService,
@@ -108,6 +142,7 @@ class StorageMigrationService {
 
   /// Execute migrations for secure storage only
   Future<int> migrateSecure() async {
+    await _initializeSecureStorage();
     final migrations = MigrationRegistry.secureStorageMigrations;
     final executor = MigrationExecutor(
       storage: secureStorageService,

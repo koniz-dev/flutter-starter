@@ -92,26 +92,27 @@ final iStorageServiceProvider = Provider<IStorageService>((ref) {
   return ref.watch(storageServiceProvider);
 });
 
-/// Startup initialization provider
+/// Coordinates startup migrations; override this for replacement stores.
 ///
-/// This provider initializes storage services and runs migrations before
-/// the app starts. It should be awaited in the main function to ensure
-/// storage is ready and migrated.
-final storageInitializationProvider = FutureProvider<void>((ref) async {
-  final storageService = ref.read(storageServiceProvider);
-  final secureStorageService = ref.read(secureStorageServiceProvider);
-  final loggingService = ref.read(loggingServiceProvider);
-
-  // Initialize storage services
-  await storageService.init();
-
-  // Run migrations
-  final migrationService = StorageMigrationService(
-    storageService: storageService,
-    secureStorageService: secureStorageService,
-    loggingService: loggingService,
+/// Use StorageMigrationService.withStores with the same backends supplied to
+/// feature-facing storage ports and explicit initialization callbacks. The
+/// default factory keeps the native stores and their migration policies.
+final storageMigrationServiceProvider = Provider<StorageMigrationService>((
+  ref,
+) {
+  return StorageMigrationService(
+    storageService: ref.watch(storageServiceProvider),
+    secureStorageService: ref.watch(secureStorageServiceProvider),
+    loggingService: ref.watch(loggingServiceProvider),
   );
-  await migrationService.migrateAll();
+});
+
+/// Initializes and migrates storage before the app starts.
+///
+/// Await this provider even with replacement stores. Initialization failures
+/// propagate through the same startup guard as migration failures.
+final storageInitializationProvider = FutureProvider<void>((ref) async {
+  await ref.read(storageMigrationServiceProvider).migrateAll();
 });
 
 // ============================================================================

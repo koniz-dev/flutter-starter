@@ -25,11 +25,13 @@ The migration system consists of:
 ## How It Works
 
 1. On app startup, `storageInitializationProvider` runs
-2. It creates a `StorageMigrationService` instance
+2. It resolves `storageMigrationServiceProvider` and awaits its initialization/migrations
 3. The service checks the current storage version
 4. If migrations are needed, they execute in sequence
 5. Version is updated after each successful migration
 6. All activities are logged
+
+For replacement backends, use the [complete storage wiring recipe](../../api/core/storage.md#replace-storage-including-startup-migrations). It covers explicit initialization, both migration stores, feature/token ports and the default HTTP-cache boundary; overriding feature stores alone does not redirect startup.
 
 ## Creating a Migration
 
