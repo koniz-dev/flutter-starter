@@ -1,0 +1,29 @@
+name: Setup tested Flutter
+description: Install and verify the exact release in .github/flutter-version
+inputs:
+  cache:
+    description: Cache the Flutter SDK and Pub dependencies
+    required: false
+    default: 'true'
+outputs:
+  flutter-version:
+    description: The tested release read from the repository
+    value: ${{ steps.version.outputs.version }}
+runs:
+  using: composite
+  steps:
+    - name: Read tested Flutter version
+      id: version
+      shell: bash
+      run: |
+        version=$(bash "$GITHUB_WORKSPACE/scripts/dev/check_flutter_version.sh" --print)
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+    - name: Install tested Flutter
+      uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      with:
+        channel: stable
+        flutter-version: ${{ steps.version.outputs.version }}
+        cache: ${{ inputs.cache }}
+    - name: Verify active Flutter
+      shell: bash
+      run: bash "$GITHUB_WORKSPACE/scripts/dev/check_flutter_version.sh"

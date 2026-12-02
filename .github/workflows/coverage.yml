@@ -49,14 +49,7 @@ jobs:
           fetch-depth: 1
       
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          # No `flutter-version:` here. "stable" is a CHANNEL, not a version, and
-          # passing it as a version makes flutter-action fail with "Unable to
-          # determine Flutter version for channel: stable version: stable".
-          # ci.yml sets only `channel:`, which is why ci.yml has always worked.
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
       
       - name: Install dependencies
         run: flutter pub get

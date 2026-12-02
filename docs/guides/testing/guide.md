@@ -581,7 +581,9 @@ Platform builds are **not** part of that PR gate by default; use [`.github/workf
 For code-affecting changes, **Quality gate** fails when total line coverage
 drops below `COVERAGE_MIN_TOTAL` in
 [`quality_gate_config.sh`](../../../scripts/test/quality_gate_config.sh), shared
-with `./scripts/dev/audit_template.sh --ci`. See the
+with `./scripts/dev/audit_template.sh --ci`, after checking the tested SDK with
+`./scripts/dev/check_flutter_version.sh`. The [SDK policy](../flutter-sdk-policy.md)
+explains the shared version source and separate latest-stable canary. See the
 [local full-gate command and seed reproduction](testing-summary.md#checklist-before-opening-a-pr).
 Docs-only changes (`**/*.md` and `docs/**`, except Dart files) skip coverage
 enforcement and the full host suite. Layer and overall thresholds (e.g.

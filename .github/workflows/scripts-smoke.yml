@@ -74,10 +74,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
 
       # build_all.sh builds *release* Android artifacts, and
       # android/app/build.gradle.kts refuses to sign a release with the debug
@@ -152,10 +149,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
 
       - name: Install dependencies
         run: flutter pub get
@@ -205,10 +199,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
 
       # `--remove-bricks` deletes bricks/ and mason.yaml, and a sample strip
       # deletes the strip tool. The steps that need either are skipped in such
@@ -355,10 +346,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
 
       # `--remove-bricks` deletes bricks/ and mason.yaml; the Mason steps are
       # skipped in such a tree, with a notice.

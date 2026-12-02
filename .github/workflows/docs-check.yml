@@ -67,10 +67,7 @@ jobs:
       # an implicit `pub get` that needs the Flutter SDK. Set Flutter up rather
       # than rely on a trick that breaks the first time someone adds an import.
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
 
       - name: Install dependencies
         run: flutter pub get
