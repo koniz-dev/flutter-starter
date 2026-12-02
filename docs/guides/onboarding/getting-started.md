@@ -6,7 +6,7 @@ This guide will help you set up your development environment and get the Flutter
 
 Before you begin, ensure you have the following installed:
 
-- **Flutter SDK**: **3.47.0 or newer**
+- **Flutter SDK**: the exact tested release in [`.github/flutter-version`](../../../.github/flutter-version) (dependency floor: **3.47.0**)
   - Check your version: `flutter --version`
   - Install/update: [Flutter Installation Guide](https://docs.flutter.dev/get-started/install)
 
@@ -19,13 +19,12 @@ Before you begin, ensure you have the following installed:
 > (`flutter pub get`) stops with a message naming the SDK version it needs;
 > upgrade Flutter before anything else.
 >
-> **The lock follows the current stable.** `pubspec.lock` is resolved on the
-> newest stable Flutter, and a few of its entries are pinned by the SDK itself
-> (`test_api` and the like, through `flutter_test`). On an older
-> Flutter that still meets the floor, `flutter pub get` rewrites those entries
-> to that SDK's versions. That is your SDK, not a change to the project: do
-> not commit it (`git checkout pubspec.lock`), or upgrade Flutter and the
-> difference goes away.
+> **Use the tested release.** Install the exact version in
+> [`.github/flutter-version`](../../../.github/flutter-version), then run
+> `./scripts/dev/check_flutter_version.sh` before `flutter pub get`. The
+> [SDK policy](../flutter-sdk-policy.md) explains setup without changing another
+> project's SDK, lock migrations and the separate latest-stable canary. A newer
+> stable is tested independently before it becomes the primary pin.
 
 - **IDE**: Choose one of the following:
   - **VS Code** (recommended): Install Flutter and Dart extensions
@@ -59,6 +58,7 @@ names it after the repository (`flutter-starter` for this one).
 ### 2. Install Dependencies
 
 ```bash
+./scripts/dev/check_flutter_version.sh
 flutter pub get
 ```
 

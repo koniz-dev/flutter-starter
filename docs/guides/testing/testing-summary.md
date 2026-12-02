@@ -21,9 +21,11 @@ flutter test
 ```
 
 For the full non-platform **CI Quality gate**, commit your changes first and
-use the same Flutter SDK as CI:
+use the exact SDK in [`.github/flutter-version`](../../../.github/flutter-version);
+see the [SDK policy](../flutter-sdk-policy.md):
 
 ```bash
+./scripts/dev/check_flutter_version.sh
 ./scripts/dev/audit_template.sh --ci
 ./scripts/dev/audit_template.sh --ci --seed 123456789  # reproduce a reported seed
 ```

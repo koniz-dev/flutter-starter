@@ -19,7 +19,7 @@ and the checks every pull request has to pass.
 
 ### Prerequisites
 
-- Flutter SDK **>=3.47.0**. `pubspec.lock` is resolved on the current stable; on an older Flutter, `flutter pub get` rewrites its SDK-pinned entries (`test_api` and the like). Do not commit that change (`git checkout pubspec.lock`), or upgrade to the current stable.
+- Flutter SDK **>=3.47.0**, with the exact tested release from [`.github/flutter-version`](.github/flutter-version) for contribution gates. Install that release and run `./scripts/dev/check_flutter_version.sh`; the [SDK policy](docs/guides/flutter-sdk-policy.md) covers local setup, the separate latest-stable canary and upgrades.
 - Dart SDK **>=3.13.0** (bundled with Flutter)
 - Git
 - IDE (VS Code, Android Studio, or IntelliJ IDEA)
@@ -39,6 +39,7 @@ needs. `test/tooling/sdk_floor_test.dart` fails if the two drift apart.
 
 2. **Install dependencies and the git hooks**
    ```bash
+   ./scripts/dev/check_flutter_version.sh
    flutter pub get
    ./scripts/dev/setup_git_hooks.sh
    ```
@@ -114,10 +115,11 @@ Examples:
    git commit -m "feat: add product listing screen"
    ```
 
-   `flutter pub get` leaves the tree clean on the current stable. If it
-   changes `pubspec.lock`, `analysis_options.yaml` or an `*.xcconfig`, a new
-   Flutter stable re-pinned or re-migrated something: that belongs in its own
-   change on `main` (re-run `flutter pub get` and commit), not in your feature.
+   `flutter pub get` leaves the tracked tree clean on the tested SDK. If it
+   changes `pubspec.lock`, analyzer or native project files, first check the
+   active SDK. An intentional SDK upgrade updates the version source and its
+   reviewed lock/codegen/native migrations together in a separate change; do
+   not mix it into a feature. See the [upgrade procedure](docs/guides/flutter-sdk-policy.md#upgrade-the-tested-release).
 
 3. **Keep your branch up to date**
    ```bash

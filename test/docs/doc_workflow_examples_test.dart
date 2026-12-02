@@ -5,8 +5,8 @@
 // used `actions/upload-artifact@v3`, which GitHub has retired. This compares
 // every `uses: owner/action@...` in a fenced block of README.md,
 // CONTRIBUTING.md or docs/ with the major .github/workflows/ uses for the same
-// action, and rejects a `flutter-version:` pin: the workflows float the
-// stable channel, which always satisfies the SDK constraint.
+// action. Documented SDK pins must match the tested version source; stale
+// versions must not quietly fall below the package's SDK constraints.
 
 import 'dart:io';
 
@@ -61,7 +61,13 @@ prose uses: not/fenced@v3
   });
 
   final workflowMajors = <String, Set<String>>{};
-  for (final f in Directory('.github/workflows').listSync().whereType<File>()) {
+  for (final f
+      in Directory('.github')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where(
+            (f) => f.path.endsWith('.yml') || f.path.endsWith('.yaml'),
+          )) {
     for (final m in _uses.allMatches(f.readAsStringSync())) {
       (workflowMajors[m.group(1)!] ??= {}).add(_major(m));
     }
@@ -86,19 +92,32 @@ prose uses: not/fenced@v3
     expect(problems, isEmpty, reason: problems.join('\n'));
   });
 
-  test('criterion 1: no documented workflow pins flutter-version', () {
-    final pins = [
-      for (final doc in _docs())
-        for (final (line, text) in _fencedLines(doc.readAsStringSync()))
-          if (text.contains(RegExp(r'^\s*flutter-version:')))
-            '${doc.path}:$line: ${text.trim()}',
-    ];
-    expect(
-      pins,
-      isEmpty,
-      reason:
-          "Use channel: 'stable', as .github/workflows/ does; a pin can fall "
-          "below pubspec.yaml's sdk constraint:\n${pins.join('\n')}",
-    );
+  test('documented Flutter versions match the tested SDK source', () {
+    final tested = File('.github/flutter-version').readAsStringSync().trim();
+    final problems = <String>[];
+    for (final doc in _docs()) {
+      final lines = _fencedLines(doc.readAsStringSync()).toList();
+      for (var i = 0; i < lines.length; i++) {
+        final (line, text) = lines[i];
+        final pin = RegExp(r'''^\s*flutter-version:\s*['"]?([^'"\s]+)''')
+            .firstMatch(text);
+        if (pin != null && pin.group(1) != tested) {
+          problems.add('${doc.path}:$line: expected tested Flutter $tested');
+        }
+        if (text.contains('uses: subosito/flutter-action@')) {
+          final following = lines
+              .skip(i + 1)
+              .takeWhile(
+                (l) => !l.$2.trimLeft().startsWith('- '),
+              );
+          if (!following.any((l) => l.$2.contains('flutter-version:'))) {
+            problems.add(
+              '${doc.path}:$line: use the shared tested setup action',
+            );
+          }
+        }
+      }
+    }
+    expect(problems, isEmpty, reason: problems.join('\n'));
   });
 }

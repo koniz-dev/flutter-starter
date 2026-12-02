@@ -1,9 +1,5 @@
-// The Flutter channel floats on stable, so a new stable can raise its Android
-// toolchain floors with no change in this repository. The job that builds a
-// debug APK on the current stable ran only on a PR touching android/, so when
-// Flutter 3.50 raised the floors the Android build stayed broken on main
-// until a PR happened to touch the workflow. It now also runs weekly, in the
-// template repository only.
+// Weekly Android regression uses the tested SDK. A separately named latest
+// stable compatibility workflow detects upstream SDK/toolchain floor changes.
 
 import 'dart:io';
 

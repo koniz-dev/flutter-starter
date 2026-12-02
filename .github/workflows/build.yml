@@ -7,14 +7,10 @@ name: Build (Manual)
 # project could not build on it. The
 # manual jobs keep their `inputs.platform` guards, which are false on a PR.
 #
-# `android-jdk25` also runs weekly, in the template repository only. The
-# Flutter channel floats on stable, and a new stable can raise its Gradle,
-# AGP or Kotlin floors with no change in this repository: Flutter 3.50 did,
-# and the Android build was broken on `main` until a PR happened to touch
-# this file. A repository created from the template skips the scheduled run
-# (`github.event.repository.is_template` is true only in the template); to
-# get it there, drop that clause from the job's `if:` and from
-# test/tooling/android_floor_schedule_test.dart.
+# `android-jdk25` also runs weekly on the tested SDK in the template repository.
+# The separate latest-stable.yml workflow checks future SDK/toolchain floors.
+# Forks can enable this scheduled regression by dropping the is_template guard
+# below and updating test/tooling/android_floor_schedule_test.dart.
 on:
   schedule:
     - cron: '30 4 * * 1' # weekly (Mon 04:30 UTC), after e2e-android.yml's slot
@@ -93,10 +89,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
 
       - name: Setup Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -140,10 +133,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
 
       - name: Setup Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -241,10 +231,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
 
       - name: Install dependencies
         run: flutter pub get
@@ -300,10 +287,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: 'stable'
-          cache: true
+        uses: ./.github/actions/setup-flutter
 
       - name: Install dependencies
         run: flutter pub get

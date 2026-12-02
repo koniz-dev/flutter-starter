@@ -73,8 +73,8 @@ cp -r . ../flutter_starter_backup
 ### Step 4: Update Dependencies
 
 ```bash
-# Update Flutter SDK
-flutter upgrade
+# Install the exact tested SDK from .github/flutter-version
+./scripts/dev/check_flutter_version.sh
 
 # Update dependencies
 flutter pub upgrade
@@ -337,7 +337,7 @@ flutter pub run scripts/dev/migration/migrate_to_v3.0.0.dart
 ### Scenario 3: Flutter SDK Update
 
 **Steps:**
-1. Update Flutter: `flutter upgrade`
+1. Follow the [tested SDK upgrade procedure](../flutter-sdk-policy.md#upgrade-the-tested-release); update the explicit version source and install that release.
 2. Check for breaking changes in Flutter release notes
 3. Update dependencies: `flutter pub upgrade`
 4. Fix any Flutter SDK breaking changes

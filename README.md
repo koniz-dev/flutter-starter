@@ -59,14 +59,17 @@ configured. The same code builds for Android, the web and desktop.</sub></p>
 ## Quick start
 
 ```bash
-flutter pub get                    # Flutter 3.47+ (Dart 3.13+)
+./scripts/dev/check_flutter_version.sh # use the tested SDK from .github/flutter-version
+flutter pub get
 ./scripts/dev/setup_git_hooks.sh   # format and analyze on commit, Conventional Commits
 flutter run                        # no BASE_URL yet: sign in with the demo account
 ```
 
-`pubspec.lock` is resolved on the current stable Flutter. On an older 3.47+
-SDK, `flutter pub get` rewrites a few SDK-pinned entries in it; that diff is
-your SDK's, not the project's, so do not commit it.
+`pubspec.lock` is resolved on the tested Flutter release. On another 3.47+
+SDK, `flutter pub get` can rewrite SDK-pinned entries; use the exact tested
+release in [`.github/flutter-version`](.github/flutter-version). See the
+[SDK setup and upgrade policy](docs/guides/flutter-sdk-policy.md), including the
+separate latest-stable compatibility workflow.
 
 To point the app at your API, copy the example environment file, set
 `BASE_URL` in it, and pass it to the build:
