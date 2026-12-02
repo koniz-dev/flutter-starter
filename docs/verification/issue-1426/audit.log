@@ -1,0 +1,181 @@
+$ ./scripts/dev/audit_template.sh --ci --seed 1426
+SDK Flutter3.50.1/Dart3.14.0; reviewed source0288ea3dca2738e001e80b49f0bd58ceb078c9a8.
+
+==> flutter pub get
+Resolving dependencies...
+Downloading packages...
+  archive 4.0.9 (4.7.1 available)
+  async 2.13.0 (2.13.1 available)
+  build_daemon 4.1.1 (4.1.7 available)
+  built_collection 5.1.1 (6.0.0 available)
+  built_value 8.12.4 (8.13.1 available)
+  cli_util 0.4.2 (0.6.2 available)
+  code_assets 1.0.0 (2.2.0 available)
+  dio_web_adapter 2.1.2 (2.2.2 available)
+  flutter_launcher_icons 0.13.1 (0.14.4 available)
+  glob 2.1.3 (2.2.0 available)
+  hooks 1.0.2 (2.2.0 available)
+  html 0.15.6 (0.15.7 available)
+  http_multi_server 3.2.2 (3.2.3 available)
+  image 4.8.0 (4.13.1 available)
+  io 1.0.5 (1.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.12.0 available)
+  mime 2.0.0 (2.1.0 available)
+  mustache_template 2.0.4 (2.0.6 available)
+  native_toolchain_c 0.17.6 (0.19.6 available)
+  objective_c 9.3.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  path_provider_android 2.2.22 (2.3.1 available)
+  path_provider_linux 2.2.1 (2.2.2 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  patrol 4.11.0 (4.12.0 available)
+  patrol_finders 3.7.0 (3.7.1 available)
+  petitparser 7.0.2 (7.1.0 available)
+  platform 3.1.6 (3.2.0 available)
+  pool 1.5.2 (1.5.3 available)
+  posix 6.5.0 (6.5.4 available)
+  process 5.0.5 (5.0.6 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  pubspec_parse 1.5.0 (1.7.0 available)
+  shared_preferences_android 2.4.21 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  shelf 1.4.2 (1.4.3 available)
+  stream_transform 2.1.1 (2.1.2 available)
+  test_api 0.7.14 (0.7.15 available)
+  uuid 4.5.3 (4.6.0 available)
+  vector_math 2.4.3 (2.4.4 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.1.0 (3.2.0 available)
+  xml 6.6.1 (7.1.0 available)
+Got dependencies!
+46 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+==> env asset guard
+OK: no unacknowledged secrets file in the Flutter asset list, and none inside a declared asset directory.
+==> generated code (build_runner build -d)
+Generated code matches its sources.
+==> format (lib test integration_test tool examples)
+[... 11263 intervening lines omitted; command/source log named above ...]
+12:54 +4996 ~11: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/theme_contrast_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+12:54 +4996 ~12: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_link_scope_test.dart: every markdown file is scanned, wherever it lives
+12:54 +4996 ~12: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/session_restore_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+12:54 +4996 ~13: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_link_scope_test.dart: every markdown file is scanned, wherever it lives
+12:54 +4996 ~13: /Users/nguyenanhkiet/Playground/flutter-starter/test/acceptance/startup_failure_acceptance_test.dart: (suite)
+  Skip: Host-renderer dependent. Run: flutter test --run-skipped --tags golden test/acceptance
+12:54 +4996 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/check_docs_link_scope_test.dart: every markdown file is scanned, wherever it lives
+12:54 +4997 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp criterion 1: theme is AppTheme.lightTheme
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:56 +4998 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:56 +4998 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should configure router correctly
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:56 +4999 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:56 +4999 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should configure supported locales
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:56 +5000 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:56 +5000 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should configure text direction from provider
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:56 +5001 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:56 +5001 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should build MaterialApp with correct title
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:56 +5002 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:56 +5002 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp criterion 2: MaterialApp.locale follows localeStateProvider
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:56 +5003 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:56 +5003 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp criterion 1: darkTheme is AppTheme.darkTheme
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:56 +5004 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:56 +5004 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should configure localization delegates
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:56 +5005 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:56 +5005 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: MyApp should wrap content in RepaintBoundary
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:56 +5006 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:57 +5006 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/main_test.dart: full app reaches an idle frame pumpAndSettle on the whole app does not time out
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"home","routePath":"home"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12:57 +5007 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:57 +5008 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:57 +5009 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:57 +5010 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping pumpAppAndSettle pumps and settles animations
+12:57 +5011 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: pumping createTestApp hosts a widget under a Scaffold
+12:57 +5012 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: fixtures createServerException defaults to a 500
+12:57 +5013 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: fixtures createUserModel fills defaults and takes overrides
+12:57 +5014 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: fixtures createAuthResponse wraps a user model and both tokens
+12:57 +5015 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: fixtures createCacheException carries its message
+12:57 +5016 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: result assertions expectResultFailure passes on that failure
+12:57 +5017 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: result assertions expectResultSuccess passes on a Success with that data
+12:57 +5018 ~14: /Users/nguyenanhkiet/Playground/flutter-starter/test/helpers/helpers_test.dart: in-memory stores InMemoryKeyValueStore round-trips, removes and clears
+12:58 +5019 ~14: All tests passed!
+Test order seed: 1426
+Reproduce: ./scripts/dev/audit_template.sh --ci --seed 1426
+==> total line coverage
+Skipping tests (using existing coverage data)
+
+✓ Tests completed
+
+Calculating coverage...
+Coverage Statistics:
+  Total lines: 5870
+  Covered lines: 5709
+  Coverage: 97.25%
+
+✓ Coverage 97.25% meets minimum threshold of 94%
+
+Coverage report complete!
+==> tracked files are unchanged
+exit: 0
+Coverage helper removed after exit.

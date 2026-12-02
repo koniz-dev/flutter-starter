@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nscripts/dev/audit_template.sh covers env guards, codegen, format, analyze and default tests, but explicitly omits CI's randomized test order, total coverage floor and tracked-tree check. The distinction is documented in the script but the starter would benefit from one explicit local equivalent to the full CI gate.\n\n## Acceptance criteria\n\n1. An explicit full-CI mode or companion command runs the configured test ordering, coverage floor and tracked-tree checks in addition to current audit checks.\n2. The coverage floor and relevant scope are kept consistent with ci.yml by a shared source or regression guard; a failed test/coverage/tree check exits nonzero.\n3. The existing default command remains usable and its documented behavior is accurate; CLI arguments and random-seed reproduction are documented.\n4. Meaningful script tests cover failures as well as success without requiring deployment credentials; macOS bash 3.2 and Linux behavior are supported.\n5. Focused tooling tests and required local/PR gates pass.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZCg",
+      "name": "type:feature",
+      "description": "New capability or user-visible enhancement",
+      "color": "a2eeef"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+      "name": "epic:tooling-ci",
+      "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1426,
+  "title": "feat(tooling): provide a local mode that matches the full CI quality gate"
+}

@@ -1,0 +1,15 @@
+{
+  "manifest_url": "https://storage.googleapis.com/flutter_infra_release/releases/releases_macos.json",
+  "release": {
+    "hash": "ae9b586f34a8443573f82ef57c3bf914a908cbf7",
+    "channel": "stable",
+    "version": "3.50.1",
+    "dart_sdk_version": "3.14.0",
+    "dart_sdk_arch": "x64",
+    "release_date": "2026-11-20T00:13:23.074972Z",
+    "archive": "stable/macos/flutter_macos_3.50.1-stable.zip",
+    "sha256": "5c3d3bbabc8edd58eb98605047c59c31a82895cfe7d119318d0f62cdbd5d47ed"
+  },
+  "source_checkout_revision": "ae9b586f34a8443573f82ef57c3bf914a908cbf7",
+  "source_matches_release": true
+}

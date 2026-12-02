@@ -1,0 +1,25 @@
+Superseded head a3a4d6ff4c7: real --ci audit failed existing ShellCheck gate.
+Stopped afterthisfinding (exit143), NOT PASS evidence. Fixed beforefinalaudit.
+01:54 +387 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/shellcheck_test.dart: shellcheck -S warning passes on scripts/ and .githooks/ [E]
+  Expected: <0>
+    Actual: <1>
+  shellcheck findings:
+
+  In scripts/test/quality_gate_config.sh line 1:
+  # Shared total line coverage floor for the full CI gate and local --ci audit.
+  ^-- SC2148 (error): Tips depend on target shell and yours is unknown. Add a shebang or a 'shell' directive.
+
+
+  In scripts/test/quality_gate_config.sh line 3:
+  readonly COVERAGE_MIN_TOTAL=94
+           ^----------------^ SC2034 (warning): COVERAGE_MIN_TOTAL appears unused. Verify use (or export if used externally).
+
+  For more information:
+    https://www.shellcheck.net/wiki/SC2148 -- Tips depend on target shell and y...
+    https://www.shellcheck.net/wiki/SC2034 -- COVERAGE_MIN_TOTAL appears unused...
+
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/shellcheck_test.dart 55:7              main.<fn>
+

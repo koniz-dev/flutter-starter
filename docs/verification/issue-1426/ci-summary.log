@@ -1,0 +1,7 @@
+Quality gate	Run tests (random order)	2026-12-01T23:41:20.5324751Z ^[[36;1mecho "Test order seed: ${seed:-unknown}"^[[0m
+Quality gate	Run tests (random order)	2026-12-01T23:41:20.5325077Z ^[[36;1mecho "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"^[[0m
+Quality gate	Run tests (random order)	2026-12-01T23:52:51.0882716Z 🎉 5017 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-01T23:52:51.2527638Z Test order seed: 1883719040
+Quality gate	Enforce minimum coverage	2026-12-01T23:52:51.2822362Z   Coverage: 97.25%
+Quality gate	Tracked files are unchanged	2026-12-01T23:52:51.2909941Z ^[[36;1mecho "No tracked file changed."^[[0m
+Quality gate	Tracked files are unchanged	2026-12-01T23:52:51.3036822Z No tracked file changed.

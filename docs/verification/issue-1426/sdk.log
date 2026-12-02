@@ -1,0 +1,5 @@
+Official release manifest: https://storage.googleapis.com/flutter_infra_release/releases/releases_macos.json
+Official source: https://github.com/flutter/flutter.git, tag3.50.1
+Verified framework revision ae9b586f34a8443573f82ef57c3bf914a908cbf7; engine4d35714800b9266b6693a58e1225ecd7e9e45ed7.
+Isolated task-owned SDK under .git/codex-issue-work/sdk-3501/flutter. Global Flutter3.47 unchanged.
+Host: macOS x86_64, /bin/bash3.2.57. New stub tests execute /bin/bash. Linux coverage will use actual PR Quality/Strip runs.

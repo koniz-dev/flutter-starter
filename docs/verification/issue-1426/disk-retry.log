@@ -1,0 +1,9 @@
+Head0288 first full-CI attempt: host disk filled during existing template fixtures.
+Three failures, all errno28/NoSpace. Stopped audit, exit143; helperremoved, trackedcheckoutclean.
+Freecapacityafterfixture/processcleanup:11GB. Retry uses identicalsource/flags and unchangedtestcoverage.
+01:12 +245 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: an arb-dir with no ARB files removes nothing, and says so [E]
+  FileSystemException: Cannot open file, path = '/private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/strip_arb_bbahFG/docs/architecture/contracts-map.md' (OS Error: No space left on device, errno = 28)
+01:16 +264 -2: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/brick_input_rules_test.dart: feature_clean existing feature pre_gen refuses an existing feature and writes nothing [E]
+    Actual: 'mv: rename /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/sdk-3501/flutter/bin/cache/engine.stamp.tmp.66382 to /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/sdk-3501/flutter/bin/cache/engine.stamp: No space left on device\n'
+01:16 +264 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/brick_input_rules_test.dart: feature_clean existing feature a file of that name is in the way too [E]
+  FileSystemException: Creation of temporary directory failed, path = '/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/feature_clean_existing_' (OS Error: No space left on device, errno = 28)

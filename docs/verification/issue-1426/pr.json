@@ -1,0 +1,10 @@
+{
+  "headRefOid": "0288ea3dca2738e001e80b49f0bd58ceb078c9a8",
+  "mergeCommit": {
+    "oid": "a346cd0fd3d93646e3a265347410932c8a2f453f"
+  },
+  "mergedAt": "2026-12-01T23:55:15Z",
+  "number": 1435,
+  "state": "MERGED",
+  "url": "https://github.com/koniz-dev/flutter-starter/pull/1435"
+}

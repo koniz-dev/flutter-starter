@@ -1,0 +1,74 @@
++zsh:3> export PATH=/Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/sdk-3501/flutter/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/nguyenanhkiet/.jawb/bin:/Users/nguyenanhkiet/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/Library/Apple/usr/bin:/Users/nguyenanhkiet/.codex/tmp/arg0-macos/codex-arg0tcuW1Z:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/nguyenanhkiet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/nguyenanhkiet/.cargo/bin:/Users/nguyenanhkiet/.local/bin:/Users/nguyenanhkiet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS
++zsh:4> bash -n scripts/dev/audit_template.sh
++zsh:5> shellcheck -S warning scripts/dev/audit_template.sh scripts/test/quality_gate_config.sh
++zsh:6> actionlint .github/workflows/ci.yml
++zsh:7> git diff --check 793cd3ee13098acaa0ec2b4ae22e684e7741c558..013d7022885002ee2be04ed33568eb6a7b701aa1
++zsh:8> flutter test --reporter expanded test/tooling/audit_ci_mode_test.dart test/tooling/ci_coverage_gate_test.dart test/tooling/shellcheck_test.dart test/tooling/audit_template_hash_tool_test.dart
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:00 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:01 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode collects all libraries, gates coverage and reports seed
+00:01 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/shellcheck_test.dart: shellcheck -S warning passes on scripts/ and .githooks/
+00:01 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: an explicit seed is passed to the runner and can be reproduced
+00:03 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: a failed test preserves its exit code across tee and cleans up
+00:04 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: coverage below the shared floor fails even with an env override
+00:06 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: changing the shared floor to 25 changes the gate decision
+00:07 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: changing the shared floor to 75 changes the gate decision
+00:09 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: tracked changes from pub get fail the full gate
+00:10 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: tracked changes from tests fail the full gate
+00:11 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: an initially unstaged edit is refused
+00:11 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: an initially staged edit is refused
+00:11 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: codegen drift fails before tests
+00:12 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: a failed analyzer cannot reach tests
+00:14 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: a partially generated helper is removed on generation failure
+00:15 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: full mode refuses the default-only codegen bypass
+00:15 +31: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: invalid full-mode arguments are refused: [--ci, --seed]
+00:15 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: invalid full-mode arguments are refused: [--ci, --seed, -1]
+00:15 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: invalid full-mode arguments are refused: [--ci, --seed, 4294967296]
+00:16 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: invalid full-mode arguments are refused: [--ci, --seed, 1.5]
+00:16 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: invalid full-mode arguments are refused: [--ci, --seed, oops]
+00:16 +36: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: invalid full-mode arguments are refused: [--ci, test/core]
+00:16 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: default mode preserves argument boundaries and codegen opt-out
+00:17 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/audit_ci_mode_test.dart: default mode still propagates a failed test
+00:18 +39: All tests passed!
++zsh:3> /bin/bash --version
+GNU bash, version 3.2.57(1)-release (x86_64-apple-darwin24)
+Copyright (C) 2007 Free Software Foundation, Inc.
++zsh:4> rg -n -A 2 test_core .git/codex-issue-work/sdk-3501/flutter/packages/flutter_tools/.dart_tool/package_config.json
+515:      "name": "test_core",
+516:      "rootUri": "file:///Users/nguyenanhkiet/.pub-cache/hosted/pub.dev/test_core-0.6.20",
+517-      "packageUri": "lib/",
+518-      "languageVersion": "3.11"
++zsh:5> sed -n 353,364p /Users/nguyenanhkiet/.pub-cache/hosted/pub.dev/test_core-0.6.20/lib/src/runner/engine.dart
+      }
+
+      if (!_closed && setUpAllSucceeded) {
+        // shuffle the group entries
+        var entries = group.entries.toList();
+        if (suiteConfig.allowTestRandomization &&
+            testRandomizeOrderingSeed != null &&
+            testRandomizeOrderingSeed! > 0) {
+          entries.shuffle(Random(testRandomizeOrderingSeed));
+        }
+
+        for (var entry in entries) {
++zsh:3> git rev-parse HEAD
+0288ea3dca2738e001e80b49f0bd58ceb078c9a8
++zsh:4> bash -n scripts/dev/audit_template.sh
++zsh:5> shellcheck -S warning scripts/dev/audit_template.sh scripts/test/quality_gate_config.sh
++zsh:6> actionlint .github/workflows/ci.yml
++zsh:7> git diff --check 793cd3ee13098acaa0ec2b4ae22e684e7741c558..0288ea3dca2738e001e80b49f0bd58ceb078c9a8

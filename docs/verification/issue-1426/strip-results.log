@@ -1,0 +1,10 @@
+Strip tasks-removed + analyze + test	Analyze stripped tree	2026-12-01T23:40:51.2207225Z No issues found! (ran in 11.4s)
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-12-01T23:48:05.1955059Z 🎉 4544 tests passed, 22 skipped.
+Strip feature-flags-removed + analyze + test	Analyze stripped tree	2026-12-01T23:40:44.7490139Z No issues found! (ran in 11.1s)
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-12-01T23:48:24.2141708Z 🎉 4704 tests passed, 21 skipped.
+Strip keep-samples + analyze + test	Analyze stripped tree	2026-12-01T23:40:49.7763595Z No issues found! (ran in 6.3s)
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-01T23:46:03.3626430Z 🎉 4901 tests passed, 59 skipped.
+Strip both-samples-removed + analyze + test	Analyze stripped tree	2026-12-01T23:40:45.0571980Z No issues found! (ran in 7.0s)
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-12-01T23:46:12.3710076Z 🎉 4290 tests passed, 21 skipped.
+Strip renamed-both + analyze + test	Analyze stripped tree	2026-12-01T23:41:36.9777093Z No issues found! (ran in 3.9s)
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-12-01T23:47:42.2802990Z 🎉 4274 tests passed, 34 skipped.

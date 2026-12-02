@@ -1,0 +1,22 @@
+Mutation coverage: coverage below the shared floor fails even with an env override
+Expected nonzero test exit, actual 1
+00:01 +0 -1: coverage below the shared floor fails even with an env override [E]
+  Expected: not <0>
+    Actual: <0>
+00:01 +0 -1: Some tests failed.
+
+Mutation test-exit: a failed test preserves its exit code across tee and cleans up
+Expected nonzero test exit, actual 1
+00:01 +0 -1: a failed test preserves its exit code across tee and cleans up [E]
+  Expected: <23>
+    Actual: <0>
+00:01 +0 -1: Some tests failed.
+
+Mutation tree: tracked changes from tests fail the full gate
+Expected nonzero test exit, actual 1
+00:01 +0 -1: tracked changes from tests fail the full gate [E]
+  Expected: not <0>
+    Actual: <0>
+00:01 +0 -1: Some tests failed.
+
+All three gate removals were rejected. Original script restored byte-for-byte.
