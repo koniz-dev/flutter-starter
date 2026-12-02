@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [Replace the HTTP transport without rewriting the facade](https://github.com/koniz-dev/flutter-starter/issues/1420): `ApiClient.withTransport` accepts an `INetworkClient` and the cache it must clear on logout, so existing verbs and auth datasources work with an alternate adapter. Cancellation now travels on `NetworkRequest`; the previous import and direct Dio adapter argument remain compatible. The provider recipe spells out the security, refresh, session, retry, cache and resource-lifecycle policies that a replacement must supply. The default Dio construction and policies are unchanged.
+
 - [Run the full CI Quality gate locally](https://github.com/koniz-dev/flutter-starter/issues/1426): `./scripts/dev/audit_template.sh --ci` adds dependency resolution, full-library coverage, randomized host tests, the shared total floor and tracked-tree checks to the audit. Use `--seed <1..4294967295>` to repeat a reported order. Both full gates reject runner-reported seed zero, which disables shuffling; failures retain their exit status and the local helper is cleaned up. The default audit still forwards Flutter test arguments and supports its existing codegen opt-out.
 
 - [Result value equality survives generic widening](https://github.com/koniz-dev/flutter-starter/issues/1433): `Success<Object>('same')` and `Success<String>('same')` now compare equally in both directions and have the same hash. `ResultFailure<T>` follows the same rule across type arguments, so equivalent results work reliably in `Set` and `Map`. Variants stay distinct and payload equality, including list identity, is preserved.
