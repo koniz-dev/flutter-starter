@@ -12,7 +12,8 @@ import 'package:mocktail/mocktail.dart';
 
 class _Service extends Mock implements LocalizationService {}
 
-final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
+// The message is in the language just chosen, not the one being left.
+final AppLocalizations _vi = lookupAppLocalizations(const Locale('vi'));
 
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
@@ -31,13 +32,17 @@ Future<ProviderContainer> _pump(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          ...GlobalMaterialLocalizations.delegates,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: home,
+      // Follows the chosen locale, as the app's MaterialApp does.
+      child: Consumer(
+        builder: (context, ref, _) => MaterialApp(
+          locale: ref.watch(localeStateProvider),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: home,
+        ),
       ),
     ),
   );
@@ -65,7 +70,7 @@ void main() {
 
       expect(container.read(localeStateProvider).languageCode, 'vi');
       expect(find.byType(AlertDialog), findsNothing);
-      expect(find.text(_en.failureStorage), saved ? findsNothing : findsOne);
+      expect(find.text(_vi.failureStorage), saved ? findsNothing : findsOne);
     });
   }
 
@@ -93,6 +98,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(LanguageSelectionScreen), findsNothing);
-    expect(find.text(_en.failureStorage), findsOne);
+    expect(find.text(_vi.failureStorage), findsOne);
   });
 }

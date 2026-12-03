@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter/core/localization/localization_extensions.dart';
 import 'package:flutter_starter/core/localization/localization_providers.dart';
 import 'package:flutter_starter/core/localization/localization_service.dart';
-import 'package:flutter_starter/l10n/app_localizations.dart';
 import 'package:flutter_starter/shared/accessibility/accessibility_widgets.dart';
 import 'package:flutter_starter/shared/design_system/tokens/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
@@ -76,7 +75,7 @@ class LanguageSwitcher extends ConsumerWidget {
               // The dialog may outlive the widget that supplied its ref.
               if (!ownerContext.mounted) return;
               notifier.locale = _withDeviceRegion(locale);
-              if (!saved) _reportNotSaved(ownerContext, l10n);
+              if (!saved) _reportNotSaved(ownerContext);
               if (context.mounted) {
                 Navigator.of(context).pop();
               }
@@ -161,7 +160,7 @@ class LanguageSwitcherMenuItem extends ConsumerWidget {
               // The dialog may outlive the widget that supplied its ref.
               if (!ownerContext.mounted) return;
               notifier.locale = _withDeviceRegion(locale);
-              if (!saved) _reportNotSaved(ownerContext, l10n);
+              if (!saved) _reportNotSaved(ownerContext);
               if (context.mounted) {
                 Navigator.of(context).pop();
               }
@@ -218,7 +217,7 @@ class LanguageSelectionScreen extends ConsumerWidget {
             if (context.mounted) {
               notifier.locale = _withDeviceRegion(locale);
               // The messenger outlives this screen, which closes next.
-              if (!saved) _reportNotSaved(context, l10n);
+              if (!saved) _reportNotSaved(context);
               Navigator.of(context).pop();
             }
           }
@@ -247,9 +246,15 @@ class LanguageSelectionScreen extends ConsumerWidget {
 /// it will not survive a restart.
 ///
 /// [LocalizationService.setCurrentLocale] returns false when the store
-/// rejects the write; the choice still applies for this session.
-void _reportNotSaved(BuildContext context, AppLocalizations l10n) {
-  ScaffoldMessenger.maybeOf(
-    context,
-  )?.showSnackBar(SnackBar(content: Text(l10n.failureStorage)));
+/// rejects the write; the choice still applies for this session. The text is
+/// looked up when the SnackBar builds, below the app's [Localizations], so it
+/// is in the language just chosen rather than the one being left.
+void _reportNotSaved(BuildContext context) {
+  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+    SnackBar(
+      content: Builder(
+        builder: (context) => Text(context.l10n.failureStorage),
+      ),
+    ),
+  );
 }

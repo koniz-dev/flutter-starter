@@ -948,7 +948,7 @@ RetryInterceptor({
 | Methods retried | `GET`, `HEAD`, `OPTIONS` only |
 | Attempts | 1 original + `maxRetries` replays, `maxRetries = 3` |
 | Backoff | `initialExecutionDelay` (1s) doubled per attempt, plus jitter in `[0, maxJitter)` (500ms), so roughly 1s, 2s, 4s |
-| Error types retried | `connectionTimeout`, `sendTimeout`, `receiveTimeout`, `connectionError`, and any `badResponse` with a 5xx status |
+| Error types retried | `connectionTimeout`, `sendTimeout`, `receiveTimeout`, `connectionError`, any `badResponse` with a 5xx status, and a 5xx whose JSON-typed body does not parse |
 
 `ApiClient._createDio` constructs the interceptor with these defaults, unless
 a test passes `retryInitialDelay` / `retryMaxJitter`.

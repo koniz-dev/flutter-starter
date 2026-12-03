@@ -291,12 +291,12 @@ class CacheInterceptor extends Interceptor implements IHttpResponseCache {
         return true;
       case DioExceptionType.badResponse:
         return (err.response?.statusCode ?? 0) >= 500;
-      // The network did answer; the body then took too long to decode on
-      // this device. Serving the stale copy would hide that, so it surfaces.
       // A 5xx whose JSON-typed body did not parse: the same outage as a
       // readable one, its status only on the carried exception.
       case DioExceptionType.unknown:
         return (UnreadableBodyTransformer.unreadableStatus(err) ?? 0) >= 500;
+      // The network did answer; the body then took too long to decode on
+      // this device. Serving the stale copy would hide that, so it surfaces.
       case DioExceptionType.transformTimeout:
       case DioExceptionType.badCertificate:
       case DioExceptionType.cancel:
