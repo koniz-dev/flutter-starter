@@ -1,0 +1,38 @@
+{
+  "main": "f079683103e0608bb97c6346c199a2910e699f34",
+  "open_issues": [],
+  "main_tracked_clean": true,
+  "closed_issues": [
+    1441,
+    1442
+  ],
+  "issue_evidence_commits": {
+    "1441": "ee0c934f32a",
+    "1442": "4dd905b9555"
+  },
+  "maintainer_changelog_commits": [
+    "8966a89ee5f",
+    "7923c0216ed"
+  ],
+  "local_audit": {
+    "passed": 5069,
+    "skipped": 14,
+    "seed": 1442,
+    "coverage": "97.45%"
+  },
+  "current_head_PR": {
+    "number": 1444,
+    "success_checks": 6,
+    "passed": 5067,
+    "skipped": 16,
+    "seed": 289951347
+  },
+  "postmerge_acceptance": {
+    "passed": 5068,
+    "skipped": 14,
+    "exit": 0,
+    "duration": "08:58",
+    "png_count": 0
+  },
+  "scope": "targeted source/adversarial review plus full gates; no live-backend/vendor/store/device guarantees"
+}
