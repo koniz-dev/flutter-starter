@@ -6,10 +6,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter/core/constants/app_constants.dart';
 import 'package:flutter_starter/core/contracts/network_contracts.dart';
 import 'package:flutter_starter/core/di/providers.dart';
+import 'package:flutter_starter/core/errors/exception_to_failure_mapper.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_starter/core/localization/failure_localizations.dart';
@@ -21,6 +23,7 @@ import 'package:flutter_starter/features/auth/data/datasources/auth_remote_datas
 import 'package:flutter_starter/features/auth/di/auth_providers.dart';
 import 'package:flutter_starter/features/auth/domain/auth_error_codes.dart';
 import 'package:flutter_starter/features/auth/presentation/providers/auth_provider.dart';
+import 'package:flutter_starter/l10n/app_localizations.dart';
 import 'package:flutter_starter/main.dart' as app;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -490,8 +493,8 @@ void main() {
     ),
     'malformed JSON': (
       const _Reply(200, raw: '{not-json'),
-      NetworkFailure,
-      'UNKNOWN_NETWORK_ERROR',
+      ServerFailure,
+      'UNREADABLE_RESPONSE',
     ),
   }.entries) {
     test(
@@ -506,6 +509,12 @@ void main() {
         final failure = container.read(authNotifierProvider).failure!;
         expect(failure.runtimeType, rejection.value.$2);
         expect(failure.code, rejection.value.$3);
+        // The server answered: a body it could not parse is not a lost
+        // connection.
+        expect(
+          failure.localizedMessage(lookupAppLocalizations(const Locale('en'))),
+          isNot(lookupAppLocalizations(const Locale('en')).failureNoConnection),
+        );
         expectSignedOut();
         expect(server.at('/auth/login'), hasLength(1));
         expect(server.at('/auth/refresh'), isEmpty);
@@ -537,4 +546,29 @@ void main() {
       },
     );
   }
+  test(
+    'HTTP refresh whose JSON body does not parse keeps the session and fails '
+    'the request as unreadable, not offline',
+    () async {
+      await login();
+      tokens.accessToken = 'expired-access';
+      server.respond = (request) => request.uri.path == '/v1/auth/refresh'
+          ? const _Reply(200, raw: '<html>Bad Gateway</html>')
+          : server.defaultReply(request);
+      final outcome = await _outcome(api.get('/protected'));
+      expect(outcome, isA<ServerException>(), reason: '$outcome');
+      final failure = ExceptionToFailureMapper.map(outcome as ServerException);
+      expect(failure, isA<ServerFailure>());
+      expect(failure.code, 'UNREADABLE_RESPONSE');
+      final en = lookupAppLocalizations(const Locale('en'));
+      expect(failure.localizedMessage(en), en.failureUnreadableResponse);
+      // The status is unknown (dio drops it when decoding throws), so this is
+      // treated like a 5xx: the session survives.
+      expect(tokens.accessToken, 'expired-access');
+      expect(tokens.refreshToken, 'refresh-v1');
+      expect(container.read(authNotifierProvider).user?.id, 'fixture-user');
+      expect(server.at('/auth/refresh'), hasLength(1));
+      expect(server.at('/protected'), hasLength(1));
+    },
+  );
 }

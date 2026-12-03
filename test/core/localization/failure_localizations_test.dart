@@ -40,7 +40,7 @@ Failure _fromDio(DioExceptionType type) => ExceptionToFailureMapper.map(
 
 /// Every `code: '...'` literal in [path], the codes that file can emit.
 Set<String> _codesIn(String path) => RegExp(
-  "code: '([A-Z_]+)'",
+  "(?:code: |Code = )'([A-Z_]+)'",
 ).allMatches(File(path).readAsStringSync()).map((m) => m.group(1)!).toSet();
 
 void main() {

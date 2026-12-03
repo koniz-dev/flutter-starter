@@ -910,6 +910,8 @@ Interceptor for converting DioException to domain exceptions.
 - 4xx/5xx status codes → `ServerException`
 - Network errors (timeout, connection) → `NetworkException`
 - A rejected certificate - an SSL-pinning mismatch, or an untrusted or expired certificate, which dio reports as `unknown` with a `TlsException` - → `NetworkException` with code `BAD_CERTIFICATE`, shown as the insecure-connection message; a `SocketException` → `NETWORK_ERROR`.
+- A response that says it is JSON and does not parse (a truncated body, a proxy's HTML page) → `ServerException` with code `UNREADABLE_RESPONSE` and no `statusCode`, shown as the unreadable-response message. dio drops the status when decoding fails, so a mislabeled 503 and a garbage 200 look the same; like a 5xx, it does not end the session when the refresh endpoint returns it.
+- An `AppException`, `ServerFailure` or `NetworkFailure` an interceptor rejected with (`AuthInterceptor` does this when a refresh fails transiently) keeps its type, `code` and `statusCode`, so the caller sees the refresh's own timeout or server error.
 - Everything else (cancel, other unknown errors) → `NetworkException`, with a `code` such as `UNKNOWN_NETWORK_ERROR` (`DioExceptionMapper.map` in `lib/core/errors/dio_exception_mapper.dart`). There is no `UnknownException` type.
 
 ---

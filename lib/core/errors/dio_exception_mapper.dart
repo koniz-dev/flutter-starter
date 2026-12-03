@@ -2,14 +2,21 @@ import 'dart:io' show SocketException, TlsException;
 
 import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
+import 'package:flutter_starter/core/errors/failures.dart';
 
 /// Mapper for converting DioException to domain exceptions
 class DioExceptionMapper {
+  /// The code of the [ServerException] for a response body that claims to be
+  /// JSON and does not parse. See [map].
+  static const String unreadableResponseCode = 'UNREADABLE_RESPONSE';
+
   /// Converts a [DioException] to an appropriate domain exception
   ///
   /// Maps different DioException types to domain exceptions:
   /// - Connection/timeout errors (including transformTimeout) → NetworkException
   /// - Bad response (4xx, 5xx) → ServerException
+  /// - A JSON-typed body that does not parse → ServerException with
+  ///   [unreadableResponseCode] and no status code
   /// - Other errors → NetworkException
   static AppException map(DioException exception) {
     switch (exception.type) {
@@ -76,6 +83,20 @@ class DioExceptionMapper {
         // check for.
         final carried = exception.error;
         if (carried is AppException) return carried;
+        // A domain Failure an interceptor rejected with - AuthInterceptor's
+        // transiently failed refresh carries the refresh's own failure - is
+        // the cause, too. Read as UNKNOWN_NETWORK_ERROR, a refresh that hit a
+        // 503 or an unreadable body told the user they were offline.
+        if (carried is ServerFailure) {
+          return ServerException(
+            carried.message,
+            code: carried.code,
+            statusCode: carried.statusCode,
+          );
+        }
+        if (carried is NetworkFailure) {
+          return NetworkException(carried.message, code: carried.code);
+        }
         // A rejected certificate arrives here, not as badCertificate (dio
         // raises that only from its validateCertificate hook, which the
         // starter does not use): a pinning mismatch from SslPinning's
@@ -96,6 +117,19 @@ class DioExceptionMapper {
             'Network error: '
             '${exception.message ?? 'Unable to connect to network'}',
             code: 'NETWORK_ERROR',
+          );
+        }
+        // dio's JSON transformer throws this when a response says it is JSON
+        // and is not: a truncated body, a proxy's HTML page. The server did
+        // answer, so it is not a lost connection. dio decodes before it
+        // checks the status and drops the response when decoding throws, so
+        // the status is unknown here: a mislabeled 503 looks the same as a
+        // garbage 200. Hence a ServerException (callers treat it like a 5xx:
+        // a refresh that fails this way keeps the session) with no status.
+        if (carried is FormatException) {
+          return ServerException(
+            'Unreadable response: ${carried.message}',
+            code: unreadableResponseCode,
           );
         }
         // Default to network exception for unknown errors

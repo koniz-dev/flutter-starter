@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/errors/dio_exception_mapper.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
+import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -284,6 +285,46 @@ void main() {
         expect(result, isA<NetworkException>());
         expect(result.message, contains('Network error'));
         expect(result.code, 'UNKNOWN_NETWORK_ERROR');
+      });
+
+      test('maps a JSON-typed body that does not parse to an unreadable '
+          'ServerException with no status, not a lost connection', () {
+        final result = DioExceptionMapper.map(
+          DioException(
+            requestOptions: requestOptions,
+            error: const FormatException('Unexpected character'),
+          ),
+        );
+
+        expect(result, isA<ServerException>());
+        expect(result.code, DioExceptionMapper.unreadableResponseCode);
+        expect(result.code, 'UNREADABLE_RESPONSE');
+        expect((result as ServerException).statusCode, isNull);
+      });
+
+      test('keeps the type, code and status of a carried ServerFailure', () {
+        final result = DioExceptionMapper.map(
+          DioException(
+            requestOptions: requestOptions,
+            error: const ServerFailure('down', code: 'X', statusCode: 503),
+          ),
+        );
+
+        expect(result, isA<ServerException>());
+        expect(result.code, 'X');
+        expect((result as ServerException).statusCode, 503);
+      });
+
+      test('keeps the type and code of a carried NetworkFailure', () {
+        final result = DioExceptionMapper.map(
+          DioException(
+            requestOptions: requestOptions,
+            error: const NetworkFailure('slow', code: 'CONNECTION_TIMEOUT'),
+          ),
+        );
+
+        expect(result, isA<NetworkException>());
+        expect(result.code, 'CONNECTION_TIMEOUT');
       });
 
       test('should handle null message in unknown error', () {
