@@ -102,20 +102,22 @@ no change.
 
 ### Step 3: Remove Unused Dependencies
 
-Review `pubspec.yaml` and remove unused dependencies:
+After removing a module, review `pubspec.yaml` for packages nothing imports
+any more (`git grep -l "package:<name>/" lib test` returns nothing). These
+three are used by the core and the auth slice whatever sample you remove, so
+keep them:
 
-```yaml
-dependencies:
-  # Remove if not using
-  # equatable  # Only needed if using Equatable
-  # freezed_annotation  # Only needed if using Freezed
-  # json_annotation  # Only needed if using JSON serialization
-```
+- `equatable`: `Failure` (`lib/core/errors/failures.dart`) extends `Equatable`.
+- `freezed_annotation`: `AuthState`
+  (`lib/features/auth/presentation/providers/auth_provider.dart`) is `@freezed`.
+- `json_annotation`: `UserModel` and `AuthResponseModel`
+  (`lib/features/auth/data/models/`) are `@JsonSerializable`.
 
 **After removing dependencies:**
 ```bash
 flutter pub get
-flutter pub outdated  # List dependencies with newer available versions
+flutter analyze
+flutter test
 ```
 
 ### Step 4: Remove Unused Core Modules
@@ -279,29 +281,35 @@ class ExceptionToFailureMapper {
 
 ### Custom Theme
 
-**Modify `lib/shared/theme/app_theme.dart`:**
+Restyle the app through its design tokens rather than by rewriting
+`AppTheme`: `AppTheme.light(tokens)` and `AppTheme.dark(tokens)` build the
+themes from any `AppDesignTokens` (`lib/core/contracts/design_tokens_contracts.dart`),
+and the tests in `test/shared/theme/` call them. Extend the defaults and
+override what differs:
 
 ```dart
-class AppTheme {
-  static ThemeData get lightTheme {
-    return ThemeData(
-      // Your custom theme
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.blue,
-      ),
-      // ... other customizations
-    );
-  }
-  
-  static ThemeData get darkTheme {
-    return ThemeData(
-      // Your custom dark theme
-      brightness: Brightness.dark,
-      // ... other customizations
-    );
-  }
+import 'package:flutter_starter/shared/design_system/tokens/default_design_tokens.dart';
+import 'package:material_ui/material_ui.dart';
+
+class BrandTokens extends DefaultDesignTokens {
+  const BrandTokens();
+
+  @override
+  Color get primary => const Color(0xFF0057B8);
 }
 ```
+
+Then pass them in `lib/main.dart`:
+
+```dart
+theme: AppTheme.light(const BrandTokens()),
+darkTheme: AppTheme.dark(const BrandTokens()),
+```
+
+Or make them the default by changing `AppTheme._tokens` in
+`lib/shared/theme/app_theme.dart`. Check the contrast of a new `primary`
+against `textOnPrimary`; the dark surfaces and the on-dark primary and error
+colours are fixed in `AppTheme.dark`, not tokens.
 
 ## Best Practices
 

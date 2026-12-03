@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_starter/core/network/interceptors/performance_interceptor.dart';
 import 'package:flutter_starter/core/performance/i_performance_service.dart';
 import 'package:flutter_starter/core/performance/noop_performance_service.dart';
 
@@ -7,24 +6,22 @@ import 'package:flutter_starter/core/performance/noop_performance_service.dart';
 ///
 /// By default, this uses [NoOpPerformanceService] which has zero external
 /// dependencies. To enable Firebase Performance monitoring, override this
-/// provider:
+/// provider in `createAppContainer` (`lib/main.dart`), the one container the
+/// app runs on, by adding it to the list that already holds
+/// `authModuleOverrides`:
 ///
 /// ```dart
-/// final performanceServiceProvider = Provider<IPerformanceService>((ref) {
-///   return FirebasePerformanceService();
-/// });
+/// overrides: <Override>[
+///   ...authModuleOverrides,
+///   performanceServiceProvider.overrideWith(
+///     (ref) => FirebasePerformanceService(),
+///   ),
+///   ...overrides,
+/// ],
 /// ```
+///
+/// Declaring a second `performanceServiceProvider` instead creates a new
+/// provider that nothing reads.
 final performanceServiceProvider = Provider<IPerformanceService>((ref) {
   return NoOpPerformanceService();
-});
-
-/// Provider for [PerformanceInterceptor] instance
-///
-/// This provider creates a singleton instance of [PerformanceInterceptor] that
-/// automatically tracks HTTP request performance.
-///
-/// The interceptor should be added to the Dio instance in ApiClient.
-final performanceInterceptorProvider = Provider<PerformanceInterceptor>((ref) {
-  final performanceService = ref.watch(performanceServiceProvider);
-  return PerformanceInterceptor(performanceService: performanceService);
 });

@@ -90,7 +90,9 @@ class AccessibleButton extends StatelessWidget {
                     : Text(label))),
     );
 
-    final active = isEnabled && !isLoading;
+    // A null [onPressed] disables a Flutter button; the node below has to say
+    // so too, or a screen reader announces a button that does nothing.
+    final active = isEnabled && !isLoading && onPressed != null;
 
     // One node for one control. The Material button makes its own button
     // node, so wrapping it in a second `Semantics(button: true)` gave a screen
@@ -155,9 +157,11 @@ class AccessibleIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // As in [AccessibleButton], a null [onPressed] disables the button.
+    final active = isEnabled && onPressed != null;
     final button = IconButton(
       icon: Icon(icon, size: iconSize, color: color),
-      onPressed: isEnabled ? onPressed : null,
+      onPressed: active ? onPressed : null,
       tooltip: tooltip ?? semanticLabel,
     );
 
@@ -169,9 +173,9 @@ class AccessibleIconButton extends StatelessWidget {
       label: semanticLabel,
       hint: semanticHint,
       button: true,
-      enabled: isEnabled,
-      focusable: isEnabled,
-      onTap: isEnabled ? onPressed : null,
+      enabled: active,
+      focusable: active,
+      onTap: active ? onPressed : null,
       child: AccessibilityHelpers.ensureMinTouchTarget(button),
     );
   }

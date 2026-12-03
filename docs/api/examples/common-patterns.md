@@ -104,8 +104,14 @@ final repository = ref.watch(authRepositoryProvider);
 
 ### Using Regular Storage
 
+Read app preferences through `keyValueStoreProvider` (`IKeyValueStore`), as the
+shipped features do. It is the provider the [storage replacement
+recipe](../core/storage.md#replace-storage-including-startup-migrations) overrides, so code written this way follows a
+swap; code that reads the concrete `storageServiceProvider` keeps writing to
+`SharedPreferences`. Each write returns `false` when the store rejects it.
+
 ```dart
-final storage = ref.read(storageServiceProvider);
+final storage = ref.read(keyValueStoreProvider);
 
 // Store values
 await storage.setString('theme', 'dark');

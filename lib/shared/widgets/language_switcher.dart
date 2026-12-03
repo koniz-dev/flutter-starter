@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter/core/localization/localization_extensions.dart';
 import 'package:flutter_starter/core/localization/localization_providers.dart';
 import 'package:flutter_starter/core/localization/localization_service.dart';
+import 'package:flutter_starter/l10n/app_localizations.dart';
 import 'package:flutter_starter/shared/accessibility/accessibility_widgets.dart';
 import 'package:flutter_starter/shared/design_system/tokens/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +26,8 @@ Locale _withDeviceRegion(Locale entry) {
 /// Language switcher widget
 ///
 /// Displays a button that opens a dialog to select the app language.
-/// The selected language is persisted and the app updates immediately.
+/// The app updates immediately and the selected language is persisted; if
+/// the store rejects the write, a SnackBar says it was not saved.
 class LanguageSwitcher extends ConsumerWidget {
   /// Creates a [LanguageSwitcher] widget
   const LanguageSwitcher({super.key, this.icon = Icons.language, this.tooltip});
@@ -70,10 +72,11 @@ class LanguageSwitcher extends ConsumerWidget {
           onChanged: (locale) async {
             if (locale != null && ownerContext.mounted) {
               final notifier = ref.read(localeStateProvider.notifier);
-              await localizationService.setCurrentLocale(locale);
+              final saved = await localizationService.setCurrentLocale(locale);
               // The dialog may outlive the widget that supplied its ref.
               if (!ownerContext.mounted) return;
               notifier.locale = _withDeviceRegion(locale);
+              if (!saved) _reportNotSaved(ownerContext, l10n);
               if (context.mounted) {
                 Navigator.of(context).pop();
               }
@@ -154,10 +157,11 @@ class LanguageSwitcherMenuItem extends ConsumerWidget {
           onChanged: (locale) async {
             if (locale != null && ownerContext.mounted) {
               final notifier = ref.read(localeStateProvider.notifier);
-              await localizationService.setCurrentLocale(locale);
+              final saved = await localizationService.setCurrentLocale(locale);
               // The dialog may outlive the widget that supplied its ref.
               if (!ownerContext.mounted) return;
               notifier.locale = _withDeviceRegion(locale);
+              if (!saved) _reportNotSaved(ownerContext, l10n);
               if (context.mounted) {
                 Navigator.of(context).pop();
               }
@@ -210,9 +214,11 @@ class LanguageSelectionScreen extends ConsumerWidget {
         onChanged: (locale) async {
           if (locale != null) {
             final notifier = ref.read(localeStateProvider.notifier);
-            await localizationService.setCurrentLocale(locale);
+            final saved = await localizationService.setCurrentLocale(locale);
             if (context.mounted) {
               notifier.locale = _withDeviceRegion(locale);
+              // The messenger outlives this screen, which closes next.
+              if (!saved) _reportNotSaved(context, l10n);
               Navigator.of(context).pop();
             }
           }
@@ -235,4 +241,15 @@ class LanguageSelectionScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Tells the user the language they picked was applied but not stored, so
+/// it will not survive a restart.
+///
+/// [LocalizationService.setCurrentLocale] returns false when the store
+/// rejects the write; the choice still applies for this session.
+void _reportNotSaved(BuildContext context, AppLocalizations l10n) {
+  ScaffoldMessenger.maybeOf(
+    context,
+  )?.showSnackBar(SnackBar(content: Text(l10n.failureStorage)));
 }

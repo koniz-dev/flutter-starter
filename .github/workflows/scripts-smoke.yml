@@ -389,9 +389,17 @@ jobs:
           fi
           cat "$RUNNER_TEMP/rename.sh"
           bash -euo pipefail "$RUNNER_TEMP/rename.sh"
-          # Step 3.
-          flutter pub get
-          dart fix --apply --code=directives_ordering
+          # Step 3, extracted too: from `flutter pub get` to the format line,
+          # so dropping the format step from the guide turns the check below
+          # red. Its `flutter analyze` runs in a later step.
+          awk '/^   flutter pub get$/{f=1} f{print} f&&/format_dart\.sh$/{exit}' "$doc" \
+            | sed 's/^   //' > "$RUNNER_TEMP/step3.sh"
+          if ! grep -q 'format_dart\.sh$' "$RUNNER_TEMP/step3.sh"; then
+            echo "could not extract Option B step 3 from $doc" >&2
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/step3.sh"
+          bash -euo pipefail "$RUNNER_TEMP/step3.sh"
 
       # Section 2 of the same guide, extracted rather than copied, so the job
       # goes red when the documented commands stop covering a file.
@@ -422,6 +430,11 @@ jobs:
             echo "root markdown above still imports package:flutter_starter/" >&2
             exit 1
           fi
+
+      # A different package name rewraps import lines; the pre-commit hook
+      # and the Quality gate reject the tree unless step 3 formats it.
+      - name: The renamed tree is formatted
+        run: ./scripts/dev/format_dart.sh --check
 
       - name: The renamed tree analyzes clean
         run: flutter analyze
