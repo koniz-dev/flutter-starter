@@ -313,10 +313,23 @@ void main() {
       expect(en, isNot(contains('noTasks')), reason: 'the strip did run');
       _expectGeneratedMatch(root, en, {'noTasks'});
 
-      // The fixture has no resolved packages of its own; the repository's
-      // package config resolves the same dependencies.
+      // Reuse the resolved dependencies, but resolve the app itself against
+      // the archived fixture. A working rename can have a different package
+      // name from HEAD, whose namespace the fixture deliberately preserves.
+      final config = jsonDecode(
+        File(_packages).readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final packages = (config['packages'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+      final app = packages.singleWhere(
+        (package) => package['name'] == _packageName(Directory.current),
+      );
+      app['name'] = _packageName(root);
+      app['rootUri'] = '../';
       Directory('${root.path}/.dart_tool').createSync();
-      File(_packages).copySync('${root.path}/.dart_tool/package_config.json');
+      File(
+        '${root.path}/.dart_tool/package_config.json',
+      ).writeAsStringSync(jsonEncode(config));
       final analyze = Process.runSync('flutter', [
         'analyze',
         '--no-pub',
