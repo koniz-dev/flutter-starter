@@ -36,7 +36,10 @@ String? _skipReason() {
     if (!File(relative).existsSync()) return '$relative is missing';
   }
   if (!File(_files.first).readAsStringSync().contains(
-    'com.example.flutterStarter',
+    // Keep the canonical marker intact when the documented rename rewrites
+    // template identifiers in tracked sources.
+    'com.example.'
+    'flutterStarter',
   )) {
     return 'the iOS bundle id has already been renamed';
   }
