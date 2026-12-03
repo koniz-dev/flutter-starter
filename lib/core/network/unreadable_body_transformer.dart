@@ -26,6 +26,23 @@ class UnreadableBodyTransformer extends Transformer {
   /// The transformer that does the actual encoding and decoding.
   final Transformer inner;
 
+  /// The HTTP status of [error] when it is an unreadable body this
+  /// transformer reported, else null.
+  ///
+  /// dio drops the response when decoding throws, so `error.response` is
+  /// null; the status survives only on the carried [ServerException]. Code
+  /// that decides by status - retry, stale-cache fallback, 401 refresh -
+  /// reads it here so a mislabeled 503 is treated as a 503.
+  static int? unreadableStatus(DioException error) {
+    final carried = error.error;
+    if (error.response != null ||
+        carried is! ServerException ||
+        carried.code != DioExceptionMapper.unreadableResponseCode) {
+      return null;
+    }
+    return carried.statusCode;
+  }
+
   @override
   Future<String> transformRequest(RequestOptions options) =>
       inner.transformRequest(options);

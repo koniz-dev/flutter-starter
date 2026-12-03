@@ -8,6 +8,7 @@ import 'package:flutter_starter/core/config/app_config.dart';
 import 'package:flutter_starter/core/contracts/network_contracts.dart';
 import 'package:flutter_starter/core/contracts/storage_contracts.dart';
 import 'package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart';
+import 'package:flutter_starter/core/network/unreadable_body_transformer.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
 import 'package:flutter_starter/core/utils/date_formatter.dart';
 import 'package:flutter_starter/core/utils/json_helper.dart';
@@ -292,10 +293,13 @@ class CacheInterceptor extends Interceptor implements IHttpResponseCache {
         return (err.response?.statusCode ?? 0) >= 500;
       // The network did answer; the body then took too long to decode on
       // this device. Serving the stale copy would hide that, so it surfaces.
+      // A 5xx whose JSON-typed body did not parse: the same outage as a
+      // readable one, its status only on the carried exception.
+      case DioExceptionType.unknown:
+        return (UnreadableBodyTransformer.unreadableStatus(err) ?? 0) >= 500;
       case DioExceptionType.transformTimeout:
       case DioExceptionType.badCertificate:
       case DioExceptionType.cancel:
-      case DioExceptionType.unknown:
         return false;
     }
   }

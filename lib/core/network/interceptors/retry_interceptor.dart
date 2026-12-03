@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/logging/logging_service.dart';
 import 'package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart';
 import 'package:flutter_starter/core/network/request_body_replay.dart';
+import 'package:flutter_starter/core/network/unreadable_body_transformer.dart';
 
 /// Interceptor to automatically retry failed network requests
 ///
@@ -226,11 +227,18 @@ class RetryInterceptor extends Interceptor {
       return true;
     }
 
-    if (err.type == DioExceptionType.badResponse) {
-      final statusCode = err.response?.statusCode;
-      if (statusCode != null && (statusCode >= 500 && statusCode <= 599)) {
-        return true;
-      }
+    // A 5xx whose JSON-typed body did not parse arrives as `unknown`, its
+    // status only on the carried exception: a gateway's maintenance page is
+    // as transient as a readable 503.
+    final statusCode = switch (err.type) {
+      DioExceptionType.badResponse => err.response?.statusCode,
+      DioExceptionType.unknown => UnreadableBodyTransformer.unreadableStatus(
+        err,
+      ),
+      _ => null,
+    };
+    if (statusCode != null && (statusCode >= 500 && statusCode <= 599)) {
+      return true;
     }
 
     return false;
