@@ -1,0 +1,35 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_starter/core/errors/exception_to_failure_mapper.dart';
+import 'package:flutter_starter/core/errors/exceptions.dart';
+import 'package:flutter_starter/core/network/interceptors/error_interceptor.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _Adapter implements HttpClientAdapter {
+  @override
+  Future<ResponseBody> fetch(RequestOptions o, Stream<Uint8List>? s, Future<void>? c) async =>
+      ResponseBody.fromBytes(utf8.encode('<html>Bad Gateway</html>'), 200,
+          headers: {Headers.contentTypeHeader: ['application/json']});
+  @override
+  void close({bool force = false}) {}
+}
+
+void main() {
+  test('200 with a body that is not JSON', () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://api.test'))
+      ..httpClientAdapter = _Adapter()
+      ..interceptors.add(ErrorInterceptor());
+    try {
+      await dio.post<dynamic>('/auth/refresh');
+      fail('no throw');
+    } on DioException catch (e) {
+      final domain = e.error! as AppException;
+      final failure = ExceptionToFailureMapper.map(domain);
+      // ignore: avoid_print
+      print('dio type=${e.type} domain=${domain.runtimeType}(${domain.code}) '
+          'failure=${failure.runtimeType}(${failure.code}) msg=${failure.message}');
+    }
+  });
+}

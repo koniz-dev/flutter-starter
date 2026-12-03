@@ -1,0 +1,126 @@
+$ flutter test --reporter expanded test/core/network/unreadable_body_transformer_test.dart
+00:00 +0: loading test/core/network/unreadable_body_transformer_test.dart
+00:00 +0: a JSON-typed 200 body that does not parse is an unreadable response, not a lost connection
+00:00 +1: a JSON-typed 503 body that does not parse is an unreadable response, not a lost connection
+00:00 +2: a valid body still decodes
+00:00 +3: an invalid header value, raised before sending, is not blamed on the server
+00:00 +4: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/core/errors/dio_exception_mapper_test.dart
+00:00 +0: loading test/core/errors/dio_exception_mapper_test.dart
+00:00 +0: DioExceptionMapper Connection Timeout should map connectionTimeout to NetworkException
+00:00 +1: DioExceptionMapper Send Timeout should map sendTimeout to NetworkException
+00:00 +2: DioExceptionMapper Receive Timeout should map receiveTimeout to NetworkException
+00:00 +3: DioExceptionMapper Transform Timeout should map transformTimeout to NetworkException
+00:00 +4: DioExceptionMapper Transform Timeout should handle null message in transformTimeout
+00:00 +5: DioExceptionMapper Bad Response should map badResponse to ServerException with status code
+00:00 +6: DioExceptionMapper Bad Response should extract error message from nested error object
+00:00 +7: DioExceptionMapper Bad Response should use default message when response data is null
+00:00 +8: DioExceptionMapper Bad Response should extract error code from response data
+00:00 +9: DioExceptionMapper Bad Response should handle string response data
+00:00 +10: DioExceptionMapper Cancel should map cancel to NetworkException
+00:00 +11: DioExceptionMapper Connection Error should map connectionError to NetworkException
+00:00 +12: DioExceptionMapper Bad Certificate should map badCertificate to NetworkException
+00:00 +13: DioExceptionMapper Unknown carrying a domain exception returns the AppException an interceptor put in error
+00:00 +14: DioExceptionMapper Unknown carrying a domain exception a non-domain error is still mapped as before
+00:00 +15: DioExceptionMapper Unknown should map unknown with SocketException to NetworkException
+00:00 +16: DioExceptionMapper Unknown should map unknown to NetworkException
+00:00 +17: DioExceptionMapper Unknown does not blame the server for a bare FormatException: only UnreadableBodyTransformer knows it came from a response body
+00:00 +18: DioExceptionMapper Unknown passes the unreadable-body ServerException through
+00:00 +19: DioExceptionMapper Unknown keeps the type, code and status of a carried ServerFailure
+00:00 +20: DioExceptionMapper Unknown keeps the type and code of a carried NetworkFailure
+00:00 +21: DioExceptionMapper Unknown should handle null message in unknown error
+00:00 +22: DioExceptionMapper Status Code Messages should return appropriate message for 400
+00:00 +23: DioExceptionMapper Status Code Messages should return appropriate message for 401
+00:00 +24: DioExceptionMapper Status Code Messages should return appropriate message for 403
+00:00 +25: DioExceptionMapper Status Code Messages should return appropriate message for 404
+00:00 +26: DioExceptionMapper Status Code Messages should return appropriate message for 409
+00:00 +27: DioExceptionMapper Status Code Messages should return appropriate message for 422
+00:00 +28: DioExceptionMapper Status Code Messages should return appropriate message for 429
+00:00 +29: DioExceptionMapper Status Code Messages should return appropriate message for 500
+00:00 +30: DioExceptionMapper Status Code Messages should return appropriate message for 502
+00:00 +31: DioExceptionMapper Status Code Messages should return appropriate message for 503
+00:00 +32: DioExceptionMapper Status Code Messages should return appropriate message for 504
+00:00 +33: DioExceptionMapper Status Code Messages should return client error message for 4xx status codes
+00:00 +34: DioExceptionMapper Status Code Messages should return server error message for 5xx status codes
+00:00 +35: DioExceptionMapper Status Code Messages should return default message for null status code
+00:00 +36: DioExceptionMapper Status Code Messages should return default message when response is null
+00:00 +37: DioExceptionMapper Error Message Extraction Edge Cases should extract message from error_message field
+00:00 +38: DioExceptionMapper Error Message Extraction Edge Cases should extract message from msg field
+00:00 +39: DioExceptionMapper Error Message Extraction Edge Cases should extract message from error as string
+00:00 +40: DioExceptionMapper Error Message Extraction Edge Cases should extract error code from error_code field
+00:00 +41: DioExceptionMapper Error Message Extraction Edge Cases should extract error code from errorCode field
+00:00 +42: DioExceptionMapper Error Message Extraction Edge Cases should handle empty string response data
+00:00 +43: DioExceptionMapper Error Message Extraction Edge Cases should handle unknown error with Network is unreachable
+00:00 +44: DioExceptionMapper Error Message Extraction Edge Cases should handle nested error with error field as string
+00:00 +45: DioExceptionMapper Error Message Extraction Edge Cases should handle nested error with error.error field
+00:00 +46: DioExceptionMapper Error Message Extraction Edge Cases should handle empty nested error object
+00:00 +47: DioExceptionMapper Error Message Extraction Edge Cases should handle null message in connectionTimeout
+00:00 +48: DioExceptionMapper Error Message Extraction Edge Cases should handle null message in sendTimeout
+00:00 +49: DioExceptionMapper Error Message Extraction Edge Cases should handle null message in receiveTimeout
+00:00 +50: DioExceptionMapper Error Message Extraction Edge Cases should handle null message in cancel
+00:00 +51: DioExceptionMapper Error Message Extraction Edge Cases should handle null message in connectionError
+00:00 +52: DioExceptionMapper Error Message Extraction Edge Cases should handle null message in badCertificate
+00:00 +53: DioExceptionMapper bodies with non-String fields criterion 1: a NestJS-style list message maps to a 400 with the items joined
+00:00 +54: DioExceptionMapper bodies with non-String fields criterion 2: an int or num code is kept as text
+00:00 +55: DioExceptionMapper bodies with non-String fields criterion 3: non-String values in any message or code field never throw
+00:00 +56: DioExceptionMapper bodies with non-String fields criterion 4: a nested error.code is read alongside error.message
+00:00 +57: DioExceptionMapper bodies with non-String fields an empty list message falls back to the status message
+00:00 +58: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/features/auth/integration/auth_flow_test.dart
+00:00 +0: loading test/features/auth/integration/auth_flow_test.dart
+00:00 +0: HTTP login, protected request, refresh/replay and logout wire contract
+00:00 +1: concurrent HTTP401 requests share one refresh and both replay
+00:01 +2: logout during HTTP refresh cannot revive or replay the ended session
+00:01 +3: HTTP login rejected credentials fails without storing credentials
+00:01 +4: HTTP login malformed auth fields fails without storing credentials
+00:01 +5: HTTP login malformed JSON fails without storing credentials
+00:01 +6: HTTP rejected refresh terminates the session and clears cached bodies
+00:01 +7: HTTP malformed refresh terminates the session and clears cached bodies
+00:01 +8: HTTP refresh whose JSON body does not parse keeps the session and fails the request as unreadable, not offline
+00:01 +9: HTTP replay after a refresh reports a non-JSON body as unreadable
+00:01 +10: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/core/network/forced_logout_cache_test.dart
+00:00 +0: loading test/core/network/forced_logout_cache_test.dart
+00:00 +0: forced logout empties the HTTP response cache criterion 1: a 401 whose refresh fails clears the cache
+00:00 +1: forced logout empties the HTTP response cache criterion 2: the same holds when there is no refresh token at all
+00:00 +2: forced logout empties the HTTP response cache criterion 2 (second call site): a replay the server refuses with 401 clears the cache before rejecting
+00:00 +3: the two logout paths are equivalent explicit logout() and forced _logoutUser() leave identical device state
+00:00 +4: the two logout paths are equivalent the two paths stay equivalent when the user-blob removal throws an Exception
+00:00 +5: the two logout paths are equivalent the two paths stay equivalent when the user-blob removal throws an Error
+00:00 +6: cache clearing is best-effort a throwing clearCache() still completes the handler
+00:00 +7: the cache dependency is optional an AuthInterceptor with no cache attached still forces a clean logout
+00:00 +8: a transient refresh failure leaves the session alone criterion 1: a RECEIVE_TIMEOUT leaves tokens, user blob, HTTP cache and session intact
+00:00 +9: a transient refresh failure leaves the session alone criterion 2: a 503 leaves tokens, user blob, HTTP cache and session intact
+00:00 +10: a transient refresh failure leaves the session alone criterion 3: a failure tagged REFRESH_TOKEN_EXPIRED still forces the full teardown
+00:00 +11: a transient refresh failure leaves the session alone the code core matches on is the one the auth slice sets
+00:01 +12: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/core/localization/failure_localizations_test.dart
+00:00 +0: loading test/core/localization/failure_localizations_test.dart
+00:00 +0: criterion 1: no transport text survives a dio DioExceptionType.connectionTimeout failure
+00:00 +1: criterion 1: no transport text survives a dio DioExceptionType.sendTimeout failure
+00:00 +2: criterion 1: no transport text survives a dio DioExceptionType.receiveTimeout failure
+00:00 +3: criterion 1: no transport text survives a dio DioExceptionType.badCertificate failure
+00:00 +4: criterion 1: no transport text survives a dio DioExceptionType.badResponse failure
+00:00 +5: criterion 1: no transport text survives a dio DioExceptionType.cancel failure
+00:00 +6: criterion 1: no transport text survives a dio DioExceptionType.connectionError failure
+00:00 +7: criterion 1: no transport text survives a dio DioExceptionType.unknown failure
+00:00 +8: criterion 1: no transport text survives a dio DioExceptionType.transformTimeout failure
+00:00 +9: criterion 1: no transport text survives a ServerFailure with no code falls back by type
+00:00 +10: criterion 1: no transport text survives a NetworkFailure with no code falls back by type
+00:00 +11: criterion 1: no transport text survives a CacheFailure with no code falls back by type
+00:00 +12: criterion 1: no transport text survives a ValidationFailure with no code falls back by type
+00:00 +13: criterion 1: no transport text survives a AuthFailure with no code falls back by type
+00:00 +14: criterion 1: no transport text survives a PermissionFailure with no code falls back by type
+00:00 +15: criterion 1: no transport text survives a UnknownFailure with no code falls back by type
+00:00 +16: criterion 1: no transport text survives a NotFoundFailure with no code falls back by type
+00:00 +17: criterion 1: no transport text survives the subtype fallbacks are distinct, so the type still informs
+00:00 +18: criterion 1: no transport text survives a code a backend invented is not echoed either
+00:00 +19: criterion 1: no transport text survives every code DioExceptionMapper and AuthRepositoryImpl emit has its own mapping
+00:00 +20: criterion 2: the vi string is the vi ARB value CONNECTION_ERROR in vi
+00:00 +21: criterion 2: the vi string is the vi ARB value every failure key is translated in all four locales
+00:00 +22: All tests passed!
+exit: 0
