@@ -51,7 +51,10 @@ abstract class IRealtimeClient {
   /// implementation never connects at all (for example a no-op client).
   Future<void> connect(String url);
 
-  /// Disconnect and cleanup resources
+  /// Disconnect and clean up resources owned by the current attempt.
+  ///
+  /// Retired connections must not publish late messages or errors into a later
+  /// connection's stream. The public stream remains open for reconnects.
   void disconnect();
 
   /// Send data to the real-time server
