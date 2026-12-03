@@ -287,19 +287,35 @@ void main() {
         expect(result.code, 'UNKNOWN_NETWORK_ERROR');
       });
 
-      test('maps a JSON-typed body that does not parse to an unreadable '
-          'ServerException with no status, not a lost connection', () {
+      test('does not blame the server for a bare FormatException: only '
+          'UnreadableBodyTransformer knows it came from a response body', () {
+        // An invalid header value or a malformed URL arrives in this shape,
+        // before anything was sent.
         final result = DioExceptionMapper.map(
           DioException(
             requestOptions: requestOptions,
-            error: const FormatException('Unexpected character'),
+            error: const FormatException('Invalid HTTP header field value'),
           ),
         );
 
-        expect(result, isA<ServerException>());
-        expect(result.code, DioExceptionMapper.unreadableResponseCode);
-        expect(result.code, 'UNREADABLE_RESPONSE');
-        expect((result as ServerException).statusCode, isNull);
+        expect(result, isA<NetworkException>());
+        expect(result.code, 'UNKNOWN_NETWORK_ERROR');
+      });
+
+      test('passes the unreadable-body ServerException through', () {
+        const unreadable = ServerException(
+          'Unreadable response: x',
+          code: DioExceptionMapper.unreadableResponseCode,
+        );
+        final result = DioExceptionMapper.map(
+          DioException(requestOptions: requestOptions, error: unreadable),
+        );
+
+        expect(result, same(unreadable));
+        expect(
+          DioExceptionMapper.unreadableResponseCode,
+          'UNREADABLE_RESPONSE',
+        );
       });
 
       test('keeps the type, code and status of a carried ServerFailure', () {

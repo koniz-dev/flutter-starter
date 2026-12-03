@@ -7,7 +7,10 @@ import 'package:flutter_starter/core/errors/failures.dart';
 /// Mapper for converting DioException to domain exceptions
 class DioExceptionMapper {
   /// The code of the [ServerException] for a response body that claims to be
-  /// JSON and does not parse. See [map].
+  /// JSON and does not parse. `UnreadableBodyTransformer` (in
+  /// `core/network`) raises it, because only the transformer can tell a
+  /// decoding failure from a [FormatException] raised before anything was
+  /// sent, such as an invalid header value.
   static const String unreadableResponseCode = 'UNREADABLE_RESPONSE';
 
   /// Converts a [DioException] to an appropriate domain exception
@@ -15,8 +18,10 @@ class DioExceptionMapper {
   /// Maps different DioException types to domain exceptions:
   /// - Connection/timeout errors (including transformTimeout) → NetworkException
   /// - Bad response (4xx, 5xx) → ServerException
-  /// - A JSON-typed body that does not parse → ServerException with
-  ///   [unreadableResponseCode] and no status code
+  /// - An [AppException] already carried (a JSON-typed body that did not
+  ///   parse arrives as one, with [unreadableResponseCode]), or a
+  ///   [ServerFailure] / [NetworkFailure] an interceptor rejected with →
+  ///   that exception, or the matching one
   /// - Other errors → NetworkException
   static AppException map(DioException exception) {
     switch (exception.type) {
@@ -117,19 +122,6 @@ class DioExceptionMapper {
             'Network error: '
             '${exception.message ?? 'Unable to connect to network'}',
             code: 'NETWORK_ERROR',
-          );
-        }
-        // dio's JSON transformer throws this when a response says it is JSON
-        // and is not: a truncated body, a proxy's HTML page. The server did
-        // answer, so it is not a lost connection. dio decodes before it
-        // checks the status and drops the response when decoding throws, so
-        // the status is unknown here: a mislabeled 503 looks the same as a
-        // garbage 200. Hence a ServerException (callers treat it like a 5xx:
-        // a refresh that fails this way keeps the session) with no status.
-        if (carried is FormatException) {
-          return ServerException(
-            'Unreadable response: ${carried.message}',
-            code: unreadableResponseCode,
           );
         }
         // Default to network exception for unknown errors

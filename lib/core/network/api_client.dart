@@ -5,6 +5,7 @@
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_starter/core/network/unreadable_body_transformer.dart';
 import 'package:flutter_starter/core/config/app_config.dart';
 import 'package:flutter_starter/core/contracts/network_contracts.dart';
 import 'package:flutter_starter/core/constants/api_endpoints.dart';
@@ -116,6 +117,11 @@ class ApiClient {
         },
       ),
     );
+
+    // A JSON-typed body that does not parse is the server's answer, not a lost
+    // connection. Only the transformer can tell it from a FormatException
+    // raised before the request was sent; see UnreadableBodyTransformer.
+    dio.transformer = UnreadableBodyTransformer(dio.transformer);
 
     // SSL Pinning Configuration.
     //
