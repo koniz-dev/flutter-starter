@@ -1,0 +1,97 @@
+$ flutter test --reporter expanded test/features/tasks/presentation/screens/tasks_list_screen_test.dart
+00:00 +0: loading test/features/tasks/presentation/screens/tasks_list_screen_test.dart
+00:00 +0: TasksListScreen Delete is disabled while a toggle of that task is pending
+00:02 +1: TasksListScreen should display loading indicator when loading
+00:02 +2: TasksListScreen should display empty state when no tasks
+00:02 +3: TasksListScreen should display tasks list
+00:02 +4: TasksListScreen should display error message on error
+00:02 +5: TasksListScreen should show add task dialog when FAB is tapped
+00:02 +6: TasksListScreen should create task when form is submitted
+00:03 +7: TasksListScreen a failed create keeps the add dialog open with what the user typed and the failure, and blocks a second tap meanwhile
+00:03 +8: TasksListScreen a successful create closes the add dialog
+00:03 +9: TasksListScreen should toggle task completion when checkbox is tapped
+00:03 +10: TasksListScreen should refresh when refresh button is tapped
+00:03 +11: TasksListScreen should show delete confirmation dialog
+00:03 +12: TasksListScreen should handle pull-to-refresh
+00:03 +13: TasksListScreen should disable refresh button when loading
+00:03 +14: TasksListScreen should display completed and incomplete tasks separately
+00:04 +15: TasksListScreen should handle error retry button
+00:04 +16: TasksListScreen should handle canceling add task dialog
+00:04 +17: TasksListScreen should display task with description
+00:04 +18: TasksListScreen should display task without description
+00:04 +19: TasksListScreen should display completed task with strikethrough
+00:04 +20: TasksListScreen should create task with description in dialog
+00:04 +21: TasksListScreen should validate title in add task dialog
+00:04 +22: TasksListScreen rejects a whitespace-only title in add task dialog
+00:04 +23: TasksListScreen mutation races and refresh double-tapping a checkbox toggles exactly once
+00:04 +24: TasksListScreen mutation races and refresh the checkbox stays disabled while the reload after a toggle is in flight
+00:04 +25: TasksListScreen mutation races and refresh a failed mutation keeps the loaded list on screen
+00:05 +26: TasksListScreen mutation races and refresh pull-to-refresh works in the empty state
+00:05 +27: TasksListScreen mutation races and refresh pull-to-refresh works in the error state
+00:05 +28: TasksListScreen date rendering every task row renders its createdAt using the screen locale
+00:05 +29: TasksListScreen date rendering the date is rendered, not the raw DateTime.toString()
+00:05 +30: TasksListScreen date rendering Vietnamese task dates use the resolved screen locale
+00:05 +31: TasksListScreen date rendering a row without a description still shows its date
+00:05 +32: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/shared/accessibility/single_button_node_test.dart
+00:00 +0: loading test/shared/accessibility/single_button_node_test.dart
+00:00 +0: AccessibleButton criterion 1: one button node, carrying the label and the tap
+00:01 +1: AccessibleButton criterion 2: disabled is reflected in the single node
+00:01 +2: AccessibleButton criterion 2: loading is reflected in the single node
+00:01 +3: AccessibleIconButton criterion 1: one button node, carrying the label and the tap
+00:01 +4: AccessibleIconButton criterion 2: disabled is reflected in the single node
+00:01 +5: criterion 3: HomeScreen meets labeledTapTargetGuideline
+00:01 +6: AccessibleButton with a null onPressed reads as disabled
+00:01 +7: AccessibleIconButton with a null onPressed reads as disabled
+00:01 +8: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/shared/widgets/language_switcher_not_saved_test.dart
+00:00 +0: loading test/shared/widgets/language_switcher_not_saved_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: LanguageSwitcher: a rejected write says the choice was not saved
+00:01 +1: LanguageSwitcher: a stored write shows nothing
+00:01 +2: LanguageSelectionScreen: a rejected write says the choice was not saved after the screen closes
+00:02 +3: (tearDownAll)
+00:02 +3: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/features/feature_flags/presentation/widgets/feature_flag_builder_test.dart
+00:00 +0: loading test/features/feature_flags/presentation/widgets/feature_flag_builder_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: FeatureFlagBuilder should show enabled builder when flag is enabled
+00:01 +1: FeatureFlagBuilder should show disabled builder when flag is disabled
+00:01 +2: FeatureFlagBuilder should show loading builder when loading
+00:01 +3: FeatureFlagBuilder should show default loading indicator when no loading builder
+00:01 +4: FeatureFlagBuilder on error renders the flag default (true)
+00:01 +5: FeatureFlagBuilder on error renders the flag default (false)
+00:01 +6: FeatureFlagBuilder should show nothing when disabled and no disabled builder
+00:02 +7: FeatureFlagWidget should show child when flag is enabled
+00:02 +8: FeatureFlagWidget should show fallback when flag is disabled
+00:02 +9: FeatureFlagWidget should show nothing when disabled and no fallback
+00:02 +10: (tearDownAll)
+00:02 +10: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/core/network/unreadable_body_transformer_test.dart
+00:00 +0: loading test/core/network/unreadable_body_transformer_test.dart
+00:00 +0: a JSON-typed 200 body that does not parse is an unreadable response, not a lost connection
+00:00 +1: a JSON-typed 401 body that does not parse is an unreadable response, not a lost connection
+00:00 +2: a JSON-typed 503 body that does not parse is an unreadable response, not a lost connection
+00:00 +3: a valid body still decodes
+00:00 +4: an invalid header value, raised before sending, is not blamed on the server
+00:00 +5: a 5xx unreadable body is retried like a readable 5xx
+00:00 +6: a 4xx unreadable body is not retried
+00:00 +7: a 503 unreadable body falls back to the stale cache entry
+00:00 +8: a 404 unreadable body does not fall back to the stale cache entry
+00:00 +9: unreadableStatus reads only the transformer's own exception
+00:00 +10: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/core/performance/performance_providers_test.dart
+00:00 +0: loading test/core/performance/performance_providers_test.dart
+00:00 +0: performanceServiceProvider should provide IPerformanceService instance
+00:00 +1: performanceServiceProvider should provide NoOpPerformanceService by default
+00:00 +2: performanceServiceProvider should provide singleton instance
+00:00 +3: performanceServiceProvider should be accessible as Provider
+00:00 +4: Provider Integration should work with ProviderContainer
+00:00 +5: Provider Integration should handle multiple reads
+00:00 +6: All tests passed!
+exit: 0

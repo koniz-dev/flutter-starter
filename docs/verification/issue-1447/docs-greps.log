@@ -1,0 +1,27 @@
+$ git grep -n "floats on stable" docs   # expect nothing
+exit: 1
+
+$ git grep -n performanceInterceptorProvider   # expect nothing
+exit: 1
+
+$ git grep -n "storageServiceProvider\|keyValueStoreProvider" docs/api/examples/common-patterns.md
+docs/api/examples/common-patterns.md:107:Read app preferences through `keyValueStoreProvider` (`IKeyValueStore`), as the
+docs/api/examples/common-patterns.md:110:swap; code that reads the concrete `storageServiceProvider` keeps writing to
+docs/api/examples/common-patterns.md:114:final storage = ref.read(keyValueStoreProvider);
+
+$ git grep -n "AppTheme.light\|equatable\|BrandTokens" docs/guides/migration/customization-guide.md
+docs/guides/migration/customization-guide.md:110:- `equatable`: `Failure` (`lib/core/errors/failures.dart`) extends `Equatable`.
+docs/guides/migration/customization-guide.md:285:`AppTheme`: `AppTheme.light(tokens)` and `AppTheme.dark(tokens)` build the
+docs/guides/migration/customization-guide.md:294:class BrandTokens extends DefaultDesignTokens {
+docs/guides/migration/customization-guide.md:295:  const BrandTokens();
+docs/guides/migration/customization-guide.md:305:theme: AppTheme.light(const BrandTokens()),
+docs/guides/migration/customization-guide.md:306:darkTheme: AppTheme.dark(const BrandTokens()),
+
+$ git grep -n "format_dart.sh" docs/guides/onboarding/fork-and-customize.md .github/workflows/scripts-smoke.yml
+.github/workflows/scripts-smoke.yml:437:        run: ./scripts/dev/format_dart.sh --check
+docs/guides/onboarding/fork-and-customize.md:78:   ./scripts/dev/format_dart.sh
+
+$ git grep -n "overrideWith" lib/core/performance
+lib/core/performance/infrastructure/firebase_performance_service.dart.template:25:///   performanceServiceProvider.overrideWith(
+lib/core/performance/performance.dart:21:///   performanceServiceProvider.overrideWith(
+lib/core/performance/performance_providers.dart:16:///   performanceServiceProvider.overrideWith(

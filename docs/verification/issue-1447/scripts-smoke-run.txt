@@ -1,0 +1,2 @@
+scripts-smoke.yml manual-rename, dispatched on the PR branch (head 628175619479):
+https://github.com/koniz-dev/flutter-starter/actions/runs/47171139693  conclusion: success

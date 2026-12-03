@@ -1,0 +1,4 @@
+$ dart run tool/check_docs.dart
+test paths: scanned 77 file(s); 0 missing
+
+OK: documentation checks passed.
