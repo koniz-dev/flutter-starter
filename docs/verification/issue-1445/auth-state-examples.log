@@ -1,0 +1,12 @@
+$ flutter test --reporter expanded test/docs/auth_state_examples_test.dart
+00:00 +0: loading test/docs/auth_state_examples_test.dart
+00:00 +0: api-integration.md quotes AuthGuard as this test runs it
+00:00 +1: auth/providers.md quotes userProvider as this test runs it
+00:00 +2: the documented AuthGuard and userProvider follow sign-in and sign-out
+00:01 +3: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/docs/api_integration_snippets_test.dart
+00:00 +0: loading test/docs/api_integration_snippets_test.dart
+00:00 +0: every self-contained dart snippet in api-integration.md analyzes with no error or warning
+00:02 +1: All tests passed!
+exit: 0
