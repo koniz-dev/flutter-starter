@@ -1,0 +1,19 @@
+G3 postmerge security review — issue1441 / PR1443
+Base:9766b15102ecef5bb09e730034b1f12f08ad4456
+Reviewed PR head:11e12dff85f9d702be3ecac5f3d224da6c5168c8
+Merge:0e1a5e46e684cfb6eaa28e9b581b97eed7498a17
+Both Git trees:8a940af9dd9ab85df036290b9622f59b7fae7a11
+
+Result: no actionable security findings in the merged change.
+
+Confirmed exact reviewed/merged tree parity and the same three-file scope. Reviewed ownership transitions, retired event filtering, synchronous connector failure, timeout/cancellation/overlap and close/error cleanup against the installed Dart/WebSocket implementation. Active/pending references are cleared before their owners are retired. Incoming data/error/done use active-attempt identity; detaching the old subscription prevents newly arriving old-context events from reaching the reusable public stream. This does not promise retraction of events already published to a subscriber before disconnect, nor claim an observed cross-user leak in the default one-client-per-session provider.
+
+The _transport function and release-mode predicate are byte-identical to the base. TLS pinning, HTTPS-only redirect-hop checks, proxy handling and browser-owned TLS policy are unchanged. No auth/token/cache/session-provider wiring, interceptor ordering, dependency, deploy secret or RASP implementation changed. HttpClient ownership is per attempt and only non-null clients created for that attempt are closed; the SDK/browser default transport stays unowned. Idempotent old-attempt cleanup cannot close a newer attempt's client. Async subscription/sink cleanup failures are observed with ignore(). Upgraded sockets have separate lifetimes from their borrowed HTTP handshake clients.
+
+Affected logging/error flow retains redacted safeUrl messages and handshake WebSocketChannelException reconstruction; this cleanup refactor adds no raw URL/error logging or credential storage. Synchronous connector failure still rethrows its pre-existing error after releasing the new client. New tests use synthetic test-pin/example.invalid values only. Inspected changed source and currently available issue1441 public evidence files; credential-pattern scan found zero matches. Later artifact additions still require the closing session's final public scan.
+
+Read current-head quality/strip jobs and summaries: all conclusions SUCCESS at11e12dff85f; Quality5058 pass/16 skip,97.40%, all five Strip analyzers/test suites pass. These are inspected external results, not independently rerun tests. Postmerge acceptance is still running and remains a separate gate.
+
+Limits: read-only source and available-artifact review; no Flutter/Dart command run. No real-device, vendor/RASP, OS vault, store signing, production backend or physical network guarantee inferred. Existing real-loopback/TLS/pinning/redirect/release/provider tests complement source review; their exact focused outcome and final acceptance remain for the implementing session to inspect and record. No concrete new attack/exposure path found, so no security issue filed.
+
+Available artifacts/source scanned: 26 files; suspicious credential-pattern matches:0.

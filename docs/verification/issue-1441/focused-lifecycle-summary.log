@@ -1,0 +1,15 @@
+00:02 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: disconnect detaches incoming events and closes owned transport once
+00:02 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: reconnect accepts only the current peer and keeps its transport open
+00:02 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: remote close retires owned resources
+00:02 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: remote error retires owned resources
+00:03 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: failed handshake releases its transport
+00:03 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: cancelled and superseded handshakes cannot close a newer transport
+00:03 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: cancelled and superseded handshakes cannot close a newer transport
+00:03 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: cancelled and superseded handshakes cannot close a newer transport
+00:03 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: timeout releases transport even when ready completes later
+00:03 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: timeout releases transport even when ready completes later
+00:03 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: timeout releases transport even when ready completes later
+00:03 +39: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: timeout releases transport even when ready completes later
+00:03 +40: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: synchronous connector failure releases its owned transport
+00:03 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: synchronous connector failure releases its owned transport
+00:07 +85: All tests passed!

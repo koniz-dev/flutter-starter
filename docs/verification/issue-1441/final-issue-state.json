@@ -1,0 +1,37 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZwQ",
+      "name": "epic:core-network",
+      "description": "lib/core/network: Dio ApiClient, interceptors, realtime/WebSocket",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "state": "OPEN"
+}

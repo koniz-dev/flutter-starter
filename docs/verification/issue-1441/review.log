@@ -1,0 +1,28 @@
+Independent premerge adversarial review — issue1441
+Scope: working diff on codex/realtime-resource-lifecycle-1441, based on9766b15102ecef5bb09e730034b1f12f08ad4456. Read actual issue criteria and all three paths: raw client, contract documentation and lifecycle regression tests. Read the installed web_socket_channel adapter/IO code and Dart SDK WebSocket/customClient and Stream contract implementations.
+
+Result: no actionable findings in this source revision.
+
+The attempt object owns exactly one newly created pinned/HTTPS-only HttpClient, channel and eventual subscription. Disconnect clears the active/pending references before retiring them; incoming data/error/done guard active-attempt identity. The public broadcast stream remains open for reconnection. Per-attempt idempotence prevents late timeout/cancellation/handshake completion cleanup from closing the next attempt's transport. Null/default transport remains unowned and untouched. Synchronous connector failure closes the created transport before rethrowing. Remote close/error retain their established public-event behavior.
+
+Dart WebSocket.connect borrows the customClient, so explicitly releasing that owner is appropriate; upgraded sockets have their own lifetime. The native pinned/HTTPS policy and redirect setup remain unchanged. Web has no HttpClient owner and retains its browser-controlled transport. Async cancel/close failures are observed via ignore(), preserving cleanup's no-unhandled-future behavior. The real socket/HTTP implementations do not require defensive support for an arbitrary connector throwing from an invalid stream's listen/close operations.
+
+Considered events arriving before subscription assignment: Dart's Stream contract explicitly promises no events until the code doing listen has completed (local SDK async/stream_controller.dart:348–357), and says adding from onListen is always wrong. A synchronous callback before listen returns would be an invalid transport, not a demonstrated regression to file.
+
+The eight new tests exercise retired data, actual subscription cancellation, reconnect isolation, remote close/error, failed/cancelled/superseded/timed-out handshakes and synchronous connector failure. They assert both event behavior and attempt-specific transport ownership. Existing real loopback/TLS/pinning/redirect/release/provider tests are the complementary runtime evidence the implementer must inspect; this read-only review did not run Flutter/Dart or claim those outcomes. No unrelated surface change identified.
+
+Diff whitespace check passed. Current source hashes below identify the reviewed revision; committed-head and PR parity remain to be confirmed after publication. Full local/remote gates and postmerge acceptance are not inferred from source review.
+{
+  "lib/core/network/realtime/raw_websocket_client.dart": "3fa7de174efbcc142254dbc6c735e60f9449515f51e2311f756854a1da2b42a2",
+  "lib/core/network/realtime/i_realtime_client.dart": "b14aaf2f1211fb70795365039736f8d9e6c1f624c51a1a3aaf3afcf2cac2aaf4",
+  "test/core/network/realtime/realtime_resource_lifecycle_test.dart": "8db31f853cae86b3fee41df5fb18f9fbecac865cb18e695c565a10482b8bbe18"
+}
+
+Committed-head confirmation:11e12dff85f9d702be3ecac5f3d224da6c5168c8, parent9766b15102ecef5bb09e730034b1f12f08ad4456. Exactly the three reviewed paths; production and contract documentation hashes are byte-identical to the reviewed revision. Re-read the final test file: changes are sink.close tearoff stubbing, a disconnect cascade and Dart wildcard parameters. Assertions/behavior unchanged; no additional actionable findings. Main tracked tree clean. No Flutter/Dart command was run during the full audit. PR parity remains pending.
+{
+  "lib/core/network/realtime/raw_websocket_client.dart": "3fa7de174efbcc142254dbc6c735e60f9449515f51e2311f756854a1da2b42a2",
+  "lib/core/network/realtime/i_realtime_client.dart": "b14aaf2f1211fb70795365039736f8d9e6c1f624c51a1a3aaf3afcf2cac2aaf4",
+  "test/core/network/realtime/realtime_resource_lifecycle_test.dart": "8db31f853cae86b3fee41df5fb18f9fbecac865cb18e695c565a10482b8bbe18"
+}
+
+Remote PR parity confirmed: https://github.com/koniz-dev/flutter-starter/pull/1443 reports head11e12dff85f9d702be3ecac5f3d224da6c5168c8 and base9766b15102ecef5bb09e730034b1f12f08ad4456, exactly the independently reviewed pair. All three changed paths match. No source change or new actionable finding. No Flutter/Dart run. Runtime/CI/postmerge outcomes remain the implementing session’s separate gates.

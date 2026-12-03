@@ -1,0 +1,23 @@
+Regression suite against previous source:0 pass/8 failures; exit1.
+00:00 +0 -1: disconnect detaches incoming events and closes owned transport once [E]
+  Expected: ['current']
+    Actual: ['current', 'retired']
+00:00 +0 -2: reconnect accepts only the current peer and keeps its transport open [E]
+  Expected: ['new-context']
+    Actual: ['old-context', 'new-context']
+00:00 +0 -3: remote close retires owned resources [E]
+  No matching calls (actually, no calls at all).
+00:00 +0 -4: remote error retires owned resources [E]
+  Expected: <1>
+    Actual: <0>
+00:00 +0 -5: failed handshake releases its transport [E]
+  No matching calls (actually, no calls at all).
+00:00 +0 -6: cancelled and superseded handshakes cannot close a newer transport [E]
+  No matching calls (actually, no calls at all).
+  Expected: throws <Instance of 'WebSocketChannelException'>
+    Actual: <Instance of 'Future<void>'>
+00:10 +0 -7: timeout releases transport even when ready completes later [E]
+  No matching calls (actually, no calls at all).
+00:10 +0 -8: synchronous connector failure releases its owned transport [E]
+  No matching calls (actually, no calls at all).
+00:10 +0 -8: Some tests failed.

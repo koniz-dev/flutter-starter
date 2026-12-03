@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nAt9766b15102ecef5bb09e730034b1f12f08ad4456, RawWebSocketClientImpl discards channel fields and closes the sink but retains its stream subscription. The data callback forwards unconditionally, unlike the error/done callbacks. Late data from a retired connection can therefore appear after disconnect or after reconnecting to another endpoint/context. Its private `_transport()` also creates a pinned/HTTPS-only HttpClient on each attempt without retaining or closing it on success/disconnect, failure, timeout or cancellation. Dart\u2019s WebSocket.connect borrows a customClient rather than owning its lifetime.\n\nThis falls short of the starter\u2019s bounded, replaceable realtime contract and `disconnect and cleanup resources` promise. The default session-scoped provider creates a new client per session, so this finding does not assert a demonstrated cross-user leak there.\n\nReproduction: [probe source](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-03-followup/probes.dart), [actual failures](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-03-followup/probes.log). A controlled established channel emits old-context-message after disconnect and it reaches the client stream; an injected pinned HttpClient has no close call. Existing tests cover close state and handshake cancellation, but not these retired-resource paths.\n\n## Acceptance criteria\n\n1. Disconnect detaches the established channel subscription and suppresses its late data/error/done events. After reconnect, only the active attempt\u2019s data reaches the public stream. The public stream stays usable for reconnects and intentional disconnect emits no remote-close error.\n2. Every client-created pinned/HTTPS-only handshake HttpClient is released exactly once on disconnect, remote close/error, failed/timed-out/cancelled/superseded handshake and synchronous connector failure. Cleanup of an old attempt cannot close the current attempt\u2019s transport. Default shared/unowned transport is not closed.\n3. Regression tests fail against the old implementation and pass with the fix; preserve real loopback connect/send/receive, remote-close, pinning, TLS redirect/release guard and provider/session-disposal behavior, with no unhandled async cleanup errors.\n4. Full local/current-head PR gates, independent network-surface review, postmerge acceptance and committed evidence pass. Keep the public contract compatible and avoid unrelated feature/dependency changes.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZwQ",
+      "name": "epic:core-network",
+      "description": "lib/core/network: Dio ApiClient, interceptors, realtime/WebSocket",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1441,
+  "title": "fix(realtime): retire socket subscriptions and owned handshake transports"
+}

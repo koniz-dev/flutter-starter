@@ -1,0 +1,42 @@
+Quality gate	Analyze code	2026-12-03T13:00:39.2431847Z No issues found! (ran in 21.9s)
+Quality gate	Run tests (random order)	2026-12-03T13:00:40.7320648Z echo "Test order seed: ${seed:-unknown}"
+Quality gate	Run tests (random order)	2026-12-03T13:00:40.7321074Z echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	Run tests (random order)	2026-12-03T13:13:18.9979179Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: disconnect detaches incoming events and closes owned transport once
+Quality gate	Run tests (random order)	2026-12-03T13:13:18.9984867Z │ #1   main.openNext (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:85:31)
+Quality gate	Run tests (random order)	2026-12-03T13:13:18.9994334Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:97:11)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0014262Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:98:11)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0023154Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:76:12)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0116857Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: reconnect accepts only the current peer and keeps its transport open
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0123384Z │ #1   main.openNext (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:85:31)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0131605Z │ #1   main.openNext (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:85:31)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0153065Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:76:12)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0306438Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: remote error retires owned resources
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0311432Z │ #1   main.openNext (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:85:31)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0327655Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:150:16)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0332418Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:76:12)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0565431Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: timeout releases transport even when ready completes later
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0571344Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:207:13)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0590012Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:213:11)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0599401Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:76:12)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0644407Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: failed handshake releases its transport
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0649512Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:157:31)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0668617Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:76:12)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0747352Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: remote close retires owned resources
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0753956Z │ #1   main.openNext (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:85:31)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0785684Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:150:16)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0802743Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:76:12)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0910420Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: cancelled and superseded handshakes cannot close a newer transport
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0916540Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:172:28)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0926208Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:177:14)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0934650Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:179:29)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0955099Z │ #1   main.openNext (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:85:31)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.0994868Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:76:12)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.1042598Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart: synchronous connector failure releases its owned transport
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.1051034Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:225:15)
+Quality gate	Run tests (random order)	2026-12-03T13:13:19.1132543Z │ #1   main.<anonymous closure> (file:///home/runner/work/flutter-starter/flutter-starter/test/core/network/realtime/realtime_resource_lifecycle_test.dart:76:12)
+Quality gate	Run tests (random order)	2026-12-03T13:14:46.1797579Z 🎉 5058 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-03T13:14:46.3608064Z Test order seed: 1774045600
+Quality gate	Enforce minimum coverage	2026-12-03T13:14:46.3661522Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	Enforce minimum coverage	2026-12-03T13:14:46.3980845Z   Total lines: 5893
+Quality gate	Enforce minimum coverage	2026-12-03T13:14:46.3981219Z   Covered lines: 5740
+Quality gate	Enforce minimum coverage	2026-12-03T13:14:46.3981490Z   Coverage: 97.40%
