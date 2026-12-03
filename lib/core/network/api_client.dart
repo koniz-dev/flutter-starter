@@ -5,7 +5,6 @@
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_starter/core/network/unreadable_body_transformer.dart';
 import 'package:flutter_starter/core/config/app_config.dart';
 import 'package:flutter_starter/core/contracts/network_contracts.dart';
 import 'package:flutter_starter/core/constants/api_endpoints.dart';
@@ -20,6 +19,7 @@ import 'package:flutter_starter/core/network/interceptors/error_interceptor.dart
 import 'package:flutter_starter/core/network/interceptors/performance_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/retry_interceptor.dart';
 import 'package:flutter_starter/core/network/ssl_pinning.dart';
+import 'package:flutter_starter/core/network/unreadable_body_transformer.dart';
 import 'package:flutter_starter/core/performance/i_performance_service.dart';
 import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
