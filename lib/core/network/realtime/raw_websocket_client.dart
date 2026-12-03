@@ -39,6 +39,10 @@ WebSocketChannel _connect(Uri uri, HttpClient? pinnedClient) =>
 /// handshake redirect that leaves TLS (`302 -> http://...`), which dart:io
 /// would otherwise follow; a redirect that stays on TLS is followed, pinned
 /// like the first hop. On web the browser follows no handshake redirect.
+///
+/// Each attempt owns its subscription and any pinned/HTTPS-only HTTP client
+/// created for its handshake. Retiring the attempt releases both, including
+/// on cancellation or failure, without closing the SDK's shared default client.
 class RawWebSocketClientImpl implements IRealtimeClient {
   /// Creates a client whose [connect] gives up after [connectTimeout].
   ///
@@ -67,10 +71,10 @@ class RawWebSocketClientImpl implements IRealtimeClient {
   final _streamController = StreamController<dynamic>.broadcast();
 
   /// The open connection, if any.
-  WebSocketChannel? _channel;
+  _Connection? _connection;
 
   /// A connection whose handshake is still in flight, if any.
-  WebSocketChannel? _pending;
+  _Connection? _pending;
 
   /// Bumped by every [disconnect], so an in-flight [connect] can tell it has
   /// been cancelled or superseded while it was awaiting the handshake.
@@ -80,7 +84,7 @@ class RawWebSocketClientImpl implements IRealtimeClient {
   Stream<dynamic> get stream => _streamController.stream;
 
   @override
-  bool get isConnected => _channel != null;
+  bool get isConnected => _connection != null;
 
   /// Opens the connection and completes only once the WebSocket handshake
   /// has succeeded.
@@ -127,8 +131,16 @@ class RawWebSocketClientImpl implements IRealtimeClient {
     // refused or unparsable one above leaves it alone.
     if (isConnected || _pending != null) disconnect();
     final generation = _generation;
-    final channel = _connectChannel(uri, _transport());
-    _pending = channel;
+    final transport = _transport();
+    final WebSocketChannel channel;
+    try {
+      channel = _connectChannel(uri, transport);
+    } on Object {
+      transport?.close(force: true);
+      rethrow;
+    }
+    final connection = _Connection(channel, transport);
+    _pending = connection;
     try {
       await channel.ready.timeout(connectTimeout);
     } catch (e, stackTrace) {
@@ -137,8 +149,8 @@ class RawWebSocketClientImpl implements IRealtimeClient {
         'Failed to open WebSocket connection to $safeUrl: '
         '${e.runtimeType}',
       );
-      if (identical(_pending, channel)) _pending = null;
-      _close(channel);
+      if (identical(_pending, connection)) _pending = null;
+      connection.close();
       if (e is WebSocketChannelException) {
         // dart:io writes the URL - token and userinfo included - into the
         // handshake error ("Connection to '...' was not upgraded", "...,
@@ -163,24 +175,26 @@ class RawWebSocketClientImpl implements IRealtimeClient {
       _logger.d(
         'WebSocket connection to $safeUrl was superseded; closing it.',
       );
-      _close(channel);
+      connection.close();
       throw WebSocketChannelException(
         'Connection to $safeUrl was cancelled before it opened.',
       );
     }
 
     _pending = null;
-    _channel = channel;
-    channel.stream.listen(
-      _streamController.add,
+    _connection = connection;
+    connection.subscription = channel.stream.listen(
+      (dynamic message) {
+        if (identical(_connection, connection)) _streamController.add(message);
+      },
       onError: (Object error) {
-        if (!identical(_channel, channel)) return;
+        if (!identical(_connection, connection)) return;
         _logger.e('WebSocket Error: $error');
         _streamController.addError(error);
         disconnect();
       },
       onDone: () {
-        if (!identical(_channel, channel)) return;
+        if (!identical(_connection, connection)) return;
         _logger.d('WebSocket connection closed.');
         final closed = RealtimeConnectionClosed(channel.closeCode);
         disconnect();
@@ -196,7 +210,7 @@ class RawWebSocketClientImpl implements IRealtimeClient {
       _logger.w('Cannot send data. WebSocket is not connected.');
       return;
     }
-    _channel!.sink.add(data);
+    _connection!.channel.sink.add(data);
   }
 
   /// The [HttpClient] the handshake goes through, or null for the default.
@@ -239,14 +253,33 @@ class RawWebSocketClientImpl implements IRealtimeClient {
   @override
   void disconnect() {
     _generation++;
-    final open = _channel;
+    final open = _connection;
     final pending = _pending;
-    _channel = null;
+    _connection = null;
     _pending = null;
-    if (open != null) _close(open);
-    if (pending != null) _close(pending);
+    open?.close();
+    pending?.close();
     _logger.d('Disconnected from WebSocket.');
   }
+}
 
-  void _close(WebSocketChannel channel) => channel.sink.close().ignore();
+// One owner per attempt, including a handshake not yet ready. Retiring it is
+// idempotent because timeout/cancellation can race the handshake completion.
+class _Connection {
+  _Connection(this.channel, this.transport);
+
+  final WebSocketChannel channel;
+  final HttpClient? transport;
+  StreamSubscription<dynamic>? subscription;
+  bool _closed = false;
+
+  void close() {
+    if (_closed) return;
+    _closed = true;
+    subscription?.cancel().ignore();
+    channel.sink.close().ignore();
+    // WebSocket.connect borrows customClient; the upgraded socket has its own
+    // lifetime, but abandoned handshake requests/pools belong to this attempt.
+    transport?.close(force: true);
+  }
 }
