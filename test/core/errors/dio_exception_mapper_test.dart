@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/errors/dio_exception_mapper.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
+import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -284,6 +285,62 @@ void main() {
         expect(result, isA<NetworkException>());
         expect(result.message, contains('Network error'));
         expect(result.code, 'UNKNOWN_NETWORK_ERROR');
+      });
+
+      test('does not blame the server for a bare FormatException: only '
+          'UnreadableBodyTransformer knows it came from a response body', () {
+        // An invalid header value or a malformed URL arrives in this shape,
+        // before anything was sent.
+        final result = DioExceptionMapper.map(
+          DioException(
+            requestOptions: requestOptions,
+            error: const FormatException('Invalid HTTP header field value'),
+          ),
+        );
+
+        expect(result, isA<NetworkException>());
+        expect(result.code, 'UNKNOWN_NETWORK_ERROR');
+      });
+
+      test('passes the unreadable-body ServerException through', () {
+        const unreadable = ServerException(
+          'Unreadable response: x',
+          code: DioExceptionMapper.unreadableResponseCode,
+        );
+        final result = DioExceptionMapper.map(
+          DioException(requestOptions: requestOptions, error: unreadable),
+        );
+
+        expect(result, same(unreadable));
+        expect(
+          DioExceptionMapper.unreadableResponseCode,
+          'UNREADABLE_RESPONSE',
+        );
+      });
+
+      test('keeps the type, code and status of a carried ServerFailure', () {
+        final result = DioExceptionMapper.map(
+          DioException(
+            requestOptions: requestOptions,
+            error: const ServerFailure('down', code: 'X', statusCode: 503),
+          ),
+        );
+
+        expect(result, isA<ServerException>());
+        expect(result.code, 'X');
+        expect((result as ServerException).statusCode, 503);
+      });
+
+      test('keeps the type and code of a carried NetworkFailure', () {
+        final result = DioExceptionMapper.map(
+          DioException(
+            requestOptions: requestOptions,
+            error: const NetworkFailure('slow', code: 'CONNECTION_TIMEOUT'),
+          ),
+        );
+
+        expect(result, isA<NetworkException>());
+        expect(result.code, 'CONNECTION_TIMEOUT');
       });
 
       test('should handle null message in unknown error', () {

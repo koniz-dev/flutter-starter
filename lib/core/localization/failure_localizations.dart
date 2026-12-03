@@ -1,3 +1,4 @@
+import 'package:flutter_starter/core/errors/dio_exception_mapper.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_starter/l10n/app_localizations.dart';
 
@@ -58,6 +59,7 @@ extension FailureLocalizations on Failure {
       case 'REQUEST_CANCELLED':
         return l10n.failureCancelled;
       case 'INVALID_AUTH_RESPONSE':
+      case DioExceptionMapper.unreadableResponseCode:
         return l10n.failureUnreadableResponse;
     }
     return switch (this) {

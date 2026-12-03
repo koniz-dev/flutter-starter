@@ -18,6 +18,7 @@ import 'package:flutter_starter/core/network/interceptors/performance_intercepto
 import 'package:flutter_starter/core/network/interceptors/retry_interceptor.dart';
 import 'package:flutter_starter/core/network/request_body_replay.dart';
 import 'package:flutter_starter/core/network/ssl_pinning.dart';
+import 'package:flutter_starter/core/network/unreadable_body_transformer.dart';
 import 'package:flutter_starter/core/session/session_generation.dart';
 import 'package:flutter_starter/core/storage/adapters/secure_token_store.dart';
 import 'package:flutter_starter/core/storage/secure_storage_service.dart';
@@ -206,6 +207,11 @@ class AuthInterceptor extends Interceptor {
         },
       ),
     );
+
+    // Decode the replay's body as the host does, so an unreadable body is
+    // reported the same way on both.
+    dio.transformer =
+        host?.transformer ?? UnreadableBodyTransformer(dio.transformer);
 
     if (host != null) {
       // Borrow the host transport so pinning applies to the replay too.
@@ -740,11 +746,11 @@ class AuthInterceptor extends Interceptor {
 
   /// The error a request fails with when its refresh failed transiently.
   ///
-  /// `DioExceptionType.unknown` with the failure's message, so
-  /// `ErrorInterceptor` maps it to a `NetworkException` that says the session
-  /// could not be refreshed. The original 401 would map to a
-  /// `ServerException` telling the user to sign in again, when the session is
-  /// still good.
+  /// `DioExceptionType.unknown` carrying the refresh's own failure, which
+  /// `ErrorInterceptor` turns back into the matching exception with the same
+  /// code and status: the caller sees the refresh's timeout or server error.
+  /// The original 401 would map to a `ServerException` telling the user to
+  /// sign in again, when the session is still good.
   DioException _refreshFailedTransiently(DioException original, Failure f) {
     return DioException(
       requestOptions: original.requestOptions,

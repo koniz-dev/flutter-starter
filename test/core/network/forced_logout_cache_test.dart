@@ -673,13 +673,18 @@ void main() {
             isTrue,
           );
           expect(sink.calls, 0, reason: 'the in-memory session stays up');
+          // The cause keeps its type and code, so the screen says "timed
+          // out" or "server error" rather than "no connection" for both.
           expect(
             thrown,
-            isA<NetworkException>().having(
-              (e) => e.message,
-              'message',
-              contains(failure.message),
-            ),
+            isA<AppException>()
+                .having((e) => e.message, 'message', failure.message)
+                .having((e) => e.code, 'code', failure.code)
+                .having(
+                  (e) => e is ServerException,
+                  'is ServerException',
+                  failure is ServerFailure,
+                ),
             reason: 'the caller fails, with the refresh failure as the cause',
           );
         },

@@ -798,8 +798,8 @@ Which refresh failures end the session:
 | Refresh result | Session | Caller gets |
 |---|---|---|
 | Any failure with code `REFRESH_TOKEN_EXPIRED`. `AuthRepositoryImpl` sets it for a 400, 401 or 403 from the refresh endpoint, and when no refresh token is stored. | Ends: forced logout | The original 401, as a `ServerException` |
-| `NetworkFailure`: a timeout, connection error or bad certificate on the refresh call | **Kept**, with no teardown | `NetworkException` "Could not refresh the session (...)" |
-| Untagged `ServerFailure`: 408, 429 or 5xx | **Kept**, with no teardown | `NetworkException` "Could not refresh the session (...)" |
+| `NetworkFailure`: a timeout, connection error or bad certificate on the refresh call | **Kept**, with no teardown | The refresh's own failure as a `NetworkException`, with its `code` (`RECEIVE_TIMEOUT`, ...) |
+| Untagged `ServerFailure`: 408, 429 or 5xx, or a JSON-typed body that does not parse (`UNREADABLE_RESPONSE`, status unknown) | **Kept**, with no teardown | The refresh's own failure as a `ServerException`, with its `code` and `statusCode` |
 | `CacheFailure`: the token store could not be read during the refresh - the refresh token in `AuthRepositoryImpl`, or the access token as the refresh call goes out (a custom `ITokenStore` whose `getAccessToken` throws `CacheException`) | Ends: forced logout | The original 401 |
 | Anything else: `NO_TOKEN_REFRESHER`, or an untagged auth or unknown failure from a custom refresher | Ends: forced logout | The original 401 |
 
@@ -910,6 +910,8 @@ Interceptor for converting DioException to domain exceptions.
 - 4xx/5xx status codes → `ServerException`
 - Network errors (timeout, connection) → `NetworkException`
 - A rejected certificate - an SSL-pinning mismatch, or an untrusted or expired certificate, which dio reports as `unknown` with a `TlsException` - → `NetworkException` with code `BAD_CERTIFICATE`, shown as the insecure-connection message; a `SocketException` → `NETWORK_ERROR`.
+- A response that says it is JSON and does not parse (a truncated body, a proxy's HTML page) → `ServerException` with code `UNREADABLE_RESPONSE` and no `statusCode`, shown as the unreadable-response message. `ApiClient` installs `UnreadableBodyTransformer` (`lib/core/network/unreadable_body_transformer.dart`) around dio's transformer to raise it: dio decodes before it checks the status and drops the response when decoding fails, so only the transformer can tell this from a `FormatException` raised before anything was sent (an invalid header value, a malformed URL), which stays `UNKNOWN_NETWORK_ERROR`. A mislabeled 503 and a garbage 200 look the same; like a 5xx, neither ends the session when the refresh endpoint returns it. If you replace `dio.transformer`, wrap yours the same way.
+- An `AppException`, `ServerFailure` or `NetworkFailure` an interceptor rejected with (`AuthInterceptor` does this when a refresh fails transiently) keeps its type, `code` and `statusCode`, so the caller sees the refresh's own timeout or server error.
 - Everything else (cancel, other unknown errors) → `NetworkException`, with a `code` such as `UNKNOWN_NETWORK_ERROR` (`DioExceptionMapper.map` in `lib/core/errors/dio_exception_mapper.dart`). There is no `UnknownException` type.
 
 ---

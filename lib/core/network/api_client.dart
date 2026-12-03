@@ -19,6 +19,7 @@ import 'package:flutter_starter/core/network/interceptors/error_interceptor.dart
 import 'package:flutter_starter/core/network/interceptors/performance_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/retry_interceptor.dart';
 import 'package:flutter_starter/core/network/ssl_pinning.dart';
+import 'package:flutter_starter/core/network/unreadable_body_transformer.dart';
 import 'package:flutter_starter/core/performance/i_performance_service.dart';
 import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
@@ -116,6 +117,11 @@ class ApiClient {
         },
       ),
     );
+
+    // A JSON-typed body that does not parse is the server's answer, not a lost
+    // connection. Only the transformer can tell it from a FormatException
+    // raised before the request was sent; see UnreadableBodyTransformer.
+    dio.transformer = UnreadableBodyTransformer(dio.transformer);
 
     // SSL Pinning Configuration.
     //
