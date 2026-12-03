@@ -361,46 +361,37 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
 ### Check Authentication Status
 
+Whole routes are already gated by the router redirect, which reads `sessionStatusProvider`. For a widget that shows one thing to a signed-in user and another to everyone else, watch the same provider. A `FutureProvider` that calls `IsAuthenticatedUseCase` answers once and keeps that answer after sign-in and sign-out.
+
 ```dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_starter/core/utils/result.dart';
-import 'package:flutter_starter/features/auth/di/auth_providers.dart';
+import 'package:flutter_starter/core/routing/routes_registry.dart';
+import 'package:flutter_starter/core/routing/session_status.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AuthGuard extends ConsumerWidget {
+  const AuthGuard({
+    required this.authenticatedChild,
+    required this.unauthenticatedChild,
+    super.key,
+  });
+
   final Widget authenticatedChild;
   final Widget unauthenticatedChild;
 
-  const AuthGuard({
-    super.key,
-    required this.authenticatedChild,
-    required this.unauthenticatedChild,
-  });
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isAuthenticatedAsync = ref.watch(_isAuthenticatedProvider);
-
-    return isAuthenticatedAsync.when(
-      data: (isAuthenticated) {
-        return isAuthenticated ? authenticatedChild : unauthenticatedChild;
-      },
-      loading: () => const Scaffold(
+    // The session the router redirect reads. Watching it rebuilds the guard
+    // on sign-in and sign-out; a use case called once would not.
+    return switch (ref.watch(sessionStatusProvider)) {
+      SessionStatus.restoring => const Scaffold(
         body: Center(child: CircularProgressIndicator()),
       ),
-      error: (error, stack) => unauthenticatedChild,
-    );
+      SessionStatus.signedIn => authenticatedChild,
+      SessionStatus.signedOut => unauthenticatedChild,
+    };
   }
 }
-
-final _isAuthenticatedProvider = FutureProvider<bool>((ref) async {
-  final useCase = ref.read(isAuthenticatedUseCaseProvider);
-  final result = await useCase();
-  return result.when(
-    success: (isAuthenticated) => isAuthenticated,
-    failureCallback: (_) => false,
-  );
-});
 ```
 
 ---

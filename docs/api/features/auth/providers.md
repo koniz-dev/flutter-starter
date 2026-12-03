@@ -242,15 +242,16 @@ class LoginScreen extends ConsumerWidget {
 
 ### In Providers
 
+Derive the signed-in user from the session owner. `AuthNotifier` publishes sign-in, sign-out and a restored session, so a provider that watches it follows all three. Calling `GetCurrentUserUseCase` from a `FutureProvider` reads storage once and keeps that user after sign-out.
+
 ```dart
-final userProvider = FutureProvider<User?>((ref) async {
-  final useCase = ref.read(getCurrentUserUseCaseProvider);
-  final result = await useCase();
-  return result.when(
-    success: (user) => user,
-    failureCallback: (_) => null,
-  );
-});
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_starter/features/auth/domain/entities/user.dart';
+import 'package:flutter_starter/features/auth/presentation/providers/auth_provider.dart';
+
+final userProvider = Provider<User?>(
+  (ref) => ref.watch(authNotifierProvider.select((state) => state.user)),
+);
 ```
 
 ### Accessing Repository Directly
