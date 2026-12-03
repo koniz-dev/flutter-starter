@@ -1,0 +1,57 @@
+$ flutter test --reporter expanded test/core/network/unreadable_body_transformer_test.dart
+00:00 +0: loading test/core/network/unreadable_body_transformer_test.dart
+00:00 +0: a JSON-typed 200 body that does not parse is an unreadable response, not a lost connection
+00:00 +1: a JSON-typed 401 body that does not parse is an unreadable response, not a lost connection
+00:00 +2: a JSON-typed 503 body that does not parse is an unreadable response, not a lost connection
+00:00 +3: a valid body still decodes
+00:00 +4: an invalid header value, raised before sending, is not blamed on the server
+00:00 +5: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/features/auth/integration/auth_flow_test.dart
+00:00 +0: loading test/features/auth/integration/auth_flow_test.dart
+00:00 +0: HTTP login, protected request, refresh/replay and logout wire contract
+00:00 +1: concurrent HTTP401 requests share one refresh and both replay
+00:00 +2: logout during HTTP refresh cannot revive or replay the ended session
+00:00 +3: HTTP login rejected credentials fails without storing credentials
+00:00 +4: HTTP login malformed auth fields fails without storing credentials
+00:00 +5: HTTP login malformed JSON fails without storing credentials
+00:00 +6: HTTP login unreadable rejected credentials fails without storing credentials
+00:00 +7: HTTP rejected refresh terminates the session and clears cached bodies
+00:00 +8: HTTP malformed refresh terminates the session and clears cached bodies
+00:00 +9: HTTP unreadable 400 refresh terminates the session and clears cached bodies
+00:00 +10: HTTP unreadable 401 refresh terminates the session and clears cached bodies
+00:00 +11: HTTP unreadable 403 refresh terminates the session and clears cached bodies
+00:00 +12: HTTP unreadable 200 refresh terminates the session and clears cached bodies
+00:01 +13: HTTP 503 refresh whose JSON body does not parse keeps the session and fails the request as unreadable, not offline
+00:01 +14: HTTP replay after a refresh reports a non-JSON body as unreadable
+00:01 +15: HTTP 401 whose JSON body does not parse still refreshes and replays
+00:01 +16: HTTP replay rejected with an unreadable 401 ends the session
+00:01 +17: All tests passed!
+exit: 0
+$ flutter test --reporter expanded test/core/localization/failure_localizations_test.dart
+00:00 +0: loading test/core/localization/failure_localizations_test.dart
+00:00 +0: criterion 1: no transport text survives a dio DioExceptionType.connectionTimeout failure
+00:00 +1: criterion 1: no transport text survives a dio DioExceptionType.sendTimeout failure
+00:00 +2: criterion 1: no transport text survives a dio DioExceptionType.receiveTimeout failure
+00:00 +3: criterion 1: no transport text survives a dio DioExceptionType.badCertificate failure
+00:00 +4: criterion 1: no transport text survives a dio DioExceptionType.badResponse failure
+00:00 +5: criterion 1: no transport text survives a dio DioExceptionType.cancel failure
+00:00 +6: criterion 1: no transport text survives a dio DioExceptionType.connectionError failure
+00:00 +7: criterion 1: no transport text survives a dio DioExceptionType.unknown failure
+00:00 +8: criterion 1: no transport text survives a dio DioExceptionType.transformTimeout failure
+00:00 +9: criterion 1: no transport text survives a ServerFailure with no code falls back by type
+00:00 +10: criterion 1: no transport text survives a NetworkFailure with no code falls back by type
+00:00 +11: criterion 1: no transport text survives a CacheFailure with no code falls back by type
+00:00 +12: criterion 1: no transport text survives a ValidationFailure with no code falls back by type
+00:00 +13: criterion 1: no transport text survives a AuthFailure with no code falls back by type
+00:00 +14: criterion 1: no transport text survives a PermissionFailure with no code falls back by type
+00:00 +15: criterion 1: no transport text survives a UnknownFailure with no code falls back by type
+00:00 +16: criterion 1: no transport text survives a NotFoundFailure with no code falls back by type
+00:00 +17: criterion 1: no transport text survives the subtype fallbacks are distinct, so the type still informs
+00:00 +18: criterion 1: no transport text survives an unreadable body reads as unreadable unless its status says rejected or rate limited
+00:00 +19: criterion 1: no transport text survives a code a backend invented is not echoed either
+00:00 +20: criterion 1: no transport text survives every code DioExceptionMapper and AuthRepositoryImpl emit has its own mapping
+00:00 +21: criterion 2: the vi string is the vi ARB value CONNECTION_ERROR in vi
+00:00 +22: criterion 2: the vi string is the vi ARB value every failure key is translated in all four locales
+00:00 +23: All tests passed!
+exit: 0

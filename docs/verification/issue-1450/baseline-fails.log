@@ -1,0 +1,16 @@
+# tests from 99b75e7d36a run against lib/ from ea6076478d5 (before the fix)
+$ flutter test test/core/network/unreadable_body_transformer_test.dart
+00:00 +0 -1: a JSON-typed 200 body that does not parse is an unreadable response, not a lost connection [E]
+00:00 +0 -2: a JSON-typed 401 body that does not parse is an unreadable response, not a lost connection [E]
+00:00 +0 -3: a JSON-typed 503 body that does not parse is an unreadable response, not a lost connection [E]
+00:00 +2 -3: Some tests failed.
+$ flutter test test/features/auth/integration/auth_flow_test.dart
+00:00 +6 -1: HTTP login unreadable rejected credentials fails without storing credentials [E]
+00:00 +8 -2: HTTP unreadable 400 refresh terminates the session and clears cached bodies [E]
+00:00 +8 -3: HTTP unreadable 401 refresh terminates the session and clears cached bodies [E]
+00:01 +8 -4: HTTP unreadable 403 refresh terminates the session and clears cached bodies [E]
+00:01 +8 -5: HTTP unreadable 200 refresh terminates the session and clears cached bodies [E]
+00:01 +8 -6: HTTP 503 refresh whose JSON body does not parse keeps the session and fails the request as unreadable, not offline [E]
+00:01 +9 -7: HTTP 401 whose JSON body does not parse still refreshes and replays [E]
+00:01 +9 -8: HTTP replay rejected with an unreadable 401 ends the session [E]
+00:01 +9 -8: Some tests failed.
