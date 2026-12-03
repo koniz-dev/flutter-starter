@@ -1,0 +1,11 @@
+Strip renamed-both + analyze + test	Analyze stripped tree	2026-12-03T00:47:26.5111219Z No issues found! (ran in 3.5s)
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-12-03T00:53:12.0137256Z 🎉 4307 tests passed, 34 skipped.
+Strip both-samples-removed + analyze + test	Analyze stripped tree	2026-12-03T00:46:56.1217675Z No issues found! (ran in 8.8s)
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-12-03T00:53:20.3425312Z 🎉 4323 tests passed, 21 skipped.
+Strip feature-flags-removed + analyze + test	Analyze stripped tree	2026-12-03T00:47:02.1914854Z No issues found! (ran in 8.3s)
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-12-03T00:52:26.2406728Z 🎉 4737 tests passed, 21 skipped.
+Strip tasks-removed + analyze + test	Analyze stripped tree	2026-12-03T00:46:40.6496431Z No issues found! (ran in 8.1s)
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-12-03T00:51:57.0696496Z 🎉 4577 tests passed, 22 skipped.
+Strip keep-samples + analyze + test	Analyze stripped tree	2026-12-03T00:46:43.5195812Z No issues found! (ran in 6.2s)
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-03T00:49:05.3237666Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/strip_arb_keys_test.dart: a key a kept file reads through any local survives, and the tree still analyzes
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-03T00:52:41.2584313Z 🎉 4934 tests passed, 59 skipped.

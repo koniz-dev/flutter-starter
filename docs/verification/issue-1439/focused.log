@@ -1,0 +1,20 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:20 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:38 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping feature flags removes its ARB keys and their getters, and nothing a kept file uses
+00:50 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: stripping both samples removes its ARB keys and their getters, and nothing a kept file uses
+01:12 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: a key a kept file reads through any local survives, and the tree still analyzes
+01:40 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: ARB files come from the arb-dir l10n.yaml names
+01:51 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/strip_arb_keys_test.dart: an arb-dir with no ARB files removes nothing, and says so
+02:02 +18: All tests passed!

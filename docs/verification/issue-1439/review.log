@@ -1,0 +1,37 @@
+Initial independent adversarial review: issue #1439
+Branch: codex/rename-safe-fixtures-1439
+Scope: two working-diff fixture files, setup_brick_bundle_id_test.dart and
+strip_arb_keys_test.dart. Read the issue and documented manual/Mason rename
+paths, fixture archive/overlay/probe logic and current package configuration.
+
+Result: no actionable findings.
+The split canonical bundle marker survives the documented exact-ID replacement
+without weakening original-template bundle-id assertions. Already customized
+native projects are recognized by the existing intentional skip condition.
+The ARB case still executes; its resolved app package entry is selected by the
+working name, then uses the archived fixture's name and ../ root relative to
+the fixture .dart_tool/package_config.json. Its generated probe therefore reads
+the fixture's stripped/generated localizations, not the unrelated working app.
+Other current package root URIs are absolute file: URIs and remain unchanged.
+The reproduced failures require fixture changes only; no production rename
+defect identified from this scope. Meaningful kept/removed ARB assertions and
+analyzer exit checks remain intact.
+
+git diff --check passed. No Flutter/Dart commands run while focused fixtures
+shared the build cache. No arbitrary additional path-dependency/workspace graph
+or runtime Windows behavior claimed; final committed-head/PR and actual renamed
+workflow outcomes remain pending. Root notified that source read is complete.
+
+Committed parity: reviewed head 7bbae3910e4e6bffbc3e7f34d7e4212a4bc832b9,
+base 336fc24552f58ca2374b1126c3481c2c4049762f. The exact two-file diff matches
+the initially reviewed working changes (blob eaf6fd3dd6a and38ec81aa962).
+Working tree clean; committed diff whitespace check passed. No additional
+actionable findings, no Flutter/Dart commands run. This confirms source parity,
+not final renamed runtime or CI outcomes; PR identity remains pending.
+
+Final PR identity: https://github.com/koniz-dev/flutter-starter/pull/1440
+GitHub head 7bbae3910e4e6bffbc3e7f34d7e4212a4bc832b9 and base
+336fc24552f58ca2374b1126c3481c2c4049762f match the reviewed commit pair.
+Both changed paths and their diffs match. No additional actionable findings
+from PR context. Current-head setup-brick/manual-rename runtime outcomes remain
+pending; no Flutter/Dart checks repeated for this parity verification.

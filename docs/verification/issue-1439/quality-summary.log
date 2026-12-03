@@ -1,0 +1,26 @@
+Quality gate	Analyze code	2026-12-03T00:47:13.6744671Z No issues found! (ran in 16.7s)
+Quality gate	Run tests (random order)	2026-12-03T00:47:14.9409524Z seed=$(grep -o -m1 'test-randomize-ordering-seed=[0-9]*' \
+Quality gate	Run tests (random order)	2026-12-03T00:47:14.9410189Z echo "Test order seed: ${seed:-unknown}"
+Quality gate	Run tests (random order)	2026-12-03T00:47:14.9410533Z echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	Run tests (random order)	2026-12-03T00:47:14.9412899Z   echo "::error title=flutter test failed (random order seed ${seed:-unknown})::Reproduce with: flutter test --test-randomize-ordering-seed ${seed:-unknown}"
+Quality gate	Run tests (random order)	2026-12-03T00:47:14.9413634Z   echo "- **Failed.** Reproduce with \`flutter test --test-randomize-ordering-seed ${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	Run tests (random order)	2026-12-03T00:47:16.2250960Z Shuffling test order with --test-randomize-ordering-seed=4273266970
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.2907200Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop the ExportOptions.plist provisioning profile key
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.2922252Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop the iOS fastlane Appfile app_identifier
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.2955070Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj/project.pbxproj
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.2967893Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop macOS AppInfo.xcconfig
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.2983487Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop the Android ids keep application_id
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.3000825Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in macos/Runner.xcodeproj/project.pbxproj
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.3012943Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop the ExportOptions.plist provisioning profile key
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.3027590Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop the iOS fastlane Appfile app_identifier
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.3043312Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj/project.pbxproj
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.3055784Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop macOS AppInfo.xcconfig
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.3070319Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop the Android ids keep application_id
+Quality gate	Run tests (random order)	2026-12-03T00:49:14.3086004Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in macos/Runner.xcodeproj/project.pbxproj
+Quality gate	Run tests (random order)	2026-12-03T00:51:41.7731655Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/strip_arb_keys_test.dart: a key a kept file reads through any local survives, and the tree still analyzes
+Quality gate	Run tests (random order)	2026-12-03T00:58:44.5713416Z 🎉 5050 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-03T00:58:44.7331103Z Test order seed: 4273266970
+Quality gate	Enforce minimum coverage	2026-12-03T00:58:44.7376055Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	Enforce minimum coverage	2026-12-03T00:58:44.7629122Z   Total lines: 5883
+Quality gate	Enforce minimum coverage	2026-12-03T00:58:44.7629391Z   Covered lines: 5725
+Quality gate	Enforce minimum coverage	2026-12-03T00:58:44.7629626Z   Coverage: 97.31%

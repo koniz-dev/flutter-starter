@@ -1,0 +1,43 @@
+Actual documented Option B on base336fc24552f. Focused two-file suite exited1:5 pass,13 failures (12 bundle assertions plus1 ARB analyzer).
+00:15 +0 -1: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj/project.pbxproj [E]
+  Expected: every element(('com.example.myApp' or 'com.example.myApp.RunnerTests'))
+    Actual: [
+00:15 +0 -2: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in macos/Runner.xcodeproj/project.pbxproj [E]
+  Expected: every element(('com.example.myApp' or 'com.example.myApp.RunnerTests'))
+    Actual: [
+00:15 +0 -3: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop macOS AppInfo.xcconfig [E]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+00:15 +0 -4: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop the ExportOptions.plist provisioning profile key [E]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+00:15 +0 -5: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop the iOS fastlane Appfile app_identifier [E]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+00:15 +0 -6: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop the Android ids keep application_id [E]
+  Expected: ['com.acme.shop']
+    Actual: ['com.mycompany.my_app']
+00:15 +0 -7: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj/project.pbxproj [E]
+  Expected: every element(('com.example.myApp' or 'com.example.myApp.RunnerTests'))
+    Actual: [
+00:15 +0 -8: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in macos/Runner.xcodeproj/project.pbxproj [E]
+  Expected: every element(('com.example.myApp' or 'com.example.myApp.RunnerTests'))
+    Actual: [
+00:15 +0 -9: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop macOS AppInfo.xcconfig [E]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+00:15 +0 -10: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop the ExportOptions.plist provisioning profile key [E]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+00:15 +0 -11: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop the iOS fastlane Appfile app_identifier [E]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+00:15 +0 -12: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop the Android ids keep application_id [E]
+  Expected: ['com.example.acme.shop']
+    Actual: ['com.mycompany.my_app']
+01:06 +3 -13: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: a key a kept file reads through any local survives, and the tree still analyzes [E]
+  Expected: <0>
+    Actual: <1>
+    error • Target of URI doesn't exist: 'package:flutter_starter/l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist • lib/core/localization/adopter_probe.dart:2:8 • uri_does_not_exist
+  4 issues found. (ran in 0.7s)
+01:26 +5 -13: Some tests failed.

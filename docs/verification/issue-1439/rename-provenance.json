@@ -1,0 +1,15 @@
+{
+  "base": "336fc24552f58ca2374b1126c3481c2c4049762f",
+  "working_package": "name: my_app",
+  "native_custom_id_present": true,
+  "applied_documented_commands": "/tmp/flutter-starter-1439-apply-rename.sh (extracted OptionB steps1-3 and section2)",
+  "fixed_test_sha256": {
+    "test/tooling/setup_brick_bundle_id_test.dart": "9d0868b26641a107026ac4d9b19f9fd3f3a58f178790375bf934799da52a1f29",
+    "test/tooling/strip_arb_keys_test.dart": "4b2178ae114a2ef97bc627675c883912e66dbca5bc27c5e091040a4102859580"
+  },
+  "root_fix_matches": true,
+  "before": "5 pass,13 failures (12 bundle +1 ARB),exit1",
+  "after": "6 pass,12 context skips,exit0; kept-key analyzer executed",
+  "original_template": "18 PASS, no skips",
+  "note": "An initial unchanged-fixture rerun was stopped before replacing source; not counted as validation. Final after log comes from fixed bytes."
+}

@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nThe documented package/app rename paths expose two pre-existing fixture failures. Scripts smoke run https://github.com/koniz-dev/flutter-starter/actions/runs/46899746806 (head697fb60403b9f2c147db74bce44c98d84effb99b) reports:\n\n- Manual Option B (`my_app`, `My App`): twelve setup_brick_bundle_id_test assertions expect com.example.myApp but the copied customized files retain com.mycompany.myApp. The fixture intends to skip already-renamed native projects, but its canonical template-id marker is itself rewritten by the supported rename.\n- Both Mason (`acme_shop`) and Option B: strip_arb_keys_test archives HEAD's original package, emits its probe against that fixture package, then copies the working renamed package config without rebasing the app entry. The probe therefore imports package:flutter_starter/l10n/app_localizations.dart while the config names acme_shop/my_app. The kept-ARB-key analyzer case fails with uri_does_not_exist and missing localization symbols.\n\nThe failing fixture/hook/tool files are unchanged by the SDK policy work in #1424. Windows scaffold parity and production build_all passed in the same run; native Patrol and manual Android smoke also passed. This follow-up concerns rename-safe test fixtures, not a request to disable app tests or change production identifiers.\n\n## Scope\n\nMake the fixture's canonical template detection survive supported renames and align the copied package configuration with the archived fixture's declared namespace and root. The probe is already generated with `_packageName(root)`; avoid pointing it at the unrelated working app's localization instead of the fixture. Keep the existing meaningful assertions and regression coverage; avoid blanket skips of the ARB test. Confirm whether any production rename code change is actually needed before making one.\n\n## Acceptance criteria\n\n1. On the original template, setup_brick_bundle_id_test still runs its bundle-id assertions; after the documented rename, the fixture recognizes its already-customized native identifiers without expecting a second setup pass to overwrite them.\n2. The kept-ARB-key analyzer case in strip_arb_keys_test still executes after renaming and imports the configured package, preserves the used key and exits analyze with zero errors/warnings.\n3. Scripts smoke's setup-brick and manual-rename jobs pass on the current fix head; record the former failures and actual new outcomes without removing either regression suite.\n4. Focused fixture tests, analyzer and required full local/current-head PR gates pass, with committed acceptance evidence.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+      "name": "epic:tooling-ci",
+      "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gOQ",
+      "name": "priority:P1",
+      "description": "Next up: blocks adopters or a documented workflow is wrong",
+      "color": "d93f0b"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1439,
+  "title": "fix(test): keep bundle and localization fixtures valid after supported renames"
+}

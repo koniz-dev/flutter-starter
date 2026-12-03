@@ -1,0 +1,181 @@
+Resolving dependencies...
+Downloading packages...
+  archive 4.0.9 (4.7.1 available)
+  async 2.13.0 (2.13.1 available)
+  build_daemon 4.1.1 (4.1.7 available)
+  built_collection 5.1.1 (6.0.0 available)
+  built_value 8.12.4 (8.13.1 available)
+  cli_util 0.4.2 (0.6.2 available)
+  code_assets 1.0.0 (2.2.0 available)
+  dio_web_adapter 2.1.2 (2.2.2 available)
+  flutter_launcher_icons 0.13.1 (0.14.4 available)
+  glob 2.1.3 (2.2.0 available)
+  go_router 18.1.4 (18.1.5 available)
+  hooks 1.0.2 (2.2.0 available)
+  html 0.15.6 (0.15.7 available)
+  http_multi_server 3.2.2 (3.2.3 available)
+  image 4.8.0 (4.13.1 available)
+  io 1.0.5 (1.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.12.0 available)
+  mime 2.0.0 (2.1.0 available)
+  mustache_template 2.0.4 (2.0.6 available)
+  native_toolchain_c 0.17.6 (0.19.6 available)
+  objective_c 9.3.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  path_provider_android 2.2.22 (2.3.1 available)
+  path_provider_linux 2.2.1 (2.2.2 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  patrol 4.11.0 (4.12.0 available)
+  patrol_finders 3.7.0 (3.7.1 available)
+  petitparser 7.0.2 (7.1.0 available)
+  platform 3.1.6 (3.2.0 available)
+  pool 1.5.2 (1.5.3 available)
+  posix 6.5.0 (6.5.4 available)
+  process 5.0.5 (5.0.6 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  pubspec_parse 1.5.0 (1.7.0 available)
+  shared_preferences_android 2.4.21 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  shelf 1.4.2 (1.4.3 available)
+  stream_transform 2.1.1 (2.1.2 available)
+  test_api 0.7.14 (0.7.15 available)
+  uuid 4.5.3 (4.6.0 available)
+  vector_math 2.4.3 (2.4.4 available)
+  very_good_analysis 11.0.0 (11.1.0 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.1.0 (3.2.0 available)
+  xml 6.6.1 (7.1.0 available)
+Got dependencies!
+48 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Computing fixes in flutter-starter-1439-rename...
+Applying fixes...
+
+examples/performance_examples.dart
+  directives_ordering - 1 fix
+
+integration_test/app_e2e_test.dart
+[... 1304 intervening lines omitted; command/source log named above ...]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+     Which: at location [0] is 'com.mycompany.myApp' instead of 'com.example.myApp'
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/setup_brick_bundle_id_test.dart 145:9  main.<fn>.<fn>
+
+00:15 +0 -6: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:15 +0 -6: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop the Android ids keep application_id [E]
+  Expected: ['com.acme.shop']
+    Actual: ['com.mycompany.my_app']
+     Which: at location [0] is 'com.mycompany.my_app' instead of 'com.acme.shop'
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/setup_brick_bundle_id_test.dart 152:9  main.<fn>.<fn>
+
+00:15 +0 -7: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:15 +0 -7: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj/project.pbxproj [E]
+  Expected: every element(('com.example.myApp' or 'com.example.myApp.RunnerTests'))
+    Actual: [
+              'com.mycompany.myApp',
+              'com.mycompany.myApp.RunnerTests',
+              'com.mycompany.myApp.RunnerTests',
+              'com.mycompany.myApp.RunnerTests',
+              'com.mycompany.myApp',
+              'com.mycompany.myApp'
+            ]
+     Which: has value 'com.mycompany.myApp' which doesn't match ('com.example.myApp' or 'com.example.myApp.RunnerTests') at index 0
+
+  package:matcher                                      expect
+  package:flutter_test/src/widget_tester.dart 473:18   expect
+  test/tooling/setup_brick_bundle_id_test.dart 115:11  main.<fn>.<fn>
+
+00:15 +0 -8: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:15 +0 -8: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in macos/Runner.xcodeproj/project.pbxproj [E]
+  Expected: every element(('com.example.myApp' or 'com.example.myApp.RunnerTests'))
+    Actual: [
+              'com.mycompany.myApp.RunnerTests',
+              'com.mycompany.myApp.RunnerTests',
+              'com.mycompany.myApp.RunnerTests'
+            ]
+     Which: has value 'com.mycompany.myApp.RunnerTests' which doesn't match ('com.example.myApp' or 'com.example.myApp.RunnerTests') at index 0
+
+  package:matcher                                      expect
+  package:flutter_test/src/widget_tester.dart 473:18   expect
+  test/tooling/setup_brick_bundle_id_test.dart 115:11  main.<fn>.<fn>
+
+00:15 +0 -9: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:15 +0 -9: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop macOS AppInfo.xcconfig [E]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+     Which: at location [0] is 'com.mycompany.myApp' instead of 'com.example.myApp'
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/setup_brick_bundle_id_test.dart 125:9  main.<fn>.<fn>
+
+00:15 +0 -10: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:15 +0 -10: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop the ExportOptions.plist provisioning profile key [E]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+     Which: at location [0] is 'com.mycompany.myApp' instead of 'com.example.myApp'
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/setup_brick_bundle_id_test.dart 135:9  main.<fn>.<fn>
+
+00:15 +0 -11: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:15 +0 -11: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop the iOS fastlane Appfile app_identifier [E]
+  Expected: ['com.example.myApp']
+    Actual: ['com.mycompany.myApp']
+     Which: at location [0] is 'com.mycompany.myApp' instead of 'com.example.myApp'
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/setup_brick_bundle_id_test.dart 145:9  main.<fn>.<fn>
+
+00:15 +0 -12: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:15 +0 -12: /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.example.acme.shop the Android ids keep application_id [E]
+  Expected: ['com.example.acme.shop']
+    Actual: ['com.mycompany.my_app']
+     Which: at location [0] is 'com.mycompany.my_app' instead of 'com.example.acme.shop'
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/setup_brick_bundle_id_test.dart 152:9  main.<fn>.<fn>
+
+00:15 +0 -12: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping tasks removes its ARB keys and their getters, and nothing a kept file uses
+00:26 +1 -12: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping feature flags removes its ARB keys and their getters, and nothing a kept file uses
+00:38 +2 -12: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: stripping both samples removes its ARB keys and their getters, and nothing a kept file uses
+00:55 +3 -12: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: a key a kept file reads through any local survives, and the tree still analyzes
+01:06 +3 -13: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: a key a kept file reads through any local survives, and the tree still analyzes [E]
+  Expected: <0>
+    Actual: <1>
+  Analyzing adopter_probe.dart...
+
+    error • Target of URI doesn't exist: 'package:flutter_starter/l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist • lib/core/localization/adopter_probe.dart:2:8 • uri_does_not_exist
+    error • Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name • lib/core/localization/adopter_probe.dart:6:13 • undefined_identifier
+     info • Unnecessary use of a null check ('!'). Try removing the null check • lib/core/localization/adopter_probe.dart:6:41 • unnecessary_null_checks
+    error • The function 'lookupAppLocalizations' isn't defined. Try importing the library that defines 'lookupAppLocalizations', correcting the name to the name of an existing function, or defining a function named 'lookupAppLocalizations' • lib/core/localization/adopter_probe.dart:7:15 • undefined_function
+
+  4 issues found. (ran in 0.7s)
+
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/strip_arb_keys_test.dart 325:7         main.<fn>
+
+01:06 +3 -13: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: ARB files come from the arb-dir l10n.yaml names
+01:14 +4 -13: /private/tmp/flutter-starter-1439-rename/test/tooling/strip_arb_keys_test.dart: an arb-dir with no ARB files removes nothing, and says so
+01:26 +5 -13: Some tests failed.
+
+Failing tests:
+  /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj/project.pbxproj
+  /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop every PRODUCT_BUNDLE_IDENTIFIER in macos/Runner.xcodeproj/project.pbxproj
+  /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop macOS AppInfo.xcconfig
+  /private/tmp/flutter-starter-1439-rename/test/tooling/setup_brick_bundle_id_test.dart: ios_bundle_id com.example.myApp with application_id com.acme.shop the Android ids keep application_id
+  ... and 9 more

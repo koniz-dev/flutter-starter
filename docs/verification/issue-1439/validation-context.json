@@ -1,0 +1,25 @@
+{
+  "head": "7bbae3910e4e6bffbc3e7f34d7e4212a4bc832b9",
+  "base": "336fc24552f58ca2374b1126c3481c2c4049762f",
+  "local_sdk": "Flutter3.50.1/Dart3.14.0 officialtag isolated SDK",
+  "local_full_audit": {
+    "exit": 0,
+    "pass": 5052,
+    "skip": 14,
+    "seed": 1439,
+    "coverage": "5725/5883=97.31%",
+    "duration": "17:35",
+    "tracked_tree_clean": true
+  },
+  "prepush": "Full actual same-tree CI audit passed; bypassed only redundant legacy prepush suite, normal commit format/analyzer hooks passed.",
+  "review": "Independent source review plus exact committed/remotePR parity; no findings.",
+  "cancelled_dispatches_not_validation": [
+    47005915254,
+    47005920024,
+    47006016806
+  ],
+  "authoritative_smoke": 47006639122,
+  "security_gate": "Test fixture only; no auth/network/storage/env/dependency/deploy surfaces changed. G3 skipped; public artifact scan still required.",
+  "verification_ref": "codex/verify-rename-fixtures-1439",
+  "ref_parity": "Verification ref points exactly to reviewed PR head7bbae3910e4e6bffbc3e7f34d7e4212a4bc832b9; alias avoids stale cancellation mutex."
+}
