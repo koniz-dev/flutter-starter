@@ -496,6 +496,11 @@ void main() {
       ServerFailure,
       'UNREADABLE_RESPONSE',
     ),
+    'unreadable rejected credentials': (
+      const _Reply(401, raw: 'Unauthorized'),
+      AuthFailure,
+      FailureCodes.invalidCredentials,
+    ),
   }.entries) {
     test(
       'HTTP login ${rejection.key} fails without storing credentials',
@@ -599,6 +604,38 @@ void main() {
       );
       expect(server.at('/auth/refresh'), hasLength(1));
       expect(server.at('/protected'), hasLength(2));
+    },
+  );
+  test(
+    'HTTP 401 whose JSON body does not parse still refreshes and replays',
+    () async {
+      await login();
+      tokens.accessToken = 'expired-access';
+      server.respond = (request) =>
+          request.uri.path == '/v1/protected' &&
+              request.headers['authorization'] != 'Bearer access-v2'
+          ? const _Reply(401, raw: 'Unauthorized')
+          : server.defaultReply(request);
+      final response = await api.get('/protected');
+      expect(response.statusCode, 200);
+      expect(server.at('/auth/refresh'), hasLength(1));
+      expect(server.at('/protected'), hasLength(2));
+      expect(tokens.accessToken, 'access-v2');
+    },
+  );
+
+  test(
+    'HTTP replay rejected with an unreadable 401 ends the session',
+    () async {
+      await login();
+      tokens.accessToken = 'expired-access';
+      server.respond = (request) => request.uri.path == '/v1/protected'
+          ? const _Reply(401, raw: 'Unauthorized')
+          : server.defaultReply(request);
+      await _outcome(api.get('/protected'));
+      expect(server.at('/auth/refresh'), hasLength(1));
+      expect(server.at('/protected'), hasLength(2));
+      expectSignedOut();
     },
   );
 }

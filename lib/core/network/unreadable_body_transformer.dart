@@ -15,10 +15,10 @@ import 'package:flutter_starter/core/errors/exceptions.dart';
 /// [ServerException] with [DioExceptionMapper.unreadableResponseCode] and the
 /// response's real status, which the mapper passes through unchanged.
 ///
-/// The status is what decides the session when the refresh endpoint answers
-/// this way, as for any other refresh failure: a 400, 401 or 403 means the
-/// refresh token is dead and a 200 that cannot be read will not read better
-/// next time, so both end the session; a 5xx, 408 or 429 keeps it.
+/// The status then decides as it does for a readable body: `AuthInterceptor`
+/// refreshes on a 401, and a refresh that fails this way ends or keeps the
+/// session by the refresh table in `docs/api/core/network.md` (a dead-token
+/// 400/401/403 and an unreadable 2xx end it; a 5xx, 408 or 429 keeps it).
 class UnreadableBodyTransformer extends Transformer {
   /// Wraps [inner], dio's default transformer unless the caller set another.
   UnreadableBodyTransformer(this.inner);
