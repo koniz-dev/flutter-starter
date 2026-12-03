@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [Screen performance traces follow widget updates](https://github.com/koniz-dev/flutter-starter/issues/1442): changing a PerformanceScreenWrapper screen name, route or service now stops the old trace before starting one with the new inputs. Null/disabled service replacements stop tracing, enabling a new adapter starts it, and child-only rebuilds retain the current trace without duplicate starts or stops.
+
 - [Realtime connections retire their owned resources](https://github.com/koniz-dev/flutter-starter/issues/1441): disconnect and reconnect now detach the old incoming subscription, suppress its late events and release the pinned/HTTPS-only HTTP client created for that handshake. Failed, timed-out, cancelled and superseded attempts clean up only their own resources; the public stream remains usable for reconnects.
 
 - [Rename-safe bundle and localization test fixtures](https://github.com/koniz-dev/flutter-starter/issues/1439): the documented manual rename no longer rewrites the bundle fixture’s canonical template marker. Localization strip fixtures now resolve their own archived package name and root while reusing the working dependency graph, so the kept-key analyzer runs successfully after both Mason setup and manual rename. Original template bundle assertions remain active.
