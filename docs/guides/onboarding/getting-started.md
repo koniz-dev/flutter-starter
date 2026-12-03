@@ -242,7 +242,7 @@ flutter run -d windows
 macOS needs signing before the app starts. `SecureStorageService` keeps tokens
 in the data-protection Keychain, which macOS opens only to an app signed with
 the `keychain-access-groups` entitlement, a restricted entitlement that needs
-an Apple development certificate (a free Apple ID personal team is enough).
+an Apple development certificate.
 The template ships that entitlement commented out so that an unsigned
 `flutter build macos` still compiles. Run unsigned, the app stops on its
 startup screen, which says the build is configured incorrectly and names the

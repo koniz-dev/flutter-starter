@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -76,12 +78,18 @@ class SecureStorageService implements IStorageService, IStrictStringRead {
     const probeKey = 'startup_entitlement_probe';
     try {
       await _storage.write(key: probeKey, value: '1').timeout(timeout);
-      await _storage.delete(key: probeKey).timeout(timeout);
       return false;
     } on PlatformException catch (e) {
       return isMissingEntitlement(e);
     } on Object {
       return false;
+    } finally {
+      // Also after a timeout, which does not cancel the write: a write that
+      // lands late is removed rather than left in the app's Keychain.
+      // Not awaited, so the failure screen is not held back by it.
+      unawaited(
+        _storage.delete(key: probeKey).then<void>((_) {}, onError: (_) {}),
+      );
     }
   }
 
