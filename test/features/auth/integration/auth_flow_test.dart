@@ -571,4 +571,29 @@ void main() {
       expect(server.at('/protected'), hasLength(1));
     },
   );
+  test(
+    'HTTP replay after a refresh reports a non-JSON body as unreadable',
+    () async {
+      await login();
+      tokens.accessToken = 'expired-access';
+      var protectedCalls = 0;
+      server.respond = (request) {
+        if (request.uri.path == '/v1/protected' && ++protectedCalls == 2) {
+          return const _Reply(200, raw: '<html>x</html>');
+        }
+        return server.defaultReply(request);
+      };
+      final outcome = await _outcome(api.get('/protected'));
+      expect(
+        outcome,
+        isA<ServerException>().having(
+          (e) => e.code,
+          'code',
+          'UNREADABLE_RESPONSE',
+        ),
+      );
+      expect(server.at('/auth/refresh'), hasLength(1));
+      expect(server.at('/protected'), hasLength(2));
+    },
+  );
 }
