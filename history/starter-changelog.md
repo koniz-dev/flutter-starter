@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking
 
+- [`performanceInterceptorProvider` is removed](https://github.com/koniz-dev/flutter-starter/issues/1447): nothing read it. `ApiClient` builds its own `PerformanceInterceptor` from `performanceServiceProvider`. If you read the provider, construct `PerformanceInterceptor(performanceService: ref.watch(performanceServiceProvider))` yourself. The documented way to enable Firebase Performance is now `performanceServiceProvider.overrideWith(...)` in `createAppContainer`. The old comments showed a second top-level `performanceServiceProvider` declaration, which nothing reads.
+
 - [Migration service store properties expose their contract](https://github.com/koniz-dev/flutter-starter/issues/1421): `StorageMigrationService.storageService` and `.secureStorageService` are now typed as `IStorageService` to support alternate backends. If you called concrete-only methods through those properties, retain your original adapter reference or use the service's initialization callbacks and migration methods. Existing default constructor arguments remain compatible.
 
 - [Customize the full-gate coverage floor in its shared config](https://github.com/koniz-dev/flutter-starter/issues/1426): `COVERAGE_MIN_TOTAL` now lives in `scripts/test/quality_gate_config.sh`, read by CI and the local `--ci` audit. If you customized the old `ci.yml` step's environment value, move that value to the shared config. Both full gates read the shared value rather than an environment override. The weekly per-layer workflow retains its separate configuration.
@@ -20,6 +22,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [A pinned release refuses a fingerprint that is not SHA-256](https://github.com/koniz-dev/flutter-starter/issues/1368): `API_SSL_FINGERPRINTS` was only checked for being non-empty, so a pasted openssl line (`SHA256 Fingerprint=AA:...`) or a SHA-1 value reported `sslPinningEffective=true`, and the app then refused every connection. `main()` now refuses to start a pinned release when any entry is not 64 hex digits after normalising (colons stripped, lowercased). The startup failure screen quotes the entry and names `API_SSL_FINGERPRINTS` (`AppConfig.malformedSslFingerprints`, `AppConfig.releasePinningFingerprintsMalformed`). Debug and profile builds are not affected. If a release of yours carries such an entry, it used to start and fail every request; now it shows the failure screen. Set each entry to the value after `=` in `openssl x509 -fingerprint -sha256` output. The `build_release.sh` recipe in `docs/guides/security/implementation.md` applies the same check.
 
 ### Fixed
+
+- [P3 fixes from the second 2026-12-03 audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1447):
+  - The add-task dialog stays open on a failed create. The typed title and notes are kept, the error is shown, and Add is disabled while the create runs.
+  - `AccessibleButton` and `AccessibleIconButton` read as disabled when `onPressed` is null.
+  - The language switcher says when the chosen language could not be saved.
+  - `FeatureFlagBuilder` renders the flag's `defaultValue` branch on a provider error.
+  - Fork-and-customize Option B step 3 now formats the renamed tree, which the pre-commit hook would otherwise reject.
+  - `RetryInterceptor` and the stale-cache fallback treat a 5xx whose JSON-typed body does not parse as a 5xx.
+  - Docs fixes: the deployment summary's Android floor paragraph, the customization guide's dependency and theme sections (restyle through `AppDesignTokens`), and `common-patterns.md` reading preferences through `keyValueStoreProvider`.
 
 - [A refresh rejection whose body does not parse ends the session](https://github.com/koniz-dev/flutter-starter/issues/1450): `UnreadableBodyTransformer` now puts the response's HTTP status on the `UNREADABLE_RESPONSE` `ServerException`, so an unreadable response is handled by its status like a readable one. A refresh endpoint that rejects a revoked refresh token with 400, 401 or 403 and a JSON-typed body that does not parse used to keep the session and leave the revoked tokens on the device; it now signs the user out. An unparseable 2xx refresh body now fails closed, like one with the wrong shape. A protected request answered by an unreadable 401 now refreshes, and an unreadable 401 on the replay signs the user out. A login answered by an unreadable 401 reads as invalid credentials instead of "unreadable response".
 
