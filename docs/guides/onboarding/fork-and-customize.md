@@ -66,13 +66,16 @@ in section 2, substituting your current identifiers for the template defaults.
      scripts/dev/create_feature.ps1 'docs/*.dart' CONTRIBUTING.md \
      | xargs -0 perl -pi -e "s#package:flutter_starter/#package:${NEW}/#g"
    ```
-3. Run `flutter pub get`, then re-sort the imports - your package name sorts
-   differently from `flutter_starter`, so imports may gain a
-   `directives_ordering` info. Re-sort them and analyze:
+3. Run `flutter pub get`, then re-sort the imports and reformat - your
+   package name sorts differently from `flutter_starter`, so imports may gain
+   a `directives_ordering` info, and its different length rewraps some import
+   lines, which the pre-commit hook and the Quality gate reject unformatted.
+   Re-sort, format and analyze:
 
    ```bash
    flutter pub get
    dart fix --apply --code=directives_ordering
+   ./scripts/dev/format_dart.sh
    flutter analyze   # must exit 0
    ```
 

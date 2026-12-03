@@ -337,6 +337,128 @@ void main() {
       ).called(1);
     });
 
+    testWidgets('a failed create keeps the add dialog open with what the '
+        'user typed and the failure, and blocks a second tap meanwhile', (
+      tester,
+    ) async {
+      when(
+        () => mockGetAllTasksUseCase(),
+      ).thenAnswer((_) async => const Success<List<Task>>([]));
+      final pending = Completer<Result<Task>>();
+      when(
+        () => mockCreateTaskUseCase(
+          title: any(named: 'title'),
+          description: any(named: 'description'),
+        ),
+      ).thenAnswer((_) => pending.future);
+
+      await tester.pumpWidget(
+        createWidgetWithOverrides([
+          getAllTasksUseCaseProvider.overrideWithValue(mockGetAllTasksUseCase),
+          createTaskUseCaseProvider.overrideWithValue(mockCreateTaskUseCase),
+          deleteTaskUseCaseProvider.overrideWithValue(mockDeleteTaskUseCase),
+          toggleTaskCompletionUseCaseProvider.overrideWithValue(
+            mockToggleTaskCompletionUseCase,
+          ),
+        ]),
+      );
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      final dialog = find.byType(AlertDialog);
+      final fields = find.descendant(
+        of: dialog,
+        matching: find.byType(TextFormField),
+      );
+      await tester.enterText(fields.first, 'Typed title');
+      await tester.enterText(fields.last, 'Typed notes');
+      await tester.pump();
+
+      await tester.tap(find.text('Add'));
+      await tester.pump();
+      // In flight: the Add button is disabled, so a second tap does nothing.
+      final add = tester.widget<ElevatedButton>(
+        find.descendant(of: dialog, matching: find.byType(ElevatedButton)),
+      );
+      expect(add.onPressed, isNull);
+
+      pending.complete(const ResultFailure(CacheFailure('disk full')));
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+
+      expect(dialog, findsOneWidget);
+      expect(
+        find.descendant(of: dialog, matching: find.text('Typed title')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: dialog, matching: find.text('Typed notes')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: dialog,
+          matching: find.text(
+            lookupAppLocalizations(const Locale('en')).failureStorage,
+          ),
+        ),
+        findsOneWidget,
+      );
+      verify(
+        () => mockCreateTaskUseCase(
+          title: 'Typed title',
+          description: 'Typed notes',
+        ),
+      ).called(1);
+      expect(
+        tester
+            .widget<ElevatedButton>(
+              find.descendant(
+                of: dialog,
+                matching: find.byType(ElevatedButton),
+              ),
+            )
+            .onPressed,
+        isNotNull,
+        reason: 'the user can retry',
+      );
+    });
+
+    testWidgets('a successful create closes the add dialog', (tester) async {
+      when(
+        () => mockGetAllTasksUseCase(),
+      ).thenAnswer((_) async => const Success<List<Task>>([]));
+      when(
+        () => mockCreateTaskUseCase(
+          title: any(named: 'title'),
+          description: any(named: 'description'),
+        ),
+      ).thenAnswer(
+        (invocation) async => Success(
+          createTask(title: invocation.namedArguments[#title] as String),
+        ),
+      );
+
+      await tester.pumpWidget(
+        createWidgetWithOverrides([
+          getAllTasksUseCaseProvider.overrideWithValue(mockGetAllTasksUseCase),
+          createTaskUseCaseProvider.overrideWithValue(mockCreateTaskUseCase),
+          deleteTaskUseCaseProvider.overrideWithValue(mockDeleteTaskUseCase),
+          toggleTaskCompletionUseCaseProvider.overrideWithValue(
+            mockToggleTaskCompletionUseCase,
+          ),
+        ]),
+      );
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      await tester.enterText(find.byType(TextFormField).first, 'New Task');
+      await tester.tap(find.text('Add'));
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+
+      expect(find.byType(AlertDialog), findsNothing);
+    });
+
     testWidgets('should toggle task completion when checkbox is tapped', (
       tester,
     ) async {

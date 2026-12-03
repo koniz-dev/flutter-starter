@@ -11,13 +11,22 @@
 ///
 /// ## Enabling Firebase Performance
 ///
-/// To enable Firebase Performance monitoring, override the provider:
+/// To enable Firebase Performance monitoring, override the provider
+/// in `createAppContainer` (`lib/main.dart`), the one container the app runs
+/// on, by adding it to the list that already holds `authModuleOverrides`:
 ///
 /// ```dart
-/// final performanceServiceProvider = Provider<IPerformanceService>((ref) {
-///   return FirebasePerformanceService();
-/// });
+/// overrides: <Override>[
+///   ...authModuleOverrides,
+///   performanceServiceProvider.overrideWith(
+///     (ref) => FirebasePerformanceService(),
+///   ),
+///   ...overrides,
+/// ],
 /// ```
+///
+/// Declaring a second `performanceServiceProvider` instead creates a new
+/// provider that nothing reads.
 ///
 /// ## Features
 ///

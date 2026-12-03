@@ -25,7 +25,8 @@ Locale _withDeviceRegion(Locale entry) {
 /// Language switcher widget
 ///
 /// Displays a button that opens a dialog to select the app language.
-/// The selected language is persisted and the app updates immediately.
+/// The app updates immediately and the selected language is persisted; if
+/// the store rejects the write, a SnackBar says it was not saved.
 class LanguageSwitcher extends ConsumerWidget {
   /// Creates a [LanguageSwitcher] widget
   const LanguageSwitcher({super.key, this.icon = Icons.language, this.tooltip});
@@ -70,10 +71,11 @@ class LanguageSwitcher extends ConsumerWidget {
           onChanged: (locale) async {
             if (locale != null && ownerContext.mounted) {
               final notifier = ref.read(localeStateProvider.notifier);
-              await localizationService.setCurrentLocale(locale);
+              final saved = await localizationService.setCurrentLocale(locale);
               // The dialog may outlive the widget that supplied its ref.
               if (!ownerContext.mounted) return;
               notifier.locale = _withDeviceRegion(locale);
+              if (!saved) _reportNotSaved(ownerContext);
               if (context.mounted) {
                 Navigator.of(context).pop();
               }
@@ -154,10 +156,11 @@ class LanguageSwitcherMenuItem extends ConsumerWidget {
           onChanged: (locale) async {
             if (locale != null && ownerContext.mounted) {
               final notifier = ref.read(localeStateProvider.notifier);
-              await localizationService.setCurrentLocale(locale);
+              final saved = await localizationService.setCurrentLocale(locale);
               // The dialog may outlive the widget that supplied its ref.
               if (!ownerContext.mounted) return;
               notifier.locale = _withDeviceRegion(locale);
+              if (!saved) _reportNotSaved(ownerContext);
               if (context.mounted) {
                 Navigator.of(context).pop();
               }
@@ -210,9 +213,11 @@ class LanguageSelectionScreen extends ConsumerWidget {
         onChanged: (locale) async {
           if (locale != null) {
             final notifier = ref.read(localeStateProvider.notifier);
-            await localizationService.setCurrentLocale(locale);
+            final saved = await localizationService.setCurrentLocale(locale);
             if (context.mounted) {
               notifier.locale = _withDeviceRegion(locale);
+              // The messenger outlives this screen, which closes next.
+              if (!saved) _reportNotSaved(context);
               Navigator.of(context).pop();
             }
           }
@@ -235,4 +240,21 @@ class LanguageSelectionScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Tells the user the language they picked was applied but not stored, so
+/// it will not survive a restart.
+///
+/// [LocalizationService.setCurrentLocale] returns false when the store
+/// rejects the write; the choice still applies for this session. The text is
+/// looked up when the SnackBar builds, below the app's [Localizations], so it
+/// is in the language just chosen rather than the one being left.
+void _reportNotSaved(BuildContext context) {
+  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+    SnackBar(
+      content: Builder(
+        builder: (context) => Text(context.l10n.failureStorage),
+      ),
+    ),
+  );
 }

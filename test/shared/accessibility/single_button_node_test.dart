@@ -193,4 +193,38 @@ void main() {
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     handle.dispose();
   });
+
+  // Flutter disables a button through a null onPressed; the replacement node
+  // announced such a button as enabled.
+  for (final (name, widget) in <(String, Widget)>[
+    (
+      'AccessibleButton',
+      const AccessibleButton(label: 'Save', onPressed: null),
+    ),
+    (
+      'AccessibleIconButton',
+      const AccessibleIconButton(
+        icon: Icons.add,
+        onPressed: null,
+        semanticLabel: 'Add',
+      ),
+    ),
+  ]) {
+    testWidgets('$name with a null onPressed reads as disabled', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await _pump(tester, widget);
+
+      final data = _buttonNodes(tester).single.getSemanticsData();
+      expect(data.flagsCollection.isEnabled, Tristate.isFalse);
+      expect(
+        data.flagsCollection.isFocused,
+        Tristate.none,
+        reason: 'not focusable',
+      );
+      expect(data.hasAction(SemanticsAction.tap), isFalse);
+      handle.dispose();
+    });
+  }
 }

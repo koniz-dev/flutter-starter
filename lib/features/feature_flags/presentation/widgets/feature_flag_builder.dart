@@ -39,21 +39,19 @@ class FeatureFlagBuilder extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final flagAsync = ref.watch(isFeatureEnabledProvider(flag));
 
+    Widget branch({required bool enabled}) => enabled
+        ? enabledBuilder(context)
+        : disabledBuilder?.call(context) ?? const SizedBox.shrink();
+
     return flagAsync.when(
-      data: (isEnabled) {
-        if (isEnabled) {
-          return enabledBuilder(context);
-        } else {
-          return disabledBuilder?.call(context) ?? const SizedBox.shrink();
-        }
-      },
+      data: (isEnabled) => branch(enabled: isEnabled),
       loading: () =>
           loadingBuilder?.call(context) ??
           const Center(child: CircularProgressIndicator()),
-      error: (error, stack) {
-        // On error, default to disabled state
-        return disabledBuilder?.call(context) ?? const SizedBox.shrink();
-      },
+      // The flag's compile-time default, the last step of the resolution
+      // order FeatureFlagsManager follows when its sources fail. Rendering
+      // the disabled branch here hid a feature whose default is on.
+      error: (error, stack) => branch(enabled: flag.defaultValue),
     );
   }
 }

@@ -9,14 +9,21 @@ import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flutter_starter/core/errors/dio_exception_mapper.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
+import 'package:flutter_starter/core/network/interceptors/cache_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/error_interceptor.dart';
+import 'package:flutter_starter/core/network/interceptors/retry_interceptor.dart';
 import 'package:flutter_starter/core/network/unreadable_body_transformer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/in_memory_stores.dart';
+
 class _Adapter implements HttpClientAdapter {
-  _Adapter(this.status, this.body);
+  _Adapter(this.status, this.body, {this.then});
   final int status;
   final String body;
+
+  /// Served from the second call on, when set.
+  final (int, String)? then;
   int calls = 0;
 
   @override
@@ -26,9 +33,12 @@ class _Adapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     calls++;
+    final (replyStatus, replyBody) = calls > 1 && then != null
+        ? then!
+        : (status, body);
     return ResponseBody.fromBytes(
-      utf8.encode(body),
-      status,
+      utf8.encode(replyBody),
+      replyStatus,
       headers: {
         Headers.contentTypeHeader: ['application/json'],
       },
@@ -107,5 +117,111 @@ void main() {
     final mapped = DioExceptionMapper.map(thrown!);
     expect(mapped, isA<NetworkException>());
     expect(mapped.code, 'UNKNOWN_NETWORK_ERROR');
+  });
+
+  // A gateway's maintenance page sent as JSON arrives as `unknown` with no
+  // response; its status lives only on the carried exception. Retry and the
+  // stale-cache fallback decide by status, and skipped it.
+  test('a 5xx unreadable body is retried like a readable 5xx', () async {
+    final adapter = _Adapter(
+      503,
+      '<html>maintenance</html>',
+      then: (200, '{}'),
+    );
+    final dio = _dio(adapter);
+    dio.interceptors.insert(
+      0,
+      RetryInterceptor(
+        dio: dio,
+        initialExecutionDelay: Duration.zero,
+        maxJitter: Duration.zero,
+      ),
+    );
+
+    final response = await dio.get<dynamic>('/x');
+
+    expect(response.statusCode, 200);
+    expect(adapter.calls, 2);
+  });
+
+  test('a 4xx unreadable body is not retried', () async {
+    final adapter = _Adapter(404, 'Not Found', then: (200, '{}'));
+    final dio = _dio(adapter);
+    dio.interceptors.insert(
+      0,
+      RetryInterceptor(
+        dio: dio,
+        initialExecutionDelay: Duration.zero,
+        maxJitter: Duration.zero,
+      ),
+    );
+
+    await _failure(dio, (dio) => dio.get<dynamic>('/x'));
+    expect(adapter.calls, 1);
+  });
+
+  for (final (status, served) in [(503, true), (404, false)]) {
+    test(
+      'a $status unreadable body ${served ? 'falls back to' : 'does not '
+                'fall back to'} the stale cache entry',
+      () async {
+        final cache = CacheInterceptor(storageService: InMemoryStorage());
+        final dio = Dio(BaseOptions(baseUrl: 'https://api.example.test'))
+          ..httpClientAdapter = _Adapter(status, '<html>x</html>');
+        dio
+          ..transformer = UnreadableBodyTransformer(dio.transformer)
+          ..interceptors.addAll([
+            // Stands in for CacheInterceptor's request leg finding a stale
+            // entry it may fall back to.
+            InterceptorsWrapper(
+              onRequest: (options, handler) {
+                options.extra['http_cache_stale_fallback'] = Response<dynamic>(
+                  requestOptions: options,
+                  statusCode: 200,
+                  data: {'stale': true},
+                );
+                handler.next(options);
+              },
+            ),
+            cache.staleFallback,
+          ]);
+
+        if (served) {
+          final response = await dio.get<dynamic>('/x');
+          expect(response.data, {'stale': true});
+        } else {
+          await expectLater(
+            dio.get<dynamic>('/x'),
+            throwsA(isA<DioException>()),
+          );
+        }
+      },
+    );
+  }
+
+  test("unreadableStatus reads only the transformer's own exception", () {
+    final options = RequestOptions(path: '/x');
+    expect(
+      UnreadableBodyTransformer.unreadableStatus(
+        DioException(
+          requestOptions: options,
+          error: const ServerException(
+            'x',
+            code: DioExceptionMapper.unreadableResponseCode,
+            statusCode: 503,
+          ),
+        ),
+      ),
+      503,
+    );
+    expect(
+      UnreadableBodyTransformer.unreadableStatus(
+        DioException(
+          requestOptions: options,
+          error: const ServerException('x', code: 'OTHER', statusCode: 503),
+        ),
+      ),
+      isNull,
+    );
   });
 }

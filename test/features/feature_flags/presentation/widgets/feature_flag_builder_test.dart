@@ -149,32 +149,44 @@ void main() {
       },
     );
 
-    testWidgets('should show disabled builder on error', (tester) async {
-      when(
-        () => mockManager.isEnabled(any()),
-      ).thenThrow(Exception('Test error'));
+    // On error the builder falls back to the flag's own default, the same
+    // last step FeatureFlagsManager takes; it used to render the disabled
+    // branch whatever the default was.
+    for (final defaultValue in [true, false]) {
+      testWidgets('on error renders the flag default ($defaultValue)', (
+        tester,
+      ) async {
+        when(
+          () => mockManager.isEnabled(any()),
+        ).thenThrow(Exception('Test error'));
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            featureFlagsManagerProvider.overrideWithValue(mockManager),
-          ],
-          child: MaterialApp(
-            home: Scaffold(
-              body: FeatureFlagBuilder(
-                flag: FeatureFlags.newFeature,
-                enabledBuilder: (context) => const Text('Enabled'),
-                disabledBuilder: (context) => const Text('Disabled'),
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              featureFlagsManagerProvider.overrideWithValue(mockManager),
+            ],
+            child: MaterialApp(
+              home: Scaffold(
+                body: FeatureFlagBuilder(
+                  flag: FeatureFlagKey(
+                    value: 'probe_flag',
+                    defaultValue: defaultValue,
+                    description: 'Probe flag',
+                  ),
+                  enabledBuilder: (context) => const Text('Enabled'),
+                  disabledBuilder: (context) => const Text('Disabled'),
+                ),
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      await tester.pumpAndSettle();
+        await tester.pumpAndSettle();
 
-      expect(find.text('Disabled'), findsOneWidget);
-    });
+        expect(find.text('Enabled'), defaultValue ? findsOne : findsNothing);
+        expect(find.text('Disabled'), defaultValue ? findsNothing : findsOne);
+      });
+    }
 
     testWidgets('should show nothing when disabled and no disabled builder', (
       tester,

@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_starter/core/localization/localized_formatters.dart';
 import 'package:flutter_starter/core/routing/app_routes.dart';
 import 'package:flutter_starter/core/routing/navigation_extensions.dart';
+import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/tasks/domain/entities/task.dart';
 import 'package:flutter_starter/features/tasks/presentation/providers/tasks_provider.dart';
 import 'package:flutter_starter/features/tasks/presentation/task_failure_messages.dart';
@@ -392,6 +394,8 @@ class _AddTaskDialogContentState extends State<_AddTaskDialogContent> {
   late final TextEditingController _titleController;
   late final TextEditingController _descriptionController;
   final _formKey = GlobalKey<FormState>();
+  bool _saving = false;
+  Failure? _error;
 
   @override
   void initState() {
@@ -407,6 +411,34 @@ class _AddTaskDialogContentState extends State<_AddTaskDialogContent> {
     super.dispose();
   }
 
+  /// Creates the task, then closes the dialog only if that succeeded.
+  ///
+  /// Closing first threw away what the user typed whenever the create
+  /// failed: the error showed behind a dialog that was already gone.
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    final title = _titleController.text.trim();
+    final description = _descriptionController.text.trim();
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    final result = await widget.ref
+        .read(tasksNotifierProvider.notifier)
+        .createTask(
+          title: title,
+          description: description.isEmpty ? null : description,
+        );
+    if (!mounted) return;
+    result.when(
+      success: (_) => Navigator.of(context).pop(),
+      failureCallback: (failure) => setState(() {
+        _saving = false;
+        _error = failure;
+      }),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -417,6 +449,20 @@ class _AddTaskDialogContentState extends State<_AddTaskDialogContent> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (_error != null) ...[
+                // A live region, so a screen reader announces the failure:
+                // focus stays on the Add button.
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    _error!.taskMessage(widget.l10n),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
               TextFormField(
                 controller: _titleController,
                 decoration: InputDecoration(
@@ -452,21 +498,9 @@ class _AddTaskDialogContentState extends State<_AddTaskDialogContent> {
           child: Text(widget.l10n.cancel),
         ),
         ElevatedButton(
-          onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              final title = _titleController.text.trim();
-              final description = _descriptionController.text.trim().isEmpty
-                  ? null
-                  : _descriptionController.text.trim();
-              Navigator.of(context).pop();
-              // Create task after dialog is closed to avoid controller issues
-              unawaited(
-                widget.ref
-                    .read(tasksNotifierProvider.notifier)
-                    .createTask(title: title, description: description),
-              );
-            }
-          },
+          // Disabled while the create is in flight, so a second tap cannot
+          // create the task twice.
+          onPressed: _saving ? null : _submit,
           child: Text(widget.l10n.add),
         ),
       ],

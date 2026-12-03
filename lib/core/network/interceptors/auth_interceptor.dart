@@ -10,7 +10,6 @@ import 'package:flutter_starter/core/constants/app_constants.dart';
 import 'package:flutter_starter/core/contracts/network_contracts.dart';
 import 'package:flutter_starter/core/contracts/state_boundary_contracts.dart';
 import 'package:flutter_starter/core/contracts/storage_contracts.dart';
-import 'package:flutter_starter/core/errors/dio_exception_mapper.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_starter/core/network/adapters/shared_transport_adapter.dart';
@@ -727,14 +726,9 @@ class AuthInterceptor extends Interceptor {
   /// decoding throws. `UnreadableBodyTransformer` keeps the status on the
   /// [ServerException] it raises, and that status still says the token was
   /// rejected, so it refreshes like any other 401.
-  static bool _isUnauthorized(DioException error) {
-    if (error.response?.statusCode == 401) return true;
-    final carried = error.error;
-    return error.response == null &&
-        carried is ServerException &&
-        carried.code == DioExceptionMapper.unreadableResponseCode &&
-        carried.statusCode == 401;
-  }
+  static bool _isUnauthorized(DioException error) =>
+      error.response?.statusCode == 401 ||
+      UnreadableBodyTransformer.unreadableStatus(error) == 401;
 
   /// Whether a failed refresh means the session is over.
   ///
