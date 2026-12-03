@@ -1,0 +1,26 @@
+Original wrapper regression suite:1 PASS/8 FAIL,exit1.
+Expected: [
+  Actual: ['service:catalog:0:start']
+00:00 +0 -1: a new screen name replaces the trace on the same element [E]
+Expected: an object with length of <2>
+  Actual: [Instance of '_Trace']
+00:01 +0 -2: changing route to /new replaces stale route attributes [E]
+Expected: an object with length of <2>
+  Actual: [Instance of '_Trace']
+00:01 +0 -3: changing route to null replaces stale route attributes [E]
+Expected: ['old:catalog:0:start', 'old:catalog:0:stop', 'next:catalog:0:start']
+  Actual: ['old:catalog:0:start']
+00:01 +0 -4: replacing the service stops the old adapter before starting new [E]
+Expected: an object with length of <1>
+  Actual: []
+00:01 +0 -5: null to enabled starts tracing [E]
+Expected: <1>
+  Actual: <0>
+00:01 +0 -6: enabled to null stops tracing [E]
+Expected: an object with length of <1>
+  Actual: []
+00:01 +0 -7: disabled to enabled starts tracing [E]
+Expected: <1>
+  Actual: <0>
+00:01 +0 -8: enabled to disabled stops tracing [E]
+00:01 +1 -8: Some tests failed.

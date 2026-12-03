@@ -1,0 +1,26 @@
+Independent read-only source review — issue1442
+Branch:codex/performance-wrapper-updates-1442
+Base:0e1a5e46e684cfb6eaa28e9b581b97eed7498a17
+Scope:PerformanceScreenWrapper documentation/didUpdateWidget in performance_screen_mixin.dart and the new performance_screen_wrapper_updates_test.dart. Read actual issue and complete working diff/test file.
+
+Result:no actionable findings in this revision.
+
+The update hook compares screen-name and route values plus service identity. A changed tracing input stops the old trace before replacing the service and starting the new trace; identical tracing inputs return early, so child-only rebuilds do not create duplicate traces. Using identity for the service preserves actual adapter replacement semantics even if an adapter implements value equality. The existing start helper keeps null/no-op and disabled replacements off, and the stop helper clears its active trace before eventual disposal can stop it again. A route change uses a fresh trace, so removing a route does not retain the previous route attribute. The default dependency footprint and PerformanceScreenMixin implementation are unchanged.
+
+The tests exercise real same-element widget updates (including an explicit State identity assertion), screen/route/service replacement ordering, route removal, null/disabled-to-enabled and enabled-to-null/disabled transitions, unchanged inputs with changed child, disposal and exactly-once trace start/stop. These assertions inspect actual widget lifecycle behavior and trace records rather than mirror the conditional alone. Runtime before/after, analyzer/full audit/current-head CI and postmerge acceptance outcomes remain the implementing session's gates.
+
+Scope limits:source inspection only, no Flutter/Dart or vendor/device calls. This is optional lifecycle review, not a network/auth security review or G3 phase. No claim that a wrapper observes mutations inside the same service object without changed widget tracing inputs, or that arbitrary throwing vendor instrumentation has been verified. Diff whitespace check passed. Committed/remote PR parity remains to be confirmed.
+
+Reviewed working-file SHA256:
+{
+  "lib/core/performance/performance_screen_mixin.dart": "da1ba592854ff16b8cc1e6964b5bf84c8bbfbc7e8e5b9672eb8a663e3df6a289",
+  "test/core/performance/performance_screen_wrapper_updates_test.dart": "a42753a1bcef12068980e249c0f10bcf6a27797b64e2e35ecd2d2f66ad68283c"
+}
+
+Committed-head confirmation:bd90994bd02ac74fe34791a338584d210a37093d, parent0e1a5e46e684cfb6eaa28e9b581b97eed7498a17. Exactly the two reviewed paths; production source hash unchanged. Reversing only the reported test import removal and null-aware map syntax yields the exact previously reviewed test hash. Test behavior/assertions unchanged; no additional actionable findings. Tracked tree clean; no Flutter/Dart run while audit active. PR parity remains pending.
+{
+  "lib/core/performance/performance_screen_mixin.dart": "da1ba592854ff16b8cc1e6964b5bf84c8bbfbc7e8e5b9672eb8a663e3df6a289",
+  "test/core/performance/performance_screen_wrapper_updates_test.dart": "cd747c467335408056e197a66fc3dbe7871cc1b75813bc0f10b8bcf44ed0a127"
+}
+
+Remote PR parity confirmed:https://github.com/koniz-dev/flutter-starter/pull/1444 reports headbd90994bd02ac74fe34791a338584d210a37093d and base0e1a5e46e684cfb6eaa28e9b581b97eed7498a17, exactly the independently reviewed pair. Both changed paths match. No source change or additional actionable findings. No Flutter/Dart run; current-head CI/postmerge results remain separate gates.

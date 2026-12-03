@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nAt9766b15102ecef5bb09e730034b1f12f08ad4456, PerformanceScreenWrapper reads screenName, screenRoute and performanceService only from initState. Flutter reuses the State when the same wrapper element receives new widget properties, so catalog->checkout still records only catalog and continues using the old service. A wrapper initially using the no-op fallback never enables tracing when an adapter is supplied later.\n\nThis violates the starter\u2019s promise that optional observability adapters and screen names describe the running UI. [Actual failing widget probe](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-03-followup/probes.log), [source](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-03-followup/probes.dart): same-element catalog->checkout starts only catalog. This is a lifecycle correctness gap, not a request to add a vendor SDK or enable remote telemetry by default.\n\n## Acceptance criteria\n\n1. Changing screenName, screenRoute or performanceService on the same wrapper element ends the old trace before starting a trace using the new properties/service. Attributes identify the new screen/route; each trace starts/stops once.\n2. A no-op/null or disabled service can be replaced by an enabled service and begin tracing; replacing an enabled service with null/disabled stops its trace. A child-only rebuild with unchanged tracing inputs does not restart it.\n3. Widget regression tests fail on the old implementation and pass on the fix, covering name, route, service and no-op transitions, unchanged inputs and disposal. Existing PerformanceScreenMixin/wrapper behavior remains green.\n4. Full local/current-head PR gates, postmerge acceptance and committed evidence pass; update relevant documentation if lifecycle guidance changes, without adding vendor dependencies.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAAC4UveFg",
+      "name": "epic:core-foundation",
+      "description": "lib/core/{utils,errors,logging,performance,constants}: cross-cutting primitives",
+      "color": "5319e7"
+    }
+  ],
+  "number": 1442,
+  "title": "fix(performance): rebind screen wrapper traces when widget inputs change"
+}

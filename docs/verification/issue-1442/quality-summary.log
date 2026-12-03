@@ -1,0 +1,18 @@
+Quality gate	Analyze code	2026-12-03T13:46:44.9873179Z No issues found! (ran in 14.6s)
+Quality gate	Run tests (random order)	2026-12-03T13:46:45.9375451Z echo "Test order seed: ${seed:-unknown}"
+Quality gate	Run tests (random order)	2026-12-03T13:46:45.9375838Z echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	Run tests (random order)	2026-12-03T13:51:28.0152089Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: null to enabled starts tracing
+Quality gate	Run tests (random order)	2026-12-03T13:51:28.0454424Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+Quality gate	Run tests (random order)	2026-12-03T13:51:28.0686572Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: enabled to disabled stops tracing
+Quality gate	Run tests (random order)	2026-12-03T13:51:28.0934848Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a child-only rebuild keeps the active trace until disposal
+Quality gate	Run tests (random order)	2026-12-03T13:51:28.1144538Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+Quality gate	Run tests (random order)	2026-12-03T13:51:28.1334622Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+Quality gate	Run tests (random order)	2026-12-03T13:51:28.1528881Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+Quality gate	Run tests (random order)	2026-12-03T13:51:28.1721179Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: disabled to enabled starts tracing
+Quality gate	Run tests (random order)	2026-12-03T13:51:28.1902294Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: enabled to null stops tracing
+Quality gate	Run tests (random order)	2026-12-03T13:55:36.8486306Z 🎉 5067 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-03T13:55:36.9481563Z Test order seed: 289951347
+Quality gate	Enforce minimum coverage	2026-12-03T13:55:36.9513970Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	Enforce minimum coverage	2026-12-03T13:55:36.9709317Z   Total lines: 5902
+Quality gate	Enforce minimum coverage	2026-12-03T13:55:36.9709525Z   Covered lines: 5752
+Quality gate	Enforce minimum coverage	2026-12-03T13:55:36.9709736Z   Coverage: 97.45%

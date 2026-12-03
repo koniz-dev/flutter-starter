@@ -1,0 +1,113 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin execute operation without performance service
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin execute operation with disabled performance service
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation success
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation error
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin measureUseCaseOperation runs the operation exactly once
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: PerformanceUseCaseMixin instrumentation failure propagates instead of re-running the operation
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: error_type is spelled out, not taken from runtimeType an unlisted failure class reports Failure
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_usecase_mixin_test.dart: error_type is spelled out, not taken from runtimeType performanceErrorType names it when overridden
+00:00 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_providers_test.dart: performanceServiceProvider should provide IPerformanceService instance
+00:00 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:00 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:00 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:00 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:00 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:00 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:00 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:00 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:00 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:01 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:01 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:01 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+00:01 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_utils_test.dart: PerformanceUtils measureApiCall sanitizes /users/550e8400-e29b-41d4-a716-446655440000 to api_get_/users/:uuid
+00:01 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +31: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+00:01 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:01 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:01 +36: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:01 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:01 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all HTTP attribute constants
+00:01 +39: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +40: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +42: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +43: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +44: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +45: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +46: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +47: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +48: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+00:01 +49: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_attributes_test.dart: PerformanceAttributes should have all non-empty attribute constants
+00:01 +50: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +51: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +52: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +53: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +54: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +55: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +56: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +57: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +58: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +59: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +60: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +61: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: replacing the service stops the old adapter before starting new
+00:01 +62: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: null to enabled starts tracing
+00:01 +63: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: enabled to null stops tracing
+00:01 +64: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: disabled to enabled starts tracing
+00:01 +65: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: enabled to disabled stops tracing
+00:01 +66: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a child-only rebuild keeps the active trace until disposal
+00:02 +67: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation without performance service
+00:02 +68: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin execute operation with disabled performance service
+00:02 +69: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureRepositoryOperation success
+00:02 +70: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureRepositoryOperation error
+00:02 +71: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureRepositoryOperation runs the operation exactly once on failure
+00:02 +72: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataSave never executes the wrapped operation twice
+00:02 +73: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin instrumentation failure propagates instead of re-running the operation
+00:02 +74: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataFetch
+00:02 +75: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: PerformanceRepositoryMixin measureDataSave
+00:02 +76: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: error_type is spelled out, not taken from runtimeType an unlisted failure class reports Failure
+00:02 +77: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_repository_mixin_test.dart: error_type is spelled out, not taken from runtimeType performanceErrorType names it when overridden
+00:03 +78: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:03 +79: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:03 +80: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:03 +81: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:03 +82: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +83: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +84: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +85: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +86: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +87: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +88: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +89: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +90: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +91: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +92: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +93: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +94: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +95: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +96: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +97: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +98: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should start screen trace on init
+00:04 +99: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should stop screen trace on dispose
+00:04 +100: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin records the milliseconds elapsed since the trace started
+00:04 +101: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin a second screen measures its own load time
+00:04 +102: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should record custom metric
+00:04 +103: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should record custom attribute
+00:04 +104: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should not start trace when service is disabled
+00:04 +105: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenMixin should use custom screen name
+00:04 +106: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should wrap child widget
+00:04 +107: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should stop trace on dispose
+00:04 +108: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper should not start trace when service is disabled
+00:04 +109: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper the documented setter wiring actually starts a trace
+00:04 +110: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_mixin_test.dart: PerformanceScreenWrapper the trace starts exactly once across rebuilds
+00:04 +111: All tests passed!

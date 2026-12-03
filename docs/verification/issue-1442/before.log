@@ -1,0 +1,220 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart
+00:00 +0: a new screen name replaces the trace on the same element
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: [
+            'service:catalog:0:start',
+            'service:catalog:0:stop',
+            'service:checkout:1:start'
+          ]
+  Actual: ['service:catalog:0:start']
+   Which: at location [1] is ['service:catalog:0:start'] which shorter than expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart:88:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart line 88
+The test description was:
+  a new screen name replaces the trace on the same element
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +0 -1: a new screen name replaces the trace on the same element [E]
+  Test failed. See exception logs above.
+  The test description was: a new screen name replaces the trace on the same element
+
+00:00 +0 -1: changing route to /new replaces stale route attributes
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <2>
+  Actual: [Instance of '_Trace']
+   Which: has length of <1>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart:113:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart line 113
+The test description was:
+  changing route to /new replaces stale route attributes
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -2: changing route to /new replaces stale route attributes [E]
+  Test failed. See exception logs above.
+  The test description was: changing route to /new replaces stale route attributes
+
+00:01 +0 -2: changing route to null replaces stale route attributes
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <2>
+  Actual: [Instance of '_Trace']
+   Which: has length of <1>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart:113:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart line 113
+The test description was:
+  changing route to null replaces stale route attributes
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -3: changing route to null replaces stale route attributes [E]
+  Test failed. See exception logs above.
+  The test description was: changing route to null replaces stale route attributes
+
+00:01 +0 -3: replacing the service stops the old adapter before starting new
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: ['old:catalog:0:start', 'old:catalog:0:stop', 'next:catalog:0:start']
+  Actual: ['old:catalog:0:start']
+   Which: at location [1] is ['old:catalog:0:start'] which shorter than expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart:140:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart line 140
+The test description was:
+  replacing the service stops the old adapter before starting new
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -4: replacing the service stops the old adapter before starting new [E]
+  Test failed. See exception logs above.
+  The test description was: replacing the service stops the old adapter before starting new
+
+00:01 +0 -4: null to enabled starts tracing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: []
+   Which: has length of <0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart:167:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart line 167
+The test description was:
+  null to enabled starts tracing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -5: null to enabled starts tracing [E]
+  Test failed. See exception logs above.
+  The test description was: null to enabled starts tracing
+
+00:01 +0 -5: enabled to null stops tracing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <1>
+  Actual: <0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart:185:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart line 185
+The test description was:
+  enabled to null stops tracing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -6: enabled to null stops tracing [E]
+  Test failed. See exception logs above.
+  The test description was: enabled to null stops tracing
+
+00:01 +0 -6: disabled to enabled starts tracing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: []
+   Which: has length of <0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart:167:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart line 167
+The test description was:
+  disabled to enabled starts tracing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -7: disabled to enabled starts tracing [E]
+  Test failed. See exception logs above.
+  The test description was: disabled to enabled starts tracing
+
+00:01 +0 -7: enabled to disabled stops tracing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <1>
+  Actual: <0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart:185:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart line 185
+The test description was:
+  enabled to disabled stops tracing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -8: enabled to disabled stops tracing [E]
+  Test failed. See exception logs above.
+  The test description was: enabled to disabled stops tracing
+
+00:01 +0 -8: a child-only rebuild keeps the active trace until disposal
+00:01 +1 -8: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: a new screen name replaces the trace on the same element
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to /new replaces stale route attributes
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: changing route to null replaces stale route attributes
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/performance/performance_screen_wrapper_updates_test.dart: disabled to enabled starts tracing
+  ... and 4 more
