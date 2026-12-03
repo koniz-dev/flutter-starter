@@ -1,0 +1,73 @@
+{
+  "runtime_head": "697fb60403b9f2c147db74bce44c98d84effb99b",
+  "current_head": "f04a4e3a6817446da8c0c8b1833d795c44ae2523",
+  "identical_applicable_sources": {
+    ".github": {
+      "runtime": "62b69b47975cac1dd8aec48fe6c640412dff8729",
+      "current": "62b69b47975cac1dd8aec48fe6c640412dff8729"
+    },
+    "lib": {
+      "runtime": "a79085122d6e1174ccd72d8158d8458cd84a6e0d",
+      "current": "a79085122d6e1174ccd72d8158d8458cd84a6e0d"
+    },
+    "test": {
+      "runtime": "70b4c147066991c6d49b2aab6726fe97aa1739cd",
+      "current": "70b4c147066991c6d49b2aab6726fe97aa1739cd"
+    },
+    "tool": {
+      "runtime": "1a6c27e4234a75de77402347e0bfc6d993ed07a8",
+      "current": "1a6c27e4234a75de77402347e0bfc6d993ed07a8"
+    },
+    "bricks": {
+      "runtime": "0f52f8abefa0bd44cbd532dc0a1ac7976dd1a73f",
+      "current": "0f52f8abefa0bd44cbd532dc0a1ac7976dd1a73f"
+    },
+    "docs": {
+      "runtime": "1b393d346aef689fbd69bccb11097720d2371213",
+      "current": "1b393d346aef689fbd69bccb11097720d2371213"
+    },
+    "scripts/dev": {
+      "runtime": "fa78414816a3926d0a3e3cfba9375e172a729a70",
+      "current": "fa78414816a3926d0a3e3cfba9375e172a729a70"
+    },
+    "scripts/ci": {
+      "runtime": "d8ec635bc0365b6c56ef95d008a888081fad82ec",
+      "current": "d8ec635bc0365b6c56ef95d008a888081fad82ec"
+    },
+    "pubspec.yaml": {
+      "runtime": "588b6ba74426c2e15d3c4f81b37269e2478e2bf2",
+      "current": "588b6ba74426c2e15d3c4f81b37269e2478e2bf2"
+    },
+    "pubspec.lock": {
+      "runtime": "7061c20ff9cea5d22a3acf908303e450363fcba4",
+      "current": "7061c20ff9cea5d22a3acf908303e450363fcba4"
+    },
+    "android": {
+      "runtime": "b3c67f6eaee3cfdc9178fbe74016056e0eae71b0",
+      "current": "b3c67f6eaee3cfdc9178fbe74016056e0eae71b0"
+    },
+    "ios": {
+      "runtime": "95d16fdc9c5f823c5f8802f0990e19ca364d3e4b",
+      "current": "95d16fdc9c5f823c5f8802f0990e19ca364d3e4b"
+    },
+    "macos": {
+      "runtime": "e0a43bc73734b7d85796608a1493993e90ef480d",
+      "current": "e0a43bc73734b7d85796608a1493993e90ef480d"
+    },
+    "linux": {
+      "runtime": "6d035952b0a5a447cf656fa135d03af9e28c0c63",
+      "current": "6d035952b0a5a447cf656fa135d03af9e28c0c63"
+    },
+    "windows": {
+      "runtime": "fff766ae40344ab9f10c099523679ffcdcaf17fa",
+      "current": "fff766ae40344ab9f10c099523679ffcdcaf17fa"
+    },
+    "web": {
+      "runtime": "1974dc88d99215ec1bc55a60f275165bfffbf0a1",
+      "current": "1974dc88d99215ec1bc55a60f275165bfffbf0a1"
+    }
+  },
+  "only_changed_path": [
+    "scripts/test/pre_commit_hook_test.sh"
+  ]
+}

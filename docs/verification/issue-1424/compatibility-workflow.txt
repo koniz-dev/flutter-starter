@@ -1,0 +1,69 @@
+name: Latest stable compatibility
+
+# Early warning only. Required PR validation uses the tested SDK separately.
+on:
+  schedule:
+    - cron: '20 3 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: latest-stable-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compatibility:
+    name: Latest stable compatibility (host + Android)
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.is_template
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The only SDK setup that intentionally floats. Never name this job
+      # Quality gate or run it on pull_request instead of the tested gate.
+      - name: Setup latest stable Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+
+      - name: Record SDKs
+        run: |
+          {
+            echo '## Latest stable compatibility'
+            echo "Tested SDK: $(bash scripts/dev/check_flutter_version.sh --print)"
+            echo '```'
+            flutter --version
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Full host compatibility gate
+        run: |
+          set -o pipefail
+          ./scripts/dev/audit_template.sh --ci 2>&1 | tee "$RUNNER_TEMP/latest-stable-audit.log"
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Android toolchain compatibility
+        run: |
+          dart run tool/check_env_assets.dart
+          dart run tool/check_android_toolchain.dart
+          flutter build apk --debug
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Preserve compatibility audit log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: latest-stable-audit
+          path: ${{ runner.temp }}/latest-stable-audit.log
+          if-no-files-found: ignore

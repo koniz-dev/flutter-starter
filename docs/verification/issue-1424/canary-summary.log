@@ -1,0 +1,17 @@
+Actual run https://github.com/koniz-dev/flutter-starter/actions/runs/46999724161
+Head336fc24552f58ca2374b1126c3481c2c4049762f; all steps SUCCESS.
+Floating stable selected3.50.1 (installer resolved input and toolcache paths below); tested source3.50.1. SDK version stdout is written to the GitHub step summary.
+Latest stable compatibility (host + Android)	Setup latest stable Flutter	2026-12-03T00:01:33.9141211Z Cache restored from key: flutter-linux-stable-3.50.1-x64-ae9b586f34a8443573f82ef57c3bf914a908cbf7
+Latest stable compatibility (host + Android)	Setup latest stable Flutter	2026-12-03T00:01:38.1328173Z   -n '3.50.1' \
+Latest stable compatibility (host + Android)	Record SDKs	2026-12-03T00:01:38.3544017Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+Latest stable compatibility (host + Android)	Full host compatibility gate	2026-12-03T00:01:38.5022833Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+Latest stable compatibility (host + Android)	Full host compatibility gate	2026-12-03T00:03:06.4652002Z Shuffling test order with --test-randomize-ordering-seed=1949899523
+Latest stable compatibility (host + Android)	Full host compatibility gate	2026-12-03T00:16:45.0212710Z 🎉 5050 tests passed, 16 skipped.
+Latest stable compatibility (host + Android)	Full host compatibility gate	2026-12-03T00:16:45.2256629Z   Total lines: 5883
+Latest stable compatibility (host + Android)	Full host compatibility gate	2026-12-03T00:16:45.2256982Z   Covered lines: 5725
+Latest stable compatibility (host + Android)	Full host compatibility gate	2026-12-03T00:16:45.2257247Z   Coverage: 97.31%
+Latest stable compatibility (host + Android)	Full host compatibility gate	2026-12-03T00:16:45.2278572Z ==> tracked files are unchanged
+Latest stable compatibility (host + Android)	Setup Java	2026-12-03T00:16:45.2466007Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+Latest stable compatibility (host + Android)	Android toolchain compatibility	2026-12-03T00:16:45.3553398Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+Latest stable compatibility (host + Android)	Android toolchain compatibility	2026-12-03T00:21:25.4207627Z ✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Latest stable compatibility (host + Android)	Preserve compatibility audit log	2026-12-03T00:21:25.4497410Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter

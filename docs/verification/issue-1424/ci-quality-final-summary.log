@@ -1,0 +1,21 @@
+Quality gate	Setup Flutter	2026-12-02T23:43:55.9019055Z Flutter 3.50.1 matches the tested SDK.
+Quality gate	Run tests (random order)	2026-12-02T23:45:03.2727718Z echo "Test order seed: ${seed:-unknown}"
+Quality gate	Run tests (random order)	2026-12-02T23:45:03.2728049Z echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.3801355Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: latest stable is an independent scheduled/manual compatibility gate
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.4365090Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: the tested SDK is exact and all primary installers share its source
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.5008133Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a missing source and unknown arguments fail
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.5356619Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a different SDK fails without modifying project files
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.5648631Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a non-exact version is rejected: 3.50.1/3.50.2
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.5942727Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a non-exact version is rejected: 3.50
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.6341610Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check the version source accepts CRLF checkouts
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.6681327Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check the composite exports the actual source from paths with spaces
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.6950494Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check printing the source does not invoke or require Flutter
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.7281853Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check the active tested SDK is accepted
+Quality gate	Run tests (random order)	2026-12-02T23:47:07.7569912Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a non-exact version is rejected: stable
+Quality gate	Run tests (random order)	2026-12-02T23:56:40.2268969Z 🎉 5050 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-02T23:56:40.3777974Z Test order seed: 1310780966
+Quality gate	Enforce minimum coverage	2026-12-02T23:56:40.3823762Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	Enforce minimum coverage	2026-12-02T23:56:40.4075084Z   Total lines: 5883
+Quality gate	Enforce minimum coverage	2026-12-02T23:56:40.4075346Z   Covered lines: 5725
+Quality gate	Enforce minimum coverage	2026-12-02T23:56:40.4075594Z   Coverage: 97.31%
+Quality gate	Enforce minimum coverage	2026-12-02T23:56:40.4090959Z ✓ Coverage 97.31% meets minimum threshold of 94%

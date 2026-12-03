@@ -1,0 +1,36 @@
+Final independent G1b review: issue #1424
+Reviewed head: f04a4e3a6817446da8c0c8b1833d795c44ae2523
+Base: 11455331e592e69ad79e817e354ca88493a5d783
+Scope: complete 30-path committed diff.
+Result: no actionable findings.
+
+The final revision differs from previously reviewed head 697fb60403b9f2c147db74bce44c98d84effb99b
+only in scripts/test/pre_commit_hook_test.sh. The workspace fixture now moves
+the app's existing lock to the workspace root before resolution, then compares
+the resulting lock after removing only dependency-classification lines. Versions,
+sources, hashes and SDK constraints remain checked. This repairs reproducibility
+of the existing hook/workspace test without changing application lints or hook
+behavior. Read the captured unlocked/locked reproduction: VGA11.1.0 introduced
+53 future_sync_value diagnostics, while the preserved11.0.0 graph analyzed clean
+under the same SDK. Root reports all real local hook cases pass; this review did
+not rerun Flutter/Dart commands during the full audit.
+
+Source parity for reusable runtime evidence: .github setup/version/workflows,
+app/native/integration sources, pubspec/lock and build/scaffold scripts are
+identical between 697fb604 and f04a4e3a. Windows scaffold parity, build_all,
+manual Android and Patrol job paths do not execute pre_commit_hook_test.sh.
+Their earlier SDK/install/build/native outcomes therefore have applicable-source
+parity. The Git hooks job DOES execute that changed fixture and needs fresh
+current-head validation. This does not assert every Scripts smoke job passed;
+the separate pre-existing rename-fixture failures are tracked by issue 1439.
+
+Bash parsing, ShellCheck, actionlint and complete diff whitespace checks passed;
+working tree clean. No independent Windows/remote job/device outcome claimed.
+Final remote parity: PR https://github.com/koniz-dev/flutter-starter/pull/1438
+now reports head f04a4e3a6817446da8c0c8b1833d795c44ae2523 and base
+11455331e592e69ad79e817e354ca88493a5d783, exactly the reviewed commit pair.
+All 30 paths match; local working tree is clean. PR context now distinguishes
+applicable-source runtime reuse from fresh hook/PR validation and the separate
+rename failures in issue 1439. No additional actionable findings. Current-head
+CI and postmerge acceptance/canary outcomes remain the implementing session's
+gates; this parity check does not claim their completion.

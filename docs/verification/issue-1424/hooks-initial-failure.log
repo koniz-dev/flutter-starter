@@ -1,0 +1,16 @@
+SUPERSEDED RUN: failed workspace fixture; current-head result is hooks-final-summary.log.
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	﻿2026-12-02T14:11:30.4446985Z ##[group]Run bash scripts/test/pre_commit_hook_test.sh
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:11:30.4447471Z bash scripts/test/pre_commit_hook_test.sh
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:11:30.4480394Z shell: /usr/bin/bash -e {0}
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:11:30.4480674Z env:
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:11:30.4481025Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:11:30.4481445Z   PUB_CACHE: /home/runner/.pub-cache
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:11:30.4481736Z ##[endgroup]
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:11:30.5349195Z Note: switching to '11dd0fd434fe820418629debceeead99a8444e1c'.
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:11:30.5349739Z 
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:11:30.5350107Z You are in 'detached HEAD' state. You can look around, make experimental
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:12:34.9590723Z FAIL  in a pub workspace the hook exited 1 on a clean tree
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:12:46.2404139Z FAIL  with a Windows-style workspaceRoot the hook exited 1 on a clean tree
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:12:54.5367991Z FAIL  after flutter pub get the hook still exited 1 in the workspace
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:12:54.5530796Z 3 case(s) failed.
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T14:12:34.9624088Z    info • For synchronous values, `Future.syncValue` is more performant. Try replacing `Future.value` with `Future.syncValue` • test/features/tasks/presentation/providers/tasks_provider_test.dart:646:36 • future_sync_value

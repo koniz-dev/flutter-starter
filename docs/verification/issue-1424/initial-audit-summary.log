@@ -1,0 +1,16 @@
+SUPERSEDED AUDIT: NOT PASS
+Source head: 99a41a6bdbc; command ./scripts/dev/audit_template.sh --ci --seed 1424.
+Existing env_guard_before_build_test rejected the new canary Android build, which lacked a direct asset guard.
+00:06 +38 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/env_guard_before_build_test.dart: criterion 2: every flutter build in .github/workflows follows the guard in its job [E]
+  Expected: empty
+    Actual: ['.github/workflows/latest-stable.yml:58: flutter build apk --debug']
+  .github/workflows/latest-stable.yml:58: flutter build apk --debug
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/env_guard_before_build_test.dart 95:5  main.<fn>
+
+00:06 +38 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/env_guard_before_build_test.dart: the scan sees the builds it should
+
+Root stopped only the known audit process tree after this test failure (shell exit143); coverage helper cleaned and tracked tree verified clean before the correction. No coverage/final-suite PASS is claimed for this attempt.
+Correction committed as697fb60403b: added dart run tool/check_env_assets.dart before Android toolchain/build, keeping the protecting test unchanged. Final focused84 cases pass; final full audit recorded separately in audit.log.

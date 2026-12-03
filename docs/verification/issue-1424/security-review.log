@@ -1,0 +1,32 @@
+G3 postmerge security review: issue #1424 / PR #1438
+Merged commit: 336fc24552f58ca2374b1126c3481c2c4049762f
+Base: 11455331e592e69ad79e817e354ca88493a5d783
+Reviewed premerge head: f04a4e3a6817446da8c0c8b1833d795c44ae2523
+Both source trees: 87cb543774b7557ec66e7f9b2f9a097d9763fa60
+
+Result: no actionable security findings.
+Confirmed exact merge-tree parity and inspected SDK source parsing, composite
+output propagation and installation verification, all converted setup sites,
+deployment context, independent canary and workspace-lock preservation.
+The version source is constrained to numeric x.y.z before entering GITHUB_OUTPUT;
+quoted paths support workspace spaces and do not evaluate the version as shell.
+The installer remains pinned to the existing subosito/flutter-action SHA.
+Independently queried its v2.23.0 GitHub tag: it resolves to the same commit
+1a449444c387b1966244ae4d4f8c696479add0b2. The existing action-pin scanner covers
+nested composites. No deployment secret wiring, authentication/token storage,
+application runtime or dependency versions changed in this issue.
+The canary uses contents:read, schedule/manual triggers and a distinct job name;
+it has no deployment/publishing action or production credential input. It only
+uploads its diagnostic audit artifact, preserves failure status and guards
+Android env assets before building. The fixture-lock comparison ignores only
+dependency classification and retains package versions/sources/hashes/SDKs.
+Available public issue logs were inspected for credential-bearing output;
+observed checkout tokens are masked and no real credential exposure identified.
+
+Limits: source/artifact review only; no Flutter/Dart commands during acceptance.
+No production deployment, signing, device/vault or RASP properties claimed.
+SDK number validation does not attest arbitrary modified local SDK binaries.
+Earlier applicable-source runtime evidence is distinguished from current-head
+gates, and this review does not claim all Scripts smoke jobs are green: known
+rename-fixture failures remain tracked separately in issue #1439. No concrete
+new exposure found, so no security issue filing required.

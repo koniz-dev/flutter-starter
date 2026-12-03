@@ -1,0 +1,72 @@
+[
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170794/job/143879619757",
+    "name": "pre-commit hook in a fresh clone",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170743/job/143879620314",
+    "name": "Action pins",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170838/job/143879620652",
+    "name": "Strip tasks-removed + analyze + test",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170899/job/143879619692",
+    "name": "Docs check",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170901/job/143879619840",
+    "name": "Quality gate",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170838/job/143879620880",
+    "name": "Strip both-samples-removed + analyze + test",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170834/job/143879619506",
+    "name": "Android on JDK 25 (toolchain floor + debug build)",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170838/job/143879621323",
+    "name": "Strip feature-flags-removed + analyze + test",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170838/job/143879620862",
+    "name": "Strip renamed-both + analyze + test",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170838/job/143879621024",
+    "name": "Strip keep-samples + analyze + test",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170743/job/143879619824",
+    "name": "Workflow lint",
+    "state": "SUCCESS"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170834/job/143879622044",
+    "name": "Build Android",
+    "state": "SKIPPED"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170834/job/143879621667",
+    "name": "Build iOS (no codesign)",
+    "state": "SKIPPED"
+  },
+  {
+    "link": "https://github.com/koniz-dev/flutter-starter/actions/runs/46997170834/job/143879621689",
+    "name": "Build Web",
+    "state": "SKIPPED"
+  }
+]

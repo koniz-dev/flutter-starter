@@ -1,0 +1,32 @@
+[
+  {
+    "case": "unlocked",
+    "vga": {
+      "name": "very_good_analysis",
+      "rootUri": "file:///Users/nguyenanhkiet/.pub-cache/hosted/pub.dev/very_good_analysis-11.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.14"
+    },
+    "app_language_version": "3.13",
+    "analyze_exit": 1,
+    "sync_value_diagnostics": 53,
+    "analyze_tail": [
+      "53 issues found. (ran in 15.4s)"
+    ]
+  },
+  {
+    "case": "preserved-lock",
+    "vga": {
+      "name": "very_good_analysis",
+      "rootUri": "file:///Users/nguyenanhkiet/.pub-cache/hosted/pub.dev/very_good_analysis-11.0.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
+    },
+    "app_language_version": "3.13",
+    "analyze_exit": 0,
+    "sync_value_diagnostics": 0,
+    "analyze_tail": [
+      "No issues found! (ran in 10.8s)"
+    ]
+  }
+]

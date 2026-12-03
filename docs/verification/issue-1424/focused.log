@@ -1,0 +1,86 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/doc_workflow_examples_test.dart: a fence nested in a longer fence does not end it
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/android_floor_schedule_test.dart: the Android floor job runs on a weekly schedule
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/android_floor_schedule_test.dart: the Android floor job runs on a weekly schedule
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: the tested SDK is exact and all primary installers share its source
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: the tested SDK is exact and all primary installers share its source
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: the tested SDK is exact and all primary installers share its source
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: latest stable is an independent scheduled/manual compatibility gate
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check printing the source does not invoke or require Flutter
+00:00 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check the composite exports the actual source from paths with spaces
+00:00 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check the active tested SDK is accepted
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a different SDK fails without modifying project files
+00:00 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check the version source accepts CRLF checkouts
+00:00 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a non-exact version is rejected: stable
+00:01 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a non-exact version is rejected: 3.50
+00:01 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a non-exact version is rejected: 3.50.1/3.50.2
+00:01 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/tested_flutter_sdk_test.dart: local SDK setup check a missing source and unknown arguments fail
+00:01 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +31: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +36: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +39: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: every workflow action is pinned to a commit SHA with its version
+00:01 +40: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself accepts a SHA with its version comment
+00:01 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself rejects a tag, a branch, a short SHA and a missing comment
+00:01 +42: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself exempts local actions and docker images by digest
+00:01 +43: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself finds uses however the key is spelled
+00:01 +44: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself accepts a pinned flow-mapping step
+00:01 +45: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself finds a job-level reusable workflow
+00:01 +46: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself scans composite actions under .github/
+00:01 +47: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself follows uses: ./path to a local action outside .github/
+00:01 +48: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself follows local actions that call local actions
+00:01 +49: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself reports a local action that has no action.yml
+00:01 +50: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself reads case-variant file names
+00:01 +51: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself takes the version only from the line comment
+00:01 +52: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself names a version comment that is not a plain release tag
+00:01 +53: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself accepts release tags with a pre-release or build suffix
+00:01 +54: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself container images requires a digest for container and service images
+00:01 +55: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself container images accepts container and service images by digest
+00:01 +56: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself container images requires a digest for a Docker action image, not a Dockerfile
+00:01 +57: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself container images requires a full digest for uses: docker://
+00:01 +58: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/workflow_action_pins_test.dart: the pin check itself container images reports images through checkActionPins
+00:02 +59: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 123 with exit 0 returns 0
+00:02 +60: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 123 with exit 0 returns 0
+00:02 +61: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 123 with exit 0 returns 0
+00:02 +62: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 123 with exit 0 returns 0
+00:02 +63: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 123 with exit 0 returns 0
+00:02 +64: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 123 with exit 0 returns 0
+00:02 +65: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 123 with exit 0 returns 0
+00:02 +66: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 123 with exit 0 returns 0
+00:02 +67: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 0 with exit 0 returns 1
+00:02 +68: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: CI runner seed 0 with exit 23 returns 23
+00:03 +69: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: the Quality gate collects coverage while it runs the suite
+00:03 +70: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: a coverage step fails the gate below a numeric floor
+00:03 +71: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes coverage.yml still lists its exclusions
+00:03 +72: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes **/*.g.dart
+00:03 +73: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes **/*.freezed.dart
+00:03 +74: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes **/*.config.dart
+00:03 +75: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes **/generated/**
+00:03 +76: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes **/l10n/**
+00:03 +77: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes **/main.dart
+00:03 +78: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes test/**
+00:03 +79: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes **/*_test.dart
+00:03 +80: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes **/test_helpers.dart
+00:03 +81: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes **/test_fixtures.dart
+00:03 +82: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes keeps lib/features/x/test/y.dart, which coverage.yml keeps
+00:03 +83: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/ci_coverage_gate_test.dart: test_coverage.sh drops every file coverage.yml removes keeps lib/core/test_mode/z.dart, which coverage.yml keeps
+00:03 +84: All tests passed!

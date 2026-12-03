@@ -1,0 +1,4 @@
+Build Android	Setup Flutter	2026-12-02T14:12:47.9018020Z Flutter 3.50.1 matches the tested SDK.
+Build Android	Build APK	2026-12-02T14:16:48.2802243Z ✓ Built build/app/outputs/flutter-apk/app-release.apk (55.6MB)
+Android on JDK 25 (toolchain floor + debug build)	Setup Flutter	2026-12-02T14:12:49.6047174Z Flutter 3.50.1 matches the tested SDK.
+Android on JDK 25 (toolchain floor + debug build)	Build debug APK	2026-12-02T14:17:40.3998027Z ✓ Built build/app/outputs/flutter-apk/app-debug.apk

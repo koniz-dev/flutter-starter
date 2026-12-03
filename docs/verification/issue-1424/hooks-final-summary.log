@@ -1,0 +1,19 @@
+pre-commit hook in a fresh clone	Setup Flutter	2026-12-02T23:43:55.7950438Z Flutter 3.50.1 matches the tested SDK.
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:43:56.0530540Z ok    without pub get the hook exits non-zero
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:43:56.0543453Z ok    without pub get the hook tells the user to run flutter pub get
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:43:56.0834059Z ok    without pub get the hook rewrites nothing (git status --porcelain is empty)
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:16.5779646Z ok    with dependencies resolved the hook exits 0 on a clean tree
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:16.5795881Z ok    the hook analyzes its export without re-resolving dependencies
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:24.9936235Z ok    an unstaged format violation over a clean index does not fail the hook
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:26.5123739Z ok    with dependencies resolved the hook fails on a staged format violation
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:34.8124439Z ok    in a monorepo the hook checks the app and exits 0 on a clean tree
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:36.2674005Z ok    in a monorepo the hook fails on a staged format violation in the app
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:37.0328686Z ok    the workspace fixture preserves locked versions and hashes
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:37.0329206Z ok    the workspace fixture resolves at its root only (the layout under test)
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:45.4424339Z ok    in a pub workspace the hook exits 0 on a clean tree
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:45.4440589Z ok    in a pub workspace the hook analyzes its export without re-resolving
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:46.8894541Z ok    in a pub workspace the hook fails on a staged format violation
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:54.4146325Z ok    in a pub workspace the hook follows a Windows-style workspaceRoot
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:44:54.4312448Z ok    with the workspace unresolved the hook refuses and advises flutter pub get
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:45:01.0847529Z ok    after the advised flutter pub get the hook passes in the workspace
+pre-commit hook in a fresh clone	Run the pre-commit hook tests	2026-12-02T23:45:01.0848373Z All pre-commit hook cases passed.

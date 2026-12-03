@@ -1,0 +1,29 @@
+Mutation floating-primary; expected failure, actual exit 1
+00:00 +0 -1: the tested SDK is exact and all primary installers share its source [E]
+  Expected: './.github/actions/setup-flutter'
+    Actual: 'subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2'
+            Expected: ./.github/ ...
+              Actual: subosito/f ...
+00:00 +0 -1: Some tests failed.
+
+Mutation canary-substitution; expected failure, actual exit 1
+00:00 +0 -1: latest stable is an independent scheduled/manual compatibility gate [E]
+  Expected: not 'Quality gate'
+    Actual: 'Quality gate'
+00:00 +0 -1: Some tests failed.
+
+Mutation accepted-wrong-sdk; expected failure, actual exit 1
+00:00 +0 -1: local SDK setup check a different SDK fails without modifying project files [E]
+  Expected: <1>
+    Actual: <0>
+00:00 +0 -1: Some tests failed.
+
+Mutation hardcoded-setup-output; expected failure, actual exit 1
+00:00 +0 -1: local SDK setup check the composite exports the actual source from paths with spaces [E]
+  Expected: 'version=3.99.7\n'
+    Actual: 'version=3.50.1\n'
+            Expected: version=3.99.7\n
+              Actual: version=3.50.1\n
+00:00 +0 -1: Some tests failed.
+
+All mutations restored byte-for-byte before final gates.

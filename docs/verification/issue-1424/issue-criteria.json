@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nci.yml deliberately floats on stable (a4bc68a, #608). It detects upstream changes but can also break unrelated PRs when the SDK changes. #1225 and #1251 document the resulting migration/lockfile costs. The 2026-11-29 review requests reproducible primary validation while retaining early warning for new stable releases.\n\n## Acceptance criteria\n\n1. The primary PR gate and corresponding local setup resolve one explicit tested Flutter version satisfying pubspec/lock constraints.\n2. A separately named scheduled/manual latest-stable compatibility job remains; its result cannot silently substitute for the pinned required gate.\n3. The tested SDK version is maintained from a clear source with a documented upgrade procedure, including lock/codegen migrations.\n4. Workflow fixtures/guards and onboarding/contribution instructions agree; existing strip, build and release workflows use the intended tested SDK policy.\n5. Pinned current-head PR checks pass and the compatibility job is dispatched with its actual outcome recorded.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZZg",
+      "name": "type:task",
+      "description": "Chore, refactor, docs, or tooling work with no new capability",
+      "color": "c5def5"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+      "name": "epic:tooling-ci",
+      "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1424,
+  "title": "chore(ci): pin the primary Flutter gate and isolate latest-stable compatibility checks"
+}
