@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [The auth-state examples follow sign-in and sign-out](https://github.com/koniz-dev/flutter-starter/issues/1445): the `AuthGuard` in `docs/api/examples/api-integration.md` and the `userProvider` in `docs/api/features/auth/providers.md` read a use case once through a `FutureProvider`, so a copied guard stayed on its signed-out child after sign-in and the user stayed after sign-out. They now watch `sessionStatusProvider` and `authNotifierProvider`. If you copied either, replace it with the new version.
+
 - [Screen performance traces follow widget updates](https://github.com/koniz-dev/flutter-starter/issues/1442): changing a PerformanceScreenWrapper screen name, route or service now stops the old trace before starting one with the new inputs. Null/disabled service replacements stop tracing, enabling a new adapter starts it, and child-only rebuilds retain the current trace without duplicate starts or stops.
 
 - [Realtime connections retire their owned resources](https://github.com/koniz-dev/flutter-starter/issues/1441): disconnect and reconnect now detach the old incoming subscription, suppress its late events and release the pinned/HTTPS-only HTTP client created for that handshake. Failed, timed-out, cancelled and superseded attempts clean up only their own resources; the public stream remains usable for reconnects.
