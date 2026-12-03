@@ -168,6 +168,9 @@ mixin PerformanceScreenMixin<T extends StatefulWidget> on State<T> {
 ///
 /// This widget automatically tracks screen load times without requiring
 /// mixins or manual trace management.
+/// Updating the screen name, route or service on the same element ends its
+/// current trace and starts one for the new inputs. Child-only rebuilds keep
+/// the current trace; a null or disabled service leaves tracing off.
 ///
 /// Usage:
 /// ```dart
@@ -212,6 +215,20 @@ class _PerformanceScreenWrapperState extends State<PerformanceScreenWrapper> {
   @override
   void initState() {
     super.initState();
+    _performanceService =
+        widget.performanceService ?? _NoOpPerformanceServiceInline();
+    _startScreenTrace();
+  }
+
+  @override
+  void didUpdateWidget(PerformanceScreenWrapper oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.screenName == widget.screenName &&
+        oldWidget.screenRoute == widget.screenRoute &&
+        identical(oldWidget.performanceService, widget.performanceService)) {
+      return;
+    }
+    _stopScreenTrace();
     _performanceService =
         widget.performanceService ?? _NoOpPerformanceServiceInline();
     _startScreenTrace();
