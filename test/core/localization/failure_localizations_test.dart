@@ -85,6 +85,35 @@ void main() {
       expect(shown, hasLength(subtypes.length));
     });
 
+    test('an unreadable body reads as unreadable, except that a 4xx status '
+        'still reads as a rejection', () {
+      const code = DioExceptionMapper.unreadableResponseCode;
+      expect(
+        const ServerFailure(
+          'x',
+          code: code,
+          statusCode: 200,
+        ).localizedMessage(en),
+        en.failureUnreadableResponse,
+      );
+      expect(
+        const ServerFailure(
+          'x',
+          code: code,
+          statusCode: 503,
+        ).localizedMessage(en),
+        en.failureUnreadableResponse,
+      );
+      expect(
+        const ServerFailure(
+          'x',
+          code: code,
+          statusCode: 401,
+        ).localizedMessage(en),
+        en.failureRequestRejected,
+      );
+    });
+
     test('a code a backend invented is not echoed either', () {
       const failure = ServerFailure('Quota exceeded', code: 'QUOTA_EXCEEDED');
 
