@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_starter/core/contracts/network_contracts.dart';
 import 'package:flutter_starter/core/contracts/state_boundary_contracts.dart';
 import 'package:flutter_starter/core/contracts/storage_contracts.dart';
+import 'package:flutter_starter/core/errors/dio_exception_mapper.dart';
 import 'package:flutter_starter/core/errors/exception_to_failure_mapper.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
@@ -76,7 +77,8 @@ class AuthRepositoryImpl implements AuthRepository {
 
   /// What a refresh body the app cannot parse fails with.
   ///
-  /// Same cause as [_unreadableResponse]. An [UnknownFailure], not a
+  /// Same cause as [_unreadableResponse], or a 2xx body that does not parse
+  /// at all (see [_mapRefreshFailure]). An [UnknownFailure], not a
   /// [ServerFailure], on purpose: `AuthInterceptor` keeps the session only for
   /// transport trouble, and a body that cannot be read will not read better
   /// next time, so the session ends (fail closed).
@@ -562,9 +564,21 @@ class AuthRepositoryImpl implements AuthRepository {
   /// mean "try again later" rather than "never" - 408 Request Timeout and
   /// 429 Too Many Requests.
   ///
+  /// A 2xx whose body does not parse
+  /// ([DioExceptionMapper.unreadableResponseCode]) fails closed like one that
+  /// parses into the wrong shape: it is [_unreadableRefreshResponse], which
+  /// ends the session. An unreadable 400, 401 or 403 is still a rejection.
+  ///
   /// The tag is set here, in the layer that knows what the round trip meant;
   /// a caller must not infer it from `failure.message`.
   Failure _mapRefreshFailure(AppException exception) {
+    if (exception is ServerException &&
+        exception.code == DioExceptionMapper.unreadableResponseCode &&
+        exception.statusCode != null &&
+        exception.statusCode! >= 200 &&
+        exception.statusCode! < 300) {
+      return _unreadableRefreshResponse;
+    }
     final rejected =
         exception is AuthException ||
         (exception is ServerException &&

@@ -496,6 +496,11 @@ void main() {
       ServerFailure,
       'UNREADABLE_RESPONSE',
     ),
+    'unreadable rejected credentials': (
+      const _Reply(401, raw: 'Unauthorized'),
+      AuthFailure,
+      FailureCodes.invalidCredentials,
+    ),
   }.entries) {
     test(
       'HTTP login ${rejection.key} fails without storing credentials',
@@ -525,6 +530,11 @@ void main() {
   for (final rejection in <String, _Reply>{
     'rejected refresh': const _Reply(401, body: {'error': 'invalid_grant'}),
     'malformed refresh': const _Reply(200, body: {'token': 'unusable-access'}),
+    // A JSON-typed body that does not parse: the status still decides.
+    'unreadable 400 refresh': const _Reply(400, raw: 'Bad Request'),
+    'unreadable 401 refresh': const _Reply(401, raw: 'Unauthorized'),
+    'unreadable 403 refresh': const _Reply(403, raw: 'Forbidden'),
+    'unreadable 200 refresh': const _Reply(200, raw: '<html>x</html>'),
   }.entries) {
     test(
       'HTTP ${rejection.key} terminates the session and clears cached bodies',
@@ -547,13 +557,13 @@ void main() {
     );
   }
   test(
-    'HTTP refresh whose JSON body does not parse keeps the session and fails '
-    'the request as unreadable, not offline',
+    'HTTP 503 refresh whose JSON body does not parse keeps the session and '
+    'fails the request as unreadable, not offline',
     () async {
       await login();
       tokens.accessToken = 'expired-access';
       server.respond = (request) => request.uri.path == '/v1/auth/refresh'
-          ? const _Reply(200, raw: '<html>Bad Gateway</html>')
+          ? const _Reply(503, raw: '<html>Bad Gateway</html>')
           : server.defaultReply(request);
       final outcome = await _outcome(api.get('/protected'));
       expect(outcome, isA<ServerException>(), reason: '$outcome');
@@ -562,8 +572,8 @@ void main() {
       expect(failure.code, 'UNREADABLE_RESPONSE');
       final en = lookupAppLocalizations(const Locale('en'));
       expect(failure.localizedMessage(en), en.failureUnreadableResponse);
-      // The status is unknown (dio drops it when decoding throws), so this is
-      // treated like a 5xx: the session survives.
+      expect(outcome.statusCode, 503);
+      // A 5xx is transport trouble, readable or not: the session survives.
       expect(tokens.accessToken, 'expired-access');
       expect(tokens.refreshToken, 'refresh-v1');
       expect(container.read(authNotifierProvider).user?.id, 'fixture-user');
@@ -594,6 +604,38 @@ void main() {
       );
       expect(server.at('/auth/refresh'), hasLength(1));
       expect(server.at('/protected'), hasLength(2));
+    },
+  );
+  test(
+    'HTTP 401 whose JSON body does not parse still refreshes and replays',
+    () async {
+      await login();
+      tokens.accessToken = 'expired-access';
+      server.respond = (request) =>
+          request.uri.path == '/v1/protected' &&
+              request.headers['authorization'] != 'Bearer access-v2'
+          ? const _Reply(401, raw: 'Unauthorized')
+          : server.defaultReply(request);
+      final response = await api.get('/protected');
+      expect(response.statusCode, 200);
+      expect(server.at('/auth/refresh'), hasLength(1));
+      expect(server.at('/protected'), hasLength(2));
+      expect(tokens.accessToken, 'access-v2');
+    },
+  );
+
+  test(
+    'HTTP replay rejected with an unreadable 401 ends the session',
+    () async {
+      await login();
+      tokens.accessToken = 'expired-access';
+      server.respond = (request) => request.uri.path == '/v1/protected'
+          ? const _Reply(401, raw: 'Unauthorized')
+          : server.defaultReply(request);
+      await _outcome(api.get('/protected'));
+      expect(server.at('/auth/refresh'), hasLength(1));
+      expect(server.at('/protected'), hasLength(2));
+      expectSignedOut();
     },
   );
 }

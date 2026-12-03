@@ -56,7 +56,7 @@ Dio _dio(_Adapter adapter) {
 }
 
 void main() {
-  for (final status in [200, 503]) {
+  for (final status in [200, 401, 503]) {
     test('a JSON-typed $status body that does not parse is an unreadable '
         'response, not a lost connection', () async {
       final error = await _failure(
@@ -69,8 +69,9 @@ void main() {
         (error as ServerException).code,
         DioExceptionMapper.unreadableResponseCode,
       );
-      // dio drops the response when decoding throws: the status is unknown.
-      expect(error.statusCode, isNull);
+      // dio drops the response when decoding throws; the transformer still
+      // reads the status, which decides whether a refresh ends the session.
+      expect(error.statusCode, status);
     });
   }
 

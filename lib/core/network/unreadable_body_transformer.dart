@@ -8,17 +8,17 @@ import 'package:flutter_starter/core/errors/exceptions.dart';
 /// dio decodes a JSON-typed body inside its [Transformer], before it checks
 /// the status, and a [FormatException] there drops the response: it reaches
 /// `ErrorInterceptor` as an `unknown` [DioException] carrying only the
-/// [FormatException]. A [FormatException] raised before anything was sent -
-/// an invalid header value, a malformed URL, an interceptor's own parse -
-/// arrives in exactly the same shape. This wrapper tells the two apart by
-/// rethrowing a decoding failure as a [ServerException] with
-/// [DioExceptionMapper.unreadableResponseCode], which the mapper passes
-/// through unchanged.
+/// [FormatException], with no response and no status. A [FormatException]
+/// raised before anything was sent - an invalid header value, a malformed
+/// URL, an interceptor's own parse - arrives in exactly the same shape. This
+/// wrapper tells the two apart by rethrowing a decoding failure as a
+/// [ServerException] with [DioExceptionMapper.unreadableResponseCode] and the
+/// response's real status, which the mapper passes through unchanged.
 ///
-/// The status is unknown at that point, so the exception carries none: a 503
-/// maintenance page sent as `application/json` looks the same as a garbage
-/// 200. `AuthInterceptor` therefore keeps the session when the refresh
-/// endpoint answers this way, as it does for a 5xx.
+/// The status then decides as it does for a readable body: `AuthInterceptor`
+/// refreshes on a 401, and a refresh that fails this way ends or keeps the
+/// session by the refresh table in `docs/api/core/network.md` (a dead-token
+/// 400/401/403 and an unreadable 2xx end it; a 5xx, 408 or 429 keeps it).
 class UnreadableBodyTransformer extends Transformer {
   /// Wraps [inner], dio's default transformer unless the caller set another.
   UnreadableBodyTransformer(this.inner);
@@ -41,6 +41,7 @@ class UnreadableBodyTransformer extends Transformer {
       throw ServerException(
         'Unreadable response: ${e.message}',
         code: DioExceptionMapper.unreadableResponseCode,
+        statusCode: responseBody.statusCode,
       );
     }
   }

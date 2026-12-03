@@ -16,6 +16,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_starter/core/errors/dio_exception_mapper.dart';
 import 'package:flutter_starter/core/errors/exception_to_failure_mapper.dart';
+import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_starter/core/localization/failure_localizations.dart';
 import 'package:flutter_starter/l10n/app_localizations.dart';
@@ -83,6 +84,51 @@ void main() {
     test('the subtype fallbacks are distinct, so the type still informs', () {
       final shown = subtypes.map((f) => f.localizedMessage(en)).toSet();
       expect(shown, hasLength(subtypes.length));
+    });
+
+    test('an unreadable body reads as unreadable unless its status says '
+        'rejected or rate limited', () {
+      const code = DioExceptionMapper.unreadableResponseCode;
+      expect(
+        const ServerFailure(
+          'x',
+          code: code,
+          statusCode: 200,
+        ).localizedMessage(en),
+        en.failureUnreadableResponse,
+      );
+      expect(
+        const ServerFailure(
+          'x',
+          code: code,
+          statusCode: 503,
+        ).localizedMessage(en),
+        en.failureUnreadableResponse,
+      );
+      expect(
+        const ServerFailure(
+          'x',
+          code: code,
+          statusCode: 400,
+        ).localizedMessage(en),
+        en.failureRequestRejected,
+      );
+      expect(
+        const ServerFailure(
+          'x',
+          code: code,
+          statusCode: 429,
+        ).localizedMessage(en),
+        en.failureRateLimited,
+      );
+      // 401, 403, 404 and 422 map to their own failure types first; the code
+      // then says the body could not be read.
+      expect(
+        ExceptionToFailureMapper.map(
+          const ServerException('x', code: code, statusCode: 401),
+        ).localizedMessage(en),
+        en.failureUnreadableResponse,
+      );
     });
 
     test('a code a backend invented is not echoed either', () {

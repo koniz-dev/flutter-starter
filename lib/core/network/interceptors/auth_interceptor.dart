@@ -10,6 +10,7 @@ import 'package:flutter_starter/core/constants/app_constants.dart';
 import 'package:flutter_starter/core/contracts/network_contracts.dart';
 import 'package:flutter_starter/core/contracts/state_boundary_contracts.dart';
 import 'package:flutter_starter/core/contracts/storage_contracts.dart';
+import 'package:flutter_starter/core/errors/dio_exception_mapper.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_starter/core/network/adapters/shared_transport_adapter.dart';
@@ -375,7 +376,7 @@ class AuthInterceptor extends Interceptor {
     ErrorInterceptorHandler handler,
   ) async {
     // Handle 401 Unauthorized - refresh token or logout
-    if (err.response?.statusCode == 401) {
+    if (_isUnauthorized(err)) {
       // Another origin's 401 says nothing about this API's session, and it
       // was never sent this API's token.
       if (!_targetsApiOrigin(err.requestOptions) ||
@@ -618,7 +619,7 @@ class AuthInterceptor extends Interceptor {
         handler.resolve(retryResponse);
       } on Object catch (e) {
         if (e is DioException &&
-            e.response?.statusCode == 401 &&
+            _isUnauthorized(e) &&
             _sessionGeneration.isCurrent(generation) &&
             _usableCurrentSnapshot(selected)) {
           refreshedSnapshot = null;
@@ -717,6 +718,22 @@ class AuthInterceptor extends Interceptor {
   void _reject(ErrorInterceptorHandler handler, DioException error) {
     error.requestOptions.extra[RetryInterceptor.retryExtraKey] = false;
     handler.next(error);
+  }
+
+  /// Whether [error] is a 401 from the server.
+  ///
+  /// A 401 whose JSON-typed body does not parse - a gateway's plain-text
+  /// `Unauthorized` - arrives without `response`, because dio drops it when
+  /// decoding throws. `UnreadableBodyTransformer` keeps the status on the
+  /// [ServerException] it raises, and that status still says the token was
+  /// rejected, so it refreshes like any other 401.
+  static bool _isUnauthorized(DioException error) {
+    if (error.response?.statusCode == 401) return true;
+    final carried = error.error;
+    return error.response == null &&
+        carried is ServerException &&
+        carried.code == DioExceptionMapper.unreadableResponseCode &&
+        carried.statusCode == 401;
   }
 
   /// Whether a failed refresh means the session is over.
