@@ -1,0 +1,39 @@
+# Old claims - expect no matches
+$ git grep -n "defaults already strict" -- docs lib
+exit: 1
+$ git grep -n "cleartext HTTP is refused by default" -- docs lib
+exit: 1
+$ git grep -n "do not block cleartext the way Android and iOS do" -- docs lib
+exit: 1
+$ git grep -n "Android and iOS block cleartext by default" -- docs lib
+exit: 1
+$ git grep -n "web and desktop do not" -- docs lib
+exit: 1
+
+# New statements
+docs/guides/configuration.md:58:traffic runs on dart:io (or the browser on web), which neither Android's
+docs/guides/security/audit.md:251:**Status:** No gap. The app's HTTP and WebSocket traffic runs on dart:io
+docs/guides/security/audit.md:275:and WKWebView, not the dart:io sockets the app's Dio and WebSocket traffic
+docs/guides/security/implementation.md:58:and trust store. It used to install the dart:io adapter anyway, and every web request failed with
+docs/guides/security/implementation.md:516:which runs on dart:io (Dio's `IOHttpClientAdapter`, `WebSocket.connect`) with
+lib/core/config/app_config.dart:254:  /// Nothing else blocks cleartext for the app's traffic: it runs on dart:io
+lib/core/network/realtime/raw_websocket_client.dart:2:import 'dart:io' show HttpClient, Socket;
+lib/core/network/realtime/raw_websocket_client.dart:37:/// cleartext for dart:io sockets (Android's network security config and iOS
+lib/core/network/realtime/raw_websocket_client.dart:41:/// (`302 -> http://...`), which dart:io would otherwise follow; a redirect
+lib/core/network/realtime/raw_websocket_client.dart:149:      // The type only: dart:io's handshake errors quote the full URL.
+lib/core/network/realtime/raw_websocket_client.dart:157:        // dart:io writes the URL - token and userinfo included - into the
+lib/core/network/realtime/raw_websocket_client.dart:161:        // any crash report the caller forwards it to. Scrubbing dart:io's
+lib/core/network/realtime/raw_websocket_client.dart:221:  /// to end: dart:io follows a redirect during the WebSocket handshake, so a
+lib/core/network/realtime/raw_websocket_client.dart:240:        // Through a proxy (HTTPS_PROXY on desktop), dart:io sends CONNECT
+
+# The guards are platform-independent (no TargetPlatform/kIsWeb gate)
+  static bool releaseWithoutHttps({bool releaseMode = kReleaseMode}) =>
+      releaseMode &&
+      (isStaging || isProduction) &&
+      Uri.tryParse(baseUrl)?.scheme.toLowerCase() != 'https';
+250:  bool get _refusesCleartext =>
+251-      _releaseMode && (AppConfig.isStaging || AppConfig.isProduction);
+
+# The tested SDK has no cleartext or domain-policy hook
+$ grep -rlE "isInsecureConnectionAllowed|_setDomainPolicies|DomainNetworkPolicy" <sdk>/bin/cache/dart-sdk/lib
+exit: 1
