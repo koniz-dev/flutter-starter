@@ -1,0 +1,17 @@
+# removed APIs: expect no matches
+$ git grep -n "iStorageServiceProvider"
+exit: 1
+$ git grep -n "required SecureStorageService secureStorageService" -- lib/core/network/api_client.dart docs/api/core/network.md test/docs/doc_signatures_test.dart
+exit: 1
+
+# docs/examples
+$ git grep -n "_logStorageOperation\|Override this method\|automatically sort" lib
+lib/core/logging/log_output.dart:25:  /// Override this method to implement custom output behavior
+lib/core/storage/migration/storage_migration.dart:46:  /// Override this method to add custom validation logic.
+exit: 0
+$ git grep -n "PerformanceAttributes.userId" examples
+exit: 1
+$ git grep -n "A new Flutter project" -- web
+exit: 1
+web/index.html:21:  <meta name="description" content="Flutter Starter">
+web/manifest.json:8:    "description": "Flutter Starter",

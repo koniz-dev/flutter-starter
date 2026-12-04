@@ -1,0 +1,4 @@
+$ flutter test --reporter expanded test/tooling/import_rules_test.dart --plain-name shared
+00:00 +0: rule predicates a feature importing itself, core or shared is fine
+00:00 +1: rule predicates lib/shared importing lib/features is a violation
+00:00 +2: All tests passed!
