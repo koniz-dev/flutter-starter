@@ -444,8 +444,8 @@ class _AddTaskDialogContentState extends State<_AddTaskDialogContent> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      // Scrolls as a whole - title, fields and actions - so the Add button
-      // stays reachable with the keyboard up at a large text size.
+      // The title and fields scroll, so the actions below them stay on
+      // screen with the keyboard up at a large text size.
       scrollable: true,
       title: Text(widget.l10n.addTask),
       content: Form(

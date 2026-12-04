@@ -135,6 +135,9 @@ const _brickPaths = <String>[
   'test/tooling/setup_brick_placeholder_test.dart',
   'test/tooling/setup_brick_rerun_test.dart',
   'test/tooling/setup_brick_strip_skip_test.dart',
+  // Checks that `mason get` state is ignored; the ignore lines go with the
+  // bricks (below), so this test goes too.
+  'test/tooling/mason_state_ignored_test.dart',
 ];
 
 /// Configuration only the bricks need, removed with them by
@@ -577,13 +580,24 @@ void _removeBricks(Directory repoRoot) {
     final file = File(p.join(repoRoot.path, relative));
     if (!file.existsSync()) continue;
     final before = file.readAsStringSync();
-    var after = before;
+    // The patterns match LF lines; a Windows checkout may have CRLF.
+    final crlf = before.contains('\r\n');
+    var after = crlf ? before.replaceAll('\r\n', '\n') : before;
     for (final pattern in patterns) {
       after = after.replaceAll(pattern, '');
     }
+    if (crlf) after = after.replaceAll('\n', '\r\n');
     if (after != before) {
       file.writeAsStringSync(after);
       stdout.writeln('Removed the bricks-only entries from $relative.');
+    }
+    if (relative == 'pubspec.yaml' &&
+        RegExp(r'^\s+mason:', multiLine: true).hasMatch(after)) {
+      stderr.writeln(
+        'pubspec.yaml still lists the mason dev_dependency (its comment '
+        'differs from the template); remove it by hand, then run '
+        'flutter pub get.',
+      );
     }
   }
 }
