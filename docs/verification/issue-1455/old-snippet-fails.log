@@ -1,0 +1,5 @@
+# the same test file with the Step 1 migration body reverted to the pre-fix guide snippet
+$ flutter test test/docs/migration_guide_writes_test.dart
+00:00 +1 -1: the guide quotes the Step 1 migration as this test runs it [E]
+00:00 +1 -2: a rejected write fails the migration, keeps the source key and leaves the schema version alone [E]
+00:00 +2 -2: Some tests failed.

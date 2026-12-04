@@ -1,0 +1,8 @@
+$ git grep -n "await storage\.\(set\|remove\)" docs/guides/features/storage-migration-guide.md   # only the Bad example and the test setup remain
+docs/guides/features/storage-migration-guide.md:294:await storage.setString('new_key', await storage.getString('old_key'));
+docs/guides/features/storage-migration-guide.md:295:await storage.remove('old_key');
+docs/guides/features/storage-migration-guide.md:335:  await storage.setString(
+docs/guides/features/storage-migration-guide.md:339:  await storage.setString('old_key', 'value');
+
+$ git grep -n "requiredKey = " docs/guides/features/storage-migration-guide.md
+docs/guides/features/storage-migration-guide.md:318:  final requiredKey = await readLegacy(storage, 'required_key');

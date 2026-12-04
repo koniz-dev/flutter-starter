@@ -1,0 +1,8 @@
+$ flutter test --reporter expanded test/docs/migration_guide_writes_test.dart
+00:00 +0: loading test/docs/migration_guide_writes_test.dart
+00:00 +0: the guide quotes the helpers as this test runs them
+00:00 +1: the guide quotes the Step 1 migration as this test runs it
+00:00 +2: a rejected write fails the migration, keeps the source key and leaves the schema version alone
+00:00 +3: an accepted write migrates and advances the schema
+00:00 +4: All tests passed!
+exit: 0
