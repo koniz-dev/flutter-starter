@@ -57,12 +57,16 @@ class MigrationV2ToV3 extends StorageMigration {
   @override
   Future<void> migrate(IStorageService storage) async {
     // Your migration logic here
-    // Example: Rename a key. Read legacy keys through readLegacy - see
-    // "Reading Legacy Values" below.
+    // Example: Rename a key. Read legacy keys through readLegacy and wrap
+    // every write and removal in requirePersisted - see "Reading Legacy
+    // Values" below.
     final oldValue = await readLegacy(storage, 'old_key');
     if (oldValue != null) {
-      await storage.setString('new_key', oldValue);
-      await storage.remove('old_key');
+      await requirePersisted(
+        storage.setString('new_key', oldValue),
+        'new_key',
+      );
+      await requirePersisted(storage.remove('old_key'), 'old_key');
     }
   }
 }
@@ -124,7 +128,7 @@ migrate", the stamp still advances, and that value is never migrated.
 A storage that hides read failures implements `IStrictStringRead`, whose
 `getStringOrThrow` throws instead. Read through it, so a failed read fails the
 migration and the stamp stays where it was; the next launch tries again. The
-patterns below use these two helpers:
+patterns below use these helpers:
 
 ```dart
 import 'package:flutter_starter/core/storage/migration/storage_migration.dart';
@@ -151,7 +155,25 @@ Future<bool> hasLegacy(IStorageService storage, String key) async {
   }
   return await storage.containsKey(key);
 }
+
+/// Fails the migration when storage rejects a write or a removal of [key].
+Future<void> requirePersisted(Future<bool> mutation, String key) async {
+  if (!await mutation) {
+    throw MigrationException(
+      'Storage rejected the change to $key; not advancing the schema',
+    );
+  }
+}
 ```
+
+Writes need the same care as reads. `SecureStorageService` reports a rejected
+Keychain or Keystore write as `false` instead of throwing, and
+`MigrationRegistry.secureStorageMigrations` runs over it. A migration that
+ignores that `false` deletes the source key after a write that never
+happened, the stamp advances, and the value is gone for good. Wrap every
+write and removal in `requirePersisted`, so a rejected one fails the
+migration before anything is deleted and the next launch tries again.
+`MigrationV1ToV2` does the same with its private `_requirePersisted`.
 
 `StorageService` over SharedPreferences needs no strict read: its reads
 already throw on failure, so the helpers pass it straight through.
@@ -163,8 +185,8 @@ already throw on failure, so the helpers pass it straight through.
 ```dart
 final oldValue = await readLegacy(storage, 'old_key');
 if (oldValue != null) {
-  await storage.setString('new_key', oldValue);
-  await storage.remove('old_key');
+  await requirePersisted(storage.setString('new_key', oldValue), 'new_key');
+  await requirePersisted(storage.remove('old_key'), 'old_key');
 }
 ```
 
@@ -182,8 +204,8 @@ if (oldTheme != null) {
     default:
       newTheme = 'system';
   }
-  await storage.setString('theme_mode', newTheme);
-  await storage.remove('theme');
+  await requirePersisted(storage.setString('theme_mode', newTheme), 'theme_mode');
+  await requirePersisted(storage.remove('theme'), 'theme');
 }
 ```
 
@@ -200,8 +222,14 @@ Prefer a new key:
 ```dart
 final oldTags = await readLegacy(storage, 'user_tags');
 if (oldTags != null) {
-  await storage.setStringList('tags', oldTags.split(',').map((e) => e.trim()).toList());
-  await storage.remove('user_tags');
+  await requirePersisted(
+    storage.setStringList(
+      'tags',
+      oldTags.split(',').map((e) => e.trim()).toList(),
+    ),
+    'tags',
+  );
+  await requirePersisted(storage.remove('user_tags'), 'user_tags');
 }
 ```
 
@@ -228,7 +256,7 @@ Future<String?> _readLegacyString(IStorageService storage, String key) async {
 ```dart
 final hasSyncInterval = await hasLegacy(storage, 'sync_interval_minutes');
 if (!hasSyncInterval) {
-  await storage.setInt('sync_interval_minutes', 15);
+  await requirePersisted(storage.setInt('sync_interval_minutes', 15), 'sync_interval_minutes');
 }
 ```
 
@@ -243,7 +271,7 @@ used to override the device language on every first launch.
 final deprecatedKeys = ['old_setting_1', 'old_setting_2'];
 for (final key in deprecatedKeys) {
   if (await hasLegacy(storage, key)) {
-    await storage.remove(key);
+    await requirePersisted(storage.remove(key), key);
   }
 }
 ```
@@ -258,8 +286,8 @@ Migrations should be idempotent - running them multiple times should produce the
 // Good: Checks if key exists before migrating
 final oldValue = await readLegacy(storage, 'old_key');
 if (oldValue != null) {
-  await storage.setString('new_key', oldValue);
-  await storage.remove('old_key');
+  await requirePersisted(storage.setString('new_key', oldValue), 'new_key');
+  await requirePersisted(storage.remove('old_key'), 'old_key');
 }
 
 // Bad: Doesn't check, might fail on second run
@@ -287,7 +315,7 @@ The migration system handles errors automatically, but you can add custom valida
 @override
 Future<bool> canMigrate(IStorageService storage) async {
   // Custom validation logic
-  final requiredKey = await storage.getString('required_key');
+  final requiredKey = await readLegacy(storage, 'required_key');
   if (requiredKey == null) {
     return false; // Cannot migrate without required data
   }
@@ -430,8 +458,8 @@ flutter test test/core/storage/migration/ \
 
 ## Example: Complete Migration
 
-Here's a complete example of migrating from v1 to v2, using `readLegacy` and
-`hasLegacy` from "Reading Legacy Values":
+Here's a complete example of migrating from v1 to v2, using `readLegacy`,
+`hasLegacy` and `requirePersisted` from "Reading Legacy Values":
 
 ```dart
 class MigrationV1ToV2 extends StorageMigration {
@@ -449,25 +477,25 @@ class MigrationV1ToV2 extends StorageMigration {
     // 1. Rename key
     final oldUserName = await readLegacy(storage, 'user_name');
     if (oldUserName != null) {
-      await storage.setString('username', oldUserName);
-      await storage.remove('user_name');
+      await requirePersisted(storage.setString('username', oldUserName), 'username');
+      await requirePersisted(storage.remove('user_name'), 'user_name');
     }
 
     // 2. Transform data
     final oldTheme = await readLegacy(storage, 'theme');
     if (oldTheme != null) {
       final newTheme = _transformTheme(oldTheme);
-      await storage.setString('theme_mode', newTheme);
-      await storage.remove('theme');
+      await requirePersisted(storage.setString('theme_mode', newTheme), 'theme_mode');
+      await requirePersisted(storage.remove('theme'), 'theme');
     }
 
     // 3. Add defaults (never for a user choice; see "Adding Default Values")
     if (!await hasLegacy(storage, 'sync_interval_minutes')) {
-      await storage.setInt('sync_interval_minutes', 15);
+      await requirePersisted(storage.setInt('sync_interval_minutes', 15), 'sync_interval_minutes');
     }
 
     // 4. Clean up deprecated keys
-    await storage.remove('deprecated_key');
+    await requirePersisted(storage.remove('deprecated_key'), 'deprecated_key');
   }
 
   String _transformTheme(String oldTheme) {
