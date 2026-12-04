@@ -192,11 +192,16 @@ final get${FeaturePascal}ByIdUseCaseProvider = Provider<Get${FeaturePascal}ByIdU
 
 Write-GeneratedFile "lib/features/$($FeatureName)/presentation/providers/$($FeatureName)_provider.dart" @"
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_starter/core/session/session_providers.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/${FeatureName}/di/${FeatureName}_providers.dart';
 import 'package:flutter_starter/features/${FeatureName}/domain/entities/${FeatureName}.dart';
 
 /// UI state for the ${FeaturePascal} screen.
+///
+/// Per-user state follows [sessionEpochProvider]: sign-out, a forced logout
+/// and the next sign-in reset it, so one user never sees what the previous
+/// user loaded. Keep that for any state you add that belongs to a user.
 final ${FeatureCamel}StateProvider =
     NotifierProvider<${FeaturePascal}Notifier, AsyncValue<${FeaturePascal}Entity?>>(
       ${FeaturePascal}Notifier.new,
@@ -205,12 +210,20 @@ final ${FeatureCamel}StateProvider =
 /// Loads a ${FeaturePascal} for the screen.
 final class ${FeaturePascal}Notifier extends Notifier<AsyncValue<${FeaturePascal}Entity?>> {
   @override
-  AsyncValue<${FeaturePascal}Entity?> build() => const AsyncData(null);
+  AsyncValue<${FeaturePascal}Entity?> build() {
+    // Rebuilt - back to nothing loaded - whenever the session changes.
+    ref.watch(sessionEpochProvider);
+    return const AsyncData(null);
+  }
 
   /// Loads the ${FeaturePascal} identified by [id].
   Future<void> load(String id) async {
+    final epoch = ref.read(sessionEpochProvider);
     state = const AsyncLoading();
     final result = await ref.read(get${FeaturePascal}ByIdUseCaseProvider)(id);
+    // A load that outlives its session must not publish the previous user's
+    // data into the next session.
+    if (!ref.mounted || epoch != ref.read(sessionEpochProvider)) return;
     state = result.when(
       success: AsyncData.new,
       failureCallback: (failure) => AsyncError(failure, StackTrace.current),
@@ -357,6 +370,63 @@ void main() {
 
       expect(result.isFailure, isTrue);
       expect(result.errorOrNull, 'boom');
+    });
+  });
+}
+"@
+
+Write-GeneratedFile "test/features/$($FeatureName)/$($FeatureName)_provider_test.dart" @"
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_starter/core/session/session_providers.dart';
+import 'package:flutter_starter/features/${FeatureName}/data/datasources/${FeatureName}_remote_datasource.dart';
+import 'package:flutter_starter/features/${FeatureName}/di/${FeatureName}_providers.dart';
+import 'package:flutter_starter/features/${FeatureName}/presentation/providers/${FeatureName}_provider.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _Mock${FeaturePascal}RemoteDataSource extends Mock
+    implements ${FeaturePascal}RemoteDataSource {}
+
+ProviderContainer _container(${FeaturePascal}RemoteDataSource remote) {
+  final container = ProviderContainer(
+    overrides: [${FeatureCamel}RemoteDataSourceProvider.overrideWithValue(remote)],
+  );
+  addTearDown(container.dispose);
+  final subscription = container.listen(${FeatureCamel}StateProvider, (_, _) {});
+  addTearDown(subscription.close);
+  return container;
+}
+
+void main() {
+  group('${FeaturePascal}Notifier', () {
+    test('a session change resets what the previous user loaded', () async {
+      final remote = _Mock${FeaturePascal}RemoteDataSource();
+      when(() => remote.fetchById('1')).thenAnswer((_) async => {'id': '1'});
+      final container = _container(remote);
+
+      await container.read(${FeatureCamel}StateProvider.notifier).load('1');
+      expect(container.read(${FeatureCamel}StateProvider).value?.id, '1');
+
+      // What sign-out, a forced logout and sign-in do.
+      container.read(sessionGenerationProvider).invalidate();
+
+      expect(container.read(${FeatureCamel}StateProvider).value, isNull);
+    });
+
+    test('a load that outlives its session is dropped', () async {
+      final remote = _Mock${FeaturePascal}RemoteDataSource();
+      final reply = Completer<Map<String, dynamic>>();
+      when(() => remote.fetchById('1')).thenAnswer((_) => reply.future);
+      final container = _container(remote);
+
+      final load = container.read(${FeatureCamel}StateProvider.notifier).load('1');
+      container.read(sessionGenerationProvider).invalidate();
+      reply.complete({'id': '1'});
+      await load;
+
+      expect(container.read(${FeatureCamel}StateProvider).value, isNull);
     });
   });
 }

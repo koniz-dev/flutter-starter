@@ -27,10 +27,18 @@ You get:
 | `lib/features/notes/data/datasources/notes_remote_datasource.dart` | `NotesRemoteDataSource`, an interface with `fetchById` |
 | `lib/features/notes/data/repositories/notes_repository_impl.dart` | Repository over the data source, returning `Result` |
 | `lib/features/notes/di/notes_providers.dart` | Riverpod providers for the data source, repository and use case |
-| `lib/features/notes/presentation/providers/notes_provider.dart` | `notesStateProvider`, the screen's state |
+| `lib/features/notes/presentation/providers/notes_provider.dart` | `notesStateProvider`, the screen's state, reset on every session change |
 | `lib/features/notes/presentation/screens/notes_screen.dart` | `NotesScreen`, which takes the `id` to load |
 | `lib/features/notes/routing/notes_routes.dart` | `buildNotesRoute`, the route for that screen, not registered yet (Step 4) |
 | `test/features/notes/notes_repository_impl_test.dart` | A repository test with a fake data source |
+| `test/features/notes/notes_provider_test.dart` | A state test: a session change, and a load that outlives its session, leave nothing behind |
+
+State that belongs to a user must not survive sign-out or the next sign-in.
+The scaffold's notifier watches `sessionEpochProvider`
+(`lib/core/session/session_providers.dart`), which changes on sign-in,
+sign-out and a forced logout, and drops a load that finishes after the session
+it started in. Keep both for any per-user state you add; data your feature
+persists needs its own cleanup on that signal.
 
 Check that the scaffold is sound before you change anything:
 
