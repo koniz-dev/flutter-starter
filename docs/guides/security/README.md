@@ -66,7 +66,7 @@ improvements still needed before production.
 5. Security Headers
 
 ### Phase 2: High Priority (Week 2-3)
-1. Network Security Config
+1. Network Security Config, only if a WebView or native SDK needs it (it does not cover the app's Dio/WebSocket traffic)
 2. Root/Jailbreak Detection
 3. Session Management
 4. R8 keep rules, only if a release build breaks (R8 already runs)
@@ -89,7 +89,7 @@ improvements still needed before production.
 
 ### High Priority Fixes
 
-- **[Network Security Config](./implementation.md#6-network-security-config)** - Android security
+- **[Network Security Config](./implementation.md#6-network-security-config)** - Android's platform stack (WebViews, native SDKs); the app's own traffic is protected in Dart
 - **[Root/Jailbreak Detection](./implementation.md#7-rootjailbreak-detection-freerasp)** - Device security
 - **[Session Management](./implementation.md#8-session-management-blueprint)** - Session timeout
 

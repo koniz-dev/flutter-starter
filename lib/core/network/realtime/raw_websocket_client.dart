@@ -33,12 +33,14 @@ WebSocketChannel _connect(Uri uri, HttpClient? pinnedClient) =>
 /// transport.
 ///
 /// A staging or production release refuses any URL that is not `wss://`, as
-/// `main()` refuses a `BASE_URL` that is not `https`: web and desktop do not
-/// block cleartext, and the realtime token and every message would travel
-/// unencrypted, where pinning cannot apply. The same release refuses a
-/// handshake redirect that leaves TLS (`302 -> http://...`), which dart:io
-/// would otherwise follow; a redirect that stays on TLS is followed, pinned
-/// like the first hop. On web the browser follows no handshake redirect.
+/// `main()` refuses a `BASE_URL` that is not `https`: no platform blocks
+/// cleartext for dart:io sockets (Android's network security config and iOS
+/// App Transport Security do not cover them), and the realtime token and
+/// every message would travel unencrypted, where pinning cannot apply. The
+/// same release refuses a handshake redirect that leaves TLS
+/// (`302 -> http://...`), which dart:io would otherwise follow; a redirect
+/// that stays on TLS is followed, pinned like the first hop. On web the
+/// browser follows no handshake redirect.
 ///
 /// Each attempt owns its subscription and any pinned/HTTPS-only HTTP client
 /// created for its handshake. Retiring the attempt releases both, including

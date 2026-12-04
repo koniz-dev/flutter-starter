@@ -246,30 +246,40 @@ test - it only means anything on a physical device.
 
 #### Issues & Recommendations
 
-#### LOW: No network security config (defaults already strict)
+#### LOW: No network security config (it would not cover the app's traffic)
 
-**Status:** No gap in the shipped manifest. `AndroidManifest.xml` sets no
-`usesCleartextTraffic`, so cleartext HTTP is refused by default (API 28+), and
-only the launcher activity is exported. Backups are the separate entry above.
+**Status:** No gap. The app's HTTP and WebSocket traffic runs on dart:io
+(Dio's `IOHttpClientAdapter`, `WebSocket.connect`), which has its own TLS
+stack and does not consult Android's network security config: cleartext
+blocking, OS-level pins and trust anchors there do not apply to it. HTTPS for
+the app's traffic is enforced in Dart, on every platform: `main()` refuses a
+staging or production release whose `BASE_URL` is not `https`,
+`RawWebSocketClientImpl` refuses a realtime URL that is not `wss://`, both
+refuse a redirect that leaves TLS, and `SslPinning` pins certificates. The
+manifest sets no `usesCleartextTraffic` and exports only the launcher
+activity. Backups are the separate entry above.
 
-**Recommendation:** Add a `network_security_config.xml` only when you need
-one - a debug-only trust anchor for a local proxy, or OS-level pins in
-addition to the app's own pinning. See
+**Recommendation:** Add a `network_security_config.xml` only for traffic on
+Android's own network stack - a WebView, a native SDK. It does not change the
+app's Dio or WebSocket connections. See
 [Security Implementation Guide](./implementation.md#6-network-security-config).
 
 ### iOS Security
 
 #### Issues & Recommendations
 
-#### LOW: No ATS configuration (defaults already strict)
+#### LOW: No ATS configuration (it would not cover the app's traffic)
 
-**Status:** No gap in the shipped `Info.plist`. It declares no
-`NSAppTransportSecurity` exceptions, so App Transport Security's defaults
-apply: HTTPS with TLS 1.2+ for every connection.
+**Status:** No gap. The shipped `Info.plist` declares no
+`NSAppTransportSecurity` exceptions. App Transport Security governs URLSession
+and WKWebView, not the dart:io sockets the app's Dio and WebSocket traffic
+uses, so it neither blocks cleartext nor enforces a TLS version for that
+traffic. The release HTTPS/WSS refusal and `SslPinning` described above do.
 
-**Recommendation:** Keep it that way. Add an `NSAppTransportSecurity` entry
-only for a specific exception (a local development host, say), scoped to that
-domain rather than `NSAllowsArbitraryLoads`.
+**Recommendation:** Keep it that way for anything that does use ATS (a
+WebView, a native SDK): add an `NSAppTransportSecurity` entry only for a
+specific exception, scoped to that domain rather than
+`NSAllowsArbitraryLoads`.
 
 ### Web Security
 
@@ -321,7 +331,7 @@ See [Security Checklist](./checklist.md) for a comprehensive checklist of all se
 5. Security Headers
 
 ### Phase 2: High Priority (Week 2-3)
-1. Network Security Config
+1. Network Security Config, only if a WebView or native SDK needs it (it does not cover the app's Dio/WebSocket traffic)
 2. Root/Jailbreak Detection
 3. Session Management
 4. R8 keep rules, only if a release build breaks (R8 already runs)

@@ -511,6 +511,16 @@ have the same mechanism.
 
 ### 6. Network Security Config
 
+**Scope:** these files govern Android's platform network stack - WebViews and
+native SDKs. They do not apply to the app's own HTTP and WebSocket traffic,
+which runs on dart:io (Dio's `IOHttpClientAdapter`, `WebSocket.connect`) with
+its own TLS stack: `cleartextTrafficPermitted`, the trust anchors and any pins
+below change nothing for it. That traffic is protected in Dart on every
+platform - the release refusal of a non-`https` `BASE_URL` and non-`wss://`
+realtime URL, the redirect guard, and `SslPinning` - and a debug build reaches
+a local `http://10.0.2.2` server without the debug override below. Add these
+files when a WebView or native SDK in your app needs them.
+
 #### Step 1: Create Network Security Config
 
 The attribute is `cleartextTrafficPermitted`, and `<debug-overrides>` may hold
