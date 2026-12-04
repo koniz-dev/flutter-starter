@@ -424,6 +424,68 @@ void main() {
       );
     });
 
+    // The dialog's title and actions were fixed and only the fields
+    // scrolled, so with the keyboard up at a large text size the dialog
+    // overflowed and Add went off-screen.
+    for (final (size, scale) in [
+      (const Size(640, 360), 2.0),
+      (const Size(640, 360), 3.0),
+      (const Size(320, 568), 3.0),
+    ]) {
+      testWidgets('the add dialog fits and Add stays reachable at '
+          '${size.width.toInt()}x${size.height.toInt()}, ${scale}x text, '
+          'keyboard up', (tester) async {
+        tester.view
+          ..physicalSize = size
+          ..devicePixelRatio = 1
+          ..viewInsets = FakeViewPadding(bottom: size.height * 0.45);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        when(
+          () => mockGetAllTasksUseCase(),
+        ).thenAnswer((_) async => const Success<List<Task>>([]));
+        when(
+          () => mockCreateTaskUseCase(
+            title: any(named: 'title'),
+            description: any(named: 'description'),
+          ),
+        ).thenAnswer((_) async => Success(createTask(title: 'Fits')));
+
+        await tester.pumpWidget(
+          createWidgetWithOverrides([
+            getAllTasksUseCaseProvider.overrideWithValue(
+              mockGetAllTasksUseCase,
+            ),
+            createTaskUseCaseProvider.overrideWithValue(mockCreateTaskUseCase),
+            deleteTaskUseCaseProvider.overrideWithValue(mockDeleteTaskUseCase),
+            toggleTaskCompletionUseCaseProvider.overrideWithValue(
+              mockToggleTaskCompletionUseCase,
+            ),
+          ]),
+        );
+        await tester.pumpAndSettle(const Duration(seconds: 5));
+        await tester.tap(find.byType(FloatingActionButton));
+        await tester.pumpAndSettle(const Duration(seconds: 5));
+        expect(tester.takeException(), isNull);
+
+        await tester.enterText(find.byType(TextFormField).first, 'Fits');
+        final add = find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(ElevatedButton),
+        );
+        await tester.ensureVisible(add);
+        await tester.pumpAndSettle();
+        await tester.tap(add);
+        await tester.pumpAndSettle(const Duration(seconds: 5));
+
+        expect(tester.takeException(), isNull);
+        verify(
+          () => mockCreateTaskUseCase(title: 'Fits'),
+        ).called(1);
+      });
+    }
+
     testWidgets('a successful create closes the add dialog', (tester) async {
       when(
         () => mockGetAllTasksUseCase(),
@@ -572,6 +634,53 @@ void main() {
 
       // Assert
       expect(find.text('Delete Task'), findsOneWidget);
+    });
+
+    testWidgets('the delete dialog keeps its actions reachable at 3.0x text '
+        'on a 320x568 phone', (tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 568)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final task = createTask(
+        id: 'a',
+        title: 'A task with a fairly long title',
+      );
+      when(
+        () => mockGetAllTasksUseCase(),
+      ).thenAnswer((_) async => Success<List<Task>>([task]));
+
+      await tester.pumpWidget(
+        createWidgetWithOverrides([
+          getAllTasksUseCaseProvider.overrideWithValue(mockGetAllTasksUseCase),
+          createTaskUseCaseProvider.overrideWithValue(mockCreateTaskUseCase),
+          deleteTaskUseCaseProvider.overrideWithValue(mockDeleteTaskUseCase),
+          toggleTaskCompletionUseCaseProvider.overrideWithValue(
+            mockToggleTaskCompletionUseCase,
+          ),
+        ]),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+
+      // The dialog is open; now render it at the large text size.
+      tester.platformDispatcher.textScaleFactorTestValue = 3;
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      final cancel = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Cancel'),
+      );
+      await tester.ensureVisible(cancel);
+      await tester.pumpAndSettle();
+      await tester.tap(cancel);
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
     });
 
     testWidgets('should handle pull-to-refresh', (tester) async {

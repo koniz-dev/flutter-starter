@@ -7,7 +7,7 @@ Welcome to the Flutter Starter project! These guides will help you get up and ru
 New to the project? Start here:
 
 1. **[Getting Started](onboarding/getting-started.md)** - Prerequisites, setup, and running the app
-2. **[Fork and customize](onboarding/fork-and-customize.md)** - Rename package, Mason, strip sample features
+2. **[Fork and customize](onboarding/fork-and-customize.md)** - Rename package, strip sample features
 3. **[Repository layout](onboarding/repository-layout.md)** - Non-platform directories (`lib`, `test`, `scripts`, …)
 4. **[Understanding the Codebase](onboarding/understanding-codebase.md)** - Architecture and code organization
 5. **[Common Tasks](features/common-tasks.md)** - How to add features, screens, and APIs

@@ -109,6 +109,67 @@ See [bricks](bricks/README.md).
       File('${fixture.path}/mason.yaml').writeAsStringSync('bricks:\n');
     }
 
+    // Without the bricks, the mason dev_dependency, the brick tests (which
+    // then only skip) and the bricks' ignore and exclude entries were left
+    // behind. Seeded from this repository's own files, so a change to their
+    // wording that the strip no longer matches fails here.
+    test('also removes the brick tests and the bricks-only configuration', () {
+      seedBricks();
+      for (final name in [
+        'pubspec.yaml',
+        '.gitignore',
+        'analysis_options.yaml',
+      ]) {
+        File('${fixture.path}/$name').writeAsStringSync(
+          File(name).readAsStringSync(),
+        );
+      }
+      final brickTest = File(
+        '${fixture.path}/test/tooling/setup_brick_log_test.dart',
+      )..createSync(recursive: true);
+      final masonStateTest = File(
+        '${fixture.path}/test/tooling/mason_state_ignored_test.dart',
+      )..createSync(recursive: true);
+
+      final result = strip(removeBricks: true);
+
+      expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+      expect(brickTest.existsSync(), isFalse);
+      expect(masonStateTest.existsSync(), isFalse);
+      final pubspec = File('${fixture.path}/pubspec.yaml').readAsStringSync();
+      expect(pubspec, isNot(contains('mason')));
+      expect(pubspec, contains('mocktail:'), reason: 'neighbours are kept');
+      final ignore = File('${fixture.path}/.gitignore').readAsStringSync();
+      expect(ignore, isNot(contains('bricks/')));
+      expect(ignore, isNot(contains('mason')));
+      expect(ignore, contains('.dart_tool/'));
+      final options = File(
+        '${fixture.path}/analysis_options.yaml',
+      ).readAsStringSync();
+      expect(options, isNot(contains('bricks/')));
+      expect(options, contains('very_good_analysis'));
+    });
+
+    test('removes the mason dev_dependency from a CRLF pubspec too', () {
+      seedBricks();
+      final pubspecFile = File('${fixture.path}/pubspec.yaml')
+        ..writeAsStringSync(
+          File('pubspec.yaml').readAsStringSync().replaceAll('\n', '\r\n'),
+        );
+
+      final result = strip(removeBricks: true);
+
+      expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+      final pubspec = pubspecFile.readAsStringSync();
+      expect(pubspec, isNot(contains('mason')));
+      expect(pubspec, contains('mocktail:'));
+      expect(
+        pubspec.replaceAll('\r\n', ''),
+        isNot(contains('\n')),
+        reason: 'line endings stay CRLF',
+      );
+    });
+
     test('deletes bricks/ and mason.yaml, and the prose linking to them', () {
       seedBricks();
       final file = doc(body);

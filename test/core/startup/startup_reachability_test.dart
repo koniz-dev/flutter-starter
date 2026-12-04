@@ -10,16 +10,20 @@ import 'package:flutter_starter/core/di/providers.dart';
 import 'package:flutter_starter/core/localization/localization_providers.dart';
 import 'package:flutter_starter/core/logging/error_reporter_providers.dart';
 import 'package:flutter_starter/core/logging/i_error_reporter.dart';
+import 'package:flutter_starter/core/logging/logging_providers.dart';
 import 'package:flutter_starter/core/security/i_rasp_service.dart';
 import 'package:flutter_starter/core/security/rasp_providers.dart';
 import 'package:flutter_starter/core/startup/startup_failure_app.dart';
 import 'package:flutter_starter/core/storage/migration/migration_executor.dart';
+import 'package:flutter_starter/core/storage/storage_migration_service.dart';
 import 'package:flutter_starter/core/storage/storage_version.dart';
 import 'package:flutter_starter/features/auth/presentation/providers/auth_provider.dart';
 import 'package:flutter_starter/main.dart' as app;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../helpers/in_memory_stores.dart';
 
 /// Regression suite: a startup failure must reach the screen.
 ///
@@ -478,6 +482,54 @@ void main() {
         },
       );
     }
+
+    // With replacement stores the Keychain is not involved, so a Keychain
+    // that refuses this build says nothing about the failure: the adopter's
+    // own error and the retry must stay.
+    testWidgets('on macOS with replacement stores a failure keeps its error '
+        'and the retry, whatever the Keychain answers', (tester) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            _secureChannel,
+            (_) async => throw PlatformException(
+              code: 'Unexpected security result code',
+              message: 'Code: -34018',
+              details: -34018,
+            ),
+          );
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        await bootRealMain(
+          tester,
+          entry: () => app.bootstrap(
+            createContainer: () => app.createAppContainer(
+              overrides: [
+                storageMigrationServiceProvider.overrideWith((ref) {
+                  return StorageMigrationService.withStores(
+                    storageService: InMemoryStorage(),
+                    secureStorageService: InMemoryStorage(),
+                    loggingService: ref.read(loggingServiceProvider),
+                    initializeRegularStorage: () async =>
+                        throw StateError('replacement vault offline'),
+                    initializeSecureStorage: () async {},
+                  );
+                }),
+              ],
+            ),
+          ),
+        );
+
+        expect(find.byKey(StartupFailureApp.bodyKey), findsOneWidget);
+        expect(
+          find.textContaining('replacement vault offline'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('keychain-access-groups'), findsNothing);
+        expect(find.byKey(StartupFailureApp.retryKey), findsOneWidget);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
 
     testWidgets('a RASP service whose startProtection() throws boots into '
         'the failure screen', (tester) async {

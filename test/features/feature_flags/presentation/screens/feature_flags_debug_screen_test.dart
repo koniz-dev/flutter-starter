@@ -262,6 +262,33 @@ void main() {
       expect(find.text('All local overrides cleared'), findsOneWidget);
     });
 
+    // The dialog's actions sat below a fixed title and message, so at a
+    // large text size on a small phone Clear fell off the screen.
+    testWidgets('the clear-all dialog keeps Clear reachable at 3.0x text on '
+        'a 320x568 phone', (tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 568)
+        ..devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      const flagsValue = AsyncValue.data(<String, FeatureFlag?>{});
+      await tester.pumpWidget(createTestWidget(flagsValue: flagsValue));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.clear_all));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final clear = find.text('Clear');
+      await tester.ensureVisible(clear);
+      await tester.pumpAndSettle();
+      await tester.tap(clear);
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      verify(() => mockManager.clearAllLocalOverrides()).called(1);
+    });
+
     testWidgets('should not clear when cancel is tapped', (tester) async {
       // Arrange
       const flagsValue = AsyncValue.data(<String, FeatureFlag?>{});

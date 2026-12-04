@@ -1,5 +1,4 @@
-// Strip variant `--remove-tasks`: feature flags sample kept, tasks route
-// constants dropped along with the feature.
+// Core route constants are intentionally centralized here for copy/paste usage.
 // ignore_for_file: public_member_api_docs
 
 /// Application route paths and names.

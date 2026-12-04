@@ -1,4 +1,4 @@
-// Stripped baseline: keep routes minimal and focused.
+// Core route constants are intentionally centralized here for copy/paste usage.
 // ignore_for_file: public_member_api_docs
 
 /// Application route paths and names.

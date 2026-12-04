@@ -352,6 +352,8 @@ class TasksListScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        // Scrolls as a whole: the actions stay reachable at large text.
+        scrollable: true,
         title: Text(l10n.deleteTask),
         content: Text(l10n.deleteTaskConfirmation(task.title)),
         actions: [
@@ -442,54 +444,55 @@ class _AddTaskDialogContentState extends State<_AddTaskDialogContent> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      // The title and fields scroll, so the actions below them stay on
+      // screen with the keyboard up at a large text size.
+      scrollable: true,
       title: Text(widget.l10n.addTask),
       content: Form(
         key: _formKey,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (_error != null) ...[
-                // A live region, so a screen reader announces the failure:
-                // focus stays on the Add button.
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    _error!.taskMessage(widget.l10n),
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_error != null) ...[
+              // A live region, so a screen reader announces the failure:
+              // focus stays on the Add button.
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  _error!.taskMessage(widget.l10n),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.error,
                   ),
                 ),
-                const SizedBox(height: 16),
-              ],
-              TextFormField(
-                controller: _titleController,
-                decoration: InputDecoration(
-                  labelText: widget.l10n.taskTitle,
-                  border: const OutlineInputBorder(),
-                ),
-                // Trimmed, because the title is saved trimmed: a
-                // whitespace-only title must not pass and save as "".
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return widget.l10n.taskTitleRequired;
-                  }
-                  return null;
-                },
-                autofocus: true,
               ),
               const SizedBox(height: 16),
-              TextFormField(
-                controller: _descriptionController,
-                decoration: InputDecoration(
-                  labelText: widget.l10n.taskDescription,
-                  border: const OutlineInputBorder(),
-                ),
-                maxLines: 3,
-              ),
             ],
-          ),
+            TextFormField(
+              controller: _titleController,
+              decoration: InputDecoration(
+                labelText: widget.l10n.taskTitle,
+                border: const OutlineInputBorder(),
+              ),
+              // Trimmed, because the title is saved trimmed: a
+              // whitespace-only title must not pass and save as "".
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return widget.l10n.taskTitleRequired;
+                }
+                return null;
+              },
+              autofocus: true,
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _descriptionController,
+              decoration: InputDecoration(
+                labelText: widget.l10n.taskDescription,
+                border: const OutlineInputBorder(),
+              ),
+              maxLines: 3,
+            ),
+          ],
         ),
       ),
       actions: [

@@ -117,7 +117,8 @@ changing an annotated source. Details, platforms and troubleshooting:
 | Storage | flutter_secure_storage 11 for tokens, shared_preferences for the rest |
 | Localization | `flutter_localizations` and `intl`, ARB files |
 | Testing | flutter_test, mocktail, Patrol |
-| Tooling | very_good_analysis, Mason, fastlane, GitHub Actions |
+| Tooling | very_good_analysis, fastlane, GitHub Actions |
+| Scaffolding | Mason bricks in `bricks/` | <!-- strip:bricks line -->
 
 ## Project structure
 

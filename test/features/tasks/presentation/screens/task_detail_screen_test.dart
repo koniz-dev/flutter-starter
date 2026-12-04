@@ -851,6 +851,68 @@ void main() {
         expect(find.byIcon(Icons.update), findsWidgets);
       });
 
+      // The label of each detail row had a fixed width, so at a large text
+      // size it overflowed the row and squeezed the value to nothing.
+      for (final (size, scale) in [
+        (const Size(320, 568), 3.0),
+        (const Size(360, 640), 2.0),
+      ]) {
+        testWidgets('the detail rows fit at ${size.width.toInt()}dp and '
+            '${scale}x text', (tester) async {
+          tester.view
+            ..physicalSize = size
+            ..devicePixelRatio = 1;
+          tester.platformDispatcher.textScaleFactorTestValue = scale;
+          addTearDown(tester.view.reset);
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+          final task = createTask(
+            id: 'task-1',
+            isCompleted: true,
+            createdAt: DateTime(2024, 1, 15, 10, 30),
+            updatedAt: DateTime(2024, 1, 16, 14, 45),
+          );
+          when(
+            () => mockGetTaskByIdUseCase(any<String>()),
+          ).thenAnswer((_) async => Success(task));
+
+          await tester.pumpWidget(
+            createWidgetWithOverrides(
+              const TaskDetailScreen(taskId: 'task-1'),
+              [
+                getTaskByIdUseCaseProvider.overrideWithValue(
+                  mockGetTaskByIdUseCase,
+                ),
+                createTaskUseCaseProvider.overrideWithValue(
+                  mockCreateTaskUseCase,
+                ),
+                updateTaskUseCaseProvider.overrideWithValue(
+                  mockUpdateTaskUseCase,
+                ),
+                getAllTasksUseCaseProvider.overrideWithValue(
+                  mockGetAllTasksUseCase,
+                ),
+              ],
+            ),
+          );
+          await tester.pumpAndSettle();
+          // The details card is below the fields; build it by scrolling.
+          await tester.scrollUntilVisible(
+            find.byIcon(Icons.update),
+            200,
+            scrollable: find
+                .descendant(
+                  of: find.byType(ListView),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          );
+          await tester.pumpAndSettle();
+
+          expect(find.byIcon(Icons.update), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        });
+      }
+
       testWidgets('should display incomplete status for incomplete task', (
         tester,
       ) async {
