@@ -58,11 +58,6 @@ void main() {
           expect(service, isA<SecureStorageService>());
         },
       );
-
-      test('iStorageServiceProvider should provide IStorageService', () {
-        final service = container.read(iStorageServiceProvider);
-        expect(service, isA<IStorageService>());
-      });
     });
 
     group('Auth Data Source Providers', () {
@@ -197,12 +192,6 @@ void main() {
         final service2 = container.read(secureStorageServiceProvider);
         expect(service1, same(service2));
       });
-
-      test('iStorageServiceProvider should return storageService', () {
-        final iService = container.read(iStorageServiceProvider);
-        final storageService = container.read(storageServiceProvider);
-        expect(iService, same(storageService));
-      });
     });
 
     group('Tasks Providers', () {
@@ -302,11 +291,9 @@ void main() {
         final secureStorageService = container.read(
           secureStorageServiceProvider,
         );
-        final iStorageService = container.read(iStorageServiceProvider);
 
         expect(storageService, isA<StorageService>());
         expect(secureStorageService, isA<SecureStorageService>());
-        expect(iStorageService, isA<IStorageService>());
       });
 
       test('authLocalDataSourceProvider should return correct type', () {

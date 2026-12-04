@@ -41,7 +41,6 @@ import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart'
 import 'package:flutter_starter/core/network/interceptors/cache_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/error_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/retry_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_local_datasource.dart';
@@ -50,11 +49,8 @@ import 'package:flutter_starter/features/auth/data/models/auth_response_model.da
 import 'package:flutter_starter/features/auth/data/models/user_model.dart';
 import 'package:flutter_starter/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/in_memory_stores.dart';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 /// A real in-memory StorageService, so the tests assert on what was actually
 /// persisted rather than on which mock methods happened to be called.
@@ -226,18 +222,15 @@ class _StubLocalDataSource implements AuthLocalDataSource {
 void main() {
   late _InMemoryStorage storage;
   late _InMemoryTokenStore tokenStore;
-  late _MockSecureStorageService secureStorage;
 
   setUp(() {
     storage = _InMemoryStorage();
     tokenStore = _InMemoryTokenStore();
-    secureStorage = _MockSecureStorageService();
   });
 
   ApiClient buildClient(_CountingAdapter adapter) {
     return ApiClient(
       storageService: storage,
-      secureStorageService: secureStorage,
       authInterceptor: AuthInterceptor(
         tokenStore: tokenStore,
         refreshToken: () async => const Success('unused'),

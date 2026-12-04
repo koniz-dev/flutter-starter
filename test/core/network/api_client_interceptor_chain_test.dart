@@ -22,7 +22,6 @@ import 'package:flutter_starter/core/network/interceptors/retry_interceptor.dart
 import 'package:flutter_starter/core/performance/i_performance_service.dart';
 import 'package:flutter_starter/core/performance/performance_attributes.dart';
 import 'package:flutter_starter/core/session/session_generation.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,8 +30,6 @@ import 'package:mocktail/mocktail.dart';
 import '../../helpers/in_memory_stores.dart';
 
 class _MockStorageService extends Mock implements StorageService {}
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 /// Adapter that counts every fetch and replies from a scripted queue.
 ///
@@ -375,11 +372,9 @@ class _RecordingAdapter implements HttpClientAdapter {
 void main() {
   group('ApiClient interceptor chain', () {
     late _MockStorageService storageService;
-    late _MockSecureStorageService secureStorageService;
 
     setUp(() {
       storageService = _MockStorageService();
-      secureStorageService = _MockSecureStorageService();
     });
 
     // POST is used for the 401 and performance cases: CacheInterceptor only
@@ -409,7 +404,6 @@ void main() {
         );
         final apiClient = ApiClient(
           storageService: storageService,
-          secureStorageService: secureStorageService,
           authInterceptor: authInterceptor,
           retryInitialDelay: Duration.zero,
           retryMaxJitter: Duration.zero,
@@ -453,7 +447,6 @@ void main() {
         );
         final apiClient = ApiClient(
           storageService: storageService,
-          secureStorageService: secureStorageService,
           authInterceptor: authInterceptor,
           retryInitialDelay: Duration.zero,
           retryMaxJitter: Duration.zero,
@@ -482,7 +475,6 @@ void main() {
       );
       final apiClient = ApiClient(
         storageService: storageService,
-        secureStorageService: secureStorageService,
         authInterceptor: authInterceptor,
         performanceService: performanceService,
         retryInitialDelay: Duration.zero,
@@ -512,12 +504,10 @@ void main() {
   // the replay borrows the host transport and its PerformanceInterceptor.
   group('the performance trace of a refreshed request', () {
     late _MockStorageService storageService;
-    late _MockSecureStorageService secureStorageService;
     late _RecordingPerformanceService performance;
 
     setUp(() {
       storageService = _MockStorageService();
-      secureStorageService = _MockSecureStorageService();
       performance = _RecordingPerformanceService();
     });
 
@@ -526,7 +516,6 @@ void main() {
       _RecordingAdapter adapter,
     ) => ApiClient(
       storageService: storageService,
-      secureStorageService: secureStorageService,
       authInterceptor: authInterceptor,
       performanceService: performance,
       retryInitialDelay: Duration.zero,
@@ -617,11 +606,9 @@ void main() {
   // every other route refreshed transparently.
   group('which 401s trigger a refresh', () {
     late _MockStorageService storageService;
-    late _MockSecureStorageService secureStorageService;
 
     setUp(() {
       storageService = _MockStorageService();
-      secureStorageService = _MockSecureStorageService();
     });
 
     ({ApiClient client, _RecordingAdapter adapter, int Function() refreshes})
@@ -630,7 +617,6 @@ void main() {
       final adapter = _RecordingAdapter(script);
       final client = ApiClient(
         storageService: storageService,
-        secureStorageService: secureStorageService,
         authInterceptor: AuthInterceptor(
           tokenStore: _InMemoryTokenStore(),
           refreshToken: () async {
@@ -689,17 +675,14 @@ void main() {
   // degraded backend. Only safe methods are replayed now.
   group('ApiClient retry idempotency', () {
     late _MockStorageService storageService;
-    late _MockSecureStorageService secureStorageService;
 
     setUp(() {
       storageService = _MockStorageService();
-      secureStorageService = _MockSecureStorageService();
     });
 
     ApiClient buildClient(_CountingAdapter adapter) {
       return ApiClient(
         storageService: storageService,
-        secureStorageService: secureStorageService,
         authInterceptor: AuthInterceptor(
           tokenStore: _InMemoryTokenStore(),
           refreshToken: () async => const Success('unused'),
@@ -815,12 +798,10 @@ void main() {
     'a 401 AuthInterceptor gives up on is mapped like any other status',
     () {
       late _MockStorageService storageService;
-      late _MockSecureStorageService secureStorageService;
       late _InMemoryTokenStore tokenStore;
 
       setUp(() {
         storageService = _MockStorageService();
-        secureStorageService = _MockSecureStorageService();
         tokenStore = _InMemoryTokenStore();
         // A forced logout empties the response cache, which walks its index.
         when(
@@ -841,7 +822,6 @@ void main() {
       }) {
         return ApiClient(
           storageService: storageService,
-          secureStorageService: secureStorageService,
           authInterceptor: authInterceptor,
           loggingService: loggingService,
           retryInitialDelay: Duration.zero,
@@ -996,13 +976,11 @@ void main() {
   // the caller a success.
   group('nothing is sent after a forced logout', () {
     late _MockStorageService storageService;
-    late _MockSecureStorageService secureStorageService;
     late _InMemoryTokenStore tokenStore;
     late SessionGeneration generation;
 
     setUp(() {
       storageService = _MockStorageService();
-      secureStorageService = _MockSecureStorageService();
       tokenStore = _InMemoryTokenStore();
       generation = SessionGeneration();
       when(() => storageService.getString(any())).thenAnswer((_) async => null);
@@ -1027,7 +1005,6 @@ void main() {
     ApiClient buildClient(_RecordingAdapter adapter) {
       return ApiClient(
         storageService: storageService,
-        secureStorageService: secureStorageService,
         authInterceptor: AuthInterceptor(
           tokenStore: tokenStore,
           sessionGeneration: generation,
@@ -1129,13 +1106,11 @@ void main() {
 
   group('a retry is never sent under a different session', () {
     late _MockStorageService storageService;
-    late _MockSecureStorageService secureStorageService;
     late _InMemoryTokenStore tokenStore;
     late SessionGeneration generation;
 
     setUp(() {
       storageService = _MockStorageService();
-      secureStorageService = _MockSecureStorageService();
       tokenStore = _InMemoryTokenStore()..accessToken = 'USER-A';
       generation = SessionGeneration();
       when(() => storageService.getString(any())).thenAnswer((_) async => null);
@@ -1159,7 +1134,6 @@ void main() {
     ApiClient buildClient(_RecordingAdapter adapter) {
       return ApiClient(
         storageService: storageService,
-        secureStorageService: secureStorageService,
         authInterceptor: AuthInterceptor(
           tokenStore: tokenStore,
           sessionGeneration: generation,
@@ -1246,13 +1220,11 @@ void main() {
     'the 401 head replay re-checks the session after storing the token',
     () {
       late _MockStorageService storageService;
-      late _MockSecureStorageService secureStorageService;
       late _GatedTokenStore tokenStore;
       late SessionGeneration generation;
 
       setUp(() {
         storageService = _MockStorageService();
-        secureStorageService = _MockSecureStorageService();
         tokenStore = _GatedTokenStore();
         generation = SessionGeneration();
         when(
@@ -1273,7 +1245,6 @@ void main() {
       ApiClient buildClient(_RecordingAdapter adapter) {
         return ApiClient(
           storageService: storageService,
-          secureStorageService: secureStorageService,
           authInterceptor: AuthInterceptor(
             tokenStore: tokenStore,
             sessionGeneration: generation,
@@ -1341,12 +1312,10 @@ void main() {
   // re-send - with the new user's bearer token.
   group('a session switch during the token read stops the request', () {
     late _MockStorageService storageService;
-    late _MockSecureStorageService secureStorageService;
     late SessionGeneration generation;
 
     setUp(() {
       storageService = _MockStorageService();
-      secureStorageService = _MockSecureStorageService();
       generation = SessionGeneration();
       when(() => storageService.getString(any())).thenAnswer((_) async => null);
       when(
@@ -1369,7 +1338,6 @@ void main() {
     ApiClient buildClient(ITokenStore tokenStore, _RecordingAdapter adapter) {
       return ApiClient(
         storageService: storageService,
-        secureStorageService: secureStorageService,
         authInterceptor: AuthInterceptor(
           tokenStore: tokenStore,
           sessionGeneration: generation,
@@ -1446,7 +1414,6 @@ void main() {
       ]);
       final apiClient = ApiClient(
         storageService: _MockStorageService(),
-        secureStorageService: _MockSecureStorageService(),
         authInterceptor: AuthInterceptor(
           tokenStore: _InMemoryTokenStore(),
           refreshToken: () async => const Success('unused'),
@@ -1493,7 +1460,6 @@ void main() {
             () {
               final apiClient = ApiClient(
                 storageService: _MockStorageService(),
-                secureStorageService: _MockSecureStorageService(),
                 authInterceptor: AuthInterceptor(
                   tokenStore: _ThrowingTokenStore(fail),
                   refreshToken: () async => const Success('unused'),
@@ -1573,7 +1539,6 @@ void main() {
       ]);
       final client = ApiClient(
         storageService: storageService,
-        secureStorageService: _MockSecureStorageService(),
         authInterceptor: AuthInterceptor(
           tokenStore: tokenStore,
           refreshToken: () async {

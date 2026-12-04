@@ -15,7 +15,6 @@ import 'package:flutter_starter/core/errors/failures.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
 import 'package:flutter_starter/core/session/session_generation.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_remote_datasource.dart';
@@ -23,11 +22,8 @@ import 'package:flutter_starter/features/auth/data/models/auth_response_model.da
 import 'package:flutter_starter/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:flutter_starter/features/auth/domain/auth_error_codes.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/in_memory_stores.dart';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 /// A token store whose clear waits for [releaseClear], as a slow keychain
 /// would.
@@ -108,7 +104,6 @@ void main() {
     final sink = _Sink();
     final apiClient = ApiClient(
       storageService: InMemoryStorage(),
-      secureStorageService: _MockSecureStorageService(),
       authInterceptor: AuthInterceptor(
         tokenStore: tokens,
         keyValueStore: storage,

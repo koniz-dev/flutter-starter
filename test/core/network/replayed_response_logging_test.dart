@@ -13,16 +13,12 @@ import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/logging/logging_service.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/in_memory_stores.dart';
 
 const _freshToken = 'fresh-access-token-SECRET';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 /// Records every message and context, prints nothing.
 class _RecordingLoggingService extends LoggingService {
@@ -94,7 +90,6 @@ void main() {
     adapter = _ScriptedAdapter([401, 200]);
     client = ApiClient(
       storageService: InMemoryStorage(),
-      secureStorageService: _MockSecureStorageService(),
       authInterceptor: AuthInterceptor(
         tokenStore: InMemoryTokenStore()..accessToken = 'stale-access-token',
         refreshToken: () async => const Success(_freshToken),

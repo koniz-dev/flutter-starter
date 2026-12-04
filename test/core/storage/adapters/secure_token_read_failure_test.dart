@@ -89,7 +89,6 @@ void main() {
     final adapter = _Adapter();
     final client = ApiClient(
       storageService: InMemoryStorage(),
-      secureStorageService: _MockSecureStorage(),
       authInterceptor: AuthInterceptor(
         tokenStore: SecureTokenStore(_lockedKeychain(stored)),
         sessionSink: sink,

@@ -13,16 +13,12 @@ import 'package:flutter_starter/core/contracts/state_boundary_contracts.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:flutter_starter/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../../helpers/in_memory_stores.dart';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 /// Reads the tokens normally until [failReads] (access) or
 /// [failRefreshReads] (refresh) is set.
@@ -93,7 +89,6 @@ void main() {
     late final AuthRepositoryImpl repository;
     final apiClient = ApiClient(
       storageService: InMemoryStorage(),
-      secureStorageService: _MockSecureStorageService(),
       authInterceptor: AuthInterceptor(
         tokenStore: tokens,
         sessionSink: sink,

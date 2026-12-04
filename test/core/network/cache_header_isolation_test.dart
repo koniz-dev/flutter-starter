@@ -7,14 +7,10 @@ import 'package:flutter_starter/core/constants/api_endpoints.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/cache_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/in_memory_stores.dart';
-
-class _SecureService extends Mock implements SecureStorageService {}
 
 class _RejectDeletionStorage extends InMemoryStorage {
   bool reject = true;
@@ -68,7 +64,6 @@ void main() {
     transport = _Transport(vary);
     return ApiClient(
       storageService: storage,
-      secureStorageService: _SecureService(),
       authInterceptor: AuthInterceptor(
         tokenStore: InMemoryTokenStore(),
         refreshToken: () async => const Success('unused'),

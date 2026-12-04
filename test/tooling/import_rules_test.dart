@@ -66,6 +66,9 @@ const kAllowedImportViolations = <String, Set<String>>{
   // slice it was typed on. `app_router.dart` now reads `SessionStatus` from
   // the route registry seam instead of the auth provider.
   'core_imports_feature': <String>{},
+
+  // Empty: nothing under lib/shared/ has ever imported a feature.
+  'shared_imports_feature': <String>{},
 };
 
 // ---------------------------------------------------------------------------
@@ -177,6 +180,9 @@ bool _goRouterOutsideRouting(String sourcePath, String uri) {
   return !isFeatureRoutesModule(sourcePath);
 }
 
+bool _sharedImportsFeature(String sourcePath, String uri) =>
+    sourcePath.startsWith('lib/shared/') && uri.startsWith('${kPkg}features/');
+
 bool _coreImportsFeature(String sourcePath, String uri) {
   if (!sourcePath.startsWith('lib/core/')) return false;
   if (sourcePath == kRoutesRegistry) return false;
@@ -239,6 +245,14 @@ const List<ImportRule> kImportRules = <ImportRule>[
         '$kRoutesRegistry only - the route registry seam composes '
         'per-feature route modules by design',
     violates: _coreImportsFeature,
+  ),
+  ImportRule(
+    id: 'shared_imports_feature',
+    banned: 'lib/shared/** importing lib/features/**',
+    allowedIn:
+        'nowhere - lib/shared/ is where features meet, so it depends on '
+        'no feature; a stripped sample would otherwise break it',
+    violates: _sharedImportsFeature,
   ),
 ];
 
@@ -627,6 +641,23 @@ void main() {
           pkg('features/feature_flags/domain/entities/feature_flag.dart'),
         ),
         'core_imports_feature',
+      );
+    });
+
+    test('lib/shared importing lib/features is a violation', () {
+      expect(
+        ruleFor(
+          'lib/shared/widgets/language_switcher.dart',
+          pkg('features/auth/presentation/providers/auth_provider.dart'),
+        ),
+        'shared_imports_feature',
+      );
+      expect(
+        ruleFor(
+          'lib/shared/theme/app_theme.dart',
+          pkg('core/contracts/design_tokens_contracts.dart'),
+        ),
+        isNull,
       );
     });
 

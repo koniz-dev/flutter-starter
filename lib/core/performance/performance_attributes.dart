@@ -76,6 +76,11 @@ class PerformanceAttributes {
 
   // User attributes
   /// User ID attribute key
+  ///
+  /// Never put a raw user identifier here: Firebase Performance forbids
+  /// attributes that identify a person, and every trace backend stores them
+  /// in clear. Use a coarse value such as [userType], or a value your backend
+  /// cannot map back to a person.
   static const String userId = 'user_id';
 
   /// User type attribute key

@@ -5,17 +5,13 @@ import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/contracts/state_boundary_contracts.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:flutter_starter/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/in_memory_stores.dart';
-
-class _Secure extends Mock implements SecureStorageService {}
 
 class _Sink implements ISessionTerminationSink {
   @override
@@ -62,7 +58,6 @@ void main() {
     final server = _Server(tokens);
     final client = ApiClient(
       storageService: InMemoryStorage(),
-      secureStorageService: _Secure(),
       authInterceptor: AuthInterceptor(
         refreshToken: () async => const Success('unused'),
         tokenStore: tokens,

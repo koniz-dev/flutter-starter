@@ -59,7 +59,6 @@ List<Override> replacementStorageOverrides({
   return [
     keyValueStoreProvider.overrideWithValue(preferences),
     tokenStoreProvider.overrideWithValue(tokens),
-    iStorageServiceProvider.overrideWithValue(regularStorage),
     storageMigrationServiceProvider.overrideWith((ref) {
       return StorageMigrationService.withStores(
         storageService: regularStorage,
@@ -75,8 +74,8 @@ List<Override> replacementStorageOverrides({
 ```
 
 Pass this list to `createAppContainer(overrides: ...)` in `main.dart`; its auth
-module bindings remain in place. `iStorageServiceProvider` serves legacy callers;
-the live preferences and locale path uses `keyValueStoreProvider`. The API
+module bindings remain in place. The live preferences and locale path uses
+`keyValueStoreProvider`. The API
 factory is needed when eliminating default backends entirely: the default Dio
 HTTP cache still reads `StorageService` and the default API provider resolves
 the concrete services. Use the

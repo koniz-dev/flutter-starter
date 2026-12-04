@@ -16,8 +16,9 @@ import 'package:flutter_starter/core/logging/logging_service.dart';
 ///
 ///   @override
 ///   Future<String?> getString(String key) async {
-///     _logStorageOperation('getString', key: key);
-///     // ... implementation
+///     final value = /* read from your backend */ null;
+///     logStorageRead('getString', key, value: value);
+///     return value;
 ///   }
 /// }
 /// ```
