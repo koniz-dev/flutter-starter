@@ -1,0 +1,4 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/audit-20261205/task_session_probe_test.dart
+00:00 +0: retired mutation cannot write a failure into the new session
+NEW_SESSION_ERROR=null
+00:00 +1: All tests passed!

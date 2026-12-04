@@ -1,0 +1,7 @@
+{
+  "exit": 1,
+  "stdout": "Creating feature: probe\n",
+  "stderr": "mkdir: test/features/probe: No such file or directory\n",
+  "generated_paths": 15,
+  "dangling_symlink_preserved": true
+}

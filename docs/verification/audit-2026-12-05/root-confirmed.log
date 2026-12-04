@@ -1,0 +1,30 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/audit-20261205/cache_clear_probe_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/audit-20261205/cache_clear_probe_test.dart: clearCache must not let an in-flight write repopulate the cleared cache
+Persisted after clear completed and old write settled: {http_cache_a0f8602d5f6a7d5e226356518b7098445a49e328718bba2718596d5e19fd0f84: {"version":"old-context"}, http_cache_timestamp_http_cache_a0f8602d5f6a7d5e226356518b7098445a49e328718bba2718596d5e19fd0f84: 2026-12-04T17:31:54.436330Z, http_cache_index: [http_cache_a0f8602d5f6a7d5e226356518b7098445a49e328718bba2718596d5e19fd0f84], cache_rule_version: 4}
+00:00 +0 -1: /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-audit-load-race-dul4oh_6/race_test.dart: newest requested entity should remain visible
+00:00 +0 -1: /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/audit-20261205/cache_clear_probe_test.dart: clearCache must not let an in-flight write repopulate the cleared cache [E]
+  Expected: empty
+    Actual: ['http_cache_a0f8602d5f6a7d5e226356518b7098445a49e328718bba2718596d5e19fd0f84']
+  
+  package:matcher                                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18                     expect
+  .git/codex-issue-work/audit-20261205/cache_clear_probe_test.dart 35:5  main.<fn>
+  
+00:00 +0 -2: /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-audit-load-race-dul4oh_6/race_test.dart: newest requested entity should remain visible [E]
+  Expected: 'new'
+    Actual: 'old'
+     Which: is different.
+            Expected: new
+              Actual: old
+                      ^
+             Differ at offset 0
+  
+  package:matcher                                                                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18                                                     expect
+  /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-audit-load-race-dul4oh_6/race_test.dart 19:2  main.<fn>
+  
+00:00 +0 -2: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/audit-20261205/cache_clear_probe_test.dart: clearCache must not let an in-flight write repopulate the cleared cache
+  /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-audit-load-race-dul4oh_6/race_test.dart: newest requested entity should remain visible

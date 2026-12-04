@@ -1,0 +1,31 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/audit-20261205/accessible_fit_probe_test.dart
+00:00 +0: AccessibleImage fit affects paint geometry
+contain=Rect.fromLTRB(350.0, 275.0, 450.0, 325.0) cover=Rect.fromLTRB(350.0, 275.0, 450.0, 325.0)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: not Rect:<Rect.fromLTRB(350.0, 275.0, 450.0, 325.0)>
+  Actual: Rect:<Rect.fromLTRB(350.0, 275.0, 450.0, 325.0)>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/audit-20261205/accessible_fit_probe_test.dart:16:3)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/audit-20261205/accessible_fit_probe_test.dart line 16
+The test description was:
+  AccessibleImage fit affects paint geometry
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: AccessibleImage fit affects paint geometry [E]
+  Test failed. See exception logs above.
+  The test description was: AccessibleImage fit affects paint geometry
+  
+00:01 +0 -1: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/audit-20261205/accessible_fit_probe_test.dart: AccessibleImage fit affects paint geometry

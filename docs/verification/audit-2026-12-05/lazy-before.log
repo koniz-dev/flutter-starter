@@ -1,0 +1,5 @@
+Analyzing lazy_example_probe.dart...
+
+  error - lazy_example_probe.dart:7:28 - The function 'import' isn't defined. Try importing the library that defines 'import', correcting the name to the name of an existing function, or defining a function named 'import'. - undefined_function
+
+1 issue found.
