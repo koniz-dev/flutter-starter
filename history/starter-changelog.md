@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking
 
+- [`ApiClient` no longer takes `secureStorageService`, and `iStorageServiceProvider` is removed](https://github.com/koniz-dev/flutter-starter/issues/1457): neither was read. `ApiClient`'s token store is `authInterceptor.tokenStore`, and nothing in `lib/` consumed `iStorageServiceProvider`. Drop the `secureStorageService:` argument where you construct `ApiClient`. Replace a read or override of `iStorageServiceProvider` with `storageServiceProvider`, or with `keyValueStoreProvider` for preferences.
+
 - [`performanceInterceptorProvider` is removed](https://github.com/koniz-dev/flutter-starter/issues/1447): nothing read it. `ApiClient` builds its own `PerformanceInterceptor` from `performanceServiceProvider`. If you read the provider, construct `PerformanceInterceptor(performanceService: ref.watch(performanceServiceProvider))` yourself. The documented way to enable Firebase Performance is now `performanceServiceProvider.overrideWith(...)` in `createAppContainer`. The old comments showed a second top-level `performanceServiceProvider` declaration, which nothing reads.
 
 - [Migration service store properties expose their contract](https://github.com/koniz-dev/flutter-starter/issues/1421): `StorageMigrationService.storageService` and `.secureStorageService` are now typed as `IStorageService` to support alternate backends. If you called concrete-only methods through those properties, retain your original adapter reference or use the service's initialization callbacks and migration methods. Existing default constructor arguments remain compatible.
@@ -22,6 +24,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [A pinned release refuses a fingerprint that is not SHA-256](https://github.com/koniz-dev/flutter-starter/issues/1368): `API_SSL_FINGERPRINTS` was only checked for being non-empty, so a pasted openssl line (`SHA256 Fingerprint=AA:...`) or a SHA-1 value reported `sslPinningEffective=true`, and the app then refused every connection. `main()` now refuses to start a pinned release when any entry is not 64 hex digits after normalising (colons stripped, lowercased). The startup failure screen quotes the entry and names `API_SSL_FINGERPRINTS` (`AppConfig.malformedSslFingerprints`, `AppConfig.releasePinningFingerprintsMalformed`). Debug and profile builds are not affected. If a release of yours carries such an entry, it used to start and fail every request; now it shows the failure screen. Set each entry to the value after `=` in `openssl x509 -fingerprint -sha256` output. The `build_release.sh` recipe in `docs/guides/security/implementation.md` applies the same check.
 
 ### Fixed
+
+- [P3 fixes from the third audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1457):
+  - The import guard has a new rule, `shared_imports_feature`: nothing under `lib/shared/` may import `lib/features/`.
+  - The `StorageLoggingMixin` example compiles.
+  - The `MigrationRegistry` docs describe how the registry actually works.
+  - The performance examples no longer trace a user id, and `PerformanceAttributes.userId` warns against raw identifiers.
+  - `web/index.html` and `web/manifest.json` describe the app as "Flutter Starter", which both rename paths now rewrite to your app's name.
 
 - [The security docs say what NSC and ATS do not cover](https://github.com/koniz-dev/flutter-starter/issues/1456): they claimed that Android's network security config and iOS App Transport Security block cleartext and enforce TLS for the app's traffic, and they prescribed a network security config as a high-priority fix. The app's HTTP and WebSocket traffic runs on dart:io, which ignores both. The docs now name the release HTTPS/WSS refusal, the redirect guard and `SslPinning` as what protects that traffic on every platform, and they scope NSC/ATS to WebViews and native SDKs. Do not relax the release `https` refusal on the assumption that the OS protects mobile.
 
