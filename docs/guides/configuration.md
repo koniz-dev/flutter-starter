@@ -54,9 +54,10 @@ release builds; `.env.production` and `.env.staging` are git-ignored for that.
 A staging or production release also refuses to start with an empty
 `API_SSL_FINGERPRINTS`, because pinning is on there by default and would pin
 nothing; set the fingerprints, or `ENABLE_SSL_PINNING=false` to opt out.
-It also refuses a `BASE_URL` that is not `https`: web, Windows, Linux and macOS
-do not block cleartext the way Android and iOS do, and tokens would travel
-unencrypted. A relative `BASE_URL` such as `/api` is refused too, since the
+It also refuses a `BASE_URL` that is not `https`, on every platform: the app's
+traffic runs on dart:io (or the browser on web), which neither Android's
+network security config nor iOS App Transport Security covers, so nothing
+else blocks cleartext and tokens would travel unencrypted. A relative `BASE_URL` such as `/api` is refused too, since the
 page, not the app, would then decide the scheme. For the same reason
 `RawWebSocketClientImpl` refuses a realtime URL that is not `wss://` in such a
 release.

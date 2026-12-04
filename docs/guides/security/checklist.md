@@ -73,8 +73,7 @@ Running
 - [ ] Add R8 keep rules only if a release build breaks (R8 already runs on release - see [R8 / ProGuard](./implementation.md#r8--proguard))
 
 ### Platform Security
-- [ ] **Add network security config for Android**
-- [ ] **Configure App Transport Security for iOS**
+- [ ] Network security config (Android) and App Transport Security (iOS) only if a WebView or native SDK needs them - they do not cover the app's Dio/WebSocket traffic (see [Network Security Config](./implementation.md#6-network-security-config))
 - [ ] **Add security headers to web version**
 - [ ] Disable backup for Android (or configure backup rules)
 - [ ] Configure proper AndroidManifest.xml security settings
@@ -142,8 +141,7 @@ Running
 
 ### Network Security
 - [ ] SSL pinning fingerprints set and verified against a proxy
-- [ ] Network security config in place
-- [ ] No cleartext traffic in production
+- [ ] No cleartext traffic in production: a release `BASE_URL` is `https` and realtime URLs are `wss://` (enforced at startup and in `RawWebSocketClientImpl`, on every platform)
 - [ ] Certificate fingerprints stored securely
 
 ### Data Security
