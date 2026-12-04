@@ -1,0 +1,3 @@
+scripts-smoke.yml on the PR branch:
+- job=all at 2500a748090: https://github.com/koniz-dev/flutter-starter/actions/runs/47237929346  success (create_feature.sh == create_feature.ps1 on Windows; brick after mason setup; Option B + scaffold; build_all)
+- job=scaffold-parity at 39c0197346f (final head): https://github.com/koniz-dev/flutter-starter/actions/runs/47263705142  success

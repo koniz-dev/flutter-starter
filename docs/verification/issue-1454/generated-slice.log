@@ -1,0 +1,32 @@
+$ /bin/bash ./scripts/dev/create_feature.sh notes   # on main 814fdd6e194, Flutter 3.50.1
+Creating feature: notes
+Feature notes created:
+  lib/features/notes
+  test/features/notes
+Next: flutter analyze && flutter test test/features/notes
+
+$ flutter analyze lib/features/notes test/features/notes
+Analyzing 2 items...                                            
+No issues found! (ran in 1.9s)
+
+$ dart format --set-exit-if-changed -o none lib/features/notes test/features/notes
+Formatted 12 files (0 changed) in 0.05 seconds.
+exit: 0
+
+$ flutter test --reporter expanded test/features/notes
+00:00 +0: loading test/features/notes/notes_repository_impl_test.dart
+00:00 +0: test/features/notes/notes_repository_impl_test.dart: NotesEntity exposes its id and compares by id
+00:00 +1: test/features/notes/notes_repository_impl_test.dart: GetNotesByIdUseCase delegates the id and preserves success and failure results
+00:00 +2: test/features/notes/notes_repository_impl_test.dart: NotesRepositoryImpl returns Success when the data source returns JSON
+00:00 +3: test/features/notes/notes_repository_impl_test.dart: NotesRepositoryImpl returns a Failure when the data source throws
+00:04 +4: test/features/notes/notes_provider_test.dart: NotesNotifier a session change resets what the previous user loaded
+00:05 +5: test/features/notes/notes_provider_test.dart: NotesNotifier a load that outlives its session is dropped
+00:05 +6: All tests passed!
+
+# Mutation 1: drop ref.watch(sessionEpochProvider) from the generated notifier
+NotesNotifier a session change resets what the previous user loaded [E]
+00:00 +5 -1: Some tests failed.
+
+# Mutation 2: drop only the epoch check after the await
+NotesNotifier a load that outlives its session is dropped [E]
+00:00 +5 -1: Some tests failed.
