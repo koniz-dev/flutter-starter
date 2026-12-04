@@ -25,6 +25,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [P3 fixes from the fourth audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1463):
+  - The macOS Keychain startup diagnosis runs only when the storage migration uses the Keychain-backed `SecureStorageService`. With replacement stores, a startup failure keeps its own message and the Try again button.
+  - The add-task, delete-task and feature-flags Clear All dialogs scroll, so their actions stay reachable with the keyboard up at a large text size.
+  - Task detail rows wrap instead of overflowing at 3x text.
+  - `--remove-bricks` also removes the brick tests, the `mason` dev_dependency and the bricks-only `.gitignore` and analyzer entries. Run `flutter pub get` afterwards, as the tool says.
+  - The feature generator docs name both generated tests.
+  - `adding-features.md` says to re-sort and format pasted snippets after a rename.
+  - Fork-and-customize no longer leaves an empty step after a strip.
+
 - [P3 fixes from the third audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1457):
   - The import guard has a new rule, `shared_imports_feature`: nothing under `lib/shared/` may import `lib/features/`.
   - The `StorageLoggingMixin` example compiles.
