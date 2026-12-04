@@ -1,0 +1,2 @@
+$ git grep -n "usesDataProtectionKeychain" lib   # expect nothing: the plugin default (true) applies
+exit: 1

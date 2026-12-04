@@ -1,0 +1,30 @@
+// Verification probe for issue 1453: an unsigned macOS build on a fresh
+// container, run with `flutter test -d macos`.
+import 'package:flutter_starter/core/startup/startup_failure_app.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers/app_harness.dart';
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('unsigned macOS: the startup screen names the missing entitlement', (
+    tester,
+  ) async {
+    final h = AppHarness();
+    addTearDown(() => h.stop(tester));
+    await h.boot(tester);
+    for (var i = 0; i < 100 && find.byKey(StartupFailureApp.bodyKey).evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final texts = find.byType(Text).evaluate().map((e) => (e.widget as Text).data).whereType<String>().toList();
+    // ignore: avoid_print
+    print('VERIFY texts: $texts');
+    // ignore: avoid_print
+    print('VERIFY retry shown: ${find.byKey(StartupFailureApp.retryKey).evaluate().isNotEmpty}');
+    expect(find.textContaining('keychain-access-groups'), findsOneWidget);
+    expect(find.byKey(StartupFailureApp.retryKey), findsNothing);
+  });
+}
