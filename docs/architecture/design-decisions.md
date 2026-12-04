@@ -766,12 +766,10 @@ Apps need to make HTTP requests. The basic `http` package:
 class ApiClient {
   ApiClient({
     required StorageService storageService,
-    required SecureStorageService secureStorageService,
     required AuthInterceptor authInterceptor,
     LoggingService? loggingService,
   }) : _dio = _createDio(
     storageService,
-    secureStorageService,
     authInterceptor,
     loggingService,
   );
