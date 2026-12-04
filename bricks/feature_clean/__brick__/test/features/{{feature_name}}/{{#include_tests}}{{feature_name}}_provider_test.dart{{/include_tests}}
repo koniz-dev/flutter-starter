@@ -1,0 +1,56 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_starter/core/session/session_providers.dart';
+import 'package:flutter_starter/features/{{feature_name}}/data/datasources/{{feature_name}}_remote_datasource.dart';
+import 'package:flutter_starter/features/{{feature_name}}/di/{{feature_name}}_providers.dart';
+import 'package:flutter_starter/features/{{feature_name}}/presentation/providers/{{feature_name}}_provider.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _Mock{{class_name}}RemoteDataSource extends Mock
+    implements {{class_name}}RemoteDataSource {}
+
+ProviderContainer _container({{class_name}}RemoteDataSource remote) {
+  final container = ProviderContainer(
+    overrides: [{{class_name.camelCase()}}RemoteDataSourceProvider.overrideWithValue(remote)],
+  );
+  addTearDown(container.dispose);
+  final subscription = container.listen({{class_name.camelCase()}}StateProvider, (_, _) {});
+  addTearDown(subscription.close);
+  return container;
+}
+
+void main() {
+  group('{{class_name}}Notifier', () {
+    test('a session change resets what the previous user loaded', () async {
+      final remote = _Mock{{class_name}}RemoteDataSource();
+      when(() => remote.fetchById('1')).thenAnswer((_) async => {'id': '1'});
+      final container = _container(remote);
+
+      await container.read({{class_name.camelCase()}}StateProvider.notifier).load('1');
+      expect(container.read({{class_name.camelCase()}}StateProvider).value?.id, '1');
+
+      // What sign-out, a forced logout and sign-in do.
+      container.read(sessionGenerationProvider).invalidate();
+
+      expect(container.read({{class_name.camelCase()}}StateProvider).value, isNull);
+    });
+
+    test('a load that outlives its session is dropped', () async {
+      final remote = _Mock{{class_name}}RemoteDataSource();
+      final reply = Completer<Map<String, dynamic>>();
+      when(() => remote.fetchById('1')).thenAnswer((_) => reply.future);
+      final container = _container(remote);
+
+      final load = container.read({{class_name.camelCase()}}StateProvider.notifier).load('1');
+      container.read(sessionGenerationProvider).invalidate();
+      // The screen rebuilds on the new session before the reply lands.
+      expect(container.read({{class_name.camelCase()}}StateProvider).value, isNull);
+      reply.complete({'id': '1'});
+      await load;
+
+      expect(container.read({{class_name.camelCase()}}StateProvider).value, isNull);
+    });
+  });
+}

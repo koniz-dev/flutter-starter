@@ -195,11 +195,16 @@ EOF
 
 cat > "$BASE_DIR/presentation/providers/${FEATURE_NAME}_provider.dart" <<EOF
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_starter/core/session/session_providers.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/${FEATURE_NAME}/di/${FEATURE_NAME}_providers.dart';
 import 'package:flutter_starter/features/${FEATURE_NAME}/domain/entities/${FEATURE_NAME}.dart';
 
 /// UI state for the ${FEATURE_PASCAL} screen.
+///
+/// Per-user state follows [sessionEpochProvider]: sign-out, a forced logout
+/// and the next sign-in reset it, so one user never sees what the previous
+/// user loaded. Keep that for any state you add that belongs to a user.
 final ${FEATURE_CAMEL}StateProvider =
     NotifierProvider<${FEATURE_PASCAL}Notifier, AsyncValue<${FEATURE_PASCAL}Entity?>>(
       ${FEATURE_PASCAL}Notifier.new,
@@ -208,12 +213,20 @@ final ${FEATURE_CAMEL}StateProvider =
 /// Loads a ${FEATURE_PASCAL} for the screen.
 final class ${FEATURE_PASCAL}Notifier extends Notifier<AsyncValue<${FEATURE_PASCAL}Entity?>> {
   @override
-  AsyncValue<${FEATURE_PASCAL}Entity?> build() => const AsyncData(null);
+  AsyncValue<${FEATURE_PASCAL}Entity?> build() {
+    // Rebuilt - back to nothing loaded - whenever the session changes.
+    ref.watch(sessionEpochProvider);
+    return const AsyncData(null);
+  }
 
   /// Loads the ${FEATURE_PASCAL} identified by [id].
   Future<void> load(String id) async {
+    final epoch = ref.read(sessionEpochProvider);
     state = const AsyncLoading();
     final result = await ref.read(get${FEATURE_PASCAL}ByIdUseCaseProvider)(id);
+    // A load that outlives its session must not publish the previous user's
+    // data into the next session.
+    if (!ref.mounted || epoch != ref.read(sessionEpochProvider)) return;
     state = result.when(
       success: AsyncData.new,
       failureCallback: (failure) => AsyncError(failure, StackTrace.current),
@@ -360,6 +373,65 @@ void main() {
 
       expect(result.isFailure, isTrue);
       expect(result.errorOrNull, 'boom');
+    });
+  });
+}
+EOF
+
+cat > "$TEST_DIR/${FEATURE_NAME}_provider_test.dart" <<EOF
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_starter/core/session/session_providers.dart';
+import 'package:flutter_starter/features/${FEATURE_NAME}/data/datasources/${FEATURE_NAME}_remote_datasource.dart';
+import 'package:flutter_starter/features/${FEATURE_NAME}/di/${FEATURE_NAME}_providers.dart';
+import 'package:flutter_starter/features/${FEATURE_NAME}/presentation/providers/${FEATURE_NAME}_provider.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _Mock${FEATURE_PASCAL}RemoteDataSource extends Mock
+    implements ${FEATURE_PASCAL}RemoteDataSource {}
+
+ProviderContainer _container(${FEATURE_PASCAL}RemoteDataSource remote) {
+  final container = ProviderContainer(
+    overrides: [${FEATURE_CAMEL}RemoteDataSourceProvider.overrideWithValue(remote)],
+  );
+  addTearDown(container.dispose);
+  final subscription = container.listen(${FEATURE_CAMEL}StateProvider, (_, _) {});
+  addTearDown(subscription.close);
+  return container;
+}
+
+void main() {
+  group('${FEATURE_PASCAL}Notifier', () {
+    test('a session change resets what the previous user loaded', () async {
+      final remote = _Mock${FEATURE_PASCAL}RemoteDataSource();
+      when(() => remote.fetchById('1')).thenAnswer((_) async => {'id': '1'});
+      final container = _container(remote);
+
+      await container.read(${FEATURE_CAMEL}StateProvider.notifier).load('1');
+      expect(container.read(${FEATURE_CAMEL}StateProvider).value?.id, '1');
+
+      // What sign-out, a forced logout and sign-in do.
+      container.read(sessionGenerationProvider).invalidate();
+
+      expect(container.read(${FEATURE_CAMEL}StateProvider).value, isNull);
+    });
+
+    test('a load that outlives its session is dropped', () async {
+      final remote = _Mock${FEATURE_PASCAL}RemoteDataSource();
+      final reply = Completer<Map<String, dynamic>>();
+      when(() => remote.fetchById('1')).thenAnswer((_) => reply.future);
+      final container = _container(remote);
+
+      final load = container.read(${FEATURE_CAMEL}StateProvider.notifier).load('1');
+      container.read(sessionGenerationProvider).invalidate();
+      // The screen rebuilds on the new session before the reply lands.
+      expect(container.read(${FEATURE_CAMEL}StateProvider).value, isNull);
+      reply.complete({'id': '1'});
+      await load;
+
+      expect(container.read(${FEATURE_CAMEL}StateProvider).value, isNull);
     });
   });
 }
