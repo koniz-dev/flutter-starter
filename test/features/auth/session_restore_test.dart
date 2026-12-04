@@ -535,6 +535,9 @@ void main() {
     for (final (name, target) in [
       ('a protocol-relative', '//evil.example.com/steal'),
       ('a relative', 'tasks'),
+      ('a dot-segment protocol-relative', '/.//evil.example.com/steal'),
+      ('a parent-segment protocol-relative', '/..//evil.example.com/steal'),
+      ('a dot-segment login', '/./login'),
     ]) {
       testWidgets('$name redirect target is ignored', (tester) async {
         final loginUseCase = _MockLoginUseCase();

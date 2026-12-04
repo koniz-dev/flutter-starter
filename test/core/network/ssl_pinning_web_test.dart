@@ -9,7 +9,8 @@
 //
 // Run with: flutter test --platform chrome test/core/network/ssl_pinning_web_test.dart
 // `@TestOn('browser')` skips it on the VM, where ssl_pinning_test.dart covers
-// the pinned adapter.
+// the pinned adapter. No workflow runs it: run it by hand when you change
+// ssl_pinning.dart or the web transport (docs/guides/testing/guide.md).
 @TestOn('browser')
 library;
 

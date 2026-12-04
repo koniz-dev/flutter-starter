@@ -84,9 +84,16 @@ String _destinationAfterAuth(Uri current) {
   if (parsed == null ||
       parsed.hasScheme ||
       parsed.hasAuthority ||
-      !parsed.path.startsWith('/') ||
-      parsed.path == AppRoutes.login ||
-      parsed.path == AppRoutes.register) {
+      !parsed.path.startsWith('/')) {
+    return AppRoutes.home;
+  }
+  // Checked after dot segments are resolved: `/.//host` and `/..//host` have
+  // no authority as written, but normalize to `//host`, and `/./login` is the
+  // login route.
+  final path = parsed.normalizePath().path;
+  if (path.startsWith('//') ||
+      path == AppRoutes.login ||
+      path == AppRoutes.register) {
     return AppRoutes.home;
   }
 

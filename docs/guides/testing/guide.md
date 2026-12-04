@@ -558,6 +558,18 @@ reads higher than the gate.
 flutter test test/features/auth/domain/usecases/login_usecase_test.dart
 ```
 
+### Run the browser tests
+
+A few tests cover behaviour only a browser has, and are marked
+`@TestOn('browser')`, so `flutter test` skips them on the VM. **No workflow
+runs them**: run them yourself when you change what they cover. Today that is
+`ssl_pinning_web_test.dart`, which guards a web build sending no request at all
+when SSL pinning is configured (`lib/core/network/ssl_pinning.dart`):
+
+```bash
+flutter test --platform chrome test/core/network/ssl_pinning_web_test.dart
+```
+
 ### Run Tests Matching Pattern
 
 ```bash

@@ -260,7 +260,8 @@ Two consequences worth stating plainly:
 - **`.env` is not loaded out of the box, and should usually stay that way.**
   This repository ships only `.env.example` as an asset. Copying it to `.env` is
   not enough - `flutter_dotenv` can only read an asset - so until `.env` is
-  declared in `pubspec.yaml`, `EnvConfig.load()` fails and
+  declared in `pubspec.yaml`, `EnvConfig.load()` finds no `.env` in the asset
+  manifest, requests nothing (on web, no fetch of `assets/.env`) and
   `EnvConfig.isInitialized` stays `false`. Declaring it publishes it, so on
   native use `--dart-define-from-file=.env` instead and leave the asset list
   alone.

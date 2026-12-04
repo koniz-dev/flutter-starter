@@ -176,10 +176,14 @@ flutter test
 the Mason bricks. It cannot be combined
 with `--remove-tasks` or `--remove-feature-flags`.
 
-`--remove-bricks` can be added to any mode. It deletes `bricks/` and
-`mason.yaml` and drops the `strip:bricks` passages that link into them, so the
-links that are left still resolve. Deleting the
-two by hand leaves those links dangling, and `check_docs --links` fails.
+`--remove-bricks` can be added to any mode. It deletes `bricks/`,
+`mason.yaml` and the tests that exercise the bricks (`brick_input_rules`,
+`setup_brick_*`, `mason_state_ignored`), removes the `mason` dev_dependency
+from `pubspec.yaml` (so `pubspec.lock` changes on the next `flutter pub get`)
+and the bricks-only entries in `.gitignore` and `analysis_options.yaml`, and
+drops the `strip:bricks` passages that link into them, so the links that are
+left still resolve. Deleting the two directories by hand leaves those links
+dangling, and `check_docs --links` fails.
 
 ### Markers
 
