@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [Generated feature slices reset on every session change](https://github.com/koniz-dev/flutter-starter/issues/1454): `create_feature.sh`, `create_feature.ps1` and the `feature_clean` brick generated screen state that kept the previous user's data across sign-out and the next sign-in. The generated notifier now watches `sessionEpochProvider` and drops a load that finishes after its session, and a generated `<feature>_provider_test.dart` pins both. Slices you generated earlier still have the old notifier: add `ref.watch(sessionEpochProvider);` to `build()` and the epoch check after the `await` in `load()`, as the new template does.
+
 - [An unsigned macOS build says why it cannot start](https://github.com/koniz-dev/flutter-starter/issues/1453): the data-protection Keychain refuses an app that is not signed with `keychain-access-groups` (errSecMissingEntitlement, -34018). The startup storage migration then failed on every launch, and the screen suggested retrying and reinstalling. On macOS a failed startup now asks the Keychain once more and, on -34018, shows a configuration error that names the entitlement and the signing steps, with no retry. The Keychain itself is unchanged. `getting-started.md` now says macOS needs signing before the app runs. To run on macOS, pick a team under Signing & Capabilities and uncomment `keychain-access-groups` in both entitlement files.
 
 - [P3 fixes from the second 2026-12-03 audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1447):
