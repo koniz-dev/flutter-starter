@@ -52,7 +52,7 @@ class EnvConfig {
   ///
   /// When the asset manifest does not list [fileName] - the default: `.env`
   /// is deliberately not an asset - nothing is requested. On web an asset is
-  /// an HTTP fetch, so the doomed load cost every page load a round trip and
+  /// an HTTP fetch, so the doomed load cost every page load a 404 request and
   /// a "failed to fetch assets/.env" console error, and on a host that
   /// rewrites unknown paths to `index.html` it parsed the page as dotenv.
   /// A manifest that cannot be read falls back to trying the load.

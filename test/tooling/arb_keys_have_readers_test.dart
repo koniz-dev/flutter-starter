@@ -16,17 +16,33 @@ const Set<String> _documentedExamples = {
 };
 
 void main() {
-  test('every key in app_en.arb is read somewhere in lib/', () {
+  test('every key in app_en.arb has a reader in the project', () {
     final arb = jsonDecode(
       File('lib/l10n/app_en.arb').readAsStringSync(),
     ) as Map<String, dynamic>;
     final keys = arb.keys.where((k) => !k.startsWith('@'));
 
+    // The same places tool/strip_sample_features.dart looks when it decides
+    // which keys a strip keeps, so a stripped tree never fails this test
+    // over a key the strip kept on purpose. A heuristic: any `.<key>` member
+    // access counts, so a generic key such as `save` cannot be proven unread.
     final source = StringBuffer();
-    for (final entity in Directory('lib').listSync(recursive: true)) {
-      if (entity is! File || !entity.path.endsWith('.dart')) continue;
-      if (entity.path.contains('${Platform.pathSeparator}l10n')) continue;
-      source.writeln(entity.readAsStringSync());
+    for (final root in [
+      'lib',
+      'test',
+      'integration_test',
+      'examples',
+      'tool',
+    ]) {
+      final dir = Directory(root);
+      if (!dir.existsSync()) continue;
+      for (final entity in dir.listSync(recursive: true)) {
+        if (entity is! File || !entity.path.endsWith('.dart')) continue;
+        if (entity.path.startsWith('lib${Platform.pathSeparator}l10n')) {
+          continue;
+        }
+        source.writeln(entity.readAsStringSync());
+      }
     }
     final text = source.toString();
 
@@ -40,7 +56,7 @@ void main() {
       unread,
       isEmpty,
       reason:
-          'ARB keys with no reader in lib/: remove them from every ARB file '
+          'ARB keys with no reader: remove them from every ARB file '
           'and run flutter gen-l10n, or list a documented example here.',
     );
   });

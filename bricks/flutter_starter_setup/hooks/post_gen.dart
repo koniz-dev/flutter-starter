@@ -201,7 +201,7 @@ Future<void> _run(
 ///
 /// Every `Flutter Starter` in the Dart and ARB sources is replaced, the same
 /// as the manual rename in `fork-and-customize.md` does: the whole-string
-/// literal (in `MaterialApp.title`, `StartupFailureApp`,
+/// literal (in `StartupFailureApp`,
 /// `AppConstants.appName`, and the tests that assert them), and the template
 /// name inside a sentence, such as each locale's `welcome` and the tests that
 /// find it. Left alone, `welcome` greeted the adopter's users with the

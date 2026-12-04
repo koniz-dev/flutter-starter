@@ -473,8 +473,9 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      // Assert
-      expect(find.textContaining('Updated:'), findsOneWidget);
+      // Assert: the time follows the locale (12-hour in en_US), not a fixed
+      // HH:mm.
+      expect(find.text('Updated: 12:30 PM'), findsOneWidget);
     });
   });
 }
