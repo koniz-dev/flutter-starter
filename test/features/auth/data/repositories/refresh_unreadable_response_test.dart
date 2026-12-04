@@ -13,7 +13,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter/core/contracts/state_boundary_contracts.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_remote_datasource.dart';
@@ -23,11 +22,8 @@ import 'package:flutter_starter/features/auth/di/auth_providers.dart';
 import 'package:flutter_starter/features/auth/domain/usecases/refresh_token_usecase.dart';
 import 'package:flutter_starter/features/auth/presentation/providers/auth_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/in_memory_stores.dart';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 class _Remote implements AuthRemoteDataSource {
   _Remote(this.body);
@@ -140,7 +136,6 @@ void main() {
       final sink = _CountingSink();
       final client = ApiClient(
         storageService: InMemoryStorage(),
-        secureStorageService: _MockSecureStorageService(),
         authInterceptor: AuthInterceptor(
           tokenStore: tokens,
           sessionSink: sink,

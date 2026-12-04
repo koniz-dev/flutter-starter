@@ -71,17 +71,14 @@ class _RecordingAdapter implements HttpClientAdapter {
 void main() {
   group('ApiClient', () {
     late StorageService storageService;
-    late SecureStorageService secureStorageService;
     late AuthInterceptor authInterceptor;
     late ApiClient apiClient;
 
     setUp(() {
       storageService = MockStorageService();
-      secureStorageService = MockSecureStorageService();
       authInterceptor = MockAuthInterceptor();
       apiClient = ApiClient(
         storageService: storageService,
-        secureStorageService: secureStorageService,
         authInterceptor: authInterceptor,
       );
     });
@@ -153,7 +150,6 @@ void main() {
         () {
           final client = ApiClient(
             storageService: storageService,
-            secureStorageService: secureStorageService,
             authInterceptor: authInterceptor,
             loggingService: MockLoggingService(),
             performanceService: MockPerformanceService(),
@@ -185,7 +181,6 @@ void main() {
       test('should handle multiple ApiClient instances', () {
         final apiClient2 = ApiClient(
           storageService: storageService,
-          secureStorageService: secureStorageService,
           authInterceptor: authInterceptor,
         );
         expect(apiClient2.dio.options.baseUrl, apiClient.dio.options.baseUrl);
@@ -208,7 +203,6 @@ void main() {
       adapter = _RecordingAdapter(statusCode: statusCode);
       return ApiClient(
         storageService: InMemoryStorage(),
-        secureStorageService: MockSecureStorageService(),
         authInterceptor: AuthInterceptor(
           tokenStore: InMemoryTokenStore(),
           refreshToken: () async => const Success('unused'),

@@ -29,7 +29,7 @@ Future<Map<String, dynamic>> exampleApiCallTracing(
       await _simDelay(500);
       return <String, dynamic>{'users': <dynamic>[]};
     },
-    attributes: {PerformanceAttributes.userId: 'user123'},
+    attributes: {PerformanceAttributes.userType: 'premium'},
   );
 }
 
@@ -209,7 +209,7 @@ Future<void> exampleCustomTrace(IPerformanceService performanceService) async {
     await trace.start();
     trace
       ..putAttribute(PerformanceAttributes.operationName, 'custom_op')
-      ..putAttribute(PerformanceAttributes.userId, 'user123');
+      ..putAttribute(PerformanceAttributes.userType, 'premium');
 
     await _simDelay(500);
 

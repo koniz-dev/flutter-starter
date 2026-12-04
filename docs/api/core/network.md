@@ -92,7 +92,6 @@ throws `UnsupportedError`. Use its `networkClient` and `responseCache` ports.
 ```dart
 ApiClient({
   required StorageService storageService,
-  required SecureStorageService secureStorageService,
   required AuthInterceptor authInterceptor,
   LoggingService? loggingService,
   IPerformanceService? performanceService,
@@ -107,7 +106,6 @@ ApiClient({
 | Parameter | Required | Effect |
 |---|---|---|
 | `storageService` | yes | Non-sensitive storage; backs `CacheInterceptor` |
-| `secureStorageService` | yes | Secure storage for authentication tokens |
 | `authInterceptor` | yes | Token injection and 401 refresh |
 | `loggingService` | no | **Passing it is what installs `ApiLoggingInterceptor`.** Omit it and there is no HTTP logging at all, whatever `ENABLE_HTTP_LOGGING` says |
 | `performanceService` | no | **Passing it is what installs `PerformanceInterceptor`.** Omit it and no HTTP trace is ever started |
@@ -1108,7 +1106,6 @@ Pass a `CacheConfig` through `ApiClient`, which forwards it to the
 ```dart
 ApiClient(
   storageService: storageService,
-  secureStorageService: secureStorageService,
   authInterceptor: authInterceptor,
   cacheConfig: const CacheConfig(
     maxAge: Duration(minutes: 5),

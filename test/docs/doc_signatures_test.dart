@@ -47,7 +47,6 @@ import '../../tool/doc_signatures.dart';
 /// `ApiClient` as documented under "ApiClient -> Constructor".
 const ApiClient Function({
   required StorageService storageService,
-  required SecureStorageService secureStorageService,
   required AuthInterceptor authInterceptor,
   LoggingService? loggingService,
   IPerformanceService? performanceService,

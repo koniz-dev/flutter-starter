@@ -17,7 +17,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_starter/features/auth/data/datasources/auth_remote_datasource.dart';
@@ -27,8 +26,6 @@ import 'package:mocktail/mocktail.dart';
 import '../../../../helpers/in_memory_stores.dart';
 
 class _MockStorageService extends Mock implements StorageService {}
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 /// Replies to every request with the same scripted status and body.
 class _FixedAdapter implements HttpClientAdapter {
@@ -70,19 +67,16 @@ class _InMemoryTokenStore extends InMemoryTokenStore {
 void main() {
   group('AuthRemoteDataSourceImpl failure behaviour', () {
     late _MockStorageService storageService;
-    late _MockSecureStorageService secureStorageService;
     late _FixedAdapter adapter;
     late AuthRemoteDataSourceImpl dataSource;
 
     setUp(() {
       storageService = _MockStorageService();
-      secureStorageService = _MockSecureStorageService();
       // 400 is neither retryable nor a refresh trigger, so exactly one
       // transport hit produces exactly one mapped exception.
       adapter = _FixedAdapter(400, {'message': 'Bad request'});
       final apiClient = ApiClient(
         storageService: storageService,
-        secureStorageService: secureStorageService,
         authInterceptor: AuthInterceptor(
           tokenStore: _InMemoryTokenStore(),
           refreshToken: () async => const Success('unused'),

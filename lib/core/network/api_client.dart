@@ -21,7 +21,6 @@ import 'package:flutter_starter/core/network/interceptors/retry_interceptor.dart
 import 'package:flutter_starter/core/network/ssl_pinning.dart';
 import 'package:flutter_starter/core/network/unreadable_body_transformer.dart';
 import 'package:flutter_starter/core/performance/i_performance_service.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
 
 /// API client for making HTTP requests
@@ -29,8 +28,6 @@ class ApiClient {
   /// Creates an instance of [ApiClient] with configured Dio instance
   ///
   /// [storageService] - Storage service for non-sensitive data
-  /// [secureStorageService] - Secure storage service for authentication
-  /// tokens
   /// [authInterceptor] - Auth interceptor for token management and refresh
   /// [loggingService] - Optional logging service; when set, adds
   /// [ApiLoggingInterceptor] for HTTP logging.
@@ -46,7 +43,6 @@ class ApiClient {
   /// [releaseMode] lets host tests exercise the native release HTTPS guard.
   ApiClient({
     required StorageService storageService,
-    required SecureStorageService secureStorageService,
     required AuthInterceptor authInterceptor,
     LoggingService? loggingService,
     IPerformanceService? performanceService,
@@ -58,7 +54,6 @@ class ApiClient {
   }) : this._fromDio(
          _createDio(
            storageService,
-           secureStorageService,
            authInterceptor,
            loggingService,
            performanceService,
@@ -95,7 +90,6 @@ class ApiClient {
 
   static Dio _createDio(
     StorageService storageService,
-    SecureStorageService secureStorageService,
     AuthInterceptor authInterceptor,
     LoggingService? loggingService,
     IPerformanceService? performanceService,

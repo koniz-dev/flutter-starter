@@ -11,14 +11,10 @@ import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
 import 'package:flutter_starter/core/performance/noop_performance_service.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/in_memory_stores.dart';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 class _OkAdapter implements HttpClientAdapter {
   final List<Uri> sent = [];
@@ -146,7 +142,6 @@ void main() {
         final adapter = _OkAdapter();
         final client = ApiClient(
           storageService: InMemoryStorage(),
-          secureStorageService: _MockSecureStorageService(),
           performanceService: NoOpPerformanceService(),
           authInterceptor: AuthInterceptor(
             tokenStore: InMemoryTokenStore(),

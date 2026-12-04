@@ -12,14 +12,10 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/in_memory_stores.dart';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 /// An in-memory store whose list reads take a moment, like a real one.
 class _SlowListStorage extends InMemoryStorage {
@@ -56,7 +52,6 @@ void main() {
     storage = _SlowListStorage();
     client = ApiClient(
       storageService: storage,
-      secureStorageService: _MockSecureStorageService(),
       // No token: anonymous GETs, which are the ones the cache stores.
       authInterceptor: AuthInterceptor(
         tokenStore: InMemoryTokenStore(),

@@ -16,16 +16,12 @@ import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/network/adapters/dio_network_client.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/in_memory_stores.dart';
 
 const _assetChannel = 'flutter/assets';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 /// A transport that never answers until its request is cancelled.
 class _HangingAdapter implements HttpClientAdapter {
@@ -87,7 +83,6 @@ void main() {
   ApiClient buildClient(HttpClientAdapter adapter) {
     return ApiClient(
       storageService: InMemoryStorage(),
-      secureStorageService: _MockSecureStorageService(),
       authInterceptor: AuthInterceptor(
         tokenStore: InMemoryTokenStore(),
         refreshToken: () async => const Success('unused'),
@@ -109,7 +104,6 @@ void main() {
       );
       ApiClient(
         storageService: InMemoryStorage(),
-        secureStorageService: _MockSecureStorageService(),
         authInterceptor: authInterceptor,
       );
 

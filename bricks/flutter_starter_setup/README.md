@@ -94,7 +94,7 @@ It also rewrites the template identifiers in these non-Dart files:
 | `macos/Runner.xcodeproj/project.pbxproj` + `Runner.xcscheme` | bundle ids, `<name>.app` product references, `TEST_HOST` |
 | `linux/CMakeLists.txt`, `linux/runner/my_application.cc` | `BINARY_NAME`, `APPLICATION_ID`, window title |
 | `windows/CMakeLists.txt`, `windows/runner/Runner.rc`, `windows/runner/main.cpp` | project + binary name, version-resource strings, window title |
-| `web/index.html`, `web/manifest.json` | page title, app name |
+| `web/index.html`, `web/manifest.json` | page title, app name, description |
 | `fastlane/Appfile`, `fastlane/Fastfile`, `ios/fastlane/Appfile`, `ios/fastlane/Fastfile` | `package_name`, `app_identifier`, `PACKAGE_NAME`, `APP_IDENTIFIER`, `APP_NAME` |
 
 `com.example` on its own (the Windows `CompanyName` resource and the macOS

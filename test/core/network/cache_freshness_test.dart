@@ -14,15 +14,11 @@ import 'package:flutter_starter/core/errors/exceptions.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
 import 'package:flutter_starter/core/network/interceptors/cache_interceptor.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/date_formatter.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/in_memory_stores.dart';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 /// Replies from a script: an HTTP status, or a [DioExceptionType] to throw.
 /// The last entry repeats. Each 200 body carries its hit number.
@@ -66,7 +62,6 @@ void main() {
     final adapter = _ScriptedAdapter(script);
     final client = ApiClient(
       storageService: storage,
-      secureStorageService: _MockSecureStorageService(),
       authInterceptor: AuthInterceptor(
         tokenStore: InMemoryTokenStore(),
         refreshToken: () async => const Success('unused'),

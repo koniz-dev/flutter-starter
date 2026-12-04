@@ -146,7 +146,7 @@ calls working without a rewrite of every screen and shared consumer.
 
 Secure storage is also load-bearing in the default app. Keep
 `secure_storage_service.dart`, `secureStorageServiceProvider` and
-`flutter_secure_storage` while core DI, `ApiClient`, `AuthInterceptor`,
+`flutter_secure_storage` while core DI, `AuthInterceptor`,
 `SecureTokenStore` and the default `StorageMigrationService` factory still depend
 on the service.
 Removing just the file, provider and package breaks these consumers.

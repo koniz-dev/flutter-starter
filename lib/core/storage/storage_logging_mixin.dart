@@ -8,17 +8,25 @@ import 'package:flutter_starter/core/logging/logging_service.dart';
 ///
 /// Usage:
 /// ```dart
-/// class MyStorageService with StorageLoggingMixin implements IStorageService {
+/// abstract class MyStorageService
+///     with StorageLoggingMixin
+///     implements IStorageService {
 ///   MyStorageService(this.loggingService);
 ///
 ///   @override
 ///   final LoggingService loggingService;
 ///
+///   /// Your backend's read.
+///   Future<String?> readFromBackend(String key);
+///
 ///   @override
 ///   Future<String?> getString(String key) async {
-///     _logStorageOperation('getString', key: key);
-///     // ... implementation
+///     final value = await readFromBackend(key);
+///     logStorageRead('getString', key, value: value);
+///     return value;
 ///   }
+///
+///   // ... the other IStorageService members, logged the same way
 /// }
 /// ```
 mixin StorageLoggingMixin {

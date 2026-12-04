@@ -16,9 +16,9 @@ import 'package:flutter_starter/core/storage/storage_version.dart';
 class MigrationRegistry {
   /// Get all registered migrations
   ///
-  /// Migrations should be ordered by version (v1->v2, v2->v3, etc.)
-  /// The executor will automatically sort them, but keeping them ordered
-  /// here makes the code more readable.
+  /// The executor looks each step up by its `fromVersion`, so the order here
+  /// does not matter to it; keep them in version order (v1->v2, v2->v3, ...)
+  /// for the reader. Exactly one migration per `fromVersion`.
   static List<StorageMigration> get migrations => [
     // Add migrations in order
     MigrationV1ToV2(),
@@ -30,12 +30,14 @@ class MigrationRegistry {
   /// Get migrations for regular storage (non-sensitive data)
   ///
   /// Some migrations might only apply to regular storage or secure storage.
-  /// Override this method if you need different migrations for each.
+  /// These are static getters, so there is nothing to override: edit this
+  /// list to give regular storage its own migrations.
   static List<StorageMigration> get regularStorageMigrations => migrations;
 
   /// Get migrations for secure storage (sensitive data)
   ///
   /// Some migrations might only apply to regular storage or secure storage.
-  /// Override this method if you need different migrations for each.
+  /// These are static getters, so there is nothing to override: edit this
+  /// list to give secure storage its own migrations.
   static List<StorageMigration> get secureStorageMigrations => migrations;
 }

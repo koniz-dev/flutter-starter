@@ -15,14 +15,11 @@ import 'package:flutter_starter/core/logging/logging_service.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
 import 'package:flutter_starter/core/network/request_cancellation.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/in_memory_stores.dart';
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 class _MockLoggingService extends Mock implements LoggingService {}
 
@@ -102,7 +99,6 @@ void main() {
   }) {
     return ApiClient(
       storageService: InMemoryStorage(),
-      secureStorageService: _MockSecureStorageService(),
       authInterceptor: AuthInterceptor(
         tokenStore: tokens,
         refreshToken: refreshToken ?? () async => const Success('fresh'),

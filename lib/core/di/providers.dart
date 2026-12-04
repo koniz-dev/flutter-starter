@@ -81,17 +81,6 @@ final secureStorageServiceProvider = Provider<SecureStorageService>((ref) {
   return SecureStorageService();
 });
 
-/// Provider for [IStorageService] interface
-///
-/// This provider provides the storage service as an interface, allowing for
-/// easier testing and potential future implementations.
-///
-/// **Note**: This defaults to [StorageService] for backward compatibility.
-/// For secure storage, use [secureStorageServiceProvider] directly.
-final iStorageServiceProvider = Provider<IStorageService>((ref) {
-  return ref.watch(storageServiceProvider);
-});
-
 /// Coordinates startup migrations; override this for replacement stores.
 ///
 /// Use StorageMigrationService.withStores with the same backends supplied to
@@ -214,14 +203,12 @@ final Provider<AuthInterceptor> authInterceptorProvider =
 /// throughout the application for making HTTP requests.
 final Provider<ApiClient> apiClientProvider = Provider<ApiClient>((ref) {
   final storageService = ref.watch(storageServiceProvider);
-  final secureStorageService = ref.watch(secureStorageServiceProvider);
   // Use ref.read to break circular dependency
   final authInterceptor = ref.read<AuthInterceptor>(authInterceptorProvider);
   final loggingService = ref.read(loggingServiceProvider);
   final performanceService = ref.read(performanceServiceProvider);
   return ApiClient(
     storageService: storageService,
-    secureStorageService: secureStorageService,
     authInterceptor: authInterceptor,
     loggingService: loggingService,
     performanceService: performanceService,

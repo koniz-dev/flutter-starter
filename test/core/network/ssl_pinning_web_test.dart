@@ -21,7 +21,6 @@ import 'package:dio/io.dart';
 import 'package:flutter_starter/core/network/api_client.dart';
 import 'package:flutter_starter/core/network/interceptors/auth_interceptor.dart';
 import 'package:flutter_starter/core/network/ssl_pinning.dart';
-import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
 import 'package:flutter_starter/core/utils/result.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,8 +29,6 @@ import 'package:mocktail/mocktail.dart';
 import '../../helpers/in_memory_stores.dart';
 
 class _MockStorageService extends Mock implements StorageService {}
-
-class _MockSecureStorageService extends Mock implements SecureStorageService {}
 
 class _NoTokenStore extends InMemoryTokenStore {}
 
@@ -90,7 +87,6 @@ void main() {
       'request reaches it', () async {
     final client = ApiClient(
       storageService: _MockStorageService(),
-      secureStorageService: _MockSecureStorageService(),
       authInterceptor: AuthInterceptor(
         tokenStore: _NoTokenStore(),
         refreshToken: () async => const Success<String>('unused'),
