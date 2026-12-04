@@ -40,6 +40,16 @@ registration, sign-out and a forced logout, and drops a load that finishes after
 it started in. Keep both for any per-user state you add; data your feature
 persists needs its own cleanup on that signal.
 
+The snippets below import `package:flutter_starter/`. If you renamed the
+package, substitute your name and then re-sort and format what you pasted:
+your name sorts differently, and `flutter analyze` reports the import order
+otherwise:
+
+```bash
+dart fix --apply --code=directives_ordering lib/features/<name> test/features/<name>
+dart format lib/features/<name> test/features/<name>
+```
+
 Check that the scaffold is sound before you change anything:
 
 ```bash
@@ -182,7 +192,7 @@ registration behind authentication, so `/notes` needs no guard of its own.
 
 ## Step 5: Test it
 
-The scaffold's repository test already runs. Add a route test that signs a
+The scaffold's repository and state tests already run. Add a route test that signs a
 user in, pumps the app's router (`pumpAppRouter` in
 `test/helpers/pump_app.dart`) and follows the home entry, as
 `test/features/notes/notes_route_test.dart`:

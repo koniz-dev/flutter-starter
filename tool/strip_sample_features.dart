@@ -121,12 +121,48 @@ const _goldenExcludeBlock = '''
 ''';
 
 /// What `--remove-bricks` deletes: the Mason bricks, their registry, and the
-/// test of the bricks' input rules, which imports them.
+/// tests that exercise them - they import `package:mason` or the bricks'
+/// hooks, and without the bricks they only skip.
 const _brickPaths = <String>[
   'bricks',
   'mason.yaml',
   'test/tooling/brick_input_rules_test.dart',
+  'test/tooling/setup_brick_bundle_id_test.dart',
+  'test/tooling/setup_brick_display_name_test.dart',
+  'test/tooling/setup_brick_feature_rename_test.dart',
+  'test/tooling/setup_brick_log_test.dart',
+  'test/tooling/setup_brick_main_activity_test.dart',
+  'test/tooling/setup_brick_placeholder_test.dart',
+  'test/tooling/setup_brick_rerun_test.dart',
+  'test/tooling/setup_brick_strip_skip_test.dart',
 ];
+
+/// Configuration only the bricks need, removed with them by
+/// `--remove-bricks`: the `mason` dev_dependency (only the bricks' hooks and
+/// their tests import it), the bricks' `.gitignore` entries and their
+/// analyzer excludes. Each pattern matches whole lines.
+final _brickOnlyConfig = <String, List<RegExp>>{
+  'pubspec.yaml': [
+    RegExp(
+      r'^  # Mason brick hooks import package:mason;.*\n'
+      r'  # resolves it for bricks/.*\n'
+      r'  mason: .*\n(\n)?',
+      multiLine: true,
+    ),
+  ],
+  '.gitignore': [
+    RegExp(r'^# Mason .*\n', multiLine: true),
+    RegExp(r'^bricks/.*\n', multiLine: true),
+    RegExp(r'^# `mason get` state.*\n', multiLine: true),
+    RegExp(r'^\.mason/\n', multiLine: true),
+    RegExp(r'^mason-lock\.json\n', multiLine: true),
+  ],
+  'analysis_options.yaml': [
+    RegExp(r'^    - bricks/\*\*/hooks/build/\*\*\n', multiLine: true),
+    RegExp(r'^    # Mason brick templates .*\n', multiLine: true),
+    RegExp(r'^    - bricks/\*\*/__brick__/\*\*\n', multiLine: true),
+  ],
+};
 
 String _markerStart(String tag) => '<!-- strip:$tag start -->';
 String _markerEnd(String tag) => '<!-- strip:$tag end -->';
@@ -535,6 +571,20 @@ void _removeBricks(Directory repoRoot) {
       continue;
     }
     stdout.writeln('Removed $relative (--remove-bricks).');
+  }
+  for (final MapEntry(key: relative, value: patterns)
+      in _brickOnlyConfig.entries) {
+    final file = File(p.join(repoRoot.path, relative));
+    if (!file.existsSync()) continue;
+    final before = file.readAsStringSync();
+    var after = before;
+    for (final pattern in patterns) {
+      after = after.replaceAll(pattern, '');
+    }
+    if (after != before) {
+      file.writeAsStringSync(after);
+      stdout.writeln('Removed the bricks-only entries from $relative.');
+    }
   }
 }
 

@@ -63,6 +63,8 @@ class _FeatureFlagsDebugScreenState
               final confirmed = await showDialog<bool>(
                 context: navigatorContext,
                 builder: (context) => AlertDialog(
+                  // Scrolls, so the actions stay reachable at large text.
+                  scrollable: true,
                   title: Text(l10n.featureFlagsClearAllTitle),
                   content: Text(l10n.featureFlagsClearAllMessage),
                   actions: [

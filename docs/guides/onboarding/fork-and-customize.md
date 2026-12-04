@@ -5,9 +5,11 @@ Use this after you copy or fork the template into your own app.
 ## Minimal path (smallest useful fork)
 
 1. Skim [Repository layout](repository-layout.md) to see which directories matter for your fork.
+<!-- strip:strip-tool start -->
 2. Remove optional sample modules if you do not need them:
    - Prefer Mason toggles when generating a new app. <!-- strip:bricks line -->
-   - Or run `dart run tool/strip_sample_features.dart --apply` (see section 3) to remove both **tasks** and **feature_flags** while keeping **auth** and core. <!-- strip:strip-tool line -->
+   - Or run `dart run tool/strip_sample_features.dart --apply` (see section 3) to remove both **tasks** and **feature_flags** while keeping **auth** and core.
+<!-- strip:strip-tool end -->
 3. Read [Choose your stack](../../architecture/choose-your-stack.md) to decide what to keep vs swap (network, storage, navigation adapters).
 4. Follow sections 1 and 2 below to rename the package, display name and native ids.
 5. Turn on Dependabot alerts and security updates for the new repository (section 6). A repository created from a template starts with them off.
@@ -43,7 +45,7 @@ To correct an id afterwards, use Option B below and the application-id commands
 in section 2, substituting your current identifiers for the template defaults.
 <!-- strip:bricks end -->
 
-**Option B — Manual**
+**Option B — Manual** <!-- strip:bricks line -->
 
 1. Change `name:` in `pubspec.yaml`.
 2. Replace every `package:flutter_starter/` with `package:<your_package>/` in

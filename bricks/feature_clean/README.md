@@ -6,7 +6,7 @@ Generates a new feature module under `lib/features/<feature_name>/` following th
 - `domain/` — entities, repository contracts, use cases
 - `presentation/` — screens, providers/notifiers
 - `di/` — feature providers/wiring
-- `test/features/<feature_name>/` — a mirrored unit test (optional)
+- `test/features/<feature_name>/` — mirrored tests (optional): a repository test, and a state test showing the screen state resets on every session change
 
 ## Usage
 
@@ -33,13 +33,13 @@ override it with a real datasource before using the slice.
 |---|---|---|
 | `feature_name` | `profile` | snake_case folder name under `lib/features/` and `test/features/` |
 | `class_name` | `Profile` | UpperCamelCase (PascalCase) prefix for the generated classes |
-| `include_tests` | `true` | When `false`, **no** test file is generated — the conditional is on the file name, so no empty file is left behind |
+| `include_tests` | `true` | When `true`, generates `<feature>_repository_impl_test.dart` and `<feature>_provider_test.dart`. When `false`, **no** test file is generated — the conditional is on the file name, so no empty file is left behind |
 
 ## Guarantees
 
 The generated slice passes this repository's own gates as-is:
 `flutter analyze` reports no issues, `dart format --set-exit-if-changed` is
-clean, and the generated test compiles and passes.
+clean, and both generated tests compile and pass.
 
 Four things keep that true:
 

@@ -19,7 +19,7 @@ or keep it for upgrades.
 
 - [**Super starter hub**](architecture/super-starter-hub.md) - what the template provides, with links to every area
 - [**Choose your stack**](architecture/choose-your-stack.md) - keep the defaults or bring your own adapters
-- [**Fork and customize**](guides/onboarding/fork-and-customize.md) - rename the package and app ids, Mason, optional strip
+- [**Fork and customize**](guides/onboarding/fork-and-customize.md) - rename the package and app ids, optional strip
 - [**Upgrading this starter**](guides/migration/upgrading-this-starter.md) - taking in later template changes
 
 ## Where things live (for writers)

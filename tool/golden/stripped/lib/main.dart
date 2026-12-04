@@ -20,6 +20,7 @@ import 'package:flutter_starter/core/routing/app_router.dart';
 import 'package:flutter_starter/core/security/rasp_providers.dart';
 import 'package:flutter_starter/core/startup/keychain_entitlement_diagnosis.dart';
 import 'package:flutter_starter/core/startup/startup_failure_app.dart';
+import 'package:flutter_starter/core/storage/secure_storage_service.dart';
 import 'package:flutter_starter/features/auth/di/auth_providers.dart';
 import 'package:flutter_starter/features/auth/presentation/providers/auth_provider.dart';
 import 'package:flutter_starter/l10n/app_localizations.dart';
@@ -233,15 +234,21 @@ Future<void> _bootstrap({
     }
     // An unsigned macOS build fails its storage migration because the
     // Keychain refuses it; name that instead of offering a retry that cannot
-    // help. Only the default secure store is asked.
+    // help. Asked only when the migration runs over the Keychain-backed store:
+    // with replacement stores the Keychain is not involved, so a refusal there
+    // says nothing about this failure.
     var error = caught;
     try {
-      final secure = container.read(secureStorageServiceProvider);
-      error = await diagnoseStartupFailure(
-        caught,
-        platform: defaultTargetPlatform,
-        keychainRefuses: secure.keychainRefusesEntitlement,
-      );
+      final secure = container
+          .read(storageMigrationServiceProvider)
+          .secureStorageService;
+      if (secure is SecureStorageService) {
+        error = await diagnoseStartupFailure(
+          caught,
+          platform: defaultTargetPlatform,
+          keychainRefuses: secure.keychainRefusesEntitlement,
+        );
+      }
     } on Object {
       // A diagnosis must not stand between the user and the failure screen.
     }

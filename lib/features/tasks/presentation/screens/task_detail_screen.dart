@@ -339,18 +339,26 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
     String value,
     IconData icon,
   ) {
+    // The label and value wrap as a unit: at a large text size the value
+    // moves under the label with the full width, instead of the fixed-width
+    // label overflowing the row and squeezing the value to nothing.
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
         const SizedBox(width: 8),
-        Text(
-          '$label: ',
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
-        ),
         Expanded(
-          child: Text(value, style: Theme.of(context).textTheme.bodyMedium),
+          child: Wrap(
+            children: [
+              Text(
+                '$label: ',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              Text(value, style: Theme.of(context).textTheme.bodyMedium),
+            ],
+          ),
         ),
       ],
     );

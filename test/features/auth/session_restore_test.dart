@@ -527,5 +527,48 @@ void main() {
       expect(_location(router).path, AppRoutes.home);
       expect(_location(router).host, isEmpty);
     });
+
+    // A scheme-less target is not automatically safe: `//host/path` names
+    // another host (an open redirect on web), and `tasks` is no app path.
+    // Each guard in the sanitizer has its own case, so removing either
+    // fails here.
+    for (final (name, target) in [
+      ('a protocol-relative', '//evil.example.com/steal'),
+      ('a relative', 'tasks'),
+    ]) {
+      testWidgets('$name redirect target is ignored', (tester) async {
+        final loginUseCase = _MockLoginUseCase();
+        when(
+          () => loginUseCase(any(), any()),
+        ).thenAnswer((_) async => const Success<User>(_cachedUser));
+
+        container = ProviderContainer(
+          overrides: [
+            authLocalDataSourceProvider.overrideWithValue(
+              _StubLocalDataSource(),
+            ),
+            loginUseCaseProvider.overrideWithValue(loginUseCase),
+          ],
+        );
+
+        await container.read(sessionRestorationProvider.future);
+        final router = await _pumpRouter(tester, container);
+        await tester.pumpAndSettle();
+
+        router.go(
+          '${AppRoutes.login}?redirect=${Uri.encodeQueryComponent(target)}',
+        );
+        await tester.pumpAndSettle();
+
+        await container
+            .read(authNotifierProvider.notifier)
+            .login('returning@example.com', 'password123');
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(_location(router).path, AppRoutes.home);
+        expect(_location(router).host, isEmpty);
+      });
+    }
   });
 }
