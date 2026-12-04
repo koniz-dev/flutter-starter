@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_starter/core/config/app_config.dart';
 import 'package:flutter_starter/core/config/env_config.dart';
 import 'package:flutter_starter/core/di/providers.dart';
+import 'package:flutter_starter/core/localization/localization_extensions.dart';
 import 'package:flutter_starter/core/localization/localization_providers.dart';
 import 'package:flutter_starter/core/localization/localization_service.dart';
 import 'package:flutter_starter/core/logging/logging_providers.dart';
@@ -324,7 +325,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     final router = ref.watch(goRouterProvider);
 
     return MaterialApp.router(
-      title: 'Flutter Starter',
+      // The OS task switcher and the web tab show this; taken from the ARB so
+      // a localized appTitle reaches them.
+      onGenerateTitle: (context) => context.l10n.appTitle,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       routerConfig: router,

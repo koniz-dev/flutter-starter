@@ -61,7 +61,7 @@ void main() {
       // Assert
       expect(find.text('Email'), findsOneWidget);
       expect(find.text('Password'), findsOneWidget);
-      expect(find.widgetWithText(ElevatedButton, 'Login'), findsOneWidget);
+      expect(find.widgetWithText(ElevatedButton, 'Sign in'), findsOneWidget);
     });
 
     testWidgets('should show validation error for empty email', (tester) async {
@@ -69,7 +69,7 @@ void main() {
       await tester.pumpWidget(createTestWidget());
 
       // Act
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       await tester.pump();
 
       // Assert
@@ -85,7 +85,7 @@ void main() {
 
       // Act
       await tester.enterText(emailField, 'invalid-email');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       await tester.pump();
 
       // Assert
@@ -101,7 +101,7 @@ void main() {
 
       // Act
       await tester.enterText(emailField, 'test@example.com');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       await tester.pump();
 
       // Assert
@@ -128,7 +128,7 @@ void main() {
           'test@example.com',
         );
         await tester.enterText(find.byType(TextFormField).last, password);
-        await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+        await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
         await tester.pumpAndSettle();
 
         verify(() => mockLoginUseCase('test@example.com', password)).called(1);
@@ -153,7 +153,7 @@ void main() {
       // Act
       await tester.enterText(emailField, 'test@example.com');
       await tester.enterText(passwordField, 'password123');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       await tester.pump();
 
       // Assert
@@ -178,7 +178,7 @@ void main() {
       // Act
       await tester.enterText(emailField, 'test@example.com');
       await tester.enterText(passwordField, 'password123');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       // Use timeout to prevent hanging
       await tester.pumpAndSettle(const Duration(seconds: 5));
 
@@ -206,14 +206,14 @@ void main() {
       // Act
       await tester.enterText(emailField, 'test@example.com');
       await tester.enterText(passwordField, 'password123');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       await tester.pump(); // Don't settle, check loading state
 
       // Assert
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       // The button text is replaced with CircularProgressIndicator
       // during loading
-      expect(find.text('Login'), findsNWidgets(1)); // Only in AppBar title
+      expect(find.text('Sign in'), findsNWidgets(1)); // Only in AppBar title
 
       // Complete the login to clean up
       completer.complete(const Success(user));
@@ -235,7 +235,7 @@ void main() {
       // Act
       await tester.enterText(emailField, 'test@example.com');
       await tester.enterText(passwordField, 'password123');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       // Pump to trigger the login action and state update
       await tester.pump();
 
@@ -245,7 +245,7 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       // The button text "Login" should not be visible in the button
       // (only in AppBar)
-      expect(find.text('Login'), findsNWidgets(1)); // Only in AppBar title
+      expect(find.text('Sign in'), findsNWidgets(1)); // Only in AppBar title
 
       // Complete the login to clean up
       completer.complete(const Success(user));

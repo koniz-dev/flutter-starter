@@ -2,7 +2,6 @@
   "@@locale": "ar",
   "appTitle": "Flutter Starter",
   "welcome": "مرحباً بك في Flutter Starter مع Clean Architecture!",
-  "featureFlagsReady": "نظام Feature Flags جاهز!",
   "login": "تسجيل الدخول",
   "register": "التسجيل",
   "email": "البريد الإلكتروني",
@@ -13,7 +12,7 @@
   "emailRequired": "يرجى إدخال بريدك الإلكتروني",
   "emailInvalid": "يرجى إدخال عنوان بريد إلكتروني صحيح",
   "passwordRequired": "يرجى إدخال كلمة المرور",
-  "passwordMinLength": "يجب أن تكون كلمة المرور على الأقل {minLength} أحرف",
+  "passwordMinLength": "{minLength, plural, zero{يجب ألا تقل كلمة المرور عن {minLength} حرف} one{يجب ألا تقل كلمة المرور عن حرف واحد} two{يجب ألا تقل كلمة المرور عن حرفين} few{يجب ألا تقل كلمة المرور عن {minLength} أحرف} many{يجب ألا تقل كلمة المرور عن {minLength} حرفًا} other{يجب ألا تقل كلمة المرور عن {minLength} حرف}}",
   "@passwordMinLength": {
     "placeholders": {
       "minLength": {
@@ -22,7 +21,7 @@
     }
   },
   "nameRequired": "يرجى إدخال اسمك",
-  "nameMinLength": "يجب أن يكون الاسم على الأقل {minLength} أحرف",
+  "nameMinLength": "{minLength, plural, zero{يجب ألا يقل الاسم عن {minLength} حرف} one{يجب ألا يقل الاسم عن حرف واحد} two{يجب ألا يقل الاسم عن حرفين} few{يجب ألا يقل الاسم عن {minLength} أحرف} many{يجب ألا يقل الاسم عن {minLength} حرفًا} other{يجب ألا يقل الاسم عن {minLength} حرف}}",
   "@nameMinLength": {
     "placeholders": {
       "minLength": {
@@ -30,32 +29,13 @@
       }
     }
   },
-  "dontHaveAccount": "ليس لديك حساب؟ سجل",
+  "dontHaveAccount": "ليس لديك حساب؟ أنشئ حسابًا",
   "alreadyHaveAccount": "هل لديك حساب بالفعل؟ سجل الدخول",
   "retry": "إعادة المحاولة",
   "error": "خطأ",
-  "loading": "جاري التحميل...",
   "language": "اللغة",
   "selectLanguage": "اختر اللغة",
-  "english": "الإنجليزية",
-  "spanish": "الإسبانية",
-  "arabic": "العربية",
-  "vietnamese": "الفيتنامية",
-  "featureFlagsDebug": "تصحيح Feature Flags",
-  "unexpectedError": "حدث خطأ غير متوقع",
-  "badRequest": "طلب غير صحيح. يرجى التحقق من المدخلات.",
-  "unauthorized": "غير مصرح. يرجى تسجيل الدخول مرة أخرى.",
-  "forbidden": "ممنوع. ليس لديك إذن.",
-  "notFound": "المورد غير موجود.",
-  "conflict": "تعارض. المورد موجود بالفعل.",
-  "validationError": "خطأ في التحقق. يرجى التحقق من المدخلات.",
-  "tooManyRequests": "طلبات كثيرة جداً. يرجى المحاولة لاحقاً.",
-  "internalServerError": "خطأ داخلي في الخادم. يرجى المحاولة لاحقاً.",
-  "badGateway": "بوابة غير صحيحة. يرجى المحاولة لاحقاً.",
-  "serviceUnavailable": "الخدمة غير متاحة. يرجى المحاولة لاحقاً.",
-  "gatewayTimeout": "انتهت مهلة البوابة. يرجى المحاولة لاحقاً.",
-  "clientError": "حدث خطأ في العميل.",
-  "serverError": "حدث خطأ في الخادم. يرجى المحاولة لاحقاً.",
+  "featureFlagsDebug": "تصحيح أخطاء مفاتيح الميزات",
   "itemCount": "{count, plural, zero{لا توجد عناصر} one{عنصر واحد} two{عنصران} few{{count} عناصر} many{{count} عنصرًا} other{{count} عنصر}}",
   "@itemCount": {
     "placeholders": {
@@ -102,8 +82,8 @@
   "refresh": "تحديث",
   "taskDetails": "تفاصيل المهمة",
   "taskStatus": "الحالة",
-  "createdAt": "تم الإنشاء",
-  "updatedAt": "تم التحديث",
+  "createdAt": "تاريخ الإنشاء",
+  "updatedAt": "تاريخ التحديث",
   "pageNotFoundTitle": "الصفحة غير موجودة",
   "@pageNotFoundTitle": {
     "description": "Title of the 404 screen shown for an unmatched route"
@@ -118,7 +98,7 @@
   },
   "noItemsFound": "لا توجد عناصر",
   "loadMore": "تحميل المزيد",
-  "retryHint": "يحاول إعادة تحميل المحتوى",
+  "retryHint": "يعيد تحميل المحتوى",
   "selectLanguageHint": "يفتح مربع حوار اختيار اللغة",
   "progressIndicator": "مؤشر التقدم",
   "percentValue": "{percent} بالمئة",
@@ -135,7 +115,7 @@
   "daysFromNow": "{count, plural, zero{اليوم} one{بعد يوم واحد} two{بعد يومين} few{بعد {count} أيام} many{بعد {count} يومًا} other{بعد {count} يوم}}",
   "monthsFromNow": "{count, plural, zero{هذا الشهر} one{بعد شهر واحد} two{بعد شهرين} few{بعد {count} أشهر} many{بعد {count} شهرًا} other{بعد {count} شهر}}",
   "yearsFromNow": "{count, plural, zero{هذا العام} one{بعد سنة واحدة} two{بعد سنتين} few{بعد {count} سنوات} many{بعد {count} سنة} other{بعد {count} سنة}}",
-  "featureFlagsRefreshTooltip": "تحديث الأعلام",
+  "featureFlagsRefreshTooltip": "تحديث مفاتيح الميزات",
   "featureFlagsClearAllTooltip": "مسح كل التجاوزات",
   "featureFlagsClearAllTitle": "مسح كل التجاوزات",
   "featureFlagsClearAllMessage": "هل أنت متأكد أنك تريد مسح كل التجاوزات المحلية؟",
@@ -149,7 +129,7 @@
       }
     }
   },
-  "featureFlagsEmpty": "لم يتم العثور على أعلام ميزات",
+  "featureFlagsEmpty": "لم يتم العثور على مفاتيح ميزات",
   "featureFlagsNoDescription": "لا يوجد وصف",
   "featureFlagsCategoryOther": "أخرى",
   "featureFlagsUpdatedAt": "آخر تحديث: {time}",

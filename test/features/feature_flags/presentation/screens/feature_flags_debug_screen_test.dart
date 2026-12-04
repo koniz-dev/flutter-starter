@@ -101,7 +101,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert - app bar title and uncategorized section heading.
-      expect(find.text('Depuración de Feature Flags'), findsOneWidget);
+      expect(find.text('Depuración de feature flags'), findsOneWidget);
       expect(find.text('Feature Flags Debug'), findsNothing);
       expect(find.text('Otros'), findsOneWidget);
       expect(find.text('Other'), findsNothing);

@@ -24,9 +24,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcome => 'مرحباً بك في Flutter Starter مع Clean Architecture!';
 
   @override
-  String get featureFlagsReady => 'نظام Feature Flags جاهز!';
-
-  @override
   String get login => 'تسجيل الدخول';
 
   @override
@@ -58,7 +55,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String passwordMinLength(int minLength) {
-    return 'يجب أن تكون كلمة المرور على الأقل $minLength أحرف';
+    String _temp0 = intl.Intl.pluralLogic(
+      minLength,
+      locale: localeName,
+      other: 'يجب ألا تقل كلمة المرور عن $minLength حرف',
+      many: 'يجب ألا تقل كلمة المرور عن $minLength حرفًا',
+      few: 'يجب ألا تقل كلمة المرور عن $minLength أحرف',
+      two: 'يجب ألا تقل كلمة المرور عن حرفين',
+      one: 'يجب ألا تقل كلمة المرور عن حرف واحد',
+      zero: 'يجب ألا تقل كلمة المرور عن $minLength حرف',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -66,11 +73,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String nameMinLength(int minLength) {
-    return 'يجب أن يكون الاسم على الأقل $minLength أحرف';
+    String _temp0 = intl.Intl.pluralLogic(
+      minLength,
+      locale: localeName,
+      other: 'يجب ألا يقل الاسم عن $minLength حرف',
+      many: 'يجب ألا يقل الاسم عن $minLength حرفًا',
+      few: 'يجب ألا يقل الاسم عن $minLength أحرف',
+      two: 'يجب ألا يقل الاسم عن حرفين',
+      one: 'يجب ألا يقل الاسم عن حرف واحد',
+      zero: 'يجب ألا يقل الاسم عن $minLength حرف',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get dontHaveAccount => 'ليس لديك حساب؟ سجل';
+  String get dontHaveAccount => 'ليس لديك حساب؟ أنشئ حسابًا';
 
   @override
   String get alreadyHaveAccount => 'هل لديك حساب بالفعل؟ سجل الدخول';
@@ -82,71 +99,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get error => 'خطأ';
 
   @override
-  String get loading => 'جاري التحميل...';
-
-  @override
   String get language => 'اللغة';
 
   @override
   String get selectLanguage => 'اختر اللغة';
 
   @override
-  String get english => 'الإنجليزية';
-
-  @override
-  String get spanish => 'الإسبانية';
-
-  @override
-  String get arabic => 'العربية';
-
-  @override
-  String get vietnamese => 'الفيتنامية';
-
-  @override
-  String get featureFlagsDebug => 'تصحيح Feature Flags';
-
-  @override
-  String get unexpectedError => 'حدث خطأ غير متوقع';
-
-  @override
-  String get badRequest => 'طلب غير صحيح. يرجى التحقق من المدخلات.';
-
-  @override
-  String get unauthorized => 'غير مصرح. يرجى تسجيل الدخول مرة أخرى.';
-
-  @override
-  String get forbidden => 'ممنوع. ليس لديك إذن.';
-
-  @override
-  String get notFound => 'المورد غير موجود.';
-
-  @override
-  String get conflict => 'تعارض. المورد موجود بالفعل.';
-
-  @override
-  String get validationError => 'خطأ في التحقق. يرجى التحقق من المدخلات.';
-
-  @override
-  String get tooManyRequests => 'طلبات كثيرة جداً. يرجى المحاولة لاحقاً.';
-
-  @override
-  String get internalServerError =>
-      'خطأ داخلي في الخادم. يرجى المحاولة لاحقاً.';
-
-  @override
-  String get badGateway => 'بوابة غير صحيحة. يرجى المحاولة لاحقاً.';
-
-  @override
-  String get serviceUnavailable => 'الخدمة غير متاحة. يرجى المحاولة لاحقاً.';
-
-  @override
-  String get gatewayTimeout => 'انتهت مهلة البوابة. يرجى المحاولة لاحقاً.';
-
-  @override
-  String get clientError => 'حدث خطأ في العميل.';
-
-  @override
-  String get serverError => 'حدث خطأ في الخادم. يرجى المحاولة لاحقاً.';
+  String get featureFlagsDebug => 'تصحيح أخطاء مفاتيح الميزات';
 
   @override
   String itemCount(int count) {
@@ -252,10 +211,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taskStatus => 'الحالة';
 
   @override
-  String get createdAt => 'تم الإنشاء';
+  String get createdAt => 'تاريخ الإنشاء';
 
   @override
-  String get updatedAt => 'تم التحديث';
+  String get updatedAt => 'تاريخ التحديث';
 
   @override
   String get pageNotFoundTitle => 'الصفحة غير موجودة';
@@ -273,7 +232,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loadMore => 'تحميل المزيد';
 
   @override
-  String get retryHint => 'يحاول إعادة تحميل المحتوى';
+  String get retryHint => 'يعيد تحميل المحتوى';
 
   @override
   String get selectLanguageHint => 'يفتح مربع حوار اختيار اللغة';
@@ -438,7 +397,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get featureFlagsRefreshTooltip => 'تحديث الأعلام';
+  String get featureFlagsRefreshTooltip => 'تحديث مفاتيح الميزات';
 
   @override
   String get featureFlagsClearAllTooltip => 'مسح كل التجاوزات';
@@ -462,7 +421,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get featureFlagsEmpty => 'لم يتم العثور على أعلام ميزات';
+  String get featureFlagsEmpty => 'لم يتم العثور على مفاتيح ميزات';
 
   @override
   String get featureFlagsNoDescription => 'لا يوجد وصف';

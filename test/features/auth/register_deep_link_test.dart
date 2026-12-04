@@ -103,7 +103,7 @@ void main() {
     router.go('${AppRoutes.register}?redirect=${_encoded(_deepLink)}');
     await tester.pumpAndSettle();
 
-    await tapText(tester, 'Already have an account? Login');
+    await tapText(tester, 'Already have an account? Sign in');
 
     expect(find.byType(LoginScreen), findsOneWidget);
     expect(

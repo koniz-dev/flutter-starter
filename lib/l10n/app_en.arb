@@ -8,11 +8,7 @@
   "@welcome": {
     "description": "Welcome message on home screen"
   },
-  "featureFlagsReady": "Feature Flags System is ready!",
-  "@featureFlagsReady": {
-    "description": "Message indicating feature flags are ready"
-  },
-  "login": "Login",
+  "login": "Sign in",
   "@login": {
     "description": "Login button and screen title"
   },
@@ -52,7 +48,7 @@
   "@passwordRequired": {
     "description": "Password validation error message"
   },
-  "passwordMinLength": "Password must be at least {minLength} characters",
+  "passwordMinLength": "{minLength, plural, =1{Password must be at least 1 character} other{Password must be at least {minLength} characters}}",
   "@passwordMinLength": {
     "description": "Password minimum length validation error",
     "placeholders": {
@@ -65,7 +61,7 @@
   "@nameRequired": {
     "description": "Name validation error message"
   },
-  "nameMinLength": "Name must be at least {minLength} characters",
+  "nameMinLength": "{minLength, plural, =1{Name must be at least 1 character} other{Name must be at least {minLength} characters}}",
   "@nameMinLength": {
     "description": "Name minimum length validation error",
     "placeholders": {
@@ -78,7 +74,7 @@
   "@dontHaveAccount": {
     "description": "Link to registration screen"
   },
-  "alreadyHaveAccount": "Already have an account? Login",
+  "alreadyHaveAccount": "Already have an account? Sign in",
   "@alreadyHaveAccount": {
     "description": "Link to login screen"
   },
@@ -88,11 +84,7 @@
   },
   "error": "Error",
   "@error": {
-    "description": "Error title"
-  },
-  "loading": "Loading...",
-  "@loading": {
-    "description": "Loading indicator text"
+    "description": "Title of the error widget, also the start of its screen-reader label"
   },
   "language": "Language",
   "@language": {
@@ -102,81 +94,9 @@
   "@selectLanguage": {
     "description": "Language selection dialog title"
   },
-  "english": "English",
-  "@english": {
-    "description": "English language name"
-  },
-  "spanish": "Spanish",
-  "@spanish": {
-    "description": "Spanish language name"
-  },
-  "arabic": "Arabic",
-  "@arabic": {
-    "description": "Arabic language name"
-  },
-  "vietnamese": "Vietnamese",
-  "@vietnamese": {
-    "description": "Vietnamese language name"
-  },
   "featureFlagsDebug": "Feature Flags Debug",
   "@featureFlagsDebug": {
-    "description": "Feature flags debug tooltip"
-  },
-  "unexpectedError": "An unexpected error occurred",
-  "@unexpectedError": {
-    "description": "Generic error message"
-  },
-  "badRequest": "Bad request. Please check your input.",
-  "@badRequest": {
-    "description": "HTTP 400 error message"
-  },
-  "unauthorized": "Unauthorized. Please login again.",
-  "@unauthorized": {
-    "description": "HTTP 401 error message"
-  },
-  "forbidden": "Forbidden. You do not have permission.",
-  "@forbidden": {
-    "description": "HTTP 403 error message"
-  },
-  "notFound": "Resource not found.",
-  "@notFound": {
-    "description": "HTTP 404 error message"
-  },
-  "conflict": "Conflict. The resource already exists.",
-  "@conflict": {
-    "description": "HTTP 409 error message"
-  },
-  "validationError": "Validation error. Please check your input.",
-  "@validationError": {
-    "description": "HTTP 422 error message"
-  },
-  "tooManyRequests": "Too many requests. Please try again later.",
-  "@tooManyRequests": {
-    "description": "HTTP 429 error message"
-  },
-  "internalServerError": "Internal server error. Please try again later.",
-  "@internalServerError": {
-    "description": "HTTP 500 error message"
-  },
-  "badGateway": "Bad gateway. Please try again later.",
-  "@badGateway": {
-    "description": "HTTP 502 error message"
-  },
-  "serviceUnavailable": "Service unavailable. Please try again later.",
-  "@serviceUnavailable": {
-    "description": "HTTP 503 error message"
-  },
-  "gatewayTimeout": "Gateway timeout. Please try again later.",
-  "@gatewayTimeout": {
-    "description": "HTTP 504 error message"
-  },
-  "clientError": "Client error occurred.",
-  "@clientError": {
-    "description": "Generic 4xx error message"
-  },
-  "serverError": "Server error occurred. Please try again later.",
-  "@serverError": {
-    "description": "Generic 5xx error message"
+    "description": "Title of the feature-flags debug screen (app bar) and the label of its home entry"
   },
   "itemCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
   "@itemCount": {
@@ -300,11 +220,11 @@
   },
   "createdAt": "Created",
   "@createdAt": {
-    "description": "Created at label"
+    "description": "Label in a task's details, shown as '<label>: <date and time>'; a noun such as 'Created'"
   },
   "updatedAt": "Updated",
   "@updatedAt": {
-    "description": "Updated at label"
+    "description": "Label in a task's details, shown as '<label>: <date and time>'; a noun such as 'Updated'"
   },
   "pageNotFoundTitle": "Page not found",
   "@pageNotFoundTitle": {
@@ -480,7 +400,7 @@
   },
   "featureFlagsErrorMessage": "Error: {error}",
   "@featureFlagsErrorMessage": {
-    "description": "Error line on the feature flags screens; {error} is the raw error",
+    "description": "Error line on the feature-flags debug screen; {error} is an already translated failure message",
     "placeholders": {
       "error": {
         "type": "String"

@@ -24,10 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcome => 'Welcome to Flutter Starter with Clean Architecture!';
 
   @override
-  String get featureFlagsReady => 'Feature Flags System is ready!';
-
-  @override
-  String get login => 'Login';
+  String get login => 'Sign in';
 
   @override
   String get register => 'Register';
@@ -58,7 +55,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String passwordMinLength(int minLength) {
-    return 'Password must be at least $minLength characters';
+    String _temp0 = intl.Intl.pluralLogic(
+      minLength,
+      locale: localeName,
+      other: 'Password must be at least $minLength characters',
+      one: 'Password must be at least 1 character',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -66,14 +69,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String nameMinLength(int minLength) {
-    return 'Name must be at least $minLength characters';
+    String _temp0 = intl.Intl.pluralLogic(
+      minLength,
+      locale: localeName,
+      other: 'Name must be at least $minLength characters',
+      one: 'Name must be at least 1 character',
+    );
+    return '$_temp0';
   }
 
   @override
   String get dontHaveAccount => 'Don\'t have an account? Register';
 
   @override
-  String get alreadyHaveAccount => 'Already have an account? Login';
+  String get alreadyHaveAccount => 'Already have an account? Sign in';
 
   @override
   String get retry => 'Retry';
@@ -82,72 +91,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get error => 'Error';
 
   @override
-  String get loading => 'Loading...';
-
-  @override
   String get language => 'Language';
 
   @override
   String get selectLanguage => 'Select Language';
 
   @override
-  String get english => 'English';
-
-  @override
-  String get spanish => 'Spanish';
-
-  @override
-  String get arabic => 'Arabic';
-
-  @override
-  String get vietnamese => 'Vietnamese';
-
-  @override
   String get featureFlagsDebug => 'Feature Flags Debug';
-
-  @override
-  String get unexpectedError => 'An unexpected error occurred';
-
-  @override
-  String get badRequest => 'Bad request. Please check your input.';
-
-  @override
-  String get unauthorized => 'Unauthorized. Please login again.';
-
-  @override
-  String get forbidden => 'Forbidden. You do not have permission.';
-
-  @override
-  String get notFound => 'Resource not found.';
-
-  @override
-  String get conflict => 'Conflict. The resource already exists.';
-
-  @override
-  String get validationError => 'Validation error. Please check your input.';
-
-  @override
-  String get tooManyRequests => 'Too many requests. Please try again later.';
-
-  @override
-  String get internalServerError =>
-      'Internal server error. Please try again later.';
-
-  @override
-  String get badGateway => 'Bad gateway. Please try again later.';
-
-  @override
-  String get serviceUnavailable =>
-      'Service unavailable. Please try again later.';
-
-  @override
-  String get gatewayTimeout => 'Gateway timeout. Please try again later.';
-
-  @override
-  String get clientError => 'Client error occurred.';
-
-  @override
-  String get serverError => 'Server error occurred. Please try again later.';
 
   @override
   String itemCount(int count) {

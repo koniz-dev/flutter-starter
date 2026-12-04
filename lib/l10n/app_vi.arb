@@ -1,60 +1,19 @@
 {
   "@@locale": "vi",
   "appTitle": "Flutter Starter",
-  "@appTitle": {
-    "description": "The application title"
-  },
-  "welcome": "Chào mừng đến với Flutter Starter với Clean Architecture!",
-  "@welcome": {
-    "description": "Welcome message on home screen"
-  },
-  "featureFlagsReady": "Hệ thống Feature Flags đã sẵn sàng!",
-  "@featureFlagsReady": {
-    "description": "Message indicating feature flags are ready"
-  },
+  "welcome": "Chào mừng bạn đến với Flutter Starter theo Clean Architecture!",
   "login": "Đăng nhập",
-  "@login": {
-    "description": "Login button and screen title"
-  },
   "register": "Đăng ký",
-  "@register": {
-    "description": "Register button and screen title"
-  },
   "email": "Email",
-  "@email": {
-    "description": "Email field label"
-  },
   "password": "Mật khẩu",
-  "@password": {
-    "description": "Password field label"
-  },
   "showPassword": "Hiện mật khẩu",
-  "@showPassword": {
-    "description": "Tooltip of the button that reveals the password field"
-  },
   "hidePassword": "Ẩn mật khẩu",
-  "@hidePassword": {
-    "description": "Tooltip of the button that hides the password field again"
-  },
   "name": "Tên",
-  "@name": {
-    "description": "Name field label"
-  },
   "emailRequired": "Vui lòng nhập email của bạn",
-  "@emailRequired": {
-    "description": "Email validation error message"
-  },
   "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ",
-  "@emailInvalid": {
-    "description": "Invalid email validation error"
-  },
   "passwordRequired": "Vui lòng nhập mật khẩu",
-  "@passwordRequired": {
-    "description": "Password validation error message"
-  },
-  "passwordMinLength": "Mật khẩu phải có ít nhất {minLength} ký tự",
+  "passwordMinLength": "{minLength, plural, other{Mật khẩu phải có ít nhất {minLength} ký tự}}",
   "@passwordMinLength": {
-    "description": "Password minimum length validation error",
     "placeholders": {
       "minLength": {
         "type": "int"
@@ -62,12 +21,8 @@
     }
   },
   "nameRequired": "Vui lòng nhập tên của bạn",
-  "@nameRequired": {
-    "description": "Name validation error message"
-  },
-  "nameMinLength": "Tên phải có ít nhất {minLength} ký tự",
+  "nameMinLength": "{minLength, plural, other{Tên phải có ít nhất {minLength} ký tự}}",
   "@nameMinLength": {
-    "description": "Name minimum length validation error",
     "placeholders": {
       "minLength": {
         "type": "int"
@@ -75,112 +30,14 @@
     }
   },
   "dontHaveAccount": "Chưa có tài khoản? Đăng ký",
-  "@dontHaveAccount": {
-    "description": "Link to registration screen"
-  },
   "alreadyHaveAccount": "Đã có tài khoản? Đăng nhập",
-  "@alreadyHaveAccount": {
-    "description": "Link to login screen"
-  },
   "retry": "Thử lại",
-  "@retry": {
-    "description": "Retry button label"
-  },
   "error": "Lỗi",
-  "@error": {
-    "description": "Error title"
-  },
-  "loading": "Đang tải...",
-  "@loading": {
-    "description": "Loading indicator text"
-  },
   "language": "Ngôn ngữ",
-  "@language": {
-    "description": "Language selection label"
-  },
   "selectLanguage": "Chọn ngôn ngữ",
-  "@selectLanguage": {
-    "description": "Language selection dialog title"
-  },
-  "english": "Tiếng Anh",
-  "@english": {
-    "description": "English language name"
-  },
-  "spanish": "Tiếng Tây Ban Nha",
-  "@spanish": {
-    "description": "Spanish language name"
-  },
-  "arabic": "Tiếng Ả Rập",
-  "@arabic": {
-    "description": "Arabic language name"
-  },
-  "vietnamese": "Tiếng Việt",
-  "@vietnamese": {
-    "description": "Vietnamese language name"
-  },
-  "featureFlagsDebug": "Gỡ lỗi Feature Flags",
-  "@featureFlagsDebug": {
-    "description": "Feature flags debug tooltip"
-  },
-  "unexpectedError": "Đã xảy ra lỗi không mong muốn",
-  "@unexpectedError": {
-    "description": "Generic error message"
-  },
-  "badRequest": "Yêu cầu không hợp lệ. Vui lòng kiểm tra thông tin nhập vào.",
-  "@badRequest": {
-    "description": "HTTP 400 error message"
-  },
-  "unauthorized": "Không được phép. Vui lòng đăng nhập lại.",
-  "@unauthorized": {
-    "description": "HTTP 401 error message"
-  },
-  "forbidden": "Bị cấm. Bạn không có quyền truy cập.",
-  "@forbidden": {
-    "description": "HTTP 403 error message"
-  },
-  "notFound": "Không tìm thấy tài nguyên.",
-  "@notFound": {
-    "description": "HTTP 404 error message"
-  },
-  "conflict": "Xung đột. Tài nguyên đã tồn tại.",
-  "@conflict": {
-    "description": "HTTP 409 error message"
-  },
-  "validationError": "Lỗi xác thực. Vui lòng kiểm tra thông tin nhập vào.",
-  "@validationError": {
-    "description": "HTTP 422 error message"
-  },
-  "tooManyRequests": "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
-  "@tooManyRequests": {
-    "description": "HTTP 429 error message"
-  },
-  "internalServerError": "Lỗi máy chủ nội bộ. Vui lòng thử lại sau.",
-  "@internalServerError": {
-    "description": "HTTP 500 error message"
-  },
-  "badGateway": "Cổng kết nối không hợp lệ. Vui lòng thử lại sau.",
-  "@badGateway": {
-    "description": "HTTP 502 error message"
-  },
-  "serviceUnavailable": "Dịch vụ không khả dụng. Vui lòng thử lại sau.",
-  "@serviceUnavailable": {
-    "description": "HTTP 503 error message"
-  },
-  "gatewayTimeout": "Hết thời gian chờ cổng kết nối. Vui lòng thử lại sau.",
-  "@gatewayTimeout": {
-    "description": "HTTP 504 error message"
-  },
-  "clientError": "Đã xảy ra lỗi phía máy khách.",
-  "@clientError": {
-    "description": "Generic 4xx error message"
-  },
-  "serverError": "Đã xảy ra lỗi máy chủ. Vui lòng thử lại sau.",
-  "@serverError": {
-    "description": "Generic 5xx error message"
-  },
+  "featureFlagsDebug": "Gỡ lỗi cờ tính năng",
   "itemCount": "{count, plural, =0{Không có mục nào} =1{1 mục} other{{count} mục}}",
   "@itemCount": {
-    "description": "Pluralized item count",
     "placeholders": {
       "count": {
         "type": "int"
@@ -189,7 +46,6 @@
   },
   "minutesAgo": "{count, plural, =0{Vừa xong} =1{1 phút trước} other{{count} phút trước}}",
   "@minutesAgo": {
-    "description": "Pluralized minutes ago",
     "placeholders": {
       "count": {
         "type": "int"
@@ -197,69 +53,23 @@
     }
   },
   "tasks": "Nhiệm vụ",
-  "@tasks": {
-    "description": "Tasks screen title"
-  },
   "addTask": "Thêm nhiệm vụ",
-  "@addTask": {
-    "description": "Add task button and dialog title"
-  },
   "editTask": "Chỉnh sửa nhiệm vụ",
-  "@editTask": {
-    "description": "Edit task screen title"
-  },
   "taskTitle": "Tiêu đề",
-  "@taskTitle": {
-    "description": "Task title field label"
-  },
   "taskDescription": "Mô tả",
-  "@taskDescription": {
-    "description": "Task description field label"
-  },
   "taskTitleRequired": "Vui lòng nhập tiêu đề nhiệm vụ",
-  "@taskTitleRequired": {
-    "description": "Task title validation error"
-  },
   "noTasks": "Chưa có nhiệm vụ nào",
-  "@noTasks": {
-    "description": "Empty tasks list message"
-  },
   "addYourFirstTask": "Nhấn nút + để thêm nhiệm vụ đầu tiên của bạn",
-  "@addYourFirstTask": {
-    "description": "Hint to add first task"
-  },
   "incompleteTasks": "Chưa hoàn thành",
-  "@incompleteTasks": {
-    "description": "Incomplete tasks section header"
-  },
   "completedTasks": "Đã hoàn thành",
-  "@completedTasks": {
-    "description": "Completed tasks section header"
-  },
   "completed": "Đã hoàn thành",
-  "@completed": {
-    "description": "Task status: completed"
-  },
   "incomplete": "Chưa hoàn thành",
-  "@incomplete": {
-    "description": "Task status: incomplete"
-  },
   "edit": "Chỉnh sửa",
-  "@edit": {
-    "description": "Edit button label"
-  },
   "delete": "Xóa",
-  "@delete": {
-    "description": "Delete button label"
-  },
   "deleteTask": "Xóa nhiệm vụ",
-  "@deleteTask": {
-    "description": "Delete task dialog title"
-  },
   "deleteTaskConfirmation": "Bạn có chắc chắn muốn xóa \"{taskTitle}\"?",
   "taskActions": "Thao tác cho \"{taskTitle}\"",
   "@deleteTaskConfirmation": {
-    "description": "Delete task confirmation message",
     "placeholders": {
       "taskTitle": {
         "type": "String"
@@ -267,49 +77,16 @@
     }
   },
   "save": "Lưu",
-  "@save": {
-    "description": "Save button label"
-  },
   "cancel": "Hủy",
-  "@cancel": {
-    "description": "Cancel button label"
-  },
   "add": "Thêm",
-  "@add": {
-    "description": "Add button label"
-  },
   "refresh": "Làm mới",
-  "@refresh": {
-    "description": "Refresh button label"
-  },
   "taskDetails": "Chi tiết nhiệm vụ",
-  "@taskDetails": {
-    "description": "Task details section title"
-  },
   "taskStatus": "Trạng thái",
-  "@taskStatus": {
-    "description": "Task status label"
-  },
-  "createdAt": "Đã tạo",
-  "@createdAt": {
-    "description": "Created at label"
-  },
-  "updatedAt": "Đã cập nhật",
-  "@updatedAt": {
-    "description": "Updated at label"
-  },
+  "createdAt": "Ngày tạo",
+  "updatedAt": "Ngày cập nhật",
   "pageNotFoundTitle": "Không tìm thấy trang",
-  "@pageNotFoundTitle": {
-    "description": "Title of the 404 screen shown for an unmatched route"
-  },
   "pageNotFoundMessage": "Trang bạn tìm không tồn tại.",
-  "@pageNotFoundMessage": {
-    "description": "Body text of the 404 screen shown for an unmatched route"
-  },
   "backToHome": "Về trang chủ",
-  "@backToHome": {
-    "description": "Action on the 404 screen that returns to the home route"
-  },
   "noItemsFound": "Không tìm thấy mục nào",
   "loadMore": "Tải thêm",
   "retryHint": "Thử tải lại nội dung",
@@ -317,8 +94,8 @@
   "progressIndicator": "Chỉ báo tiến trình",
   "percentValue": "{percent} phần trăm",
   "stateLoading": "Đang tải",
-  "stateDisabled": "Đã tắt",
-  "focusedOn": "Đang chọn {label}",
+  "stateDisabled": "Không khả dụng",
+  "focusedOn": "Đã chuyển tiêu điểm đến {label}",
   "navigatedTo": "Đã chuyển đến {page}",
   "hoursAgo": "{count, plural, =0{Vừa xong} other{{count} giờ trước}}",
   "daysAgo": "{count, plural, other{{count} ngày trước}}",
@@ -329,7 +106,7 @@
   "daysFromNow": "{count, plural, other{{count} ngày nữa}}",
   "monthsFromNow": "{count, plural, other{{count} tháng nữa}}",
   "yearsFromNow": "{count, plural, other{{count} năm nữa}}",
-  "featureFlagsRefreshTooltip": "Làm mới cờ",
+  "featureFlagsRefreshTooltip": "Làm mới cờ tính năng",
   "featureFlagsClearAllTooltip": "Xóa tất cả ghi đè",
   "featureFlagsClearAllTitle": "Xóa tất cả ghi đè",
   "featureFlagsClearAllMessage": "Bạn có chắc muốn xóa tất cả ghi đè cục bộ?",
@@ -395,9 +172,6 @@
   "failureUnknown": "Đã xảy ra lỗi. Vui lòng thử lại.",
   "signOut": "Đăng xuất",
   "homeAddScreensHint": "Thêm màn hình trong lib/features/.",
-  "@homeAddScreensHint": {
-    "description": "Hint on the home screen telling a developer where new screens go. Keep the path lib/features/ untranslated"
-  },
   "demoModeTitle": "Chế độ demo",
   "demoModeBody": "Chưa cấu hình backend (BASE_URL trống), nên đăng nhập được mô phỏng ngay trên thiết bị. Dùng {email} / {password}, hoặc đăng ký tài khoản bất kỳ.",
   "demoModeFill": "Điền tài khoản demo"
