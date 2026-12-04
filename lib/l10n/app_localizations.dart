@@ -122,16 +122,10 @@ abstract class AppLocalizations {
   /// **'Welcome to Flutter Starter with Clean Architecture!'**
   String get welcome;
 
-  /// Message indicating feature flags are ready
-  ///
-  /// In en, this message translates to:
-  /// **'Feature Flags System is ready!'**
-  String get featureFlagsReady;
-
   /// Login button and screen title
   ///
   /// In en, this message translates to:
-  /// **'Login'**
+  /// **'Sign in'**
   String get login;
 
   /// Register button and screen title
@@ -191,7 +185,7 @@ abstract class AppLocalizations {
   /// Password minimum length validation error
   ///
   /// In en, this message translates to:
-  /// **'Password must be at least {minLength} characters'**
+  /// **'{minLength, plural, =1{Password must be at least 1 character} other{Password must be at least {minLength} characters}}'**
   String passwordMinLength(int minLength);
 
   /// Name validation error message
@@ -203,7 +197,7 @@ abstract class AppLocalizations {
   /// Name minimum length validation error
   ///
   /// In en, this message translates to:
-  /// **'Name must be at least {minLength} characters'**
+  /// **'{minLength, plural, =1{Name must be at least 1 character} other{Name must be at least {minLength} characters}}'**
   String nameMinLength(int minLength);
 
   /// Link to registration screen
@@ -215,7 +209,7 @@ abstract class AppLocalizations {
   /// Link to login screen
   ///
   /// In en, this message translates to:
-  /// **'Already have an account? Login'**
+  /// **'Already have an account? Sign in'**
   String get alreadyHaveAccount;
 
   /// Retry button label
@@ -224,17 +218,11 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retry;
 
-  /// Error title
+  /// Title of the error widget, also the start of its screen-reader label
   ///
   /// In en, this message translates to:
   /// **'Error'**
   String get error;
-
-  /// Loading indicator text
-  ///
-  /// In en, this message translates to:
-  /// **'Loading...'**
-  String get loading;
 
   /// Language selection label
   ///
@@ -248,119 +236,11 @@ abstract class AppLocalizations {
   /// **'Select Language'**
   String get selectLanguage;
 
-  /// English language name
-  ///
-  /// In en, this message translates to:
-  /// **'English'**
-  String get english;
-
-  /// Spanish language name
-  ///
-  /// In en, this message translates to:
-  /// **'Spanish'**
-  String get spanish;
-
-  /// Arabic language name
-  ///
-  /// In en, this message translates to:
-  /// **'Arabic'**
-  String get arabic;
-
-  /// Vietnamese language name
-  ///
-  /// In en, this message translates to:
-  /// **'Vietnamese'**
-  String get vietnamese;
-
-  /// Feature flags debug tooltip
+  /// Title of the feature-flags debug screen (app bar) and the label of its home entry
   ///
   /// In en, this message translates to:
   /// **'Feature Flags Debug'**
   String get featureFlagsDebug;
-
-  /// Generic error message
-  ///
-  /// In en, this message translates to:
-  /// **'An unexpected error occurred'**
-  String get unexpectedError;
-
-  /// HTTP 400 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Bad request. Please check your input.'**
-  String get badRequest;
-
-  /// HTTP 401 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Unauthorized. Please login again.'**
-  String get unauthorized;
-
-  /// HTTP 403 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Forbidden. You do not have permission.'**
-  String get forbidden;
-
-  /// HTTP 404 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Resource not found.'**
-  String get notFound;
-
-  /// HTTP 409 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Conflict. The resource already exists.'**
-  String get conflict;
-
-  /// HTTP 422 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Validation error. Please check your input.'**
-  String get validationError;
-
-  /// HTTP 429 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Too many requests. Please try again later.'**
-  String get tooManyRequests;
-
-  /// HTTP 500 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Internal server error. Please try again later.'**
-  String get internalServerError;
-
-  /// HTTP 502 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Bad gateway. Please try again later.'**
-  String get badGateway;
-
-  /// HTTP 503 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Service unavailable. Please try again later.'**
-  String get serviceUnavailable;
-
-  /// HTTP 504 error message
-  ///
-  /// In en, this message translates to:
-  /// **'Gateway timeout. Please try again later.'**
-  String get gatewayTimeout;
-
-  /// Generic 4xx error message
-  ///
-  /// In en, this message translates to:
-  /// **'Client error occurred.'**
-  String get clientError;
-
-  /// Generic 5xx error message
-  ///
-  /// In en, this message translates to:
-  /// **'Server error occurred. Please try again later.'**
-  String get serverError;
 
   /// Pluralized item count
   ///
@@ -512,13 +392,13 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get taskStatus;
 
-  /// Created at label
+  /// Label in a task's details, shown as '<label>: <date and time>'; a noun such as 'Created'
   ///
   /// In en, this message translates to:
   /// **'Created'**
   String get createdAt;
 
-  /// Updated at label
+  /// Label in a task's details, shown as '<label>: <date and time>'; a noun such as 'Updated'
   ///
   /// In en, this message translates to:
   /// **'Updated'**
@@ -692,7 +572,7 @@ abstract class AppLocalizations {
   /// **'All local overrides cleared'**
   String get featureFlagsAllOverridesCleared;
 
-  /// Error line on the feature flags screens; {error} is the raw error
+  /// Error line on the feature-flags debug screen; {error} is an already translated failure message
   ///
   /// In en, this message translates to:
   /// **'Error: {error}'**

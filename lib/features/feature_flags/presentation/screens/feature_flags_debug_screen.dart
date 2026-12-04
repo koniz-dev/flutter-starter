@@ -219,7 +219,9 @@ class _FeatureFlagsDebugScreenState
               _buildSourceChip(flag.source),
               if (flag.lastUpdated != null)
                 Text(
-                  l10n.featureFlagsUpdatedAt(_formatDate(flag.lastUpdated!)),
+                  l10n.featureFlagsUpdatedAt(
+                    _formatTime(context, flag.lastUpdated!),
+                  ),
                   style: TextStyle(
                     fontSize: 10,
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -317,8 +319,8 @@ class _FeatureFlagsDebugScreenState
     );
   }
 
-  String _formatDate(DateTime date) {
-    return '${date.hour.toString().padLeft(2, '0')}:'
-        '${date.minute.toString().padLeft(2, '0')}';
-  }
+  /// The time of [date] in the user's locale: 12- or 24-hour as their
+  /// locale and device prefer, rather than a fixed `HH:mm`.
+  String _formatTime(BuildContext context, DateTime date) =>
+      TimeOfDay.fromDateTime(date).format(context);
 }

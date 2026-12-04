@@ -25,9 +25,6 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡Bienvenido a Flutter Starter con Arquitectura Limpia!';
 
   @override
-  String get featureFlagsReady => '¡El Sistema de Feature Flags está listo!';
-
-  @override
   String get login => 'Iniciar sesión';
 
   @override
@@ -49,25 +46,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String get name => 'Nombre';
 
   @override
-  String get emailRequired => 'Por favor ingresa tu correo electrónico';
+  String get emailRequired => 'Introduce tu correo electrónico';
 
   @override
-  String get emailInvalid => 'Por favor ingresa un correo electrónico válido';
+  String get emailInvalid => 'Introduce un correo electrónico válido';
 
   @override
-  String get passwordRequired => 'Por favor ingresa tu contraseña';
+  String get passwordRequired => 'Introduce tu contraseña';
 
   @override
   String passwordMinLength(int minLength) {
-    return 'La contraseña debe tener al menos $minLength caracteres';
+    String _temp0 = intl.Intl.pluralLogic(
+      minLength,
+      locale: localeName,
+      other: 'La contraseña debe tener al menos $minLength caracteres',
+      one: 'La contraseña debe tener al menos 1 carácter',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get nameRequired => 'Por favor ingresa tu nombre';
+  String get nameRequired => 'Introduce tu nombre';
 
   @override
   String nameMinLength(int minLength) {
-    return 'El nombre debe tener al menos $minLength caracteres';
+    String _temp0 = intl.Intl.pluralLogic(
+      minLength,
+      locale: localeName,
+      other: 'El nombre debe tener al menos $minLength caracteres',
+      one: 'El nombre debe tener al menos 1 carácter',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -83,79 +92,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get error => 'Error';
 
   @override
-  String get loading => 'Cargando...';
-
-  @override
   String get language => 'Idioma';
 
   @override
   String get selectLanguage => 'Seleccionar idioma';
 
   @override
-  String get english => 'Inglés';
-
-  @override
-  String get spanish => 'Español';
-
-  @override
-  String get arabic => 'Árabe';
-
-  @override
-  String get vietnamese => 'Vietnamita';
-
-  @override
-  String get featureFlagsDebug => 'Depuración de Feature Flags';
-
-  @override
-  String get unexpectedError => 'Ocurrió un error inesperado';
-
-  @override
-  String get badRequest =>
-      'Solicitud incorrecta. Por favor verifica tu entrada.';
-
-  @override
-  String get unauthorized =>
-      'No autorizado. Por favor inicia sesión nuevamente.';
-
-  @override
-  String get forbidden => 'Prohibido. No tienes permiso.';
-
-  @override
-  String get notFound => 'Recurso no encontrado.';
-
-  @override
-  String get conflict => 'Conflicto. El recurso ya existe.';
-
-  @override
-  String get validationError =>
-      'Error de validación. Por favor verifica tu entrada.';
-
-  @override
-  String get tooManyRequests =>
-      'Demasiadas solicitudes. Por favor intenta más tarde.';
-
-  @override
-  String get internalServerError =>
-      'Error interno del servidor. Por favor intenta más tarde.';
-
-  @override
-  String get badGateway =>
-      'Puerta de enlace incorrecta. Por favor intenta más tarde.';
-
-  @override
-  String get serviceUnavailable =>
-      'Servicio no disponible. Por favor intenta más tarde.';
-
-  @override
-  String get gatewayTimeout =>
-      'Tiempo de espera de puerta de enlace agotado. Por favor intenta más tarde.';
-
-  @override
-  String get clientError => 'Ocurrió un error del cliente.';
-
-  @override
-  String get serverError =>
-      'Ocurrió un error del servidor. Por favor intenta más tarde.';
+  String get featureFlagsDebug => 'Depuración de feature flags';
 
   @override
   String itemCount(int count) {
@@ -185,10 +128,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tasks => 'Tareas';
 
   @override
-  String get addTask => 'Agregar Tarea';
+  String get addTask => 'Añadir tarea';
 
   @override
-  String get editTask => 'Editar Tarea';
+  String get editTask => 'Editar tarea';
 
   @override
   String get taskTitle => 'Título';
@@ -197,14 +140,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taskDescription => 'Descripción';
 
   @override
-  String get taskTitleRequired => 'Por favor ingresa un título para la tarea';
+  String get taskTitleRequired => 'Introduce un título para la tarea';
 
   @override
   String get noTasks => 'Aún no hay tareas';
 
   @override
-  String get addYourFirstTask =>
-      'Toca el botón + para agregar tu primera tarea';
+  String get addYourFirstTask => 'Toca el botón + para añadir tu primera tarea';
 
   @override
   String get incompleteTasks => 'Incompletas';
@@ -225,7 +167,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get delete => 'Eliminar';
 
   @override
-  String get deleteTask => 'Eliminar Tarea';
+  String get deleteTask => 'Eliminar tarea';
 
   @override
   String deleteTaskConfirmation(String taskTitle) {
@@ -244,13 +186,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
-  String get add => 'Agregar';
+  String get add => 'Añadir';
 
   @override
   String get refresh => 'Actualizar';
 
   @override
-  String get taskDetails => 'Detalles de la Tarea';
+  String get taskDetails => 'Detalles de la tarea';
 
   @override
   String get taskStatus => 'Estado';
@@ -277,7 +219,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loadMore => 'Cargar más';
 
   @override
-  String get retryHint => 'Intenta volver a cargar el contenido';
+  String get retryHint => 'Vuelve a cargar el contenido';
 
   @override
   String get selectLanguageHint => 'Abre el diálogo de selección de idioma';
@@ -294,7 +236,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stateLoading => 'Cargando';
 
   @override
-  String get stateDisabled => 'Desactivado';
+  String get stateDisabled => 'No disponible';
 
   @override
   String focusedOn(String label) {
@@ -303,7 +245,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String navigatedTo(String page) {
-    return 'Se navegó a $page';
+    return 'Has ido a $page';
   }
 
   @override
@@ -409,7 +351,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get featureFlagsRefreshTooltip => 'Actualizar flags';
+  String get featureFlagsRefreshTooltip => 'Actualizar feature flags';
 
   @override
   String get featureFlagsClearAllTooltip => 'Borrar todas las anulaciones';

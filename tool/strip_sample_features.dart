@@ -8,8 +8,11 @@
 //   dart run tool/strip_sample_features.dart --apply --keep-samples --remove-bricks
 //
 // Add --remove-bricks to any of them to also delete bricks/ and mason.yaml,
-// with the documentation that links into them. --keep-samples removes neither
-// sample, so with --remove-bricks it drops only the Mason bricks.
+// the brick tests, the `mason` dev_dependency in pubspec.yaml (so pubspec.lock
+// changes on the next `flutter pub get`) and the bricks-only .gitignore and
+// analysis_options.yaml entries, with the documentation that links into them.
+// --keep-samples removes neither sample, so with --remove-bricks it drops only
+// the Mason bricks.
 //
 // Use --force only to intentionally bypass the clean-tree safety check.
 // Then:

@@ -251,7 +251,7 @@ void main() {
       expect(find.byType(RegisterScreen), findsOneWidget);
 
       // Act - tap the back button
-      await tester.tap(find.text('Already have an account? Login'));
+      await tester.tap(find.text('Already have an account? Sign in'));
       // Wait for navigation animation to complete
       await tester.pumpAndSettle(const Duration(seconds: 2));
 
@@ -259,7 +259,7 @@ void main() {
       // Verify LoginScreen is displayed (popRoute navigates back)
       expect(find.byType(LoginScreen), findsOneWidget);
       expect(find.byType(RegisterScreen), findsNothing);
-      expect(find.text('Login'), findsWidgets);
+      expect(find.text('Sign in'), findsWidgets);
       // Verify we're back on LoginScreen by checking for unique elements
       // Name only exists in RegisterScreen - this confirms RegisterScreen
       // is gone

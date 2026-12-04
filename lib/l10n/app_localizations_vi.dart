@@ -22,10 +22,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get welcome =>
-      'Chào mừng đến với Flutter Starter với Clean Architecture!';
-
-  @override
-  String get featureFlagsReady => 'Hệ thống Feature Flags đã sẵn sàng!';
+      'Chào mừng bạn đến với Flutter Starter theo Clean Architecture!';
 
   @override
   String get login => 'Đăng nhập';
@@ -59,7 +56,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String passwordMinLength(int minLength) {
-    return 'Mật khẩu phải có ít nhất $minLength ký tự';
+    String _temp0 = intl.Intl.pluralLogic(
+      minLength,
+      locale: localeName,
+      other: 'Mật khẩu phải có ít nhất $minLength ký tự',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -67,7 +69,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String nameMinLength(int minLength) {
-    return 'Tên phải có ít nhất $minLength ký tự';
+    String _temp0 = intl.Intl.pluralLogic(
+      minLength,
+      locale: localeName,
+      other: 'Tên phải có ít nhất $minLength ký tự',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -83,74 +90,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get error => 'Lỗi';
 
   @override
-  String get loading => 'Đang tải...';
-
-  @override
   String get language => 'Ngôn ngữ';
 
   @override
   String get selectLanguage => 'Chọn ngôn ngữ';
 
   @override
-  String get english => 'Tiếng Anh';
-
-  @override
-  String get spanish => 'Tiếng Tây Ban Nha';
-
-  @override
-  String get arabic => 'Tiếng Ả Rập';
-
-  @override
-  String get vietnamese => 'Tiếng Việt';
-
-  @override
-  String get featureFlagsDebug => 'Gỡ lỗi Feature Flags';
-
-  @override
-  String get unexpectedError => 'Đã xảy ra lỗi không mong muốn';
-
-  @override
-  String get badRequest =>
-      'Yêu cầu không hợp lệ. Vui lòng kiểm tra thông tin nhập vào.';
-
-  @override
-  String get unauthorized => 'Không được phép. Vui lòng đăng nhập lại.';
-
-  @override
-  String get forbidden => 'Bị cấm. Bạn không có quyền truy cập.';
-
-  @override
-  String get notFound => 'Không tìm thấy tài nguyên.';
-
-  @override
-  String get conflict => 'Xung đột. Tài nguyên đã tồn tại.';
-
-  @override
-  String get validationError =>
-      'Lỗi xác thực. Vui lòng kiểm tra thông tin nhập vào.';
-
-  @override
-  String get tooManyRequests => 'Quá nhiều yêu cầu. Vui lòng thử lại sau.';
-
-  @override
-  String get internalServerError => 'Lỗi máy chủ nội bộ. Vui lòng thử lại sau.';
-
-  @override
-  String get badGateway => 'Cổng kết nối không hợp lệ. Vui lòng thử lại sau.';
-
-  @override
-  String get serviceUnavailable =>
-      'Dịch vụ không khả dụng. Vui lòng thử lại sau.';
-
-  @override
-  String get gatewayTimeout =>
-      'Hết thời gian chờ cổng kết nối. Vui lòng thử lại sau.';
-
-  @override
-  String get clientError => 'Đã xảy ra lỗi phía máy khách.';
-
-  @override
-  String get serverError => 'Đã xảy ra lỗi máy chủ. Vui lòng thử lại sau.';
+  String get featureFlagsDebug => 'Gỡ lỗi cờ tính năng';
 
   @override
   String itemCount(int count) {
@@ -250,10 +196,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get taskStatus => 'Trạng thái';
 
   @override
-  String get createdAt => 'Đã tạo';
+  String get createdAt => 'Ngày tạo';
 
   @override
-  String get updatedAt => 'Đã cập nhật';
+  String get updatedAt => 'Ngày cập nhật';
 
   @override
   String get pageNotFoundTitle => 'Không tìm thấy trang';
@@ -288,11 +234,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get stateLoading => 'Đang tải';
 
   @override
-  String get stateDisabled => 'Đã tắt';
+  String get stateDisabled => 'Không khả dụng';
 
   @override
   String focusedOn(String label) {
-    return 'Đang chọn $label';
+    return 'Đã chuyển tiêu điểm đến $label';
   }
 
   @override
@@ -394,7 +340,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get featureFlagsRefreshTooltip => 'Làm mới cờ';
+  String get featureFlagsRefreshTooltip => 'Làm mới cờ tính năng';
 
   @override
   String get featureFlagsClearAllTooltip => 'Xóa tất cả ghi đè';

@@ -24,7 +24,7 @@ void main() {
     final welcomeText = find.text(
       'Welcome to Flutter Starter with Clean Architecture!',
     );
-    final loginText = find.text('Login'); // Login screen might be shown
+    final loginText = find.text('Sign in'); // Login screen might be shown
 
     // At least one of these should be found
     expect(

@@ -61,10 +61,10 @@ void main() {
       // Use timeout to prevent hanging
       await tester.pumpAndSettle(const Duration(seconds: 5));
 
-      // Check that MaterialApp is built (title is a property, not displayed
-      // text)
-      final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
-      expect(materialApp.title, 'Flutter Starter');
+      // The app title (what the task switcher and the web tab show) comes
+      // from the ARB's appTitle through onGenerateTitle.
+      final title = tester.widget<Title>(find.byType(Title));
+      expect(title.title, 'Flutter Starter');
     });
 
     // These used to check only that a theme

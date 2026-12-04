@@ -46,7 +46,8 @@ your name sorts differently, and `flutter analyze` reports the import order
 otherwise:
 
 ```bash
-dart fix --apply --code=directives_ordering lib/features/<name> test/features/<name>
+dart fix --apply --code=directives_ordering lib/features/<name>
+dart fix --apply --code=directives_ordering test/features/<name>
 dart format lib/features/<name> test/features/<name>
 ```
 

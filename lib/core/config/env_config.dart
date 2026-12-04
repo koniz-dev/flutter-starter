@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_starter/core/config/dart_defines.dart';
 
@@ -48,8 +49,19 @@ class EnvConfig {
   ///   runApp(MyApp());
   /// }
   /// ```
+  ///
+  /// When the asset manifest does not list [fileName] - the default: `.env`
+  /// is deliberately not an asset - nothing is requested. On web an asset is
+  /// an HTTP fetch, so the doomed load cost every page load a 404 request and
+  /// a "failed to fetch assets/.env" console error, and on a host that
+  /// rewrites unknown paths to `index.html` it parsed the page as dotenv.
+  /// A manifest that cannot be read falls back to trying the load.
   static Future<void> load({String fileName = '.env'}) async {
     try {
+      if (!await _declaredAsset(fileName)) {
+        _isInitialized = false;
+        return;
+      }
       await dotenv.load(fileName: fileName);
       _isInitialized = true;
     } on Exception catch (_) {
@@ -60,6 +72,17 @@ class EnvConfig {
       // Catch all other errors (FileNotFoundError, etc.)
       // .env file is optional - fallback to --dart-define or defaults
       _isInitialized = false;
+    }
+  }
+
+  /// Whether the app's asset manifest lists [fileName]; true when the
+  /// manifest itself cannot be read, so the load is still attempted.
+  static Future<bool> _declaredAsset(String fileName) async {
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      return manifest.listAssets().contains(fileName);
+    } on Object {
+      return true;
     }
   }
 
