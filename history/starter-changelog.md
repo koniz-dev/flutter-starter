@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [An unsigned macOS build says why it cannot start](https://github.com/koniz-dev/flutter-starter/issues/1453): the data-protection Keychain refuses an app that is not signed with `keychain-access-groups` (errSecMissingEntitlement, -34018). The startup storage migration then failed on every launch, and the screen suggested retrying and reinstalling. On macOS a failed startup now asks the Keychain once more and, on -34018, shows a configuration error that names the entitlement and the signing steps, with no retry. The Keychain itself is unchanged. `getting-started.md` now says macOS needs signing before the app runs. To run on macOS, pick a team under Signing & Capabilities and uncomment `keychain-access-groups` in both entitlement files.
+
 - [P3 fixes from the second 2026-12-03 audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1447):
   - The add-task dialog stays open on a failed create. The typed title and notes are kept, the error is shown, and Add is disabled while the create runs.
   - `AccessibleButton` and `AccessibleIconButton` read as disabled when `onPressed` is null.
