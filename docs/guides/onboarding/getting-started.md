@@ -239,6 +239,23 @@ flutter run -d macos
 flutter run -d windows
 ```
 
+macOS needs signing before the app starts. `SecureStorageService` keeps tokens
+in the data-protection Keychain, which macOS opens only to an app signed with
+the `keychain-access-groups` entitlement, a restricted entitlement that needs
+an Apple development certificate.
+The template ships that entitlement commented out so that an unsigned
+`flutter build macos` still compiles. Run unsigned, the app stops on its
+startup screen, which says the build is configured incorrectly and names the
+missing `keychain-access-groups` entitlement (errSecMissingEntitlement,
+-34018). To run it:
+
+1. Open `macos/Runner.xcworkspace` in Xcode, select the Runner target, and
+   under Signing & Capabilities choose your team.
+2. Uncomment the `keychain-access-groups` block in both
+   `macos/Runner/DebugProfile.entitlements` and
+   `macos/Runner/Release.entitlements`.
+3. `flutter run -d macos`.
+
 On Linux, `flutter_secure_storage` builds against libsecret: install its
 development package first (`sudo apt-get install libsecret-1-dev` on Debian
 and Ubuntu), or the build fails in CMake. The app also needs a running secret

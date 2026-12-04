@@ -16,7 +16,8 @@
 	<true/>
 	<!-- KEYCHAIN SHARING - deliberately left commented out. See the longer note
 	     in Release.entitlements: it is required for flutter_secure_storage to
-	     work at all on macOS, and it is a RESTRICTED entitlement that makes
+	     work at all on macOS (without it the app stops on its startup screen),
+	     and it is a RESTRICTED entitlement that makes
 	     every build fail without an Apple development certificate. Uncomment it
 	     here and in Release.entitlements together, when you set up signing. -->
 	<!--

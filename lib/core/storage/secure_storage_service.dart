@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_starter/core/storage/storage_service.dart';
 import 'package:flutter_starter/core/storage/string_list_encoding.dart';
@@ -44,6 +47,51 @@ class SecureStorageService implements IStorageService, IStrictStringRead {
   );
 
   final FlutterSecureStorage _storage;
+
+  /// errSecMissingEntitlement: the Keychain refused an app that is not signed
+  /// with the entitlement the query needs.
+  static const int errSecMissingEntitlement = -34018;
+
+  /// Whether [error] is the Keychain reporting [errSecMissingEntitlement].
+  ///
+  /// flutter_secure_storage_darwin reports it as `PlatformException(code:
+  /// 'Unexpected security result code', message: 'Code: -34018, ...',
+  /// details: -34018)`.
+  static bool isMissingEntitlement(PlatformException error) =>
+      error.details == errSecMissingEntitlement ||
+      '${error.code} ${error.message}'.contains('$errSecMissingEntitlement');
+
+  /// Whether the Keychain refuses this build, asked by writing and removing a
+  /// probe key.
+  ///
+  /// [setString] turns a failure into `false` and the getters into `null`,
+  /// so by the time a caller such as a startup migration fails, the
+  /// Keychain's reason is gone. This asks the plugin directly. A write, not a
+  /// read: without the entitlement a lookup may report the item as missing
+  /// rather than fail. Any answer other than [errSecMissingEntitlement] -
+  /// success, another error, no answer within [timeout] - counts as "not
+  /// this". On macOS that error means the build lacks the
+  /// `keychain-access-groups` entitlement.
+  Future<bool> keychainRefusesEntitlement({
+    Duration timeout = const Duration(seconds: 3),
+  }) async {
+    const probeKey = 'startup_entitlement_probe';
+    try {
+      await _storage.write(key: probeKey, value: '1').timeout(timeout);
+      return false;
+    } on PlatformException catch (e) {
+      return isMissingEntitlement(e);
+    } on Object {
+      return false;
+    } finally {
+      // Also after a timeout, which does not cancel the write: a write that
+      // lands late is removed rather than left in the app's Keychain.
+      // Not awaited, so the failure screen is not held back by it.
+      unawaited(
+        _storage.delete(key: probeKey).then<void>((_) {}, onError: (_) {}),
+      );
+    }
+  }
 
   /// The plugin instance, so a test can read the options it was built with.
   @visibleForTesting

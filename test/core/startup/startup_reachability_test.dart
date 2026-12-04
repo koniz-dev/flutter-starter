@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter/core/di/providers.dart';
@@ -431,6 +433,51 @@ void main() {
             'own class, so main() is not rendering one canned error',
       );
     });
+
+    // An unsigned macOS build: the data-protection Keychain refuses every
+    // call with errSecMissingEntitlement, the migration fails, and main()
+    // names the missing entitlement instead of offering a retry. The twin
+    // case keeps the retry for any other Keychain error.
+    for (final (code, missingEntitlement) in [
+      (-34018, true),
+      (-25308, false),
+    ]) {
+      final outcome = missingEntitlement
+          ? 'names the entitlement, no retry'
+          : 'keeps the retry';
+      testWidgets(
+        'on macOS a Keychain failing with $code $outcome',
+        (
+          tester,
+        ) async {
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+              .setMockMethodCallHandler(
+                _secureChannel,
+                (_) async => throw PlatformException(
+                  code: 'Unexpected security result code',
+                  message: 'Code: $code',
+                  details: code,
+                ),
+              );
+          debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+          try {
+            await bootRealMain(tester);
+
+            expect(find.byKey(StartupFailureApp.bodyKey), findsOneWidget);
+            expect(
+              find.textContaining('keychain-access-groups'),
+              missingEntitlement ? findsOneWidget : findsNothing,
+            );
+            expect(
+              find.byKey(StartupFailureApp.retryKey),
+              missingEntitlement ? findsNothing : findsOneWidget,
+            );
+          } finally {
+            debugDefaultTargetPlatformOverride = null;
+          }
+        },
+      );
+    }
 
     testWidgets('a RASP service whose startProtection() throws boots into '
         'the failure screen', (tester) async {

@@ -16,9 +16,10 @@
 	     enabling.
 
 	     flutter_secure_storage_darwin, the backing store for SecureTokenStore,
-	     needs this capability or every write fails with
-	     errSecMissingEntitlement (-34018) and no token survives a restart.
-	     Measured on macOS.
+	     needs this capability: without it every Keychain call fails with
+	     errSecMissingEntitlement (-34018), the startup storage migration
+	     cannot run, and the app stops on its startup screen. Measured on
+	     macOS. The steps are in docs/guides/onboarding/getting-started.md.
 
 	     It is a RESTRICTED entitlement. With it present - even as the empty
 	     array below - `flutter build macos` and `flutter run -d macos` fail on

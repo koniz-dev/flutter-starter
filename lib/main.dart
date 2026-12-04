@@ -1,7 +1,8 @@
 // Stripped baseline: keep bootstrap minimal (docs live in repo docs).
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 // `Override` is not in flutter_riverpod.dart's export list; misc.dart is
 // where riverpod 3 exposes it. Needed only for createAppContainer's
@@ -17,6 +18,7 @@ import 'package:flutter_starter/core/logging/uncaught_error_handlers.dart';
 import 'package:flutter_starter/core/network/interceptors/api_logging_interceptor.dart';
 import 'package:flutter_starter/core/routing/app_router.dart';
 import 'package:flutter_starter/core/security/rasp_providers.dart';
+import 'package:flutter_starter/core/startup/keychain_entitlement_diagnosis.dart';
 import 'package:flutter_starter/core/startup/startup_failure_app.dart';
 import 'package:flutter_starter/features/auth/di/auth_providers.dart';
 import 'package:flutter_starter/features/auth/presentation/providers/auth_provider.dart';
@@ -219,15 +221,29 @@ Future<void> _bootstrap({
     final localizationService = container.read(localizationServiceProvider);
     final savedLocale = await localizationService.getCurrentLocale();
     container.read(localeStateProvider.notifier).restoreLocale(savedLocale);
-  } on Object catch (error, stackTrace) {
+  } on Object catch (caught, stackTrace) {
     // Caught here, so neither uncaught-error handler sees it: report it
     // explicitly, or a failed launch never reaches the bound IErrorReporter.
     try {
       container
           .read(loggingServiceProvider)
-          .error('Startup failed', error: error, stackTrace: stackTrace);
+          .error('Startup failed', error: caught, stackTrace: stackTrace);
     } on Object {
       // Reporting must not stand between the user and the failure screen.
+    }
+    // An unsigned macOS build fails its storage migration because the
+    // Keychain refuses it; name that instead of offering a retry that cannot
+    // help. Only the default secure store is asked.
+    var error = caught;
+    try {
+      final secure = container.read(secureStorageServiceProvider);
+      error = await diagnoseStartupFailure(
+        caught,
+        platform: defaultTargetPlatform,
+        keychainRefuses: secure.keychainRefusesEntitlement,
+      );
+    } on Object {
+      // A diagnosis must not stand between the user and the failure screen.
     }
     // The handlers log through this container's LoggingService, which is
     // about to be disposed: take them down with it. Try again installs them
