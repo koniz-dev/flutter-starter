@@ -426,6 +426,8 @@ void main() {
 
       final load = container.read(${FEATURE_CAMEL}StateProvider.notifier).load('1');
       container.read(sessionGenerationProvider).invalidate();
+      // The screen rebuilds on the new session before the reply lands.
+      expect(container.read(${FEATURE_CAMEL}StateProvider).value, isNull);
       reply.complete({'id': '1'});
       await load;
 

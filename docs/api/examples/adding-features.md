@@ -36,7 +36,7 @@ You get:
 State that belongs to a user must not survive sign-out or the next sign-in.
 The scaffold's notifier watches `sessionEpochProvider`
 (`lib/core/session/session_providers.dart`), which changes on sign-in,
-sign-out and a forced logout, and drops a load that finishes after the session
+registration, sign-out and a forced logout, and drops a load that finishes after the session
 it started in. Keep both for any per-user state you add; data your feature
 persists needs its own cleanup on that signal.
 
