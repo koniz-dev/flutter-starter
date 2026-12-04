@@ -1,0 +1,51 @@
+$ flutter test --reporter expanded test/core/config/env_config_asset_test.dart
+00:00 +0: an undeclared .env is never requested
+00:00 +1: a declared .env is still loaded
+00:00 +2: All tests passed!
+$ flutter test --reporter expanded test/core/localization/min_length_plural_test.dart
+00:00 +0: English agrees with a minimum of 1 and of 8
+00:00 +1: Arabic uses the dual for 2 and the right form for 3-10 and 11-99
+00:00 +2: All tests passed!
+$ flutter test --reporter expanded test/tooling/arb_keys_have_readers_test.dart
+00:00 +0: every key in app_en.arb has a reader in the project
+00:00 +1: All tests passed!
+$ flutter test --reporter expanded test/features/auth/session_restore_test.dart
+00:00 +0: cold start session restore a cached session lands on / instead of /login
+00:01 +1: cold start session restore empty storage still lands on /login
+00:01 +2: cold start session restore restore in flight does not flash /login, then lands on /
+00:01 +3: cold start session restore restore held open for a user with no session ends on /login
+00:02 +4: cold start session restore corrupt cached JSON lands on /login without throwing
+00:02 +5: cold start session restore storage throwing lands on /login without throwing
+00:02 +6: cold start requires a token, not just a cached user a cached user with no token lands on /login, not /
+00:02 +7: cold start requires a token, not just a cached user a cached user with an empty token lands on /login
+00:02 +8: cold start requires a token, not just a cached user an unreadable token store lands on /login without throwing
+00:02 +9: cold start requires a token, not just a cached user a token store throwing an Error lands on /login without throwing
+00:02 +10: cold start requires a token, not just a cached user a cached user with a readable token still lands on /
+00:02 +11: deep link survives the login round trip bounce to /login carries the destination, and returns to it
+00:02 +12: deep link survives the login round trip an off-site redirect target is ignored
+00:02 +13: deep link survives the login round trip a protocol-relative redirect target is ignored
+00:03 +14: deep link survives the login round trip a relative redirect target is ignored
+00:03 +15: deep link survives the login round trip a dot-segment protocol-relative redirect target is ignored
+00:03 +16: deep link survives the login round trip a parent-segment protocol-relative redirect target is ignored
+00:03 +17: All tests passed!
+$ flutter test --reporter expanded test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: FeatureFlagsDebugScreen should display app bar with title
+00:01 +1: FeatureFlagsDebugScreen renders its strings from the es ARB, not hardcoded English
+00:01 +2: FeatureFlagsDebugScreen should display empty message under es
+00:02 +4: FeatureFlagsDebugScreen should display error message when error occurs
+00:02 +5: FeatureFlagsDebugScreen should display empty message when no flags
+00:02 +6: FeatureFlagsDebugScreen should display feature flags list
+00:02 +7: FeatureFlagsDebugScreen should refresh flags when refresh button is tapped
+00:02 +8: FeatureFlagsDebugScreen should show clear all dialog when clear button is tapped
+00:02 +9: FeatureFlagsDebugScreen should clear all overrides when confirmed
+00:03 +10: FeatureFlagsDebugScreen the clear-all dialog keeps Clear reachable at 3.0x text on a 320x568 phone
+00:03 +11: FeatureFlagsDebugScreen should not clear when cancel is tapped
+00:03 +12: FeatureFlagsDebugScreen should toggle flag when switch is tapped
+00:03 +13: FeatureFlagsDebugScreen unmounting mid-override does not touch ref after dispose
+00:03 +14: FeatureFlagsDebugScreen should retry when retry button is tapped
+00:03 +15: FeatureFlagsDebugScreen should display flag description when available
+00:03 +16: FeatureFlagsDebugScreen should display source chip for each flag
+00:03 +17: FeatureFlagsDebugScreen should display last updated time when available
+00:03 +18: (tearDownAll)
+00:04 +18: All tests passed!
