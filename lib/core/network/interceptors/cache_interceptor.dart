@@ -467,7 +467,7 @@ class CacheInterceptor extends Interceptor implements IHttpResponseCache {
   /// A failed purge disables cache use and is retried on the next request.
   Future<bool> _purgeLegacyEntries() {
     return _legacyPurge ??=
-        _serializedIndexUpdate(() async {
+        _serializedMutation(() async {
           final index = await _readIndex();
           // Nothing cached, nothing to judge: the stamp is written with the
           // first entry (_addToIndex).
@@ -581,17 +581,19 @@ class CacheInterceptor extends Interceptor implements IHttpResponseCache {
       final jsonData = JsonHelper.encode(data);
       if (jsonData == null) return;
 
-      if (!await _storageService.setString(cacheKey, jsonData)) return;
+      await _serializedMutation(() async {
+        if (!await _storageService.setString(cacheKey, jsonData)) return;
 
-      final timestampKey = '$_timestampKeyPrefix$cacheKey';
-      if (!await _storageService.setString(
-        timestampKey,
-        DateFormatter.formatIso8601(DateTime.now()),
-      )) {
-        return;
-      }
+        final timestampKey = '$_timestampKeyPrefix$cacheKey';
+        if (!await _storageService.setString(
+          timestampKey,
+          DateFormatter.formatIso8601(DateTime.now()),
+        )) {
+          return;
+        }
 
-      await _addToIndex(cacheKey);
+        await _addToIndex(cacheKey);
+      });
     } on Object catch (e) {
       if (AppConfig.isDebugMode) {
         debugPrint('Cache write error: $e');
@@ -601,34 +603,36 @@ class CacheInterceptor extends Interceptor implements IHttpResponseCache {
 
   /// Removes a cached body, its timestamp and its index entry.
   Future<void> _evictEntry(String cacheKey, String timestampKey) async {
-    await _storageService.remove(cacheKey);
-    await _storageService.remove(timestampKey);
-    await _removeFromIndex(cacheKey);
+    await _serializedMutation(() async {
+      await _storageService.remove(cacheKey);
+      await _storageService.remove(timestampKey);
+      await _removeFromIndex(cacheKey);
+    });
   }
 
   Future<List<String>> _readIndex() async {
     return await _storageService.getStringList(_indexKey) ?? <String>[];
   }
 
-  /// Tail of the index mutation queue.
+  /// Tail of the cache mutation queue.
   ///
-  /// Every read-modify-write of the index chains onto this, so two cached
-  /// GETs completing together cannot both read the same old index and let
-  /// the last write drop the other's key - which left that body out of
-  /// [clearCache] and so alive past a logout.
+  /// Body/timestamp writes and evictions share the index queue with clears
+  /// and legacy purges. Serializing only index updates let clear finish
+  /// between a body write and its admission, then the older writer restored
+  /// the cleared entry. A complete mutation must settle before the next one.
   ///
   /// Null while idle, so an idle interceptor never makes a caller wait on a
   /// future created earlier, possibly in another zone (a completed future
   /// delivers through its own zone's microtask queue, which a widget test's
   /// fake clock does not drain from inside `runAsync`).
-  Future<void>? _indexQueue;
+  Future<void>? _mutationQueue;
 
-  /// Runs [update] only after every previously queued index update settled.
+  /// Runs [update] after every previously queued cache mutation settled.
   /// A failed update does not wedge the queue.
-  Future<void> _serializedIndexUpdate(Future<void> Function() update) async {
-    final previous = _indexQueue;
+  Future<void> _serializedMutation(Future<void> Function() update) async {
+    final previous = _mutationQueue;
     final done = Completer<void>();
-    _indexQueue = done.future;
+    _mutationQueue = done.future;
     try {
       if (previous != null) {
         await previous;
@@ -636,39 +640,37 @@ class CacheInterceptor extends Interceptor implements IHttpResponseCache {
       await update();
     } finally {
       done.complete();
-      if (identical(_indexQueue, done.future)) _indexQueue = null;
+      if (identical(_mutationQueue, done.future)) _mutationQueue = null;
     }
   }
 
-  Future<void> _addToIndex(String cacheKey) {
-    return _serializedIndexUpdate(() async {
-      final index = await _readIndex();
-      if (index.contains(cacheKey)) return;
-      await _storageService.setStringList(_indexKey, [...index, cacheKey]);
-      if (index.isEmpty) {
-        // The rule this entry was cached under; see _purgeLegacyEntries.
-        // After the index write: a failure here then leaves an indexed entry
-        // with no stamp, which the next launch purges, rather than a body no
-        // index lists.
-        await _storageService.setInt(
-          _ruleVersionKey,
-          ApiLoggingInterceptor.sensitiveKeyRuleVersion,
-        );
-      }
-    });
+  // Called only while holding the cache mutation queue.
+  Future<void> _addToIndex(String cacheKey) async {
+    final index = await _readIndex();
+    if (index.contains(cacheKey)) return;
+    await _storageService.setStringList(_indexKey, [...index, cacheKey]);
+    if (index.isEmpty) {
+      // The rule this entry was cached under; see _purgeLegacyEntries.
+      // After the index write: a failure here then leaves an indexed entry
+      // with no stamp, which the next launch purges, rather than a body no
+      // index lists.
+      await _storageService.setInt(
+        _ruleVersionKey,
+        ApiLoggingInterceptor.sensitiveKeyRuleVersion,
+      );
+    }
   }
 
-  Future<void> _removeFromIndex(String cacheKey) {
-    return _serializedIndexUpdate(() async {
-      final index = await _readIndex();
-      if (!index.contains(cacheKey)) return;
-      final remaining = index.where((key) => key != cacheKey).toList();
-      if (remaining.isEmpty) {
-        await _storageService.remove(_indexKey);
-        return;
-      }
-      await _storageService.setStringList(_indexKey, remaining);
-    });
+  // Called only while holding the cache mutation queue.
+  Future<void> _removeFromIndex(String cacheKey) async {
+    final index = await _readIndex();
+    if (!index.contains(cacheKey)) return;
+    final remaining = index.where((key) => key != cacheKey).toList();
+    if (remaining.isEmpty) {
+      await _storageService.remove(_indexKey);
+      return;
+    }
+    await _storageService.setStringList(_indexKey, remaining);
   }
 
   /// Clears every cached response.
@@ -676,12 +678,13 @@ class CacheInterceptor extends Interceptor implements IHttpResponseCache {
   /// Walks the key index written by [_cacheResponse] and removes each body,
   /// its timestamp, and finally the index itself.
   ///
-  /// Queued behind any index update in flight, so a key added just before
-  /// the clear is in the index it walks.
+  /// Queued behind complete writes/evictions already in flight, so their
+  /// body, timestamp and index changes cannot resume after this clear.
+  /// Responses that begin caching after the clear may populate a new entry.
   @override
   Future<void> clearCache() async {
     try {
-      await _serializedIndexUpdate(() async {
+      await _serializedMutation(() async {
         final index = await _readIndex();
         for (final cacheKey in index) {
           await _storageService.remove(cacheKey);
