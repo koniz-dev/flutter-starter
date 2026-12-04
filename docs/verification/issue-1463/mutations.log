@@ -1,0 +1,10 @@
+# mutation in lib/core/routing/app_router.dart: 'parsed.hasAuthority ||' -> ''
+00:02 +1 -1: deep link survives the login round trip a protocol-relative redirect target is ignored [E]
+00:02 +2 -1: Some tests failed.
+# mutation in lib/core/routing/app_router.dart: "!parsed.path.startsWith('/') ||" -> ''
+00:06 +2 -1: deep link survives the login round trip a relative redirect target is ignored [E]
+00:06 +2 -1: Some tests failed.
+# mutation in lib/core/session/session_generation.dart: 'for (final listener in List.of(_listeners)) {' -> 'for (final listener in _listeners) {'
+00:00 +0 -1: a listener that removes itself during invalidate() neither throws nor skips the next listener [E]
+00:00 +0 -2: a listener that adds another during invalidate() does not throw; the new one runs from the next invalidate() [E]
+00:00 +0 -2: Some tests failed.

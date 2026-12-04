@@ -1,0 +1,4 @@
+Strip verification of the PR head, run locally on Flutter 3.50.1 (fresh git repo made from the tree):
+- --apply --keep-samples --remove-bricks: flutter analyze clean; flutter test test/tooling test/docs +833 ~3 all passed; no package:mason left in lib/test/tool/pubspec.
+- --apply --remove-bricks (both samples): flutter analyze clean; flutter test test/tooling test/docs +774 ~8 all passed.
+CI on the PR head 964b7c2b199: all five required Strip jobs (keep-samples, tasks-removed, feature-flags-removed, both-samples-removed, renamed-both), Quality gate and Docs check SUCCESS.

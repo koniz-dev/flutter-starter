@@ -1,0 +1,37 @@
+$ flutter test --reporter expanded test/core/startup/startup_reachability_test.dart --plain-name "replacement stores"
+00:00 +0: main() renders StartupFailureApp end to end on macOS with replacement stores a failure keeps its error and the retry, whatever the Keychain answers
+00:01 +1: All tests passed!
+$ flutter test --reporter expanded test/features/tasks/presentation/screens/tasks_list_screen_test.dart --plain-name "fits and Add"
+00:00 +0: TasksListScreen the add dialog fits and Add stays reachable at 640x360, 2.0x text, keyboard up
+00:02 +1: TasksListScreen the add dialog fits and Add stays reachable at 640x360, 3.0x text, keyboard up
+00:02 +2: TasksListScreen the add dialog fits and Add stays reachable at 320x568, 3.0x text, keyboard up
+00:02 +3: All tests passed!
+$ flutter test --reporter expanded test/features/tasks/presentation/screens/tasks_list_screen_test.dart --plain-name "delete dialog keeps"
+00:00 +0: TasksListScreen the delete dialog keeps its actions reachable at 3.0x text on a 320x568 phone
+00:02 +1: All tests passed!
+$ flutter test --reporter expanded test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart --plain-name "3.0x"
+00:00 +0: (setUpAll)
+00:00 +0: FeatureFlagsDebugScreen the clear-all dialog keeps Clear reachable at 3.0x text on a 320x568 phone
+00:01 +1: (tearDownAll)
+00:01 +1: All tests passed!
+$ flutter test --reporter expanded test/features/tasks/presentation/screens/task_detail_screen_test.dart --plain-name "detail rows fit"
+00:00 +0: (setUpAll)
+00:00 +0: TaskDetailScreen editing existing task the detail rows fit at 320dp and 3.0x text
+00:01 +1: TaskDetailScreen editing existing task the detail rows fit at 360dp and 2.0x text
+00:01 +2: (tearDownAll)
+00:01 +2: All tests passed!
+$ flutter test --reporter expanded test/features/auth/session_restore_test.dart --plain-name "redirect target is ignored"
+00:00 +0: deep link survives the login round trip an off-site redirect target is ignored
+00:02 +1: deep link survives the login round trip a protocol-relative redirect target is ignored
+00:02 +2: deep link survives the login round trip a relative redirect target is ignored
+00:02 +3: All tests passed!
+$ flutter test --reporter expanded test/core/session/session_generation_listeners_test.dart --plain-name ""
+00:00 +0: a listener that removes itself during invalidate() neither throws nor skips the next listener
+00:00 +1: a listener that adds another during invalidate() does not throw; the new one runs from the next invalidate()
+00:00 +2: All tests passed!
+$ flutter test --reporter expanded test/tooling/strip_markers_test.dart --plain-name "remove"
+00:00 +0: --remove-bricks also removes the brick tests and the bricks-only configuration
+00:00 +1: --remove-bricks removes the mason dev_dependency from a CRLF pubspec too
+00:01 +2: --remove-bricks deletes bricks/ and mason.yaml, and the prose linking to them
+00:02 +3: --remove-bricks without the flag, bricks and their prose stay
+00:03 +4: All tests passed!
