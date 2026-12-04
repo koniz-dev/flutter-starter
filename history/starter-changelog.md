@@ -25,6 +25,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [P3 fixes from the fifth audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1465):
+  - `EnvConfig.load()` requests `.env` only when it is a declared asset, so a web build no longer fetches `assets/.env` (a 404 and a console error) on every page load.
+  - The post-login redirect also refuses `/.//host` and `/..//host`.
+  - Translations:
+    - The min-length validation messages are ICU plurals.
+    - Spanish is consistently es_ES.
+    - "feature flag" has one term per locale.
+    - The accessibility state words are corrected.
+    - English says "Sign in" throughout.
+  - 20 ARB keys that nothing read are removed: the unused HTTP-status message set, the language names, `unexpectedError`, `loading` and `featureFlagsReady`. If your code reads one of them, add it back to every ARB file. A new test fails on any ARB key with no reader.
+  - The app title comes from `appTitle` through `onGenerateTitle`.
+  - The browser-only SSL pinning test is documented as manual.
+
 - [P3 fixes from the fourth audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1463):
   - The macOS Keychain startup diagnosis runs only when the storage migration uses the Keychain-backed `SecureStorageService`. With replacement stores, a startup failure keeps its own message and the Try again button.
   - The add-task, delete-task and feature-flags Clear All dialogs scroll, so their actions stay reachable with the keyboard up at a large text size.
