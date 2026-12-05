@@ -1,0 +1,52 @@
+Overall smoke FAIL; pre-existing title assertion filed as1472. Post-strip analyzer/tests were not reached.
+##[group]Run set -euo pipefail
+2026-12-05T11:26:38.8209006Z set -euo pipefail
+2026-12-05T11:26:38.8209320Z dart run tool/strip_sample_features.dart --apply --force
+2026-12-05T11:26:38.8209877Z grep -n "title: 'Acme Shop'," lib/main.dart
+2026-12-05T11:26:38.8210248Z if grep -rn "'Flutter Starter'" lib test --include='*.dart'; then
+2026-12-05T11:26:38.8210665Z   echo "the strip put the template title back" >&2
+2026-12-05T11:26:38.8210964Z   exit 1
+2026-12-05T11:26:38.8211160Z fi
+2026-12-05T11:26:38.8211361Z flutter pub get
+2026-12-05T11:26:38.8211749Z flutter analyze
+2026-12-05T11:26:38.8211978Z flutter test --timeout=5m
+2026-12-05T11:26:38.8248594Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T11:26:38.8248812Z env:
+2026-12-05T11:26:38.8249001Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+2026-12-05T11:26:38.8249278Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-05T11:26:38.8249439Z ##[endgroup]
+2026-12-05T11:26:39.5644106Z Dropped 5 marked section(s) or line(s) from README.md.
+2026-12-05T11:26:39.5657800Z Dropped 1 marked section(s) or line(s) from docs/api/README.md.
+2026-12-05T11:26:39.5674980Z Dropped 1 marked section(s) or line(s) from docs/api/features/auth/models.md.
+2026-12-05T11:26:39.5706466Z Dropped 3 marked section(s) or line(s) from docs/README.md.
+2026-12-05T11:26:39.5726810Z Dropped 1 marked section(s) or line(s) from docs/guides/configuration.md.
+2026-12-05T11:26:39.5772971Z Dropped 1 marked section(s) or line(s) from docs/architecture/overview.md.
+2026-12-05T11:26:39.5776993Z Dropped 1 marked section(s) or line(s) from docs/architecture/riverpod-retry-policy.md.
+2026-12-05T11:26:39.5780872Z Dropped 1 marked section(s) or line(s) from docs/architecture/contracts-map.md.
+2026-12-05T11:26:39.5797572Z Dropped 4 marked section(s) or line(s) from docs/architecture/design-decisions.md.
+2026-12-05T11:26:39.5829344Z Dropped 1 marked section(s) or line(s) from integration_test/README.md.
+2026-12-05T11:26:51.8813170Z Removed 35 localization key(s) only the removed sample(s) read from lib/l10n/*.arb: addTask, addYourFirstTask, completed, completedTasks, createdAt, deleteTask, deleteTaskConfirmation, edit, editTask, featureFlagsAllOverridesCleared, featureFlagsCategoryOther, featureFlagsClear, featureFlagsClearAllMessage, featureFlagsClearAllTitle, featureFlagsClearAllTooltip, featureFlagsDebug, featureFlagsEmpty, featureFlagsErrorMessage, featureFlagsFlagDisabled, featureFlagsFlagEnabled, featureFlagsNoDescription, featureFlagsOverrideCleared, featureFlagsRefreshTooltip, featureFlagsUpdatedAt, incomplete, incompleteTasks, noTasks, taskActions, taskDescription, taskDetails, taskStatus, taskTitle, taskTitleRequired, tasks, updatedAt.
+2026-12-05T11:26:52.1451379Z Dropped 3 symbol directive(s) naming a stripped path from docs/architecture/contracts-map.md.
+2026-12-05T11:26:52.1866082Z Dropped 5 marked section(s) or line(s) from CLAUDE.md.
+2026-12-05T11:26:52.1869136Z Dropped 3 marked section(s) or line(s) from tool/README.md.
+2026-12-05T11:26:52.1874389Z Dropped 2 marked section(s) or line(s) from README.md.
+2026-12-05T11:26:52.1877626Z Dropped 1 marked section(s) or line(s) from bricks/README.md.
+2026-12-05T11:26:52.1881484Z Dropped 1 marked section(s) or line(s) from bricks/flutter_starter_setup/README.md.
+2026-12-05T11:26:52.1930422Z Dropped 4 marked section(s) or line(s) from docs/guides/onboarding/fork-and-customize.md.
+2026-12-05T11:26:52.1932388Z Dropped 1 marked section(s) or line(s) from docs/guides/onboarding/repository-layout.md.
+2026-12-05T11:26:52.1986205Z Dropped 1 marked section(s) or line(s) from docs/guides/migration/customization-guide.md.
+2026-12-05T11:26:52.2010135Z Dropped 1 marked section(s) or line(s) from docs/architecture/contracts-map.md.
+2026-12-05T11:26:52.2012755Z Dropped 1 marked section(s) or line(s) from docs/architecture/super-starter-hub.md.
+2026-12-05T11:26:52.2023448Z Dropped 1 marked section(s) or line(s) from integration_test/README.md.
+2026-12-05T11:26:52.2312249Z Removed tool/strip_sample_features.dart: it only serves this strip.
+2026-12-05T11:26:52.2336076Z Removed tool/golden: it only serves this strip.
+2026-12-05T11:26:52.2337600Z Removed .github/workflows/strip-smoke.yml: it only serves this strip.
+2026-12-05T11:26:52.2339123Z Removed test/tooling/strip_arb_keys_test.dart: it only serves this strip.
+2026-12-05T11:26:52.2340588Z Removed test/tooling/strip_markdown_inputs_test.dart: it only serves this strip.
+2026-12-05T11:26:52.2342021Z Removed test/tooling/strip_markers_test.dart: it only serves this strip.
+2026-12-05T11:26:52.2343480Z Removed test/tooling/strip_sample_prose_test.dart: it only serves this strip.
+2026-12-05T11:26:52.2344926Z Removed test/tooling/strip_rerun_test.dart: it only serves this strip.
+2026-12-05T11:26:52.2346349Z Removed test/tooling/strip_unknown_flags_test.dart: it only serves this strip.
+2026-12-05T11:26:52.2346809Z Strip complete. Run: flutter pub get && flutter analyze && flutter test
+2026-12-05T11:26:52.2563959Z ##[error]Process completed with exit code 1.
+2026-12-05T11:26:52.2632577Z 

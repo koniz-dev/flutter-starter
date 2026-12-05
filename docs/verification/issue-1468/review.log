@@ -1,0 +1,53 @@
+Independent adversarial tooling pre-merge review — issue 1468
+Reviewer: /root/review_scaffold_1468
+Reviewed base: 02c556e55197d961fdd05ee644f864933fff0477
+Reviewed head: c68e3002a07 (exact full SHA below)
+Scope: complete seven-file committed diff; Bash/PowerShell/Mason provider and generated tests; new runtime/parity test; adopter documentation; relevant rename/strip hooks and Flutter tool subprocess asset/cache implementation.
+
+Result: No actionable findings in the reviewed source diff.
+
+Reasoning inspected:
+- Each load captures a new monotonic token before awaiting. Only matching token + session epoch can publish. ref.mounted short-circuits before reading a disposed ref. build increments token so dependency rebuilds invalidate pending work too.
+- State stays owned by the newest request, whether the older result is success or failure and whether the newest request is pending, successful or failed. Existing session checks remain, and disposal receives an explicit generated test.
+- All three emitted provider/test templates receive the same changes. Additions contain no shell variable/backtick syntax that would be interpreted differently. No new Bash feature is used; Bash 3.2 compatibility is unchanged.
+- The runtime regression renders actual shell blocks, redirects only the generated feature imports to file URIs, and leaves core imports bound to the working package. It contains no hard-coded app package name, so the existing setup/manual rename can rewrite the generator and still run it. It does not import the removable Mason brick or dependency.
+- Generated overlap assertions independently exercise newer success then older success/error, newer error then older success, and older completion while newest remains pending. Against the old provider these assertions necessarily observe the old state assignment; they are behavioral assertions rather than source-text checks.
+- Nested Flutter uses explicit target, no pub resolution or coverage mode; examined Flutter test's cache/assets build behavior. No reproducible regression found. The parent owns full local/CI gates and actual Windows + Mason/manual smoke; reviewer has not claimed those as its own execution.
+- Current source docs describe state publication only, without promising request cancellation or backend/device verification.
+
+Reviewer-executed checks (all exit0):
+- git diff --check 02c556e55197d961fdd05ee644f864933fff0477..c68e3002a07
+- bash -n scripts/dev/create_feature.sh
+- shellcheck -x scripts/dev/create_feature.sh
+- Independent Python extraction and byte-comparison of shell and PowerShell provider/test blocks (both matching).
+
+No source edits and no Flutter suite were run by reviewer while root audit was active.
+PR number/current remote-head provenance pending parent follow-up.
+c68e3002a078d2d32695ca522aaa228cf6742eed
+
+PR/current-remote provenance update:
+- PR1471: https://github.com/koniz-dev/flutter-starter/pull/1471 (OPEN, base main).
+- gh pr view headRefOid: c68e3002a078d2d32695ca522aaa228cf6742eed.
+- git ls-remote origin refs/heads/codex/generated-latest-load-1468: c68e3002a078d2d32695ca522aaa228cf6742eed.
+- Local HEAD: c68e3002a078d2d32695ca522aaa228cf6742eed; tracked status clean.
+- Reviewed tree: 1fe5da54a1bb0f68576c3372873c33b64fd8382c.
+- Independently downloaded gh pr diff1471 and compared with local base..head diff. Raw cmp differs only in abbreviated blob hashes on index headers (GitHub8/local11 hex); after normalizing those index hash lengths, the full diff content matches exactly. Seven changed files match the independently reviewed source.
+Final pre-merge source verdict: no actionable findings on the actual PR/remote head. CI and manual smoke are parent-owned gates; their pending state is not represented here as a reviewer PASS.
+
+Independent follow-up: actual Scripts smoke run47513744702 Mason failure
+Run head verified through gh run view: c68e3002a078d2d32695ca522aaa228cf6742eed.
+Inspected complete parent-captured Mason log /tmp/flutter-starter-1468-mason-failed.log (13074 lines), relevant workflow source, git history and unchanged baseline source. Fetching gh job --log while overall workflow is running is unavailable; the captured complete job log includes timestamps and the API separately confirms step conclusions.
+
+Confirmed separate pre-existing tooling defect (recommended priority P2):
+.github/workflows/scripts-smoke.yml:331 still requires the literal `title: 'Acme Shop',` in stripped lib/main.dart. Baseline bf884a04ebd already replaced `title: 'Flutter Starter'` with `onGenerateTitle: (context) => context.l10n.appTitle` in both normal and stripped-golden main.dart. The workflow was not updated. The #1468 diff does not modify any of these three paths. Thus setup+strip cannot produce the stale literal and `set -e` exits on grep1 immediately after a successful strip. This is a real manual verification gate regression, not evidence that generated provider ordering or app title behavior regressed. P2 is appropriate: it prevents the advertised manual rename+strip smoke from reaching post-strip dependency/analyzer/test checks; normal runtime and primary PR checks are not shown broken, and no security/data-loss exploit is present.
+
+Actual coverage before failure, independently read from log/API:
+- Setup rename and `Analyze and test the renamed tree` step succeeded; log says 5103 tests passed,51 skipped.
+- Next step generated all12 brick_probe files from actual Mason feature_clean after rename.
+- Generated slice analyzer: `No issues found!`; formatter:12files0changes.
+- Actual generated slice:11tests passed, including all7 provider cases (session reset, late old-session result, older success/failure vs latest entity, latest failure preservation, newest pending preservation, container disposal).
+- API confirms that generated-feature step success at11:26:38Z, before next post-strip title step failure at11:26:52Z.
+- Failure step log reaches `Strip complete. Run: flutter pub get && flutter analyze && flutter test`, then exits1 without the stale grep printing a match. None of those subsequent post-strip commands executed.
+- Windows scaffold parity+generated-slice gate and build_all job are independently confirmed success in API. Manual-rename job was still running at this inspection; no overall workflow PASS claimed.
+
+Conclusion: changed Mason generation paths for #1468 did receive actual analyze/format/all generated tests before an unrelated pre-existing post-strip assertion failure. Preserve overall failed smoke outcome, file the stale assertion as a separate finding, and verify the remaining manual-rename path before claiming the feature-generation coverage complete. No source edits performed by reviewer.

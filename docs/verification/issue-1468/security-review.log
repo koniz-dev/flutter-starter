@@ -1,0 +1,21 @@
+Postmerge G3 narrow security review — issue1468 / PR1471
+Reviewer: /root/review_scaffold_1468
+Merged main commit:0d525156fe2aef8965cee70ec71e93c86739101e
+Reviewed PR head:c68e3002a078d2d32695ca522aaa228cf6742eed
+Both trees independently verified:1fe5da54a1bb0f68576c3372873c33b64fd8382c.
+Local main HEAD matches merge; tracked working tree clean.
+
+Result: No actionable security findings in the merged change.
+
+Scope and reasoning:
+- Inspected merged diff for all three generated provider paths and generated session/disposal/overlap tests, plus actual core/session/session_providers.dart and SessionGeneration contract. No auth, session, network, storage or security runtime implementation changes are in this diff.
+- Before each asynchronous operation the generated load still captures the session epoch. After it completes, `!ref.mounted` remains the first short-circuit operand, before any ref.read. Disposed containers therefore cannot make the new token check reach a disposed provider read.
+- The existing `epoch != ref.read(sessionEpochProvider)` guard remains a mandatory rejection condition. The token predicate is added with OR to the rejection expression; it strengthens the guard rather than substituting for the epoch. A newer load cannot authorize an older session result even if tokens coincided.
+- build still watches sessionEpochProvider, resets state to AsyncData(null), and now advances the token on rebuild. Session generation changes propagate synchronously through SessionEpochNotifier; lazy rebuild on the completion's ref.read also compares the new epoch. Old-session success/error cannot publish into the next user's state through this change.
+- Tokens are private per-notifier counters. Their only effect is suppressing out-of-order state publication; they do not contain IDs, credentials or response data, and are not persisted or logged.
+- The generated session-reset and old-session-completion tests remain present, alongside the new disposed-container test. Actual Mason log independently inspected in premerge review showed all7 generated state cases passing. No new Flutter suite was run in this G3 pass while root acceptance was active; this report is code/risk review, not an independent runtime test claim.
+- Nothing here adds cancellation or persisted-feature-data cleanup; existing adopter responsibilities and API boundaries remain intact.
+
+Independent static assertions (Python, exit0): all three committed generated provider blocks preserve (1) epoch capture before token before loading state, (2) mounted-first/epoch/token rejection conjunction, and (3) session watch + token advance + empty rebuild state. Reviewed/merged tree equality verified with git rev-parse.
+
+Separate known operational limitation: Scripts smoke run47513744702 has a pre-existing post-strip literal-title assertion failure, tracked as issue1472. Actual generation cases ran before that failure. It is a tooling gate issue, not evidence of a new privacy/auth defect; the overall smoke run is not labeled PASS here.

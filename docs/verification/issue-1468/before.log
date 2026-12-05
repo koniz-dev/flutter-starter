@@ -1,0 +1,68 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/scaffold_load_order_test.dart
+00:00 +0: provider generation parity: $BASE_DIR/presentation/providers/${FEATURE_NAME}_provider.dart
+00:00 +1: provider generation parity: $TEST_DIR/${FEATURE_NAME}_provider_test.dart
+00:00 +2: generated provider passes its session and overlapping-load tests
+00:10 +2 -1: generated provider passes its session and overlapping-load tests [E]
+  Expected: <0>
+    Actual: <1>
+  00:00 +0: loading /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/scaffold-load-CDyG4j/test/features/load_probe/load_probe_provider_test.dart
+  00:00 +0: LoadProbeNotifier a session change resets what the previous user loaded
+  00:00 +1: LoadProbeNotifier a load that outlives its session is dropped
+  00:00 +2: LoadProbeNotifier an older completion cannot replace the newest entity
+  00:00 +2 -1: LoadProbeNotifier an older completion cannot replace the newest entity [E]
+    Expected: 'new'
+      Actual: 'old'
+       Which: is different.
+              Expected: new
+                Actual: old
+                        ^
+               Differ at offset 0
+
+    package:matcher                                                                                                                    expect
+    package:flutter_test/src/widget_tester.dart 473:18                                                                                 expect
+    /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/scaffold-load-CDyG4j/test/features/load_probe/load_probe_provider_test.dart 77:9  main.<fn>.<fn>
+
+  00:00 +2 -2: LoadProbeNotifier an older completion cannot replace the newest entity [E]
+    Expected: false
+      Actual: <true>
+
+    package:matcher                                                                                                                    expect
+    package:flutter_test/src/widget_tester.dart 473:18                                                                                 expect
+    /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/scaffold-load-CDyG4j/test/features/load_probe/load_probe_provider_test.dart 76:9  main.<fn>.<fn>
+
+  00:00 +2 -2: LoadProbeNotifier an older success cannot erase the newest failure
+  00:00 +2 -3: LoadProbeNotifier an older success cannot erase the newest failure [E]
+    Expected: same instance as UnknownFailure:<UnknownFailure(Unexpected error: Exception: new request failed, UNKNOWN_ERROR)>
+      Actual: <null>
+
+    package:matcher                                                                                                                    expect
+    package:flutter_test/src/widget_tester.dart 473:18                                                                                 expect
+    /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/scaffold-load-CDyG4j/test/features/load_probe/load_probe_provider_test.dart 97:7  main.<fn>.<fn>
+
+  00:00 +2 -3: LoadProbeNotifier an older completion cannot end the newest pending load
+  00:00 +2 -4: LoadProbeNotifier an older completion cannot end the newest pending load [E]
+    Expected: true
+      Actual: <false>
+
+    package:matcher                                                                                                                     expect
+    package:flutter_test/src/widget_tester.dart 473:18                                                                                  expect
+    /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/scaffold-load-CDyG4j/test/features/load_probe/load_probe_provider_test.dart 112:7  main.<fn>.<fn>
+
+  00:01 +2 -4: Some tests failed.
+
+  Failing tests:
+    /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/scaffold-load-CDyG4j/test/features/load_probe/load_probe_provider_test.dart: LoadProbeNotifier an older completion cannot end the newest pending load
+    /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/scaffold-load-CDyG4j/test/features/load_probe/load_probe_provider_test.dart: LoadProbeNotifier an older completion cannot replace the newest entity
+    /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/scaffold-load-CDyG4j/test/features/load_probe/load_probe_provider_test.dart: LoadProbeNotifier an older completion cannot replace the newest entity
+    /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/scaffold-load-CDyG4j/test/features/load_probe/load_probe_provider_test.dart: LoadProbeNotifier an older success cannot erase the newest failure
+
+
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/scaffold_load_order_test.dart 102:5    main.<fn>
+
+00:10 +2 -1: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/scaffold_load_order_test.dart: generated provider passes its session and overlapping-load tests

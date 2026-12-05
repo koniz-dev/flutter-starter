@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nAll three feature generators on bf884a04ebd135d644d425253c3746fa33d62a84 emit a notifier whose load(id) guards session epoch/disposal but not request order inside one epoch. Starting old then new, completing new then old, leaves old visible. A late older failure can similarly replace the latest result.\n\n[Root reproduction](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/root-confirmed.log), [actual rendered-template probe snapshot](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/generated-race-probe.dart), [source details](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/tooling.md). This is distinct from1454/1459: session does not change. Existing task sample already enforces newest reload wins.\n\n## Acceptance criteria\n\n1. Generated notifiers publish only the latest requested load's success/error/loading state within a session, including older success/failure settling after the latest result. Older completion must not clear a newer pending load.\n2. All three generators remain byte-equivalent for the generated slice and include meaningful generated regression cases for same-session overlap, while preserving existing session-reset, old-session result rejection and disposal checks.\n3. Focused generator/provider tests, normal fresh generation/analyzer, full local/current-head PR gates and independent tooling review pass. Actual Windows shell/PowerShell parity and Mason/manual scaffold smoke cover changed generation paths; postmerge acceptance and committed evidence precede closure.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+      "name": "epic:tooling-ci",
+      "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1468,
+  "title": "fix(tooling): keep the latest generated feature load authoritative"
+}

@@ -1,0 +1,79 @@
+Fresh archived fixture: /var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x
+RUN ['bash', 'scripts/dev/create_feature.sh', 'order_probe']
+Creating feature: order_probe
+Feature order_probe created:
+  lib/features/order_probe
+  test/features/order_probe
+Next: flutter analyze && flutter test test/features/order_probe
+RUN ['flutter', 'analyze', 'lib/features/order_probe', 'test/features/order_probe']
+Waiting for another flutter command to release the startup lock...
+Resolving dependencies...
+Downloading packages...
+  archive 4.0.9 (4.7.1 available)
+  async 2.13.0 (2.13.1 available)
+  build_daemon 4.1.1 (4.1.7 available)
+  built_collection 5.1.1 (6.0.0 available)
+  built_value 8.12.4 (8.13.1 available)
+  cli_util 0.4.2 (0.6.2 available)
+  code_assets 1.0.0 (2.2.0 available)
+  dio_web_adapter 2.1.2 (2.2.2 available)
+  flutter_launcher_icons 0.13.1 (0.14.4 available)
+  glob 2.1.3 (2.2.0 available)
+  go_router 18.1.4 (18.1.5 available)
+  hooks 1.0.2 (2.2.0 available)
+  html 0.15.6 (0.15.7 available)
+  http_multi_server 3.2.2 (3.2.3 available)
+  image 4.8.0 (4.13.1 available)
+  io 1.0.5 (1.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.12.0 available)
+  mime 2.0.0 (2.1.0 available)
+  mustache_template 2.0.4 (2.0.6 available)
+  native_toolchain_c 0.17.6 (0.19.6 available)
+  objective_c 9.3.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  path_provider_android 2.2.22 (2.3.1 available)
+  path_provider_linux 2.2.1 (2.2.2 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  patrol 4.11.0 (4.12.0 available)
+  patrol_finders 3.7.0 (3.7.1 available)
+  petitparser 7.0.2 (7.2.0 available)
+  platform 3.1.6 (3.2.0 available)
+  pool 1.5.2 (1.5.3 available)
+  posix 6.5.0 (6.5.4 available)
+  process 5.0.5 (5.0.6 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  pubspec_parse 1.5.0 (1.7.0 available)
+  shared_preferences_android 2.4.21 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  shelf 1.4.2 (1.4.3 available)
+  stream_transform 2.1.1 (2.1.2 available)
+  sync_http 0.3.1 (0.3.2 available)
+  test_api 0.7.14 (0.7.15 available)
+  uuid 4.5.3 (4.6.0 available)
+  vector_math 2.4.3 (2.4.4 available)
+  very_good_analysis 11.0.0 (11.1.0 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.1.0 (3.2.0 available)
+  xml 6.6.1 (7.2.0 available)
+Got dependencies!
+49 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing 2 items...                                            
+No issues found! (ran in 2.9s)
+RUN ['flutter', 'test', '--no-pub', '--reporter', 'expanded', 'test/features/order_probe']
+00:00 +0: loading /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart
+00:00 +0: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier a session change resets what the previous user loaded
+00:00 +1: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier a session change resets what the previous user loaded
+00:00 +2: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier a session change resets what the previous user loaded
+00:00 +3: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier a session change resets what the previous user loaded
+00:00 +4: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier a session change resets what the previous user loaded
+00:00 +5: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier a load that outlives its session is dropped
+00:00 +6: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier an older success cannot replace the newest entity
+00:00 +7: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier an older failure cannot replace the newest entity
+00:00 +8: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier an older success cannot erase the newest failure
+00:00 +9: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier an older completion cannot end the newest pending load
+00:00 +10: /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/starter-1468-fresh-04u8tu5x/test/features/order_probe/order_probe_provider_test.dart: OrderProbeNotifier a load that outlives its container is dropped
+00:00 +11: All tests passed!
