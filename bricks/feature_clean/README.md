@@ -6,7 +6,7 @@ Generates a new feature module under `lib/features/<feature_name>/` following th
 - `domain/` — entities, repository contracts, use cases
 - `presentation/` — screens, providers/notifiers
 - `di/` — feature providers/wiring
-- `test/features/<feature_name>/` — mirrored tests (optional): a repository test, and a state test showing the screen state resets on every session change
+- `test/features/<feature_name>/` — mirrored tests (optional): a repository test, and a state test covering session resets and overlapping loads
 
 ## Usage
 

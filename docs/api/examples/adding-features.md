@@ -31,7 +31,7 @@ You get:
 | `lib/features/notes/presentation/screens/notes_screen.dart` | `NotesScreen`, which takes the `id` to load |
 | `lib/features/notes/routing/notes_routes.dart` | `buildNotesRoute`, the route for that screen, not registered yet (Step 4) |
 | `test/features/notes/notes_repository_impl_test.dart` | A repository test with a fake data source |
-| `test/features/notes/notes_provider_test.dart` | A state test: a session change, and a load that outlives its session, leave nothing behind |
+| `test/features/notes/notes_provider_test.dart` | State tests for session reset, disposal and overlapping loads |
 
 State that belongs to a user must not survive sign-out or the next sign-in.
 The scaffold's notifier watches `sessionEpochProvider`
@@ -39,6 +39,10 @@ The scaffold's notifier watches `sessionEpochProvider`
 registration, sign-out and a forced logout, and drops a load that finishes after the session
 it started in. Keep both for any per-user state you add; data your feature
 persists needs its own cleanup on that signal.
+
+Within a session, only the newest call to `load` can publish success or failure.
+An older completion cannot replace that result or end a newer pending load.
+Keep the request token check when extending this notifier.
 
 The snippets below import `package:flutter_starter/`. If you renamed the
 package, substitute your name and then re-sort and format what you pasted:
