@@ -52,5 +52,83 @@ void main() {
 
       expect(container.read({{class_name.camelCase()}}StateProvider).value, isNull);
     });
+
+    for (final olderFails in [false, true]) {
+      test(olderFails
+          ? 'an older failure cannot replace the newest entity'
+          : 'an older success cannot replace the newest entity', () async {
+        final remote = _Mock{{class_name}}RemoteDataSource();
+        final older = Completer<Map<String, dynamic>>();
+        final newer = Completer<Map<String, dynamic>>();
+        when(() => remote.fetchById('old')).thenAnswer((_) => older.future);
+        when(() => remote.fetchById('new')).thenAnswer((_) => newer.future);
+        final container = _container(remote);
+        final notifier = container.read({{class_name.camelCase()}}StateProvider.notifier);
+        final oldLoad = notifier.load('old');
+        final newLoad = notifier.load('new');
+        newer.complete({'id': 'new'});
+        await newLoad;
+        if (olderFails) {
+          older.completeError(Exception('old request failed'));
+        } else {
+          older.complete({'id': 'old'});
+        }
+        await oldLoad;
+        final state = container.read({{class_name.camelCase()}}StateProvider);
+        expect(state.hasError, isFalse);
+        expect(state.value?.id, 'new');
+      });
+    }
+
+    test('an older success cannot erase the newest failure', () async {
+      final remote = _Mock{{class_name}}RemoteDataSource();
+      final older = Completer<Map<String, dynamic>>();
+      final newer = Completer<Map<String, dynamic>>();
+      when(() => remote.fetchById('old')).thenAnswer((_) => older.future);
+      when(() => remote.fetchById('new')).thenAnswer((_) => newer.future);
+      final container = _container(remote);
+      final notifier = container.read({{class_name.camelCase()}}StateProvider.notifier);
+      final oldLoad = notifier.load('old');
+      final newLoad = notifier.load('new');
+      newer.completeError(Exception('new request failed'));
+      await newLoad;
+      final newestError = container.read({{class_name.camelCase()}}StateProvider).error;
+      expect(newestError, isNotNull);
+      older.complete({'id': 'old'});
+      await oldLoad;
+      expect(container.read({{class_name.camelCase()}}StateProvider).error, same(newestError));
+    });
+
+    test('an older completion cannot end the newest pending load', () async {
+      final remote = _Mock{{class_name}}RemoteDataSource();
+      final older = Completer<Map<String, dynamic>>();
+      final newer = Completer<Map<String, dynamic>>();
+      when(() => remote.fetchById('old')).thenAnswer((_) => older.future);
+      when(() => remote.fetchById('new')).thenAnswer((_) => newer.future);
+      final container = _container(remote);
+      final notifier = container.read({{class_name.camelCase()}}StateProvider.notifier);
+      final oldLoad = notifier.load('old');
+      final newLoad = notifier.load('new');
+      older.complete({'id': 'old'});
+      await oldLoad;
+      expect(container.read({{class_name.camelCase()}}StateProvider).isLoading, isTrue);
+      newer.complete({'id': 'new'});
+      await newLoad;
+      expect(container.read({{class_name.camelCase()}}StateProvider).value?.id, 'new');
+    });
+    test('a load that outlives its container is dropped', () async {
+      final remote = _Mock{{class_name}}RemoteDataSource();
+      final reply = Completer<Map<String, dynamic>>();
+      when(() => remote.fetchById('1')).thenAnswer((_) => reply.future);
+      final container = ProviderContainer(
+        overrides: [{{class_name.camelCase()}}RemoteDataSourceProvider.overrideWithValue(remote)],
+      );
+      final subscription = container.listen({{class_name.camelCase()}}StateProvider, (_, _) {});
+      final load = container.read({{class_name.camelCase()}}StateProvider.notifier).load('1');
+      subscription.close();
+      container.dispose();
+      reply.complete({'id': '1'});
+      await expectLater(load, completes);
+    });
   });
 }

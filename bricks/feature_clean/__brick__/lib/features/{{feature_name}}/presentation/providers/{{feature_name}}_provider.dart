@@ -16,21 +16,28 @@ final {{class_name.camelCase()}}StateProvider =
 
 /// Loads a {{class_name}} for the screen.
 final class {{class_name}}Notifier extends Notifier<AsyncValue<{{class_name}}Entity?>> {
+  int _loadToken = 0;
+
   @override
   AsyncValue<{{class_name}}Entity?> build() {
     // Rebuilt - back to nothing loaded - whenever the session changes.
     ref.watch(sessionEpochProvider);
+    _loadToken++;
     return const AsyncData(null);
   }
 
   /// Loads the {{class_name}} identified by [id].
   Future<void> load(String id) async {
     final epoch = ref.read(sessionEpochProvider);
+    final token = ++_loadToken;
     state = const AsyncLoading();
     final result = await ref.read(get{{class_name}}ByIdUseCaseProvider)(id);
-    // A load that outlives its session must not publish the previous user's
-    // data into the next session.
-    if (!ref.mounted || epoch != ref.read(sessionEpochProvider)) return;
+    // Only the newest load in the current session may publish a result.
+    if (!ref.mounted ||
+        epoch != ref.read(sessionEpochProvider) ||
+        token != _loadToken) {
+      return;
+    }
     state = result.when(
       success: AsyncData.new,
       failureCallback: (failure) => AsyncError(failure, StackTrace.current),

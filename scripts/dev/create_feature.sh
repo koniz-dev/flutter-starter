@@ -212,21 +212,28 @@ final ${FEATURE_CAMEL}StateProvider =
 
 /// Loads a ${FEATURE_PASCAL} for the screen.
 final class ${FEATURE_PASCAL}Notifier extends Notifier<AsyncValue<${FEATURE_PASCAL}Entity?>> {
+  int _loadToken = 0;
+
   @override
   AsyncValue<${FEATURE_PASCAL}Entity?> build() {
     // Rebuilt - back to nothing loaded - whenever the session changes.
     ref.watch(sessionEpochProvider);
+    _loadToken++;
     return const AsyncData(null);
   }
 
   /// Loads the ${FEATURE_PASCAL} identified by [id].
   Future<void> load(String id) async {
     final epoch = ref.read(sessionEpochProvider);
+    final token = ++_loadToken;
     state = const AsyncLoading();
     final result = await ref.read(get${FEATURE_PASCAL}ByIdUseCaseProvider)(id);
-    // A load that outlives its session must not publish the previous user's
-    // data into the next session.
-    if (!ref.mounted || epoch != ref.read(sessionEpochProvider)) return;
+    // Only the newest load in the current session may publish a result.
+    if (!ref.mounted ||
+        epoch != ref.read(sessionEpochProvider) ||
+        token != _loadToken) {
+      return;
+    }
     state = result.when(
       success: AsyncData.new,
       failureCallback: (failure) => AsyncError(failure, StackTrace.current),
@@ -432,6 +439,84 @@ void main() {
       await load;
 
       expect(container.read(${FEATURE_CAMEL}StateProvider).value, isNull);
+    });
+
+    for (final olderFails in [false, true]) {
+      test(olderFails
+          ? 'an older failure cannot replace the newest entity'
+          : 'an older success cannot replace the newest entity', () async {
+        final remote = _Mock${FEATURE_PASCAL}RemoteDataSource();
+        final older = Completer<Map<String, dynamic>>();
+        final newer = Completer<Map<String, dynamic>>();
+        when(() => remote.fetchById('old')).thenAnswer((_) => older.future);
+        when(() => remote.fetchById('new')).thenAnswer((_) => newer.future);
+        final container = _container(remote);
+        final notifier = container.read(${FEATURE_CAMEL}StateProvider.notifier);
+        final oldLoad = notifier.load('old');
+        final newLoad = notifier.load('new');
+        newer.complete({'id': 'new'});
+        await newLoad;
+        if (olderFails) {
+          older.completeError(Exception('old request failed'));
+        } else {
+          older.complete({'id': 'old'});
+        }
+        await oldLoad;
+        final state = container.read(${FEATURE_CAMEL}StateProvider);
+        expect(state.hasError, isFalse);
+        expect(state.value?.id, 'new');
+      });
+    }
+
+    test('an older success cannot erase the newest failure', () async {
+      final remote = _Mock${FEATURE_PASCAL}RemoteDataSource();
+      final older = Completer<Map<String, dynamic>>();
+      final newer = Completer<Map<String, dynamic>>();
+      when(() => remote.fetchById('old')).thenAnswer((_) => older.future);
+      when(() => remote.fetchById('new')).thenAnswer((_) => newer.future);
+      final container = _container(remote);
+      final notifier = container.read(${FEATURE_CAMEL}StateProvider.notifier);
+      final oldLoad = notifier.load('old');
+      final newLoad = notifier.load('new');
+      newer.completeError(Exception('new request failed'));
+      await newLoad;
+      final newestError = container.read(${FEATURE_CAMEL}StateProvider).error;
+      expect(newestError, isNotNull);
+      older.complete({'id': 'old'});
+      await oldLoad;
+      expect(container.read(${FEATURE_CAMEL}StateProvider).error, same(newestError));
+    });
+
+    test('an older completion cannot end the newest pending load', () async {
+      final remote = _Mock${FEATURE_PASCAL}RemoteDataSource();
+      final older = Completer<Map<String, dynamic>>();
+      final newer = Completer<Map<String, dynamic>>();
+      when(() => remote.fetchById('old')).thenAnswer((_) => older.future);
+      when(() => remote.fetchById('new')).thenAnswer((_) => newer.future);
+      final container = _container(remote);
+      final notifier = container.read(${FEATURE_CAMEL}StateProvider.notifier);
+      final oldLoad = notifier.load('old');
+      final newLoad = notifier.load('new');
+      older.complete({'id': 'old'});
+      await oldLoad;
+      expect(container.read(${FEATURE_CAMEL}StateProvider).isLoading, isTrue);
+      newer.complete({'id': 'new'});
+      await newLoad;
+      expect(container.read(${FEATURE_CAMEL}StateProvider).value?.id, 'new');
+    });
+    test('a load that outlives its container is dropped', () async {
+      final remote = _Mock${FEATURE_PASCAL}RemoteDataSource();
+      final reply = Completer<Map<String, dynamic>>();
+      when(() => remote.fetchById('1')).thenAnswer((_) => reply.future);
+      final container = ProviderContainer(
+        overrides: [${FEATURE_CAMEL}RemoteDataSourceProvider.overrideWithValue(remote)],
+      );
+      final subscription = container.listen(${FEATURE_CAMEL}StateProvider, (_, _) {});
+      final load = container.read(${FEATURE_CAMEL}StateProvider.notifier).load('1');
+      subscription.close();
+      container.dispose();
+      reply.complete({'id': '1'});
+      await expectLater(load, completes);
     });
   });
 }
