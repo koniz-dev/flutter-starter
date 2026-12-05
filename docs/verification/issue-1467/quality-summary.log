@@ -1,0 +1,14 @@
+Quality gate	UNKNOWN STEP	2026-12-04T18:01:21.3930153Z No issues found! (ran in 21.1s)
+Quality gate	UNKNOWN STEP	2026-12-04T18:01:22.9156009Z echo "Test order seed: ${seed:-unknown}"
+Quality gate	UNKNOWN STEP	2026-12-04T18:01:22.9156420Z echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	UNKNOWN STEP	2026-12-04T18:13:52.6283404Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/cache_clear_write_order_test.dart: clear includes an existing timestamp write
+Quality gate	UNKNOWN STEP	2026-12-04T18:13:52.6359363Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/cache_clear_write_order_test.dart: no-store eviction cannot split a previously started write
+Quality gate	UNKNOWN STEP	2026-12-04T18:13:52.6415833Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/cache_clear_write_order_test.dart: clear includes an existing body write
+Quality gate	UNKNOWN STEP	2026-12-04T18:13:52.6543335Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/cache_clear_write_order_test.dart: failed writes and clears do not wedge later mutations
+Quality gate	UNKNOWN STEP	2026-12-04T18:13:52.6609247Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/network/cache_clear_write_order_test.dart: clear includes concurrent entries queued before it
+Quality gate	UNKNOWN STEP	2026-12-04T18:15:28.0978727Z 🎉 5139 tests passed, 16 skipped.
+Quality gate	UNKNOWN STEP	2026-12-04T18:15:28.2658462Z Test order seed: 924517594
+Quality gate	UNKNOWN STEP	2026-12-04T18:15:28.2710673Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	UNKNOWN STEP	2026-12-04T18:15:28.3033620Z   Total lines: 5975
+Quality gate	UNKNOWN STEP	2026-12-04T18:15:28.3033995Z   Covered lines: 5826
+Quality gate	UNKNOWN STEP	2026-12-04T18:15:28.3034376Z   Coverage: 97.50%

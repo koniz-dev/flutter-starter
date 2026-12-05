@@ -1,0 +1,39 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nOn bf884a04ebd135d644d425253c3746fa33d62a84, CacheInterceptor._cacheResponse writes a body and timestamp before serializing only index admission. clearCache serializes the index walk, so a writer already inside its body write can resume after the clear and recreate body/timestamp/index. This violates clearCache's cache lifetime/teardown behavior. Only anonymous responses are cached; this is P2 correctness, not a demonstrated privacy leak.\n\n[Root reproduction](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/root-confirmed.log), [controlled async-store probe](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/cache_clear_probe_test.dart). Holding an existing body write, clearing, then settling that same write leaves the old entry persisted. Distinct from311: index read-modify-write serialization is present, but body/timestamp mutation happens outside it.\n\n## Acceptance criteria\n\n1. A write already in progress cannot restore a cleared response after clear and that write settle. clearCache may wait for/linearize older mutations: start clear while the writer is held, release, await both, and assert no old body/timestamp/index remains. A genuinely new post-clear write remains cacheable.\n2. Regression covers overlap before body completion and timestamp/index admission, concurrent entries and clear ordering. Existing concurrent-index, freshness/stale fallback, no-store eviction, legacy purge and auth/secret bypass behavior stays correct. Failed mutation/clear operations do not wedge the queue.\n3. Focused network tests, full local/current-head PR gates and independent network review pass; postmerge acceptance/G3 review and committed evidence support closure. Keep the transport/cache public contract and dependency footprint compatible.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZwQ",
+      "name": "epic:core-network",
+      "description": "lib/core/network: Dio ApiClient, interceptors, realtime/WebSocket",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1467,
+  "title": "fix(cache): linearize cache body writes with clear operations"
+}

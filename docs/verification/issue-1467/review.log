@@ -1,0 +1,24 @@
+Independent premerge network review — issue1467
+Baseline:bf884a04ebd135d644d425253c3746fa33d62a84
+Branch:codex/cache-clear-linearization-1467
+Scope:cache_interceptor.dart working diff and new cache_clear_write_order_test.dart; read actual issue criteria, complete mutation/read/purge call graph and tests.
+
+Result:no actionable findings in this revision.
+
+Body and timestamp writes now enter the same queue as index admission, clear, eviction and legacy purge. Clear can wait for a previously queued complete write, then its index walk includes that write; later queued mutations proceed normally. Full eviction is serialized too, so moving only index admission out of the queue does not let no-store deletion split a write. _addToIndex/_removeFromIndex now have exactly one caller each, both already inside a queued mutation, preventing nested-lock deadlock. Purge calls the same queue without calling those entry methods; read-triggered eviction waits for the queue from outside it.
+
+The completion tail always resolves in finally even if an update throws, so failure does not poison the queue. It is nulled only by the current tail and retains the prior idle-zone behavior. Storage false/throw semantics and catch scopes are unchanged; the patch does not invent a rollback or claim to recover historical unindexed bodies after unrelated storage failures. Reads remain outside the mutation queue as before. Response/credential/secret guards, cache freshness and stale fallback policy are byte-unchanged. The queue remains per interceptor, as before; no global cross-client synchronization guarantee is introduced.
+
+Tests hold an actual persisted body or timestamp, begin clear, release and await both: they permit correct waiting rather than requiring premature clear completion. They also cover multiple earlier entries, no-store eviction ordering, post-clear new writes, and queue recovery after a failed write/clear. Public persisted-state assertions inspect the result rather than merely helper invocation counts. The retained baseline failure log must be inspected by the implementer; this source review does not infer runtime outcomes.
+
+No Flutter/Dart, backend, device or full test suite was run during the active focused suite. No new dependency, TLS/auth policy, logging payload or public signature is introduced. Diff whitespace check passed. Committed-head/remote PR parity and actual full gates remain pending.
+
+Reviewed source SHA256:
+{
+  "lib/core/network/interceptors/cache_interceptor.dart": "06970e2d25069cc7740b5e03500bb35e6d6df211ed5ce0ed2d07d42a654d0d70",
+  "test/core/network/cache_clear_write_order_test.dart": "41138146c126be882d79e37586074540697d3d0d4416d3a864b23ad83582c362"
+}
+
+Committed-head parity confirmed:78a860e36316432ed86da5fc29be8b53d64bdf53, parentbf884a04ebd135d644d425253c3746fa33d62a84. Exactly the two reviewed paths. Production SHA256 is byte-identical. Test differs only in return await for the two async fake-store overrides (setString/remove); normalizing those two lint changes restores the reviewed hash. Assertions and behavior unchanged; no additional findings. Working tracked tree clean. No Flutter/Dart command run during the full audit; remote PR parity/runtime gates remain pending.
+
+Remote PR parity confirmed:https://github.com/koniz-dev/flutter-starter/pull/1470 reports head78a860e36316432ed86da5fc29be8b53d64bdf53 and basebf884a04ebd135d644d425253c3746fa33d62a84. Exactly the two reviewed paths. Remote diff equals the reviewed commit-pair diff after ignoring only index hash abbreviation length (GitHub8/local11 hex digits); all paths/hunks/source bytes match. No additional actionable findings. No Flutter/Dart command run; current-head CI and postmerge acceptance remain separate gates.

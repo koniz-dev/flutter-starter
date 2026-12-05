@@ -1,0 +1,65 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_clear_write_order_test.dart
+00:00 +0: clear includes an existing body write
+00:00 +0 -1: clear includes an existing body write [E]
+  Expected: empty
+    Actual: WhereIterable<String>:[
+              'http_cache_34442ec3e71f33283c29d55a6b70d0e9835bf27ab251daf3d9cfebdacaf12eef',
+              'http_cache_timestamp_http_cache_34442ec3e71f33283c29d55a6b70d0e9835bf27ab251daf3d9cfebdacaf12eef',
+              'http_cache_index'
+            ]
+
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/core/network/cache_clear_write_order_test.dart 75:3  _expectEmpty
+  test/core/network/cache_clear_write_order_test.dart 95:9  main.<fn>
+
+00:00 +0 -1: clear includes an existing timestamp write
+00:00 +0 -2: clear includes an existing timestamp write [E]
+  Expected: empty
+    Actual: WhereIterable<String>:[
+              'http_cache_34442ec3e71f33283c29d55a6b70d0e9835bf27ab251daf3d9cfebdacaf12eef',
+              'http_cache_timestamp_http_cache_34442ec3e71f33283c29d55a6b70d0e9835bf27ab251daf3d9cfebdacaf12eef',
+              'http_cache_index'
+            ]
+
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/core/network/cache_clear_write_order_test.dart 75:3  _expectEmpty
+  test/core/network/cache_clear_write_order_test.dart 95:9  main.<fn>
+
+00:00 +0 -2: clear includes concurrent entries queued before it
+00:00 +0 -3: clear includes concurrent entries queued before it [E]
+  Expected: empty
+    Actual: WhereIterable<String>:[
+              'http_cache_78aace05185b07961fa42625e4e312dd47c1262ff4be4855a91dfa85c5cbe5dd',
+              'http_cache_timestamp_http_cache_78aace05185b07961fa42625e4e312dd47c1262ff4be4855a91dfa85c5cbe5dd',
+              'http_cache_index'
+            ]
+
+  package:matcher                                            expect
+  package:flutter_test/src/widget_tester.dart 473:18         expect
+  test/core/network/cache_clear_write_order_test.dart 75:3   _expectEmpty
+  test/core/network/cache_clear_write_order_test.dart 116:5  main.<fn>
+
+00:00 +0 -3: no-store eviction cannot split a previously started write
+00:00 +0 -4: no-store eviction cannot split a previously started write [E]
+  Expected: empty
+    Actual: WhereIterable<String>:[
+              'http_cache_timestamp_http_cache_c88e1225318efb14fb3b1dbb02663de2fef3a0eaa4914fb9425d1b7a892363af',
+              'http_cache_index'
+            ]
+
+  package:matcher                                            expect
+  package:flutter_test/src/widget_tester.dart 473:18         expect
+  test/core/network/cache_clear_write_order_test.dart 75:3   _expectEmpty
+  test/core/network/cache_clear_write_order_test.dart 128:5  main.<fn>
+
+00:00 +0 -4: failed writes and clears do not wedge later mutations
+Cache write error: Bad state: body write failed
+00:00 +1 -4: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_clear_write_order_test.dart: clear includes an existing body write
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_clear_write_order_test.dart: clear includes an existing timestamp write
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_clear_write_order_test.dart: clear includes concurrent entries queued before it
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_clear_write_order_test.dart: no-store eviction cannot split a previously started write

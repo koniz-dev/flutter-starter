@@ -1,0 +1,66 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_clear_write_order_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_clear_write_order_test.dart: clear includes an existing body write
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_index_race_test.dart: criterion 1: concurrent cached GETs all land in the index
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_index_race_test.dart: criterion 1: concurrent cached GETs all land in the index
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_index_race_test.dart: criterion 1: concurrent cached GETs all land in the index
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_index_race_test.dart: criterion 1: concurrent cached GETs all land in the index
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_clear_write_order_test.dart: failed writes and clears do not wedge later mutations
+Cache write error: Bad state: body write failed
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_index_race_test.dart: criterion 1: concurrent cached GETs all land in the index
+00:01 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 1: an entry older than maxAge goes back to the network a stale entry is refetched, and the fresh answer is served and cached
+00:01 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 1: an entry older than maxAge goes back to the network a stale entry is refetched, and the fresh answer is served and cached
+00:01 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 1: an entry older than maxAge goes back to the network a stale entry is served when the refetch fails with DioExceptionType.connectionError
+00:01 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 1: an entry older than maxAge goes back to the network a stale entry is served when the refetch fails with DioExceptionType.receiveTimeout
+00:01 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 1: an entry older than maxAge goes back to the network a stale entry is served when the refetch fails with 503
+00:01 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 1: an entry older than maxAge goes back to the network a transformTimeout on the refetch surfaces instead of the stale entry
+00:01 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 1: an entry older than maxAge goes back to the network a 4xx from the refetch is the answer, not the stale entry
+00:01 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 1: an entry older than maxAge goes back to the network an entry younger than maxAge is served without a network hit
+00:01 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 1: an entry older than maxAge goes back to the network an entry older than maxStale is gone even as a fallback
+00:01 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 2: ApiClient forwards a CacheConfig a non-default maxAge takes effect
+00:01 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_freshness_test.dart: criterion 2: ApiClient forwards a CacheConfig enableCache: false bypasses the cache entirely
+00:02 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/stale_cache_retry_order_test.dart: a transient refetch failure is retried before the stale entry is served, and the retry answer wins
+00:03 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/stale_cache_retry_order_test.dart: when every retry fails, the stale entry is served after the failure is logged and the refetch trace is stopped
+00:03 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: X-Api-Key bypasses cache reads and writes across credentials
+00:03 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Authorization bypasses cache reads and writes across credentials
+00:03 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: X-Auth-Token bypasses cache reads and writes across credentials
+00:03 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Proxy-Authorization bypasses cache reads and writes across credentials
+00:03 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Cookie bypasses cache reads and writes across credentials
+00:03 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Set-Cookie bypasses cache reads and writes across credentials
+00:03 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Api-Key bypasses cache reads and writes across credentials
+00:03 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: X-Refresh-Token bypasses cache reads and writes across credentials
+00:03 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: X-Csrf-Token bypasses cache reads and writes across credentials
+00:03 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: x_CUSTOM_session_key bypasses cache reads and writes across credentials
+00:03 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: sensitive headers cannot read or replace an anonymous cached body
+00:03 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Vary [X-Api-Key] is not represented by the URL key and is not stored
+00:03 +31: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Vary [Accept-Language] is not represented by the URL key and is not stored
+00:03 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Vary [*] is not represented by the URL key and is not stored
+00:03 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Vary [Accept-Encoding, X-Region] is not represented by the URL key and is not stored
+00:03 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Vary [  ACCEPT  , X-Region] is not represented by the URL key and is not stored
+00:03 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Vary [Accept-Encoding] is covered and the anonymous GET is reused
+00:03 +36: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Vary [Origin] is covered and the anonymous GET is reused
+00:03 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Vary [accept-encoding, ORIGIN] is covered and the anonymous GET is reused
+00:04 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: Vary [Accept-Encoding,  Origin ] is covered and the anonymous GET is reused
+00:04 +39: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: /feed?redirect=https%3A%2F%2Fx%2F%3Ftoken%3Dabc names a secret and is not cached
+00:04 +40: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: /feed;token=abc names a secret and is not cached
+00:04 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: anonymous GETs without Vary still reuse the cached body
+00:04 +42: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: upgrade purges bodies admitted by the former header policy
+00:04 +43: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: an unindexed legacy body is not replayed (sibling: false)
+00:04 +44: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: an unindexed legacy body is not replayed (sibling: true)
+00:04 +45: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: a refused upgrade purge cannot replay old data and retries later
+Cache legacy purge error: Bad state: Cache purge deletion refused
+Cache legacy purge error: Bad state: Cache purge deletion refused
+00:04 +46: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/cache_header_isolation_test.dart: a refused replacement write cannot admit an orphaned private body
+00:04 +47: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: forced logout empties the HTTP response cache criterion 1: a 401 whose refresh fails clears the cache
+00:04 +48: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: forced logout empties the HTTP response cache criterion 1: a 401 whose refresh fails clears the cache
+00:04 +49: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: forced logout empties the HTTP response cache criterion 2: the same holds when there is no refresh token at all
+00:04 +50: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: forced logout empties the HTTP response cache criterion 2 (second call site): a replay the server refuses with 401 clears the cache before rejecting
+00:04 +51: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: the two logout paths are equivalent explicit logout() and forced _logoutUser() leave identical device state
+00:04 +52: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: the two logout paths are equivalent the two paths stay equivalent when the user-blob removal throws an Exception
+00:04 +53: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: the two logout paths are equivalent the two paths stay equivalent when the user-blob removal throws an Error
+00:04 +54: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: cache clearing is best-effort a throwing clearCache() still completes the handler
+00:04 +55: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: the cache dependency is optional an AuthInterceptor with no cache attached still forces a clean logout
+00:04 +56: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: a transient refresh failure leaves the session alone criterion 1: a RECEIVE_TIMEOUT leaves tokens, user blob, HTTP cache and session intact
+00:04 +57: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: a transient refresh failure leaves the session alone criterion 2: a 503 leaves tokens, user blob, HTTP cache and session intact
+00:04 +58: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: a transient refresh failure leaves the session alone criterion 3: a failure tagged REFRESH_TOKEN_EXPIRED still forces the full teardown
+00:04 +59: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/network/forced_logout_cache_test.dart: a transient refresh failure leaves the session alone the code core matches on is the one the auth slice sets
+00:04 +60: All tests passed!

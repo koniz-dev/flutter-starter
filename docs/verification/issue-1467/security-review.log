@@ -1,0 +1,17 @@
+G3 postmerge security review — issue1467 / PR1470
+Base:bf884a04ebd135d644d425253c3746fa33d62a84
+Reviewed PR head:78a860e36316432ed86da5fc29be8b53d64bdf53
+Merge:02c556e55197d961fdd05ee644f864933fff0477
+Both Git trees:159b36ce7b44443167b09e7d9c29cfd9e7962262
+
+Result:no actionable security findings in the merged change.
+
+Confirmed merge-tree identity and the same two-file scope. Re-read complete body/timestamp/index admission, clear, no-store/read-triggered eviction and legacy-purge paths. Each complete mutation now occupies one queue position; clear waits for already queued work, and index walk/removal follows its body/timestamp admission. Eviction also shares that ordering, preventing the partial mutation introduced by locking only the index. Private index helpers have only their queued callers; no nested lock is added. Finally resolves the tail on exceptions and preserves idle null-tail/zone behavior. Later writes are explicitly permitted to populate a new entry after clear.
+
+Auth/token/header/query-secret bypass, cache key hashing, freshness/stale-fallback logic, response cacheability rules and credential wiring are unchanged. Existing legacy sensitive-rule purge uses the same expanded queue and its prior failure/retry behavior. No new raw body, token, URL or error logging was added; previous log call payloads/catch scopes remain unchanged. No TLS/redirect/RASP/store/signing/dependency surface changed. This fixes anonymous-cache lifetime correctness; it does not demonstrate or assert a cross-user/private-data leak.
+
+Existing storage failure semantics remain scoped: the queue is not a transaction or rollback facility, and this patch does not recover historical unindexed bodies after rejected metadata writes. Reads remain outside the mutation queue, and serialization remains local to one interceptor, as before. No broader global multi-client or hung-store liveness guarantee is inferred.
+
+Inspected actual current-head quality/strip summaries and jobs JSON: all SUCCESS at78a860e36316432ed86da5fc29be8b53d64bdf53; Quality5139 pass/16 skip,seed924517594,5826/5975=97.50%. All five Strip analyzers/test suites passed, including explicit new overlap/order cases. These are inspected external artifacts, not independently rerun tests. Postmerge acceptance is still a separate gate.
+
+Available public evidence scan:22 text/JSON files, suspicious credential-pattern matches0; JSON parsed. The final closing session must scan later acceptance/README/self-QA artifacts too. Scope is source and available-artifact review only; no Flutter/Dart, vendor/backend, production signing or real-device test was run. No new actionable exposure found and no security issue filing required.
