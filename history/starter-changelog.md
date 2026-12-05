@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [HTTP cache clear waits for complete earlier mutations](https://github.com/koniz-dev/flutter-starter/issues/1467): body, timestamp and index writes now share the mutation queue with clear, no-store eviction and legacy purge. An older write can no longer recreate an entry after clear finishes; newer post-clear writes still cache normally.
+
 - [P3 fixes from the fifth audit cycle](https://github.com/koniz-dev/flutter-starter/issues/1465):
   - `EnvConfig.load()` requests `.env` only when it is a declared asset, so a web build no longer fetches `assets/.env` (a 404 and a console error) on every page load.
   - The post-login redirect also refuses `/.//host` and `/..//host`.
