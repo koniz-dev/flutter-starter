@@ -1,8 +1,11 @@
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_starter/core/localization/localization_providers.dart';
 import 'package:flutter_starter/core/localization/localization_service.dart';
 import 'package:flutter_starter/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter_starter/l10n/app_localizations.dart';
+import 'package:flutter_starter/l10n/app_localizations_en.dart';
 import 'package:flutter_starter/main.dart';
 import 'package:flutter_starter/shared/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +17,33 @@ class _FixedLocale extends LocaleNotifier {
 
   @override
   Locale build() => pinned;
+}
+
+class _TitleLocale extends LocaleNotifier {
+  _TitleLocale(this.value);
+
+  final Locale value;
+
+  @override
+  Locale build() => value;
+}
+
+class _ProbeTitle extends AppLocalizationsEn {
+  @override
+  String get appTitle => 'Localized title probe';
+}
+
+class _ProbeTitleDelegate extends LocalizationsDelegate<AppLocalizations> {
+  const _ProbeTitleDelegate();
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<AppLocalizations> load(Locale locale) async => _ProbeTitle();
+
+  @override
+  bool shouldReload(_ProbeTitleDelegate old) => false;
 }
 
 void main() {
@@ -50,21 +80,67 @@ void main() {
   });
 
   group('MyApp', () {
-    testWidgets('should build MaterialApp with correct title', (tester) async {
+    for (final locale in LocalizationService.supportedLocales) {
+      testWidgets('localized app title uses the display name in $locale', (
+        tester,
+      ) async {
+        final container = ProviderContainer(
+          overrides: [
+            localeStateProvider.overrideWith(() => _TitleLocale(locale)),
+          ],
+        );
+        addTearDown(container.dispose);
+        await tester.pumpWidget(
+          UncontrolledProviderScope(container: container, child: const MyApp()),
+        );
+        await tester.pumpAndSettle(const Duration(seconds: 5));
+
+        final materialApp = tester.widget<MaterialApp>(
+          find.byType(MaterialApp),
+        );
+        expect(materialApp.locale, locale);
+        expect(materialApp.onGenerateTitle, isNotNull);
+        // Both rename paths rewrite this expected display name, and a strip
+        // must preserve it in every locale and in the Title widget.
+        expect(
+          tester.widget<Title>(find.byType(Title)).title,
+          'Flutter Starter',
+        );
+      });
+    }
+
+    testWidgets('localized app title reads the active localization', (
+      tester,
+    ) async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       await tester.pumpWidget(
         UncontrolledProviderScope(container: container, child: const MyApp()),
       );
+      await tester.pumpAndSettle();
+      final callback = tester
+          .widget<MaterialApp>(find.byType(MaterialApp))
+          .onGenerateTitle;
+      expect(callback, isNotNull);
 
-      // Wait for router to initialize and navigation to complete
-      // Use timeout to prevent hanging
-      await tester.pumpAndSettle(const Duration(seconds: 5));
-
-      // The app title (what the task switcher and the web tab show) comes
-      // from the ARB's appTitle through onGenerateTitle.
-      final title = tester.widget<Title>(find.byType(Title));
-      expect(title.title, 'Flutter Starter');
+      String? resolved;
+      await tester.pumpWidget(
+        Localizations(
+          locale: const Locale('en'),
+          delegates: const [
+            _ProbeTitleDelegate(),
+            GlobalWidgetsLocalizations.delegate,
+          ],
+          child: Builder(
+            builder: (context) {
+              resolved = callback!(context);
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(resolved, 'Localized title probe');
     });
 
     // These used to check only that a theme
