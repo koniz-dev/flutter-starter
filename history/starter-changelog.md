@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.1] - 2026-12-06
+
+### Updated
+
+- Update the tested dependency lock to `go_router` 18.1.5, `material_ui` 1.12.0 and `very_good_analysis` 11.1.0. Resolve on the pinned Flutter 3.50.1 / Dart 3.14.0 SDK. The declared Dart 3.13 / Flutter 3.47 floors and adopter app version are unchanged.
+- Keep the lint constraint at `^11.0.0` so Dart 3.13 can resolve 11.0.0. The tested lock now requires Dart 3.14 because it contains lint 11.1.0. Dependabot ignores 11.1+ proposals for this package until an intentional declared-floor migration; remove that ignore when raising the floor.
+- Apply the new `future_sync_value` lint to 53 synchronous Future constructions, including three production early-return paths and their tests. No lint is disabled and public APIs are preserved. For copied code, run `dart fix --apply --code=future_sync_value` on the pinned SDK and review the changes; retain `Future.value` where a value may itself be a Future.
+- `material_ui` 1.12.0 changes default Material 3 dialog/modal-sheet/drawer scrim fallback opacity from 54% to 32% and gives drawers dialog semantics. Review adopter visual/semantics baselines that assert these defaults.
+
+See the [patch migration guide](https://github.com/koniz-dev/flutter-starter/blob/v6.0.1/docs/guides/migration/upgrading-this-starter.md#v600-to-v601). This release supersedes the failing automatic update proposal with a verified code and documentation migration.
+
 ## [6.0.0] - 2026-12-06
 
 This major release includes the fixes accumulated since v5.0.3 and removes unused public APIs.
