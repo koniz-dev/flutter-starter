@@ -1,13 +1,44 @@
-# Audit 2026-12-05 — baseline and reproduced findings
+# Audit 2026-12-05 — completed assessment after fixes
 
-Baseline bf884a04ebd135d644d425253c3746fa33d62a84. This user-requested cycle samples recent fixes, security/network lifetime, generated features/tooling, shared/UI helpers and documentation. Read-only lanes are deduped and reproduced by the owning session before filing. It is not exhaustive verification.
+Completed 2026-12-06 (Asia/Saigon). Baseline: bf884a04ebd135d644d425253c3746fa33d62a84. Verified final main: 78159305c9a72100aa8d53275ac17798ea850d51, tree b65772a54d0e5947bb8367560819e46cb28aa96b.
 
-Confirmed: two P2 findings (cache clear overlapping a write; generated notifier overlapping same-session loads) and five P3 items (dangling feature path preflight; invalid lazy-loader example; no-op helper API wording; ignored AccessibleImage.fit; endOfDay microsecond precision). No P0/P1 found. One tasks mutation/session suspicion was withdrawn after an actual passing provider probe; it is not a finding.
+The sampled codebase now better meets the starter's stated goal: “configure, not rebuild.” All eight confirmed findings in this cycle are resolved: three P2 issues and five P3 checklist items, shipped in four reviewed PRs. No P0/P1 was confirmed in the sampled areas. The final main matches origin/main, has a clean tracked tree, and the open issue queue is empty at the snapshot in final-state.json.
 
-root-confirmed.log records independent root reproduction of both P2 cases (0PASS/2FAIL). root-fit.log independently reproduces ignored fit (1FAIL); date-probe.log shows a last-microsecond timestamp after its own endOfDay; lazy-before.log records analyzer undefined_function for the published await import example; dangling-before.json records early-failure exit1 after15 library paths were already created. Utility no-op behavior is read directly from the functions and their only docs/tests consumers. The lane reports provide source lines, criteria and scope limits.
+## Findings and disposition
 
-Probe snapshots preserve actual code used, including local temporary fixture paths. generated-race-probe.dart relies on the rendered template fixture named in the tooling report; final filed-issue regressions will provide durable standalone repro coverage. SDK3.50.1/Dart3.14.0 from the repository's tested release. No production backend, store, physical-device or cross-user privacy exploit is claimed.
+| Priority / issue | Result | Delivery | Criterion evidence |
+|---|---|---|---|
+| P2 [1467](https://github.com/koniz-dev/flutter-starter/issues/1467): cache clear/write race | Closed; complete earlier mutations serialize with clear, preventing old anonymous cache entries from reappearing after clear | [PR1470](https://github.com/koniz-dev/flutter-starter/pull/1470), 02c556e55197d961fdd05ee644f864933fff0477 | [Issue1467](../issue-1467/README.md) |
+| P2 [1468](https://github.com/koniz-dev/flutter-starter/issues/1468): generated request order | Closed; all three generators publish only the newest load in the current session, retaining session and disposal guards | [PR1471](https://github.com/koniz-dev/flutter-starter/pull/1471), 0d525156fe2aef8965cee70ec71e93c86739101e | [Issue1468](../issue-1468/README.md) |
+| P2 [1472](https://github.com/koniz-dev/flutter-starter/issues/1472): stale post-strip title assertion | Closed; actual localized-title tests restore the remaining post-strip analyzer/full suite | [PR1473](https://github.com/koniz-dev/flutter-starter/pull/1473), d51830d9a1a23c702b92ea7892240a6d66af8002 | [Issue 1472](../issue-1472/README.md) |
+| P3 [1469](https://github.com/koniz-dev/flutter-starter/issues/1469): five-item checklist | Closed; all five boxes checked after merged verification: dangling Bash paths, valid LazyLoader example, truthful no-op docs, actual image fitting, final calendar microsecond | [PR1474](https://github.com/koniz-dev/flutter-starter/pull/1474), 78159305c9a72100aa8d53275ac17798ea850d51 | [Issue1469](../issue-1469/README.md) |
 
-Per the maintainer audit stop rule, this cycle produces no P0/P1 and will not trigger another deep audit automatically. Findings filed as1467(cache),1468(generated request order),1469(P3 checklist); they remain to be fixed before concluding this request.
+The additional P2 was reproduced during required manual verification of issue 1468. Its original overall failed smoke remains recorded truthfully in that issue's evidence. Issue 1472 fixed the separate pre-existing assertion; later complete smoke runs on the 1472 and final 1474 fix heads pass all four jobs. No failed run was relabeled PASS.
 
-Required manual verification for1468 exposed one additional pre-existing P2: the post-rename/post-strip smoke still greps the literal title removed by baseline PR1466. Actual renamed full suite and Mason generated-feature tests pass before the obsolete assertion stops post-strip checks. Filed1472; see post-strip-title-before.log. This is a reproduced verification finding, not another deep audit cycle. Updated priority:1467 completed,1468 active,1472 next,1469 P3 last.
+## Fit with project goals
+
+| Stated goal | Assessment supported by this cycle |
+|---|---|
+| Configure and replace adapters without rebuilding the foundation | Changes preserve the existing contracts and helper APIs, add no dependency, and pass actual rename/strip/scaffold paths. Generated features now inherit safer load-state behavior. |
+| Safe defaults and clear state lifetimes | Cache teardown and generated load ordering have deterministic regression tests. Existing session, credential-cache and release-configuration tests remain in the passing full gates. No authenticated-body or cross-user leak is inferred from the anonymous cache race. |
+| Reliable, reusable tooling | Normal Windows Bash/PowerShell output parity, Mason setup, manual rename, generated features and post-strip checks actually execute. New regressions also pass in all five Strip variants, including renamed and brickless trees. |
+| Accurate helpers and documentation | Explicit fit changes real child paint transforms while preserving default sizing and semantics. UTC/local/DST boundaries include the final microsecond. The lazy-resource example compiles/runs; no-op docs describe actual behavior and retain compatibility. |
+| Verification that can be inspected and reproduced | Named criterion artifacts, tested SDK, seeds, actual exit statuses, reviewed/merged tree parity, independent reviews, postmerge acceptance and pushed evidence accompany each closure. |
+
+## Final validation
+
+- Tested SDK: Flutter 3.50.1 / Dart 3.14.0; global SDK unchanged.
+- Complete local Quality gate: 5,162 passed / 14 skipped, seed 1469; coverage 5,832/5,980 = 97.52%, actual exit 0 and clean tracked tree.
+- PR Quality on the reviewed head: 5,160 passed / 16 skipped, seed 580961597; coverage 97.52%. All six actual PR checks succeed. Platform skips and the temporary full-library coverage helper explain scope/count differences recorded in the logs.
+- Five Strip jobs succeed; all 14 new regression cases pass in each variant (70 actual case results).
+- Scripts smoke [47607268473](https://github.com/koniz-dev/flutter-starter/actions/runs/47607268473): all four jobs succeed. Windows output parity, analyzer and 11 generated tests with 5/5 domain lines covered; Mason/manual renamed suites with 5,121 passed / 51 skipped; generated features with 11 passed; post-strip analyzer, five title tests and the full 4,384 passed / 55 skipped suite.
+- Postmerge acceptance on final main: format/analyzer succeed; 5,161 passed / 14 skipped in 09:58, actual exit 0, source unchanged. No screenshot criterion; --no-goldens copies zero PNGs.
+- Maintainer changelog dc8760c7c96 and all issue evidence are committed/pushed before closures. Fresh pre-merge reviews ran for the required surfaces; G3 ran for the earlier cache/session changes and is explicitly skipped for the final helper/tooling scope. Self-QA and credential-pattern scans are recorded per issue.
+
+## Scope, remaining responsibilities and stop rule
+
+This is a sampled audit of recent fixes, security/network lifetime, generated features/tooling, shared/UI helpers and docs, not exhaustive verification. The [security](security.md), [tooling](tooling.md) and [correctness](correctness.md) lane reports preserve the original scope. Root baseline reproductions remain in root-confirmed.log, root-fit.log, date-probe.log, lazy-before.log and dangling-before.json. Early temporary probes are historical inputs; the merged regressions supply durable reproduction coverage. A tasks mutation/session suspicion was withdrawn after an actual passing provider probe and was never filed.
+
+Backend contracts against a real API, vendor adapters, native vault/device behavior, layout using real fonts, physical screen-reader announcements and store/deploy credentials still require verification in the adopter's app. Host and build mechanisms here do not certify those environments. PowerShell source inspection and actual normal Windows generation are distinguished from the unrun PowerShell broken-link case; no such platform behavior is claimed.
+
+No confirmed finding from this cycle remains open. Per the maintainer stop rule, the absence of confirmed P0/P1 ends automatic deep-audit cycles. A future material change or explicit user request can start the next one.

@@ -1,0 +1,220 @@
+{
+  "audit_date": "2026-12-05",
+  "completed_client_date": "2026-12-06",
+  "client_timezone": "Asia/Saigon",
+  "baseline": "bf884a04ebd135d644d425253c3746fa33d62a84",
+  "verified_main": "78159305c9a72100aa8d53275ac17798ea850d51",
+  "origin_main": "78159305c9a72100aa8d53275ac17798ea850d51",
+  "verified_tree": "b65772a54d0e5947bb8367560819e46cb28aa96b",
+  "main_branch": "main",
+  "tracked_status": "",
+  "open_issue_queue": [],
+  "confirmed_P0_P1": 0,
+  "resolved_P2": 3,
+  "resolved_P3_checkboxes": 5,
+  "issues": [
+    {
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjg0OTIwMjE5",
+          "login": "koniz-dev",
+          "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+          "databaseId": 84920219
+        }
+      ],
+      "body": "## Problem\n\nOn bf884a04ebd135d644d425253c3746fa33d62a84, CacheInterceptor._cacheResponse writes a body and timestamp before serializing only index admission. clearCache serializes the index walk, so a writer already inside its body write can resume after the clear and recreate body/timestamp/index. This violates clearCache's cache lifetime/teardown behavior. Only anonymous responses are cached; this is P2 correctness, not a demonstrated privacy leak.\n\n[Root reproduction](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/root-confirmed.log), [controlled async-store probe](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/cache_clear_probe_test.dart). Holding an existing body write, clearing, then settling that same write leaves the old entry persisted. Distinct from311: index read-modify-write serialization is present, but body/timestamp mutation happens outside it.\n\n## Acceptance criteria\n\n1. A write already in progress cannot restore a cleared response after clear and that write settle. clearCache may wait for/linearize older mutations: start clear while the writer is held, release, await both, and assert no old body/timestamp/index remains. A genuinely new post-clear write remains cacheable.\n2. Regression covers overlap before body completion and timestamp/index admission, concurrent entries and clear ordering. Existing concurrent-index, freshness/stale fallback, no-store eviction, legacy purge and auth/secret bypass behavior stays correct. Failed mutation/clear operations do not wedge the queue.\n3. Focused network tests, full local/current-head PR gates and independent network review pass; postmerge acceptance/G3 review and committed evidence support closure. Keep the transport/cache public contract and dependency footprint compatible.\n",
+      "closedAt": "2026-12-05T10:54:21Z",
+      "labels": [
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+          "name": "type:bug",
+          "description": "Something that is broken relative to documented behavior",
+          "color": "d73a4a"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3ZwQ",
+          "name": "epic:core-network",
+          "description": "lib/core/network: Dio ApiClient, interceptors, realtime/WebSocket",
+          "color": "5319e7"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+          "name": "priority:P2",
+          "description": "Normal queue: real but not blocking",
+          "color": "fbca04"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3hug",
+          "name": "status:in-progress",
+          "description": "Claimed by an assignee and being worked right now",
+          "color": "0052cc"
+        }
+      ],
+      "number": 1467,
+      "state": "CLOSED",
+      "title": "fix(cache): linearize cache body writes with clear operations"
+    },
+    {
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjg0OTIwMjE5",
+          "login": "koniz-dev",
+          "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+          "databaseId": 84920219
+        }
+      ],
+      "body": "## Problem\n\nAll three feature generators on bf884a04ebd135d644d425253c3746fa33d62a84 emit a notifier whose load(id) guards session epoch/disposal but not request order inside one epoch. Starting old then new, completing new then old, leaves old visible. A late older failure can similarly replace the latest result.\n\n[Root reproduction](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/root-confirmed.log), [actual rendered-template probe snapshot](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/generated-race-probe.dart), [source details](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/tooling.md). This is distinct from1454/1459: session does not change. Existing task sample already enforces newest reload wins.\n\n## Acceptance criteria\n\n1. Generated notifiers publish only the latest requested load's success/error/loading state within a session, including older success/failure settling after the latest result. Older completion must not clear a newer pending load.\n2. All three generators remain byte-equivalent for the generated slice and include meaningful generated regression cases for same-session overlap, while preserving existing session-reset, old-session result rejection and disposal checks.\n3. Focused generator/provider tests, normal fresh generation/analyzer, full local/current-head PR gates and independent tooling review pass. Actual Windows shell/PowerShell parity and Mason/manual scaffold smoke cover changed generation paths; postmerge acceptance and committed evidence precede closure.\n",
+      "closedAt": "2026-12-05T11:46:22Z",
+      "labels": [
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+          "name": "type:bug",
+          "description": "Something that is broken relative to documented behavior",
+          "color": "d73a4a"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+          "name": "epic:tooling-ci",
+          "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+          "color": "5319e7"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+          "name": "priority:P2",
+          "description": "Normal queue: real but not blocking",
+          "color": "fbca04"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3hug",
+          "name": "status:in-progress",
+          "description": "Claimed by an assignee and being worked right now",
+          "color": "0052cc"
+        }
+      ],
+      "number": 1468,
+      "state": "CLOSED",
+      "title": "fix(tooling): keep the latest generated feature load authoritative"
+    },
+    {
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjg0OTIwMjE5",
+          "login": "koniz-dev",
+          "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+          "databaseId": 84920219
+        }
+      ],
+      "body": "## Problem\n\nThe post-rename/post-strip stage in `.github/workflows/scripts-smoke.yml:331` still greps `title: 'Acme Shop',` in lib/main.dart. Baseline bf884a04ebd135d644d425253c3746fa33d62a84 (PR1466, issue1465) deliberately moved main and its stripped golden to `onGenerateTitle: (context) => context.l10n.appTitle`. The supported manual smoke now always exits1 at this obsolete assertion, before post-strip analyzer/tests.\n\nReproduced on [Scripts smoke run47513744702, Mason job](https://github.com/koniz-dev/flutter-starter/actions/runs/47513744702/job/145654589912): renamed suite5103PASS/51SKIP and brick-generated feature analyzer/format/11testsPASS, then strip completes and the title grep exits1. The load-order fix in PR1471 does not touch main, strip goldens or this workflow. This is distinct from1465's intended localized app-title change: the validation path was not updated.\n\n## Acceptance criteria\n\n1. Post-rename/post-strip verification checks the current localized title mechanism and the renamed display-name values, detects a restored template title or lost localized callback, and reaches the remaining analyzer/tests. It must not merely delete the failing assertion.\n2. A meaningful regression rejects the obsolete assertion and exercises the title verification against valid renamed output and wrong title/callback cases. Existing localization and strip/rename behavior remain intact.\n3. Focused/full local/current-head PR checks, workflow lint and independent tooling review pass. Actual Scripts smoke on the fix head completes Windows parity, Mason and manual rename/scaffold paths, including the formerly blocked post-strip analyzer/tests. Postmerge acceptance and committed criterion evidence precede closure.\n\nRefs koniz-dev/flutter-starter#1468 for discovery during its required manual smoke; this is pre-existing and is handled separately from generated load ordering.\n",
+      "closedAt": "2026-12-06T03:43:49Z",
+      "labels": [
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+          "name": "type:bug",
+          "description": "Something that is broken relative to documented behavior",
+          "color": "d73a4a"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+          "name": "epic:tooling-ci",
+          "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+          "color": "5319e7"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+          "name": "priority:P2",
+          "description": "Normal queue: real but not blocking",
+          "color": "fbca04"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3hug",
+          "name": "status:in-progress",
+          "description": "Claimed by an assignee and being worked right now",
+          "color": "0052cc"
+        }
+      ],
+      "number": 1472,
+      "state": "CLOSED",
+      "title": "fix(ci): verify localized title after renamed project strip"
+    },
+    {
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjg0OTIwMjE5",
+          "login": "koniz-dev",
+          "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+          "databaseId": 84920219
+        }
+      ],
+      "body": "P3 findings from the user-requested 2026-12-05 audit, baseline bf884a04ebd135d644d425253c3746fa33d62a84. Grouped under tooling-ci for three behavioral/tooling items and two API-documentation items. P2 findings are tracked separately. [Baseline report and probes](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/README.md).\n\n- [x] **Dangling feature path is detected too late.** scripts/dev/create_feature.sh:31 tests -e only; a dangling test/features/probe link passes and15 lib paths are created before mkdir fails. Evidence: dangling-before.json. Criterion: reject dangling lib/test feature links before any generation, preserve the link and leave the opposite tree absent; inspect PowerShell parity without claiming unrun platform behavior.\n- [x] **LazyLoader example uses unsupported dynamic import syntax.** lib/core/utils/lazy_loader.dart:13 calls await import(...); analyzer reports undefined_function. Evidence: lazy-before.log. Criterion: publish a runnable Dart lazy-resource example and point deferred modules to the existing static deferred-as/loadLibrary helper; analyze the example.\n- [x] **No-op helpers claim effects they do not perform.** MemoryHelper.forceGC (memory_helper.dart:18-28) logs only; ProviderLifecycleManager.clearCaches (provider_disposal.dart:68-78) does nothing. Neither has a production consumer. Criterion: API docs truthfully describe present behavior and the real disposal/invalidation options; no unimplemented cache/GC action is advertised; retain compatibility or document any deliberate API change.\n- [x] **AccessibleImage.fit is ignored.** accessibility_widgets.dart:261,280,289 stores fit but never applies it. Evidence: root-fit.log (contain and cover paint identically). Criterion: explicit fitting changes actual paint geometry while preserving alt/decorative semantics and default sizing; meaningful widget geometry regression, not merely property presence.\n- [x] **endOfDay excludes the final999 microseconds.** datetime_extensions.dart:43-45 ends at .999000; the same day's .999999 compares later. Evidence: date-probe.log; distinct from1283's UTC/local preservation fix. Criterion: last representable microsecond is included for UTC/local calendar days and existing DST/zone semantics remain valid, backed by boundary regressions.\n\n## Acceptance criteria\n\nEvery checkbox is ticked by a merged change or struck through with a specific reason. Promote any item that grows into substantial work to its own linked issue. Required local/current-head PR gates, review for touched surfaces, postmerge acceptance, artifact inspection/self-QA and committed evidence support each verdict. No finding is silently omitted.\n",
+      "closedAt": "2026-12-06T12:04:50Z",
+      "labels": [
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3ZZg",
+          "name": "type:task",
+          "description": "Chore, refactor, docs, or tooling work with no new capability",
+          "color": "c5def5"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+          "name": "epic:tooling-ci",
+          "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+          "color": "5319e7"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3hBw",
+          "name": "priority:P3",
+          "description": "Nice to have: cosmetic, speculative, or long tail",
+          "color": "0e8a16"
+        },
+        {
+          "id": "LA_kwDOQVGyw88AAAACxv3hug",
+          "name": "status:in-progress",
+          "description": "Claimed by an assignee and being worked right now",
+          "color": "0052cc"
+        }
+      ],
+      "number": 1469,
+      "state": "CLOSED",
+      "title": "chore: P3 findings from the 2026-12-05 audit"
+    }
+  ],
+  "changelog_commit": "dc8760c7c9613a5a115050486f921fcc2a5f1231",
+  "issue_evidence_commits": {
+    "1467": "918e5fb7dd6",
+    "1468": "11a71081d5e",
+    "1472": "8158fdb1010",
+    "1469": "972897267d1"
+  },
+  "verification": {
+    "sdk": "Flutter3.50.1/Dart3.14.0",
+    "local_full": {
+      "passed": 5162,
+      "skipped": 14,
+      "seed": 1469,
+      "coverage": "5832/5980=97.52%"
+    },
+    "CI": {
+      "passed": 5160,
+      "skipped": 16,
+      "seed": 580961597,
+      "checks_success": 6
+    },
+    "postmerge": {
+      "passed": 5161,
+      "skipped": 14,
+      "duration": "09:58",
+      "exit": 0
+    },
+    "manual_smoke": {
+      "run": 47607268473,
+      "all_four_jobs": "success",
+      "renamed_suites": "5121PASS/51SKIP",
+      "generated_features": "11PASS",
+      "poststrip": "4384PASS/55SKIP",
+      "Windows_generated_domain": "5/5"
+    },
+    "new_regression_results_across_five_strip_variants": 70
+  },
+  "limits": "Sampled audit, not exhaustive. Mechanism/host/template checks; no live backend/vendor/device/vault/store certification. No reproduced credential or cross-user privacy exploit is claimed.",
+  "stop_rule": "No confirmedP0/P1; no further deep audit automatically. All confirmed findings in this cycle resolved."
+}
