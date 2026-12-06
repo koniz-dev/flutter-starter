@@ -115,28 +115,21 @@ flutter analyze
 
 ### v6.0.0 to v6.0.1
 
-This patch updates the tested lockfile to `go_router` 18.1.5, `material_ui`
-1.12.0 and `very_good_analysis` 11.1.0. The tested Flutter 3.50.1 / Dart 3.14.0
-SDK, declared Dart 3.13 / Flutter 3.47 dependency floors and app version are
-unchanged. The lockfile now requires Dart 3.14 because of the lint package;
-use the pinned SDK to reproduce the tested dependency graph.
+This patch updates `go_router` to 18.1.5 and `material_ui` to 1.12.0. The tested
+Flutter 3.50.1 / Dart 3.14.0 SDK, declared Dart 3.13 / Flutter 3.47 dependency
+floors and app version are unchanged.
 
-`very_good_analysis` deliberately keeps its `^11.0.0` constraint: Dart 3.13 can
-resolve the compatible 11.0.0 lint release, while the pinned SDK uses the
-committed 11.1.0 release. Resolving on an older SDK changes the lockfile and does
-not reproduce the pinned gates. See the [SDK policy](../flutter-sdk-policy.md).
+`very_good_analysis` remains locked at 11.0.0, with its version range restricted
+to `>=11.0.0 <11.1.0`. Lint 11.1.0 requires Dart 3.14 and is deferred so the
+committed graph continues to match the declared Dart 3.13 floor. Dependabot
+ignores 11.1+ proposals until an intentional SDK-floor migration. No lint rule
+is disabled and no application API migration is required. See the
+[SDK policy](../flutter-sdk-policy.md).
 
-On the pinned SDK, the new `future_sync_value` lint may flag synchronous values
-in your code. Run `dart fix --apply --code=future_sync_value` and inspect the
-diff, then run the usual format, analyzer and test gates. `Future.syncValue`
-already exists on Dart 3.13. Keep `Future.value` when its argument can itself be
-a Future: that constructor also flattens asynchronous results. The patch changes
-only constructions the lint identified as synchronous, preserving public APIs.
-
-`material_ui` 1.12.0 also changes the default Material 3 dialog, modal-sheet and
-drawer scrim fallback from 54% to 32% opacity using `ColorScheme.scrim`, and
-exposes drawers with dialog semantics. Review your own visual/semantics baselines
-if they assert those defaults. The starter does not override the new defaults.
+`material_ui` 1.12.0 changes the default Material 3 dialog, modal-sheet and drawer
+scrim fallback from 54% to 32% opacity using `ColorScheme.scrim`, and exposes
+drawers with dialog semantics. Review your own visual/semantics baselines if
+they assert those defaults. The starter does not override the new defaults.
 
 ### v5.0.3 to v6.0.0
 

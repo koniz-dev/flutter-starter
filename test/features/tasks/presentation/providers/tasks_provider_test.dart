@@ -57,7 +57,7 @@ void main() {
       // initial load
       when(
         () => mockGetAllTasksUseCase(),
-      ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+      ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
       container = ProviderContainer(
         overrides: [
@@ -86,7 +86,7 @@ void main() {
         final testMockGetAllTasksUseCase = MockGetAllTasksUseCase();
         when(
           testMockGetAllTasksUseCase.call,
-        ).thenAnswer((_) => Future.syncValue(Success(tasks)));
+        ).thenAnswer((_) => Future.value(Success(tasks)));
 
         // Create a new container with the mock set up before creation
         final testContainer = ProviderContainer(
@@ -134,7 +134,7 @@ void main() {
         final tasks = createTaskList();
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(Success(tasks)));
+        ).thenAnswer((_) => Future.value(Success(tasks)));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         // Wait for initial load to complete
@@ -157,7 +157,7 @@ void main() {
         const failure = CacheFailure('Failed to load tasks');
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const ResultFailure(failure)));
+        ).thenAnswer((_) => Future.value(const ResultFailure(failure)));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         // Wait for initial load to complete (it will fail, but we need to wait)
@@ -251,10 +251,10 @@ void main() {
             title: any(named: 'title'),
             description: any(named: 'description'),
           ),
-        ).thenAnswer((_) => Future.syncValue(Success(newTask)));
+        ).thenAnswer((_) => Future.value(Success(newTask)));
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(Success(allTasks)));
+        ).thenAnswer((_) => Future.value(Success(allTasks)));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         // Wait for initial load to complete
@@ -284,11 +284,11 @@ void main() {
             title: any(named: 'title'),
             description: any(named: 'description'),
           ),
-        ).thenAnswer((_) => Future.syncValue(const ResultFailure(failure)));
+        ).thenAnswer((_) => Future.value(const ResultFailure(failure)));
         // Ensure getAllTasksUseCase is set up for initial load
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -315,7 +315,7 @@ void main() {
         ).thenAnswer((_) => createCompleter.future);
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         // Wait for initial load to complete
@@ -348,10 +348,10 @@ void main() {
         final allTasks = createTaskList(count: 2);
         when(
           () => mockUpdateTaskUseCase(any()),
-        ).thenAnswer((_) => Future.syncValue(Success(task)));
+        ).thenAnswer((_) => Future.value(Success(task)));
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(Success(allTasks)));
+        ).thenAnswer((_) => Future.value(Success(allTasks)));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         // Wait for initial load to complete
@@ -373,11 +373,11 @@ void main() {
         const failure = CacheFailure('Failed to update task');
         when(
           () => mockUpdateTaskUseCase(any()),
-        ).thenAnswer((_) => Future.syncValue(const ResultFailure(failure)));
+        ).thenAnswer((_) => Future.value(const ResultFailure(failure)));
         // Ensure getAllTasksUseCase is set up for initial load
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -452,10 +452,10 @@ void main() {
         final allTasks = createTaskList(count: 1);
         when(
           () => mockDeleteTaskUseCase(any()),
-        ).thenAnswer((_) => Future.syncValue(const Success(null)));
+        ).thenAnswer((_) => Future.value(const Success(null)));
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(Success(allTasks)));
+        ).thenAnswer((_) => Future.value(Success(allTasks)));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         // Wait for initial load to complete
@@ -477,11 +477,11 @@ void main() {
         const failure = CacheFailure('Failed to delete task');
         when(
           () => mockDeleteTaskUseCase(any()),
-        ).thenAnswer((_) => Future.syncValue(const ResultFailure(failure)));
+        ).thenAnswer((_) => Future.value(const ResultFailure(failure)));
         // Ensure getAllTasksUseCase is set up for initial load
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -503,11 +503,11 @@ void main() {
         final task = createTask(id: taskId);
         final allTasks = createTaskList(count: 2);
         when(() => mockToggleTaskCompletionUseCase(any())).thenAnswer(
-          (_) => Future.syncValue(Success(task.copyWith(isCompleted: true))),
+          (_) => Future.value(Success(task.copyWith(isCompleted: true))),
         );
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(Success(allTasks)));
+        ).thenAnswer((_) => Future.value(Success(allTasks)));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         // Wait for initial load to complete
@@ -529,11 +529,11 @@ void main() {
         const failure = CacheFailure('Failed to toggle task');
         when(
           () => mockToggleTaskCompletionUseCase(any()),
-        ).thenAnswer((_) => Future.syncValue(const ResultFailure(failure)));
+        ).thenAnswer((_) => Future.value(const ResultFailure(failure)));
         // Ensure getAllTasksUseCase is set up for initial load
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -556,7 +556,7 @@ void main() {
           const failure = CacheFailure('Operation failed');
           when(
             () => mockGetAllTasksUseCase(),
-          ).thenAnswer((_) => Future.syncValue(const ResultFailure(failure)));
+          ).thenAnswer((_) => Future.value(const ResultFailure(failure)));
 
           final notifier = container.read(tasksNotifierProvider.notifier);
           // Wait for initial load to complete (it will fail)
@@ -569,7 +569,7 @@ void main() {
           final tasks = createTaskList(count: 2);
           when(
             () => mockGetAllTasksUseCase(),
-          ).thenAnswer((_) => Future.syncValue(Success(tasks)));
+          ).thenAnswer((_) => Future.value(Success(tasks)));
 
           // Act
           await notifier.refresh();
@@ -587,7 +587,7 @@ void main() {
         // Arrange
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         // Wait for initial load to complete
         await Future<void>.delayed(const Duration(milliseconds: 300));
@@ -611,10 +611,10 @@ void main() {
             title: any(named: 'title'),
             description: any(named: 'description'),
           ),
-        ).thenAnswer((_) => Future.syncValue(Success(newTask)));
+        ).thenAnswer((_) => Future.value(Success(newTask)));
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 200));
@@ -643,10 +643,10 @@ void main() {
             title: any(named: 'title'),
             description: any(named: 'description'),
           ),
-        ).thenAnswer((_) => Future.syncValue(Success(newTask)));
+        ).thenAnswer((_) => Future.value(Success(newTask)));
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 200));
@@ -664,10 +664,10 @@ void main() {
         final task = createTask(id: 'task-1', title: 'Updated Task');
         when(
           () => mockUpdateTaskUseCase(any()),
-        ).thenAnswer((_) => Future.syncValue(Success(task)));
+        ).thenAnswer((_) => Future.value(Success(task)));
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 200));
@@ -685,13 +685,13 @@ void main() {
         final tasks = createTaskList(count: 2);
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(Success(tasks)));
+        ).thenAnswer((_) => Future.value(Success(tasks)));
         when(
           () => mockToggleTaskCompletionUseCase(any()),
-        ).thenAnswer((_) => Future.syncValue(Success(tasks.first)));
+        ).thenAnswer((_) => Future.value(Success(tasks.first)));
         when(
           () => mockDeleteTaskUseCase(any()),
-        ).thenAnswer((_) => Future.syncValue(const Success(null)));
+        ).thenAnswer((_) => Future.value(const Success(null)));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 200));
@@ -716,7 +716,7 @@ void main() {
         ).thenAnswer((_) => updateCompleter.future);
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 200));
@@ -747,7 +747,7 @@ void main() {
         ).thenAnswer((_) => deleteCompleter.future);
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 200));
@@ -779,7 +779,7 @@ void main() {
         ).thenAnswer((_) => toggleCompleter.future);
         when(
           () => mockGetAllTasksUseCase(),
-        ).thenAnswer((_) => Future.syncValue(const Success<List<Task>>([])));
+        ).thenAnswer((_) => Future.value(const Success<List<Task>>([])));
 
         final notifier = container.read(tasksNotifierProvider.notifier);
         await Future<void>.delayed(const Duration(milliseconds: 200));
@@ -807,7 +807,7 @@ void main() {
         final testMockGetAllTasksUseCase = MockGetAllTasksUseCase();
         when(
           testMockGetAllTasksUseCase.call,
-        ).thenAnswer((_) => Future.syncValue(Success(tasks)));
+        ).thenAnswer((_) => Future.value(Success(tasks)));
 
         // Create a new container with the mock set up before creation
         final testContainer = ProviderContainer(
@@ -965,7 +965,7 @@ void main() {
 
       when(() => mockGetAllTasksUseCase()).thenAnswer((_) {
         if (loadResponses.isEmpty) {
-          return Future.syncValue(const Success<List<Task>>([]));
+          return Future.value(const Success<List<Task>>([]));
         }
         return loadResponses.removeAt(0);
       });
@@ -1001,7 +1001,7 @@ void main() {
           description: any(named: 'description'),
         ),
       ).thenAnswer((_) async => Success(created));
-      queueLoad(Future.syncValue(Success([created])));
+      queueLoad(Future.value(Success([created])));
 
       // Act
       await notifier.createTask(title: 'New Task');
@@ -1073,7 +1073,7 @@ void main() {
     test('a failed mutation keeps the already-loaded tasks', () async {
       // Arrange
       final tasks = createTaskList();
-      queueLoad(Future.syncValue(Success(tasks)));
+      queueLoad(Future.value(Success(tasks)));
       final notifier = container.read(tasksNotifierProvider.notifier);
       await pumpEventQueue();
       expect(container.read(tasksNotifierProvider).tasks, tasks);

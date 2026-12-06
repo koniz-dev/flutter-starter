@@ -39,16 +39,14 @@ SDK migration into an unrelated feature.
 
 ## Lint package compatibility
 
-The `very_good_analysis` constraint remains `^11.0.0` so the declared Dart 3.13
-floor can resolve its compatible lint release. The tested Dart 3.14 lock uses
-11.1.0, which requires Dart 3.14 and enables `future_sync_value`. The committed
-lockfile therefore records Dart 3.14 even though another compatible graph can
-resolve on Dart 3.13. Use the exact tested SDK for contribution gates; do not
-raise the lint constraint to `^11.1.0` without also reviewing the declared SDK
-floor and adopter migration. Dependabot ignores version proposals at 11.1.0
-and above for this package until that intentional floor migration; remove the
-matching ignore entry when raising the floor. Manual lock updates on the pinned
-SDK still require the normal gates. See the
+`very_good_analysis` stays within `>=11.0.0 <11.1.0`, with 11.0.0 in the
+committed lockfile. Version 11.1.0 requires Dart 3.14 and is deferred while the
+declared Dart floor remains 3.13. Both the pubspec and lockfile keep that floor;
+the pinned contribution SDK remains Flutter 3.50.1 / Dart 3.14.0.
+
+Dependabot ignores lint version proposals at 11.1.0 and above. When intentionally
+raising the declared SDK floor, review the lint migration, update the version
+range and matching ignore entry together, and run the normal gates. See the
 [patch migration notes](migration/upgrading-this-starter.md#v600-to-v601).
 
 ## Latest stable compatibility

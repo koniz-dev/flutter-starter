@@ -58,7 +58,7 @@ void main() {
         sessionRestorationProvider.overrideWith((ref) async {}),
         featureFlagsManagerProvider.overrideWithValue(manager),
         allFeatureFlagsProvider.overrideWith(
-          (ref) => Future<Map<String, FeatureFlag?>>.syncValue({}),
+          (ref) => Future<Map<String, FeatureFlag?>>.value({}),
         ),
       ],
     );

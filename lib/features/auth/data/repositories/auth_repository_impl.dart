@@ -466,7 +466,7 @@ class AuthRepositoryImpl implements AuthRepository {
     if (sessionGeneration.hasPendingPersistence) {
       // This caller selected a session while its pair was uncommitted. It
       // must not refresh a replacement session after waiting for that write.
-      return Future.syncValue(
+      return Future.value(
         const ResultFailure(
           UnknownFailure(
             'Sign-in persistence is in progress',

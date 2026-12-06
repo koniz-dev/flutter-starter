@@ -132,10 +132,10 @@ class InMemoryTokenStore implements ITokenStore {
     String token,
   ) {
     if (_pendingMutations != 0 || !identical(expected.revision, _revision)) {
-      return Future.syncValue(AccessTokenWriteResult.conflict);
+      return Future.value(AccessTokenWriteResult.conflict);
     }
     accessToken = token;
-    return Future.syncValue(AccessTokenWriteResult.applied);
+    return Future.value(AccessTokenWriteResult.applied);
   }
 
   @override

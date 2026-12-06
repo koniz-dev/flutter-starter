@@ -122,7 +122,7 @@ class _GatedTokenStore extends _InMemoryTokenStore {
     String token,
   ) {
     if (!identical(expected.revision, credentialRevision)) {
-      return Future.syncValue(AccessTokenWriteResult.conflict);
+      return Future.value(AccessTokenWriteResult.conflict);
     }
     return trackCredentialMutation(() async {
       final reserved = credentialRevision;

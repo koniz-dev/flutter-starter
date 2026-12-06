@@ -48,7 +48,7 @@ class FeatureFlagsRepositoryImpl implements FeatureFlagsRepository {
     // A timeout cannot cancel a vendor SDK fetch. Do not overlap another
     // activation with it: the older fetch could overwrite the newer cache.
     if (_sdkOperation != null) {
-      return Future.syncValue(
+      return Future.value(
         const ResultFailure(
           NetworkFailure('Remote feature flags update is still in progress'),
         ),

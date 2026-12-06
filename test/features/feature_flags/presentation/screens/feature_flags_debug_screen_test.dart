@@ -50,7 +50,7 @@ void main() {
           allFeatureFlagsProvider.overrideWith(
             (ref) => flagsValue.when(
               data: Future.value,
-              loading: () => Future<Map<String, FeatureFlag?>>.syncValue({}),
+              loading: () => Future<Map<String, FeatureFlag?>>.value({}),
               error: Future<Map<String, FeatureFlag?>>.error,
             ),
           ),

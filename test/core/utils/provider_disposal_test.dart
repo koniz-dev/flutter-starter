@@ -55,7 +55,7 @@ void main() {
         () => createTestImage(width: 40, height: 40),
       );
       final completer = OneFrameImageStreamCompleter(
-        Future<ImageInfo>.syncValue(ImageInfo(image: image!)),
+        Future<ImageInfo>.value(ImageInfo(image: image!)),
       );
       imageCache.putIfAbsent('sentinel', () => completer);
       ImageStream()

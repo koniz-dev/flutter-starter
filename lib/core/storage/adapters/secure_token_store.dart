@@ -144,7 +144,7 @@ class SecureTokenStore implements ITokenStore {
   ) {
     final queue = _queue;
     if (!identical(expected.revision, queue.revision) || _uncertain(queue)) {
-      return Future.syncValue(AccessTokenWriteResult.conflict);
+      return Future.value(AccessTokenWriteResult.conflict);
     }
     // Compare and reserve in one synchronous turn. Reserving before waiting
     // also orders this write ahead of later mutations that bypass the wait.
