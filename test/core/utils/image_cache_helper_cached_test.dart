@@ -17,7 +17,7 @@ void main() {
     imageCache.putIfAbsent(
       const NetworkImage(url),
       () => OneFrameImageStreamCompleter(
-        Future.value(ImageInfo(image: image!)),
+        Future.syncValue(ImageInfo(image: image!)),
       ),
     );
     await tester.pump();

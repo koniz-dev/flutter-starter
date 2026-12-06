@@ -15,7 +15,7 @@ void main() {
         loader: (key) {
           calls++;
           if (calls == 1) throw StateError('sync');
-          return Future.value(42);
+          return Future.syncValue(42);
         },
       );
 
@@ -33,7 +33,7 @@ void main() {
       initializer: () {
         calls++;
         if (calls == 1) throw StateError('sync');
-        return Future.value(7);
+        return Future.syncValue(7);
       },
     );
 

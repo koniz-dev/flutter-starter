@@ -37,6 +37,20 @@ entries. Switch to the tested release before deciding whether a lock diff is a
 project change. Do not commit an accidental downgrade or revert an intentional
 SDK migration into an unrelated feature.
 
+## Lint package compatibility
+
+The `very_good_analysis` constraint remains `^11.0.0` so the declared Dart 3.13
+floor can resolve its compatible lint release. The tested Dart 3.14 lock uses
+11.1.0, which requires Dart 3.14 and enables `future_sync_value`. The committed
+lockfile therefore records Dart 3.14 even though another compatible graph can
+resolve on Dart 3.13. Use the exact tested SDK for contribution gates; do not
+raise the lint constraint to `^11.1.0` without also reviewing the declared SDK
+floor and adopter migration. Dependabot ignores version proposals at 11.1.0
+and above for this package until that intentional floor migration; remove the
+matching ignore entry when raising the floor. Manual lock updates on the pinned
+SDK still require the normal gates. See the
+[patch migration notes](migration/upgrading-this-starter.md#v600-to-v601).
+
 ## Latest stable compatibility
 
 [`latest-stable.yml`](../../.github/workflows/latest-stable.yml) intentionally

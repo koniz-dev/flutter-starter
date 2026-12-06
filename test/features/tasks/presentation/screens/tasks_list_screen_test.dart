@@ -1142,7 +1142,7 @@ void main() {
       var loads = 0;
       when(() => mockGetAllTasksUseCase()).thenAnswer((_) {
         loads++;
-        return loads == 1 ? Future.value(Success([task])) : reload.future;
+        return loads == 1 ? Future.syncValue(Success([task])) : reload.future;
       });
       when(
         () => mockToggleTaskCompletionUseCase(any()),
