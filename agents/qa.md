@@ -41,6 +41,13 @@ separate QA phase ran.
      A PASS resting on wording visible in a golden is a false PASS - report it.
 
 3. **Check the process invariants, not just the code.**
+   - Require the **Fix completion record** from `process.md`: affected callers,
+     related docs/examples updated with the fix, compatibility/migration actions
+     and relevant adjacent regression checks. Verify the searches and artifacts,
+     not just a checkbox. Keep review within that impact boundary.
+   - A regression introduced by this change prevents closure of the owning
+     issue. Link any required child issue. Unrelated P2/P3 belongs in Backlog
+     outside the active batch and does not trigger a broad audit.
    - Do the commits carry `Refs owner/repo#N` and no auto-closing keyword?
      `$M/scripts/check_issue_refs.sh --range <merge-base>..<merge-commit>`
      answers this mechanically.
@@ -51,7 +58,9 @@ separate QA phase ran.
    - Was anything routed to `status:needs-uat` that this harness could in fact
      have driven? That is invariant 5 abuse - report it.
 
-4. **File what you find.** One issue per finding, into Backlog (no `status:*`
+4. **File confirmed findings only**, using the evidence threshold and severity
+   in `process.md` (Audits). Do not restart discovery after the batch is done.
+   One issue per finding, into Backlog (no `status:*`
    label - the planner triages it), with an `## Acceptance criteria` section of
    your own so it is startable.
 

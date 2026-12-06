@@ -52,7 +52,8 @@ GitHub issues are the single source of truth. Full spec:
 6. Take the top issue from the **Tiebreaker priority order** below - there is
    exactly one such order, and `issue-workflow.md` implements it rather
    than restating it. If the queue is empty, triage one Backlog issue in, then
-   restart.
+   restart, but only within the authorized work batch (see Audits). An empty
+   batch ends the run; it does not authorize a new audit or backlog sweep.
 7. Claim by self-assigning and swapping the label, then **re-read the issue** -
    `--add-assignee` adds you alongside an existing assignee rather than failing,
    so this is the only way to know you won the race. If you lost, unassign and
@@ -301,10 +302,10 @@ What must be true before the next phase starts:
 | Gate | Before entering | Must be true |
 |---|---|---|
 | G1 | implementer | Issue has a `## Acceptance criteria` section with observable steps; scope fits one `epic:*`; issue is `status:in-progress` and assigned to this session (re-read confirmed) |
-| G1b | merge | The PR's checks are green; if the diff touches a pre-merge review surface, the review ran, its defects are fixed on the branch or filed, and the PR body says so |
+| G1b | merge | The fix completion record below is present, including related docs and caller impact; the PR's checks are green; if the diff touches a pre-merge review surface, the review ran, its defects are fixed on the branch or filed, and the PR body says so |
 | G2 | qa | Change is merged to `main`; commits carry `Refs owner/repo#N` and no `Fixes`/`Closes`/`Resolves` (`$M/scripts/check_issue_refs.sh`); `./scripts/dev/audit_template.sh` exits 0; `dart run $M/scripts/check_epic_coverage.dart` and `$M/scripts/check_deliverable.sh HEAD` exit 0 |
 | G3 | security | G2 held and the diff touches a risk surface listed above |
-| G4 | close | Every criterion has a named artifact under `docs/verification/issue-<N>/` on the `evidence` branch; every PNG was opened and inspected by the closing session; evidence is committed and pushed; a `qa` pass or the self-QA checklist has run |
+| G4 | close | Every criterion has a named artifact under `docs/verification/issue-<N>/` on the `evidence` branch; every PNG was opened and inspected by the closing session; evidence is committed and pushed; a `qa` pass or the self-QA checklist has run, including the fix completion record |
 | G5 | needs-uat | The blocking criterion is genuinely in tier 3; the comment states the human steps and what PASS means |
 
 A gate that does not hold is not a judgment call. Stop and route.
@@ -322,8 +323,9 @@ auditable. Precedents: koniz-dev/flutter-starter#25 and #84.
 - **QA failure returns to the implementer, not the planner.** QA files an issue
   and comments on the original; the implementer picks it up. The planner is only
   re-entered if the acceptance criteria themselves were wrong or unachievable.
-- **Security finding** files a separate issue at `priority:P0` (exploitable) or
-  `priority:P1` (hardening) with `epic:core-security`. It never edits code.
+- **Security finding** files a separate issue with `epic:core-security` and
+  severity from Audits below, stating the concrete threat or exposure. Security
+  wording alone does not make a P1. The reviewer never edits code.
 - **Scope explosion** (change would span two epics): comment a proposed split,
   set `status:blocked`, unassign. Back to the planner.
 - **Missing or unobservable criteria**: `status:blocked` with a comment naming
@@ -336,31 +338,117 @@ auditable. Precedents: koniz-dev/flutter-starter#25 and #84.
   [`issue-workflow.md`](issue-workflow.md). Only release a claim you
   have reason to believe is dead; a live claim belongs to its holder.
 
+### Fix completion
+
+Every fix carries a short **Fix completion record** in the PR body and its
+final evidence README. It is required by G1b and G4, not an optional follow-up:
+
+| Field | Required content |
+|---|---|
+| Contract and impact | What observable behavior changes; affected direct callers, provider overrides, error paths and supported platforms. Record the search paths/symbols and the affected callers, or why none are affected. |
+| Documentation | Search related README, API/Dartdoc, guides, examples and generated/golden counterparts. Update every affected instruction in the same PR. For no change, name the checked paths/symbols and explain why their instructions remain correct; bare “N/A” is insufficient. |
+| Compatibility | Public signatures, defaults, persisted data, configuration, generated slices and copied recipes. An adopter-visible change gets a changelog entry in this session; a breaking change also needs migration instructions with the fix. |
+| Regression verification | For a behavior bug, a focused test/reproducer fails on the old behavior and passes with the fix. Add adjacent cases relevant to the actual risk: failure/retry, overlap/disposal, session changes, rename/strip or platform/shell. Select applicable cases with reasons; do not mechanically require all cases for every fix. Documentation-only and other low-impact changes can use an executable doc check or a precise inspection instead of artificial tests. |
+| Review and evidence | Actual commands, commit/tree, results, artifact links, independent review when surface-gated, and any unverified limit. Review correctness beyond the original acceptance criteria, within the impacted boundary. |
+
+A regression or stale instruction **introduced by this fix** is part of the
+same work: correct it before merge/closure. The owning issue stays open; split
+only when required by the epic rule, link the child and keep the parent open
+until the introduced defect is resolved. An unrelated pre-existing P2/P3 goes
+to Backlog and does not enlarge the current batch. Confirmed P0/P1 findings are
+reported immediately and handled within the bounded escalation below.
+
+Run the required gates once per final source tree. Repeat the affected checks
+when code/docs change or a failure leaves uncertainty; do not rerun an unchanged
+full suite merely to obtain a second green result. Existing G2/post-merge
+acceptance requirements remain in force; those are separate stages, not a new
+audit. Read actual CI scope rather than equating a skipped job with a full test.
+
+**Maintainer-only documentation:** edits confined to Markdown on this orphan
+branch use a direct maintainer commit, issue references, document/link and
+consistency checks, and evidence before closure. They do not change the template
+and do not require a main PR, Flutter audit, acceptance goldens or a new release.
+This exception does not cover main documentation, executable maintainer scripts,
+or changes that weaken the existing application test/security gates.
+
 ### Audits
 
-A deep audit fans out read-only lanes and samples the tree; it never covers
-all of it. The usual lanes are: the fixes since the last audit, security,
-`lib/` correctness, docs against code, and tooling/CI. Point each lane at
-the areas the previous audit covered least. Every finding is reproduced and
-deduped by the session before anything is filed, as always.
+The quality target is **fit for the documented supported use, with verified
+changes and bounded known risks**, not an empty repository-wide backlog or proof
+that no undiscovered defect exists. Test counts and coverage are gate evidence;
+they are not a claim of complete correctness.
 
-- **P0, P1 and P2 findings** are filed one issue each.
-- **P3 findings** go into a single list issue per audit:
-  `chore: P3 findings from the <date> audit`, with `type:task`,
-  `epic:docs` or `epic:tooling-ci` by majority, and `priority:P3`. Each
-  finding is a checkbox carrying its file:line, its evidence and a one-line
-  criterion. Its `## Acceptance criteria` is that every box is either ticked
-  by a merged change or struck through with a reason. A box that grows into
-  real work is promoted to its own issue and linked. Nothing is dropped:
-  the list is the filing.
-- **Stop rule:** when an audit cycle produces no P0 or P1 finding, deep
-  audits stop. Run the next one only when something material changes: a
-  starter release, a major dependency or Flutter bump, a new feature slice
-  or tool, or a user request. A cycle that still finds a P1 means another
-  cycle is due once that cycle's P0/P1 issues are closed.
+#### Finding threshold and severity
 
-The 2026-10-30 audit (koniz-dev/flutter-starter#912-#980) predates this rule,
-and its 47 P3 findings stay as individual issues.
+File a finding only with a reproducible failing behavior or a concrete,
+inspectable code/doc contradiction, expected behavior, supported conditions,
+adopter impact and verification steps. Deduplicate first. Hypothetical concerns,
+style preferences and “could be cleaner” are observations, not bug issues.
+A copied instruction that fails is a real defect; a cosmetic typo is not P1.
+
+| Priority | Threshold |
+|---|---|
+| P0 | Confirmed credential exposure/exploitable compromise in supported use, or imminent irreversible data loss requiring immediate containment. |
+| P1 | A supported core flow is reproducibly blocked without a reasonable workaround; cross-session/user isolation fails; or a concrete reachable security/data-integrity failure requires a fix before release. Name the flow/threat and its conditions. |
+| P2 | A reproducible defect with limited impact or a reasonable workaround, including a broken secondary flow or executable documentation recipe that does not meet P0/P1. |
+| P3 | Minor documentation, usability or maintenance defects with no demonstrated failure of a supported core flow or security/data-integrity guarantee. |
+
+Severity follows demonstrated impact, not the directory, the word “security”,
+the existence of a test, or the desire to justify another audit. Real credential
+exposure must never be downgraded to P2/P3. Vendor/device behavior outside the
+shipped contract is recorded as a limit, not invented as a failed host test.
+
+#### Scope and budget
+
+Before a deep audit starts, record in its evidence README: baseline commit,
+trigger, supported flows/invariants to inspect, included and excluded paths,
+known issue IDs, and a wall-clock budget. Default budget: **90 minutes total
+for audit/review work, at most three read-only lanes and two passes**. The second
+pass is only a targeted recheck of P0/P1 fixes and their affected boundaries;
+there is no automatic second repository-wide sweep. Time spent implementing
+agreed fixes and running required gates is separate, and does not authorize
+more discovery. A user can explicitly set a different scope or budget.
+
+Freeze the **work batch** as the issue IDs selected after that initial pass
+(or the IDs the user explicitly asked to fix). P0/P1 and defects introduced by
+the current changes may be added with a recorded reason. Newly discovered,
+unrelated P2/P3 findings are filed in Backlog, not automatically promoted to
+`status:todo` or pulled into this batch. When told “continue”, continue the
+existing batch; do not interpret it as a request for another broad audit.
+An empty batch ends work even if unrelated backlog items remain.
+
+P0/P1/P2 findings get separate issues. P3 findings go into one list issue per
+audit, with `type:task`, `epic:docs` or `epic:tooling-ci` by majority and
+`priority:P3`; each item has its location, evidence and observable criterion.
+Use the exact `## Acceptance criteria` heading. Promote an item that becomes
+substantial into its own linked issue. The historical individual P3 issues
+remain valid; do not reopen or reorganize them just to follow this format.
+
+#### Stop and reopen
+
+A batch is complete when its agreed issues are verified/closed, required gates
+pass on the final tree, each fix has its completion record and related docs,
+and no known unresolved P0/P1 remains in scope. Lower-priority backlog can
+remain. State the baseline, completed scope and residual risks, then **stop**.
+Do not open another audit to prove that stopping was justified.
+
+If the initial pass finds no P0/P1, there is no follow-up deep audit. If it
+finds P0/P1, fix them and perform the one targeted second pass. If that pass
+still exposes P0/P1, contain/report the remaining risk and propose a specifically
+scoped next investigation for the user; do not silently begin a third pass or
+claim the risk is resolved. Budget exhaustion also ends discovery with an
+explicit incomplete scope and remaining risks; it is not a PASS and does not
+cancel necessary containment or verification of fixes already in progress.
+
+A new deep audit needs either an explicit user request or a documented material
+risk change (new auth/session/storage/network behavior, a new executable tool,
+a major SDK/dependency migration, or a real regression/security incident).
+Start with the changed boundary. A version tag, release publication, docs-only
+update, routine bug fix or the mere discovery of P2/P3 is **not** itself a
+trigger. Release readiness checks existing gates, migration/docs and known
+blockers; it does not restart a broad audit. Once a batch is complete, “continue”
+alone is not authorization to reopen it; report completion and wait for new
+scope.
 
 ### Tiebreaker priority order
 

@@ -18,8 +18,9 @@ implementer is active (see Parallelism in `process.md`).
 
 ## Loop
 
-1. **Select** using the full **Tiebreaker priority order** in `process.md` - all
-   five levels, not just priority and issue number. The ranked selector that
+1. **Select within the authorized work batch** (`process.md`, Audits). An empty
+   batch ends the run, even with unrelated backlog remaining. Use the full
+   **Tiebreaker priority order** in `process.md` - all five levels, not just priority and issue number. The ranked selector that
    implements it is in step 1 of `$M/issue-workflow.md`.
    It prints candidates in order rather than picking one, because level 2
    ("unblocks another issue") has no label to sort on and is yours to apply.
@@ -45,6 +46,13 @@ implementer is active (see Parallelism in `process.md`).
    Smallest change that satisfies the criteria - nothing speculative, no
    drive-by refactors. If you find an unrelated defect, file it; do not fix it
    here.
+
+   Follow **Fix completion** in `process.md`: record caller/contract impact,
+   update affected docs/examples and migration guidance with the fix, and
+   verify the regression plus relevant adjacent behavior. Put the completion
+   record in the PR and evidence README. A defect introduced by this change
+   must be resolved before the owning issue closes; unrelated P2/P3 stays in
+   Backlog outside the current batch.
 
    Watch for `tool/golden/*` counterparts: if you change a file that has one,
    update it or [`strip-smoke.yml`](https://github.com/koniz-dev/flutter-starter/blob/main/.github/workflows/strip-smoke.yml)
@@ -79,19 +87,15 @@ implementer is active (see Parallelism in `process.md`).
    is dispatched on the branch (`gh workflow run <file> --ref <branch>`)
    when its paths are touched.
 
-   Every PR gets **Quality gate**, **Issue refs** and the three **Strip** jobs;
-   markdown changes add **Docs check**. Zero checks means they have not
-   registered yet, never that the PR is exempt. On a docs-only PR the Quality
-   gate reports green in seconds without running format, analyze or test - read
-   its job summary rather than assuming it ran. The full table is in `CLAUDE.md`.
-   Poll until `gh pr checks --json name --jq 'length'` is non-zero before
-   watching. `main` has no branch protection, so nothing stops a direct push or
-   a merge over a red check except you.
+   Read the checks that actually registered on the current PR head and the
+   check-scope table in main's `CLAUDE.md`; do not maintain a second list here.
+   Zero checks means wait for registration. Documentation-only checks may run
+   Markdown/tooling readers while skipping the full code/strip suites: inspect
+   the job steps. Require the actual current-head checks green before merging.
 
-   Stage explicitly. Never `git add .`. `flutter pub get` leaves the tree
-   clean on the current stable; if it dirties a tracked file, a new stable
-   changed something - fix that on `main` in its own change (CLAUDE.md,
-   "Commands"), do not revert it or fold it into this issue.
+   Stage explicitly. Never `git add .`. Use the exact tested SDK from
+   `.github/flutter-version`; investigate tracked lock/codegen drift instead
+   of silently resolving on a different SDK.
 
 7. **Verify and close, or hand off.**
 
@@ -116,6 +120,9 @@ implementer is active (see Parallelism in `process.md`).
    and neither can you, so with nobody to dispatch it, the checklist is yours.
    Run it *after* the evidence exists and *before* the closing comment:
 
+   - Does the PR/evidence carry the **Fix completion record** from `process.md`,
+     including actual caller/doc searches, same-PR doc updates and compatibility
+     actions? Did review check the impacted adjacent behavior?
    - Does every criterion have a **named artifact**, or is some row resting on a
      claim? A row you cannot point at is a `needs-uat` row.
    - Open each artifact again and ask what it actually shows. For a golden PNG:

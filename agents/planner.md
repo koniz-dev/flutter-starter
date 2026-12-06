@@ -13,8 +13,13 @@ six invariants there are binding.
 
 ## What you do
 
-1. **Triage one Backlog issue at a time.** Backlog is open with no `status:*`
-   label:
+1. **Respect the authorized work batch and audit stop rule** in `process.md`.
+   Do not automatically pull unrelated P2/P3 into a batch, restart an audit when
+   the queue empties, or treat “continue” as a new broad audit request. Set
+   severity by the concrete finding thresholds there.
+
+   **Triage one Backlog issue at a time within that scope.** Backlog is open
+   with no `status:*` label:
 
    ```bash
    gh issue list --state open \

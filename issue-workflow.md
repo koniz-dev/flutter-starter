@@ -107,14 +107,10 @@ longer the best fit. The rule:
 
 ### Priority
 
-| Label | Meaning |
-|---|---|
-| `priority:P0` | Drop everything. `main` is broken, a released build is unusable, or a security hole is open. |
-| `priority:P1` | Next up. Blocks adopters, or a documented workflow is factually wrong. |
-| `priority:P2` | Normal queue. Real but not blocking. |
-| `priority:P3` | Nice to have. Cosmetic, speculative, or long tail. |
-
-Exactly one per issue.
+Use exactly one of `priority:P0`, `priority:P1`, `priority:P2` or
+`priority:P3`. The concrete evidence thresholds and severity definitions live
+only in [`process.md`](process.md#finding-threshold-and-severity). Do not
+promote a wording issue or a hypothetical concern to justify another audit.
 
 ### Status
 
@@ -347,7 +343,11 @@ Boards are allowed. Boards deciding anything are not.
 
 ## 4. The per-issue agent loop
 
-One issue at a time. Each change stays small and revertible.
+One issue at a time. Each change stays small and revertible. Selection and
+triage are limited to the authorized work batch in
+[`process.md`](process.md#scope-and-budget). The selector prints the queue;
+only choose IDs in that batch (or recorded P0/P1/introduced-regression additions).
+Once that batch is complete, stop; unrelated backlog is not a reason to restart.
 
 1. **Select.** Rank the unassigned `status:todo` queue by the **Tiebreaker
    priority order** in [`process.md`](process.md#tiebreaker-priority-order).
@@ -394,8 +394,9 @@ One issue at a time. Each change stays small and revertible.
    `status:in-progress` claims are queue entries too, and they are the
    planner's, per [section 2](#2-lifecycle).
 
-2. **Triage if the queue is empty.** If nothing is in `status:todo`, take one
-   Backlog issue (open, no `status:*`), add `type:*`, `epic:*`, `priority:*`,
+2. **Triage within the batch if the queue is empty.** If the authorized batch
+   is complete, stop. Otherwise, if nothing eligible is in `status:todo`, take one
+   in-scope Backlog issue (open, no `status:*`), add `type:*`, `epic:*`, `priority:*`,
    write its `## Acceptance criteria`, and set `status:todo`. Then restart at
    step 1. Triage one issue, not the whole backlog.
 

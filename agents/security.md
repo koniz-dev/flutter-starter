@@ -51,9 +51,13 @@ gh issue create --title "..." \
   --body "..."
 ```
 
-`priority:P0` for anything exploitable in a shipped build or a committed secret.
-`priority:P1` for hardening gaps and misleading security documentation.
-Never `P2`/`P3` for a real credential exposure.
+Use the concrete evidence threshold and severity table in `process.md`
+(Audits). Confirmed credential exposure/compromise is P0; a reachable security
+failure requiring a release blocker is P1. A hardening suggestion or a wording
+change is not automatically P1: demonstrate its threat and supported conditions.
+Never P2/P3 for a real credential exposure. Record unrelated P2/P3 in Backlog;
+do not use them to extend the work batch or reopen an audit. A regression
+introduced by the reviewed change keeps its owning issue open until resolved.
 
 State the concrete attack or exposure path. "Could be more secure" is not a
 finding.
