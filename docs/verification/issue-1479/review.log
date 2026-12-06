@@ -1,0 +1,14 @@
+Fresh independent reviewer: /root/review_deps_1479
+PR: 1480; issue: 1479
+Reviewed head: 65ceea5912011254d9cc41a7d65b1761a7acb997
+Reviewed tree: fd0bffd3cfef8d84acb9220105feffefa7af24c7
+Baseline: 9c53c4c31667de115a37f7ff7d18d47af9640011
+
+Verdict: no actionable current-change findings.
+Read maintainer policy, review brief, actual issue/PR and complete five-file final diff. Confirmed declared/locked Dart 3.13 and Flutter 3.47 floors, app version, lint 11.0.0 and agreement of lint bound/Dependabot ignore.
+Independently fetched live pub.dev version/publisher metadata and downloaded all three archives in memory; identities, environments and SHA-256 match lock/provenance. Deferred lint 11.1 requires Dart ^3.14.0.
+Compared upstream sources: go_router delta is Dartdoc only; reviewed Material scrim/dialog/drawer, tooltip and other executable deltas against callers/themes. Migration notes accurately describe changed defaults.
+Ran git diff --exit-code baseline HEAD for lib/test/tool/scripts/bricks/native platform trees/analysis_options/.github/flutter-version: unchanged. Inspected workflow triggers: full CI/Strip cover dependency changes; no native-plugin build trigger for these two pure-Dart package updates.
+Used gh, Git, rg, Python metadata/archive assertions and upstream source comparisons. No edits/issues/full-suite repeats. Current-head CI still running at review time. Scoped review does not establish device/native-build/broad dependency-security guarantees; required gates/post-merge acceptance are separate.
+
+Parent inspection: final five-file diff, SDK/lint/lock constraints, official metadata/archive hashes and documentation content inspected directly. No screenshots produced or relayed.

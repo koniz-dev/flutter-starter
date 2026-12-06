@@ -1,0 +1,38 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZZg",
+      "name": "type:task",
+      "description": "Chore, refactor, docs, or tooling work with no new capability",
+      "color": "c5def5"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+      "name": "epic:tooling-ci",
+      "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1479,
+  "state": "OPEN"
+}

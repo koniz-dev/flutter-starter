@@ -1,0 +1,8 @@
+Post-merge G3 independent reviewer: /root/review_deps_1479
+Merged commit: 95d99d576bbdcd565068f8fca3ccdcfb68c992fd
+Merged/reviewed tree: fd0bffd3cfef8d84acb9220105feffefa7af24c7
+Result: no actionable scoped dependency-security findings.
+
+Verified Git identity/tree/diff/status, clean checkout and equality with reviewed tree. Python assertions against merged lock/provenance confirm only go_router 18.1.5 and material_ui 1.12.0 change, no transitive upgrades, lint11.0.0 retained, Dart3.13/Flutter3.47 floors and lint bound/ignore consistent. Versions/hashes match independently verified official publishers, metadata and downloaded archives from pre-merge review. Package manifests introduce no native plugin/new dependency boundary. Router delta is documentation only; Material UI changes/defaults inspected against callers. No application auth/session/storage/network implementation changes. Inspected merged refs/deliverable/epic logs and successful full audit on the identical tree.
+No files edited or unchanged full suite repeated.
+Limit: changed dependency boundary/archive provenance only, not broad vulnerability absence, native builds or device behavior. Post-merge acceptance and release verification remain separate.

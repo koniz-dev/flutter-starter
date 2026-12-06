@@ -1,0 +1,16 @@
+commit 95d99d576bbdcd565068f8fca3ccdcfb68c992fd
+Author:     Nguyễn Anh Kiệt <84920219+koniz-dev@users.noreply.github.com>
+AuthorDate: Mon Dec 7 00:28:09 2026 +0700
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Dec 7 00:28:09 2026 +0700
+
+    fix(deps): update runtime packages while retaining Dart 3.13 (#1480)
+
+    Refs koniz-dev/flutter-starter#1479
+
+ .github/dependabot.yml                          |  6 ++++++
+ docs/guides/flutter-sdk-policy.md               | 12 ++++++++++++
+ docs/guides/migration/upgrading-this-starter.md | 20 +++++++++++++++++++-
+ pubspec.lock                                    |  8 ++++----
+ pubspec.yaml                                    |  7 ++++---
+ 5 files changed, 45 insertions(+), 8 deletions(-)

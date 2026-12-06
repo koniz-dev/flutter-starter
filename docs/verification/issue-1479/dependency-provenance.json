@@ -1,0 +1,41 @@
+[
+  {
+    "package": "go_router",
+    "version": "18.1.5",
+    "environment": {
+      "sdk": "^3.12.0",
+      "flutter": ">=3.44.0"
+    },
+    "publisher": {
+      "publisherId": "flutter.dev"
+    },
+    "verified_archive_sha256": "63582ac4bb8a81800633d3db895d1435adc3dfae5972da9830fb6cd21cd0b35a",
+    "archive_bytes": 341944
+  },
+  {
+    "package": "material_ui",
+    "version": "1.12.0",
+    "environment": {
+      "sdk": "^3.13.0",
+      "flutter": ">=3.47.0"
+    },
+    "publisher": {
+      "publisherId": "flutter.dev"
+    },
+    "verified_archive_sha256": "222670e8b0340f8dd873b21e7a5fcc7fd1872402faa3b21848cd6d96366a3c88",
+    "archive_bytes": 3490465
+  },
+  {
+    "package": "very_good_analysis",
+    "version": "11.0.0",
+    "status": "retained from v6.0.0",
+    "environment": {
+      "sdk": "^3.13.0"
+    },
+    "publisher": {
+      "publisherId": "verygood.ventures"
+    },
+    "verified_archive_sha256": "0bd5eb8d6be76aa0d71e70cbdae6cac8f784f761170568e3c2214a6948c7f6d3",
+    "archive_bytes": 30953
+  }
+]

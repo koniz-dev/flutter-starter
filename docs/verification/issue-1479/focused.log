@@ -1,0 +1,136 @@
+$ flutter test --reporter expanded test/tooling/sdk_floor_test.dart test/tooling/dependabot_config_test.dart
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/sdk_floor_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/sdk_floor_test.dart: ./pubspec.yaml declares the SDK floor its lock needs
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/sdk_floor_test.dart: bricks/feature_clean/hooks/pubspec.yaml declares the SDK floor its lock needs
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/sdk_floor_test.dart: bricks/flutter_starter_setup/hooks/pubspec.yaml declares the SDK floor its lock needs
+00:00 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/sdk_floor_test.dart: the floor check itself accepts a declared floor equal to or above the lock
+00:00 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/sdk_floor_test.dart: the floor check itself names both values when a declared floor is lower
+00:00 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/sdk_floor_test.dart: the floor check itself ignores an SDK the lock does not constrain
+00:00 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/dependabot_config_test.dart: uses the v2 config format
+00:00 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/dependabot_config_test.dart: pub: weekly, minor and patch grouped into one PR
+00:00 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/dependabot_config_test.dart: pub: commit messages pass the Conventional Commits hook
+00:00 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/dependabot_config_test.dart: github-actions: weekly, minor and patch grouped into one PR
+00:00 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/dependabot_config_test.dart: github-actions: commit messages pass the Conventional Commits hook
+00:00 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/dependabot_config_test.dart: the codegen stack has its own group and is excluded from minor-and-patch
+00:00 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/dependabot_config_test.dart: flutter_launcher_icons stays on 0.13.x
+00:00 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/dependabot_config_test.dart: patrol is not bumped apart from the pinned patrol_cli
+00:00 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/dependabot_config_test.dart: Patrol CLI pin matches the supported SDK pair and setup instructions
+00:00 +15: All tests passed!
+
+exit: 0
+
+$ flutter test --reporter expanded test/features/auth/presentation/screens/auth_forms_keyboard_test.dart test/features/tasks/presentation/screens/tasks_list_screen_test.dart test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_forms_keyboard_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_forms_keyboard_test.dart: /login criterion 1: no overflow at 360x640 with a 300px keyboard, before and after a failed submit
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"login","routePath":"login"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+00:02 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen Delete is disabled while a toggle of that task is pending
+00:02 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_forms_keyboard_test.dart: /login criterion 2: no overflow at 640x360, and submit can be scrolled to and hit-tested
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"login","routePath":"login"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+00:02 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen Delete is disabled while a toggle of that task is pending
+00:02 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_forms_keyboard_test.dart: /register criterion 1: no overflow at 360x640 with a 300px keyboard, before and after a failed submit
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"login","routePath":"login"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"register","routePath":"register","previousRouteName":"login","previousRoutePath":"login"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Removed | Context: {"routeName":"login","routePath":"login"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+00:03 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen Delete is disabled while a toggle of that task is pending
+00:03 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen Delete is disabled while a toggle of that task is pending
+00:03 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/auth/presentation/screens/auth_forms_keyboard_test.dart: /register criterion 2: no overflow at 640x360, and submit can be scrolled to and hit-tested
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"login","routePath":"login"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Pushed | Context: {"routeName":"register","routePath":"register","previousRouteName":"login","previousRoutePath":"login"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ #0   LoggingService.info (package:flutter_starter/core/logging/logging_service.dart:194:13)
+│ #1   NavigationLoggingObserver._logNavigation (package:flutter_starter/core/routing/navigation_logging.dart:73:21)
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ 💡 Navigation: Route Removed | Context: {"routeName":"login","routePath":"login"}
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+00:03 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen Delete is disabled while a toggle of that task is pending
+00:03 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen renders its strings from the es ARB, not hardcoded English
+00:03 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen renders its strings from the es ARB, not hardcoded English
+00:03 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen renders its strings from the es ARB, not hardcoded English
+00:03 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen renders its strings from the es ARB, not hardcoded English
+00:03 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen renders its strings from the es ARB, not hardcoded English
+00:03 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should show add task dialog when FAB is tapped
+00:04 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should show add task dialog when FAB is tapped
+00:04 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should show add task dialog when FAB is tapped
+00:04 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should display error message when error occurs
+00:04 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should display error message when error occurs
+00:04 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen a failed create keeps the add dialog open with what the user typed and the failure, and blocks a second tap meanwhile
+00:04 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen a failed create keeps the add dialog open with what the user typed and the failure, and blocks a second tap meanwhile
+00:04 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen a failed create keeps the add dialog open with what the user typed and the failure, and blocks a second tap meanwhile
+00:05 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should refresh flags when refresh button is tapped
+00:05 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen the add dialog fits and Add stays reachable at 640x360, 2.0x text, keyboard up
+00:05 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen the add dialog fits and Add stays reachable at 640x360, 2.0x text, keyboard up
+00:05 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should clear all overrides when confirmed
+00:05 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen the add dialog fits and Add stays reachable at 640x360, 3.0x text, keyboard up
+00:05 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen the clear-all dialog keeps Clear reachable at 3.0x text on a 320x568 phone
+00:05 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen the add dialog fits and Add stays reachable at 320x568, 3.0x text, keyboard up
+00:05 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen the add dialog fits and Add stays reachable at 320x568, 3.0x text, keyboard up
+00:05 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should toggle flag when switch is tapped
+00:05 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen a successful create closes the add dialog
+00:05 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen unmounting mid-override does not touch ref after dispose
+00:05 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should toggle task completion when checkbox is tapped
+00:05 +31: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should retry when retry button is tapped
+00:05 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should retry when retry button is tapped
+00:06 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should retry when retry button is tapped
+00:06 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should retry when retry button is tapped
+00:06 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should handle pull-to-refresh
+00:06 +36: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should display flag description when available
+00:06 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should disable refresh button when loading
+00:06 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: FeatureFlagsDebugScreen should display source chip for each flag
+00:06 +39: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should display completed and incomplete tasks separately
+00:06 +40: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should display completed and incomplete tasks separately
+00:06 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/feature_flags/presentation/screens/feature_flags_debug_screen_test.dart: (tearDownAll)
+00:06 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should handle error retry button
+00:06 +42: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should handle canceling add task dialog
+00:06 +43: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should display task with description
+00:06 +44: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should display task without description
+00:06 +45: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should display completed task with strikethrough
+00:06 +46: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should create task with description in dialog
+00:07 +47: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen should validate title in add task dialog
+00:07 +48: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen rejects a whitespace-only title in add task dialog
+00:07 +49: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen mutation races and refresh double-tapping a checkbox toggles exactly once
+00:07 +50: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen mutation races and refresh the checkbox stays disabled while the reload after a toggle is in flight
+00:07 +51: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen mutation races and refresh a failed mutation keeps the loaded list on screen
+00:07 +52: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen mutation races and refresh pull-to-refresh works in the empty state
+00:07 +53: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen mutation races and refresh pull-to-refresh works in the error state
+00:07 +54: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen date rendering every task row renders its createdAt using the screen locale
+00:07 +55: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen date rendering the date is rendered, not the raw DateTime.toString()
+00:07 +56: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen date rendering Vietnamese task dates use the resolved screen locale
+00:07 +57: /Users/nguyenanhkiet/Playground/flutter-starter/test/features/tasks/presentation/screens/tasks_list_screen_test.dart: TasksListScreen date rendering a row without a description still shows its date
+00:08 +58: All tests passed!
+
+exit: 0

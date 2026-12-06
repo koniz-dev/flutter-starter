@@ -1,0 +1,12 @@
+{
+  "pid": 30401,
+  "started": "2026-12-06T16:47:04.393106+00:00",
+  "head": "65ceea5912011254d9cc41a7d65b1761a7acb997",
+  "tree": "fd0bffd3cfef8d84acb9220105feffefa7af24c7",
+  "command": "./scripts/dev/audit_template.sh --ci --seed 1479",
+  "exit_code": 143,
+  "finished": "2026-12-06T16:53:36.745110+00:00",
+  "final_head": "65ceea5912011254d9cc41a7d65b1761a7acb997",
+  "tracked_status": "",
+  "interruption_reason": "No space left on device while creating fixtures; run stopped, no source/test gate relaxed"
+}

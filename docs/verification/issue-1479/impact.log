@@ -1,0 +1,50 @@
+$ rg -n go_router|material_ui|very_good_analysis|3\.47|3\.13 README.md CONTRIBUTING.md CLAUDE.md pubspec.yaml docs/guides/flutter-sdk-policy.md docs/guides/migration/upgrading-this-starter.md .github/dependabot.yml
+pubspec.yaml:8:  sdk: ^3.13.0
+pubspec.yaml:9:  flutter: '>=3.47.0'
+pubspec.yaml:47:  go_router: ^18.1.5
+pubspec.yaml:60:  material_ui: ^1.12.0
+pubspec.yaml:120:  very_good_analysis: ">=11.0.0 <11.1.0"
+docs/guides/flutter-sdk-policy.md:42:`very_good_analysis` stays within `>=11.0.0 <11.1.0`, with 11.0.0 in the
+docs/guides/flutter-sdk-policy.md:44:declared Dart floor remains 3.13. Both the pubspec and lockfile keep that floor;
+CLAUDE.md:158:- Riverpod for DI and state; `very_good_analysis` lint rules.
+docs/guides/migration/upgrading-this-starter.md:118:This patch updates `go_router` to 18.1.5 and `material_ui` to 1.12.0. The tested
+docs/guides/migration/upgrading-this-starter.md:119:Flutter 3.50.1 / Dart 3.14.0 SDK, declared Dart 3.13 / Flutter 3.47 dependency
+docs/guides/migration/upgrading-this-starter.md:122:`very_good_analysis` remains locked at 11.0.0, with its version range restricted
+docs/guides/migration/upgrading-this-starter.md:124:committed graph continues to match the declared Dart 3.13 floor. Dependabot
+docs/guides/migration/upgrading-this-starter.md:129:`material_ui` 1.12.0 changes the default Material 3 dialog, modal-sheet and drawer
+docs/guides/migration/upgrading-this-starter.md:229:   from `material_ui` and `cupertino_ui`, which are new dependencies, not
+docs/guides/migration/upgrading-this-starter.md:237:     material_ui: ^1.11.0
+docs/guides/migration/upgrading-this-starter.md:255:The starter imports Material widgets from `package:material_ui/material_ui.dart`
+docs/guides/migration/upgrading-this-starter.md:262:`MaterialApp`, add `...GlobalMaterialLocalizations.delegates` from `material_ui`;
+docs/guides/migration/upgrading-this-starter.md:276:import 'package:material_ui/material_ui.dart';
+docs/guides/migration/upgrading-this-starter.md:301:- **Freezed no longer accepts `final` on a constructor parameter.** Dart 3.13
+CONTRIBUTING.md:22:- Flutter SDK **>=3.47.0**, with the exact tested release from [`.github/flutter-version`](.github/flutter-version) for contribution gates. Install that release and run `./scripts/dev/check_flutter_version.sh`; the [SDK policy](docs/guides/flutter-sdk-policy.md) covers local setup, the separate latest-stable canary and upgrades.
+CONTRIBUTING.md:23:- Dart SDK **>=3.13.0** (bundled with Flutter)
+CONTRIBUTING.md:196:- Use `very_good_analysis` linting rules (already configured)
+README.md:15:[![Flutter 3.47+](https://img.shields.io/badge/Flutter-3.47%2B-02569B?logo=flutter)](https://docs.flutter.dev/)
+README.md:17:[![very_good_analysis](https://img.shields.io/badge/style-very__good__analysis-B22C89)](https://pub.dev/packages/very_good_analysis)
+README.md:51:  analysis with `very_good_analysis`, and the full host test suite under a
+README.md:68:`pubspec.lock` is resolved on the tested Flutter release. On another 3.47+
+README.md:99:| **Routing** | go_router with signed-in and signed-out guards and a not-found screen | [Routing](docs/guides/features/routing-guide.md) |
+README.md:112:| Framework | Flutter 3.47+, Dart 3.13+ |
+README.md:114:| Navigation | go_router 18 |
+README.md:120:| Tooling | very_good_analysis, fastlane, GitHub Actions |
+README.md:141:- format, and `flutter analyze` with `very_good_analysis`;
+.github/dependabot.yml:56:      # 11.1+ requires Dart 3.14, while the declared floor remains Dart 3.13.
+.github/dependabot.yml:60:      - dependency-name: very_good_analysis
+
+exit: 0
+
+$ git diff v6.0.0 -- lib test tool bricks scripts
+
+exit: 0
+
+$ git diff v6.0.0 --stat
+ .github/dependabot.yml                          |  6 ++++++
+ docs/guides/flutter-sdk-policy.md               | 12 ++++++++++++
+ docs/guides/migration/upgrading-this-starter.md | 20 +++++++++++++++++++-
+ pubspec.lock                                    |  8 ++++----
+ pubspec.yaml                                    |  7 ++++---
+ 5 files changed, 45 insertions(+), 8 deletions(-)
+
+exit: 0

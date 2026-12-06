@@ -1,0 +1,46 @@
+  
+  rsync(36466): error: test/features/tasks/presentation/screens/.task_id_encoding_test.dart.nhoBS6RmM7: move_file: test/features/tasks/presentation/screens/task_id_encoding_test.dart: No space left on device
+  rsync(36463): error: unexpected end of file
+  rsync(36463): error: unexpected end of file
+  /private/var/folders/pt/95h6qj2s155fz6f9vsk5gfkw0000gn/T/tmp.0LCqpTyfV9/.git: No space left on device
+  fatal: not a git repository (or any of the parent directories): .git
+  stdout: 
+  stderr: test/tooling/audit_template_hash_tool_test.dart: Write failed: No space left on device
+  test/tooling/build_all_analyze_size_test.dart: Can't create 'test/tooling/build_all_analyze_size_test.dart': No space left on device
+  stderr: test/tooling/audit_template_hash_tool_test.dart: Write failed: No space left on device
+  test/tooling/build_all_analyze_size_test.dart: Can't create 'test/tooling/build_all_analyze_size_test.dart': No space left on device
+  test/tooling/check_env_assets_test.dart: Can't create 'test/tooling/check_env_assets_test.dart': No space left on device
+  test/tooling/build_all_analyze_size_test.dart: Can't create 'test/tooling/build_all_analyze_size_test.dart': No space left on device
+  test/tooling/check_env_assets_test.dart: Can't create 'test/tooling/check_env_assets_test.dart': No space left on device
+  test/tooling/ci_clean_tree_test.dart: Can't create 'test/tooling/ci_clean_tree_test.dart': No space left on device
+  test/tooling/check_env_assets_test.dart: Can't create 'test/tooling/check_env_assets_test.dart': No space left on device
+  test/tooling/ci_clean_tree_test.dart: Can't create 'test/tooling/ci_clean_tree_test.dart': No space left on device
+  test/tooling/ci_coverage_gate_test.dart: Can't create 'test/tooling/ci_coverage_gate_test.dart': No space left on device
+  test/tooling/ci_clean_tree_test.dart: Can't create 'test/tooling/ci_clean_tree_test.dart': No space left on device
+  test/tooling/ci_coverage_gate_test.dart: Can't create 'test/tooling/ci_coverage_gate_test.dart': No space left on device
+  test/tooling/ci_doc_tests_cover_markdown_readers_test.dart: Can't create 'test/tooling/ci_doc_tests_cover_markdown_readers_test.dart': No space left on device
+  test/tooling/ci_coverage_gate_test.dart: Can't create 'test/tooling/ci_coverage_gate_test.dart': No space left on device
+  test/tooling/ci_doc_tests_cover_markdown_readers_test.dart: Can't create 'test/tooling/ci_doc_tests_cover_markdown_readers_test.dart': No space left on device
+  test/tooling/ci_gate_steps_enforced_test.dart: Can't create 'test/tooling/ci_gate_steps_enforced_test.dart': No space left on device
+  test/tooling/ci_doc_tests_cover_markdown_readers_test.dart: Can't create 'test/tooling/ci_doc_tests_cover_markdown_readers_test.dart': No space left on device
+  test/tooling/ci_gate_steps_enforced_test.dart: Can't create 'test/tooling/ci_gate_steps_enforced_test.dart': No space left on device
+  test/tooling/ci_generated_code_check_test.dart: Can't create 'test/tooling/ci_generated_code_check_test.dart': No space left on device
+  test/tooling/ci_gate_steps_enforced_test.dart: Can't create 'test/tooling/ci_gate_steps_enforced_test.dart': No space left on device
+  test/tooling/ci_generated_code_check_test.dart: Can't create 'test/tooling/ci_generated_code_check_test.dart': No space left on device
+  test/tooling/ci_random_order_test.dart: Can't create 'test/tooling/ci_random_order_test.dart': No space left on device
+  test/tooling/ci_generated_code_check_test.dart: Can't create 'test/tooling/ci_generated_code_check_test.dart': No space left on device
+  test/tooling/ci_random_order_test.dart: Can't create 'test/tooling/ci_random_order_test.dart': No space left on device
+  test/tooling/claude_md_checks_table_test.dart: Can't create 'test/tooling/claude_md_checks_table_test.dart': No space left on device
+  test/tooling/ci_random_order_test.dart: Can't create 'test/tooling/ci_random_order_test.dart': No space left on device
+  test/tooling/claude_md_checks_table_test.dart: Can't create 'test/tooling/claude_md_checks_table_test.dart': No space left on device
+  test/tooling/commit_msg_hook_test.dart: Can't create 'test/tooling/commit_msg_hook_test.dart': No space left on device
+  test/tooling/claude_md_checks_table_test.dart: Can't create 'test/tooling/claude_md_checks_table_test.dart': No space left on device
+  test/tooling/commit_msg_hook_test.dart: Can't create 'test/tooling/commit_msg_hook_test.dart': No space left on device
+  test/tooling/coverage_helper_cleanup_test.dart: Can't create 'test/tooling/coverage_helper_cleanup_test.dart': No space left on device
+  test/tooling/commit_msg_hook_test.dart: Can't create 'test/tooling/commit_msg_hook_test.dart': No space left on device
+  test/tooling/coverage_helper_cleanup_test.dart: Can't create 'test/tooling/coverage_helper_cleanup_test.dart': No space left on device
+  test/tooling/coverage_helper_imports_every_library_test.dart: Can't create 'test/tooling/coverage_helper_imports_every_library_test.dart': No space left on device
+  test/tooling/coverage_helper_cleanup_test.dart: Can't create 'test/tooling/coverage_helper_cleanup_test.dart': No space left on device
+  test/tooling/coverage_helper_imports_every_library_test.dart: Can't create 'test/tooling/coverage_helper_imports_every_library_test.dart': No space left on device
+  test/tooling/coverage_threshold_fail_closed_test.dart: Can't create 'test/tooling/coverage_threshold_fail_closed_test.dart': No space left on device
+Run was stopped after these environment failures; final complete audit is audit.log.

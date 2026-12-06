@@ -1,0 +1,1 @@
+The initial three-package lock failed sdk_floor_test: declared Dart 3.13, locked Dart 3.14. Its full audit was deliberately stopped after that reproduced failure (exit 143), not claimed complete. User selected deferral of lint 11.1. Final scope changes only two runtime package versions and retains declared/locked Dart 3.13 plus lint 11.0.0; no source/test lint migration remains.

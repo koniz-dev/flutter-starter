@@ -1,0 +1,22 @@
+{
+  "reason": "Recover local gate after No space left on device",
+  "removed": "/Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/sdk-350/flutter/bin/cache/artifacts",
+  "kind": "Regenerable engine artifacts in an unused agent SDK scratch checkout",
+  "removed_kib": 2501536,
+  "free_bytes_before": 373432320,
+  "free_bytes_after": 2935508992,
+  "active_sdk_preserved": "/Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/sdk-3501/flutter",
+  "global_sdk_preserved": "/usr/local/Caskroom/flutter/3.47.0/flutter",
+  "source_and_evidence_preserved": true,
+  "timestamp": "2026-12-06T16:54:43.052701+00:00",
+  "additional_cleanup": {
+    "path": "/Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/sdk-350/flutter",
+    "kind": "Unused clean agent-only SDK checkout, no modified files or active processes",
+    "removed_kib": 1395732
+  },
+  "free_bytes_before_retry": 4434489344,
+  "environment_recheck": "7 tests passed: format readonly and ARB stripping",
+  "active_sdk_git_commit_verified": "ae9b586f34a8443573f82ef57c3bf914a908cbf7",
+  "runner_sdk_pinned_internally": true,
+  "accidental_global_sdk_lock_drift_restored": true
+}

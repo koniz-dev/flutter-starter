@@ -1,0 +1,13 @@
+{
+  "pid": 6334,
+  "started": "2026-12-06T16:29:10.715248+00:00",
+  "head": "9f1c5069fa5c630178d769582c6bb496f9d5c8fe",
+  "tree": "58db5535628c54d0190f9c31542ad002fab0294a",
+  "command": "./scripts/dev/audit_template.sh --ci --seed 1479",
+  "exit_code": 143,
+  "finished": "2026-12-06T16:37:10.549001+00:00",
+  "final_head": "9f1c5069fa5c630178d769582c6bb496f9d5c8fe",
+  "tracked_status": "",
+  "interruption_reason": "Stopped after a reproduced sdk_floor_test failure; awaiting scope decision, not a completed full-suite verdict",
+  "interrupted_at": "2026-12-06T16:37:10.838804+00:00"
+}

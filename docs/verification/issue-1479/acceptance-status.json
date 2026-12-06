@@ -1,0 +1,11 @@
+{
+  "pid": 77618,
+  "started": "2026-12-06T17:28:35.580831+00:00",
+  "head": "95d99d576bbdcd565068f8fca3ccdcfb68c992fd",
+  "tree": "fd0bffd3cfef8d84acb9220105feffefa7af24c7",
+  "command": "M/scripts/run_acceptance.sh 1479 --no-goldens",
+  "exit_code": 0,
+  "finished": "2026-12-06T17:37:12.659586+00:00",
+  "final_head": "95d99d576bbdcd565068f8fca3ccdcfb68c992fd",
+  "tracked_status": ""
+}

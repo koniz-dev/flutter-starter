@@ -1,0 +1,39 @@
+{
+  "quality": {
+    "passed": 5160,
+    "skipped": 16,
+    "seed": 3309655350,
+    "covered_lines": 5832,
+    "total_lines": 5980,
+    "coverage_percent": 97.52
+  },
+  "strip": [
+    {
+      "job": "Strip both-samples-removed + analyze + test",
+      "passed": 4421,
+      "skipped": 21
+    },
+    {
+      "job": "Strip tasks-removed + analyze + test",
+      "passed": 4677,
+      "skipped": 22
+    },
+    {
+      "job": "Strip feature-flags-removed + analyze + test",
+      "passed": 4843,
+      "skipped": 21
+    },
+    {
+      "job": "Strip renamed-both + analyze + test",
+      "passed": 4405,
+      "skipped": 34
+    },
+    {
+      "job": "Strip keep-samples + analyze + test",
+      "passed": 5047,
+      "skipped": 17
+    }
+  ],
+  "all_pr_checks": 9,
+  "pr_head": "65ceea5912011254d9cc41a7d65b1761a7acb997"
+}

@@ -1,0 +1,24 @@
+{
+  "declared_dart_floor": "^3.13.0",
+  "locked_dart_floor": ">=3.13.0 <4.0.0",
+  "flutter_floor": ">=3.47.0",
+  "app_version": "1.0.0+1",
+  "all_floors_and_app_version_unchanged": true,
+  "tested_sdk": "Flutter 3.50.1 / Dart 3.14.0",
+  "changed_packages": {
+    "material_ui": [
+      "1.11.1",
+      "1.12.0"
+    ],
+    "go_router": [
+      "18.1.4",
+      "18.1.5"
+    ]
+  },
+  "transitive_changes": [],
+  "retained_lint": "11.0.0",
+  "lint_constraint": ">=11.0.0 <11.1.0",
+  "deferred_lint": "11.1.0 requires Dart 3.14",
+  "production_test_tool_generator_sources_identical_to_baseline": true,
+  "user_decision": "Explicit option 1: preserve Dart 3.13, defer lint 11.1, release v6.0.1"
+}

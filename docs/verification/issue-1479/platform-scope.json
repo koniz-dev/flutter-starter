@@ -1,0 +1,9 @@
+{
+  "scope": "Two pure-Dart/runtime dependency updates, lint bound/Dependabot ignore, SDK/migration docs and release marker",
+  "no_broad_audit": true,
+  "independent_review": "Required: dependency/config surface",
+  "G3": "Scoped dependency provenance/changed-boundary review required",
+  "native_build": "Not triggered: no native plugins, native files or Android toolchain changes",
+  "goldens": "No screenshot criterion; widget tests cover asserted behavior, dependency visual defaults documented for adopter baseline review",
+  "sources": "lib/test/tool/bricks/scripts match v6.0.0; initial lint-specific changes removed"
+}

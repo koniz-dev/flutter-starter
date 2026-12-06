@@ -1,0 +1,35 @@
+Quality gate	Analyze code	2026-12-06T17:15:37.8343886Z No issues found! (ran in 16.6s)
+Quality gate	Run tests (random order)	2026-12-06T17:15:38.9824760Z echo "Test order seed: ${seed:-unknown}"
+Quality gate	Run tests (random order)	2026-12-06T17:15:38.9825085Z echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	Run tests (random order)	2026-12-06T17:15:55.2241500Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title reads the active localization
+Quality gate	Run tests (random order)	2026-12-06T17:15:55.3724623Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in vi_VN
+Quality gate	Run tests (random order)	2026-12-06T17:15:55.4410105Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in en_US
+Quality gate	Run tests (random order)	2026-12-06T17:15:55.6800469Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in es_ES
+Quality gate	Run tests (random order)	2026-12-06T17:15:55.7361770Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in ar_SA
+Quality gate	Run tests (random order)	2026-12-06T17:15:57.5937133Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=true on 2025-12-31
+Quality gate	Run tests (random order)	2026-12-06T17:15:57.6419563Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=true on 2024-2-29
+Quality gate	Run tests (random order)	2026-12-06T17:15:57.6535937Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=false on 2024-1-15
+Quality gate	Run tests (random order)	2026-12-06T17:15:57.6560720Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=true on 2024-1-15
+Quality gate	Run tests (random order)	2026-12-06T17:15:57.6579195Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=false on 2025-12-31
+Quality gate	Run tests (random order)	2026-12-06T17:15:57.6597512Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=false on 2024-2-29
+Quality gate	Run tests (random order)	2026-12-06T17:16:00.2242537Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_dst_test.dart: endOfDay includes the last microsecond on 23 and 25 hour DST days
+Quality gate	Run tests (random order)	2026-12-06T17:16:32.4238756Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fitted image preserves decorative=false semantics
+Quality gate	Run tests (random order)	2026-12-06T17:16:32.4649030Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit BoxFit.contain controls actual painted child geometry
+Quality gate	Run tests (random order)	2026-12-06T17:16:32.4974694Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+Quality gate	Run tests (random order)	2026-12-06T17:16:32.5293160Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fitted image preserves decorative=true semantics
+Quality gate	Run tests (random order)	2026-12-06T17:16:32.5641217Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit BoxFit.cover controls actual painted child geometry
+Quality gate	Run tests (random order)	2026-12-06T17:17:08.1191817Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/docs/lib_doc_snippets_test.dart: the extractor reads a marked block and skips unmarked ones
+Quality gate	Run tests (random order)	2026-12-06T17:17:08.3739699Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: every // compile doc example in lib/ analyzes with no error or warning
+Quality gate	Run tests (random order)	2026-12-06T17:17:08.3764566Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: lib/core/performance/performance_usecase_mixin.dart has a compiled example that overrides performanceService
+Quality gate	Run tests (random order)	2026-12-06T17:17:08.3777016Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: lib/core/performance/performance_repository_mixin.dart has a compiled example that overrides performanceService
+Quality gate	Run tests (random order)	2026-12-06T17:18:59.8687706Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scaffold_load_order_test.dart: provider generation parity: $TEST_DIR/${FEATURE_NAME}_provider_test.dart
+Quality gate	Run tests (random order)	2026-12-06T17:18:59.8712291Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scaffold_load_order_test.dart: provider generation parity: $BASE_DIR/presentation/providers/${FEATURE_NAME}_provider.dart
+Quality gate	Run tests (random order)	2026-12-06T17:19:03.6894235Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scaffold_load_order_test.dart: generated provider passes its session and overlapping-load tests
+Quality gate	Run tests (random order)	2026-12-06T17:21:11.8096886Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/create_feature_preflight_test.dart: dangling test feature link is refused before any generation
+Quality gate	Run tests (random order)	2026-12-06T17:21:11.8268804Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/create_feature_preflight_test.dart: dangling lib feature link is refused before any generation
+Quality gate	Run tests (random order)	2026-12-06T17:27:25.3698971Z 🎉 5160 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-06T17:27:25.5191341Z Test order seed: 3309655350
+Quality gate	Enforce minimum coverage	2026-12-06T17:27:25.5235605Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	Enforce minimum coverage	2026-12-06T17:27:25.5494634Z   Total lines: 5980
+Quality gate	Enforce minimum coverage	2026-12-06T17:27:25.5494909Z   Covered lines: 5832
+Quality gate	Enforce minimum coverage	2026-12-06T17:27:25.5495131Z   Coverage: 97.52%

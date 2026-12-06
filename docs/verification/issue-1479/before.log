@@ -1,0 +1,14 @@
+03:54 +643 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart: a strip of feature flags only in a tree without the strip tool is skipped with a notice
+03:54 +643 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/sdk_floor_test.dart: ./pubspec.yaml declares the SDK floor its lock needs [E]
+  Expected: empty
+    Actual: ['dart: declared 3.13.0, lock needs 3.14.0']
+  Raise environment: in ./pubspec.yaml to what pubspec.lock 's sdks: block says
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/sdk_floor_test.dart 67:7               main.<fn>
+
+03:55 +644 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart: a strip of feature flags only in a tree without the strip tool is skipped with a notice
+03:55 +645 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/setup_brick_strip_skip_test.dart: a strip of feature flags only in a tree without the strip tool is skipped with a notice
+
+Audit stopped after this failure; remaining suite not claimed verified.
