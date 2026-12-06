@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [The renamed project smoke verifies localized titles after stripping](https://github.com/koniz-dev/flutter-starter/issues/1472): the obsolete literal-title grep is replaced by actual app-title tests for all four locales and the localization callback. The post-strip analyzer and full test suite run again.
+
 - [Generated feature state follows the newest load](https://github.com/koniz-dev/flutter-starter/issues/1468): Bash, PowerShell and Mason notifiers reject older successes and failures within a session, so an older completion also cannot end a newer pending load. Generated tests cover overlap, session reset and disposal. Previously generated slices need the request-token guard added to their notifier.
 
 - [HTTP cache clear waits for complete earlier mutations](https://github.com/koniz-dev/flutter-starter/issues/1467): body, timestamp and index writes now share the mutation queue with clear, no-store eviction and legacy purge. An older write can no longer recreate an entry after clear finishes; newer post-clear writes still cache normally.
