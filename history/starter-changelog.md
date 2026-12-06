@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-06
+
+This major release includes the fixes accumulated since v5.0.3 and removes unused public APIs.
+Read the [v6 migration guide](https://github.com/koniz-dev/flutter-starter/blob/v6.0.0/docs/guides/migration/upgrading-this-starter.md#v503-to-v600) before upgrading an existing app.
+The exact tested SDK is Flutter 3.50.1 / Dart 3.14.0. Your app version remains yours.
+
 ### Breaking
 
 - [`ApiClient` no longer takes `secureStorageService`, and `iStorageServiceProvider` is removed](https://github.com/koniz-dev/flutter-starter/issues/1457): neither was read. `ApiClient`'s token store is `authInterceptor.tokenStore`, and nothing in `lib/` consumed `iStorageServiceProvider`. Drop the `secureStorageService:` argument where you construct `ApiClient`. Replace a read or override of `iStorageServiceProvider` with `storageServiceProvider`, or with `keyValueStoreProvider` for preferences.
