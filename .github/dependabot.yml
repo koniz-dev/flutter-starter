@@ -53,6 +53,12 @@ updates:
           - json_annotation
           - json_serializable
     ignore:
+      # 11.1+ requires Dart 3.14, while the declared floor remains Dart 3.13.
+      # Keep lint updates within 11.0.x and its committed 11.0.0 lock.
+      # Lift this when intentionally migrating the declared SDK floor,
+      # not through an automatic minimum-version bump. See the SDK policy.
+      - dependency-name: very_good_analysis
+        versions: [">=11.1.0"]
       # `patrol` must move together with the `patrol_cli` version pinned in
       # .github/workflows/e2e-android.yml (see the compatibility table linked
       # there); a lone bump makes the CLI abort before any test runs. Bump

@@ -3,7 +3,7 @@
 This guide helps you upgrade your Flutter starter project to newer versions and
 handle breaking changes.
 
-**Starter version:** v6.0.0
+**Starter version:** v6.0.1
 
 That line records which release of the starter this copy of the template came
 from. It is not your app's version (`version:` in `pubspec.yaml` is yours), and
@@ -112,6 +112,24 @@ flutter analyze
 ```
 
 ## Breaking Changes by Version
+
+### v6.0.0 to v6.0.1
+
+This patch updates `go_router` to 18.1.5 and `material_ui` to 1.12.0. The tested
+Flutter 3.50.1 / Dart 3.14.0 SDK, declared Dart 3.13 / Flutter 3.47 dependency
+floors and app version are unchanged.
+
+`very_good_analysis` remains locked at 11.0.0, with its version range restricted
+to `>=11.0.0 <11.1.0`. Lint 11.1.0 requires Dart 3.14 and is deferred so the
+committed graph continues to match the declared Dart 3.13 floor. Dependabot
+ignores 11.1+ proposals until an intentional SDK-floor migration. No lint rule
+is disabled and no application API migration is required. See the
+[SDK policy](../flutter-sdk-policy.md).
+
+`material_ui` 1.12.0 changes the default Material 3 dialog, modal-sheet and drawer
+scrim fallback from 54% to 32% opacity using `ColorScheme.scrim`, and exposes
+drawers with dialog semantics. Review your own visual/semantics baselines if
+they assert those defaults. The starter does not override the new defaults.
 
 ### v5.0.3 to v6.0.0
 

@@ -37,6 +37,18 @@ entries. Switch to the tested release before deciding whether a lock diff is a
 project change. Do not commit an accidental downgrade or revert an intentional
 SDK migration into an unrelated feature.
 
+## Lint package compatibility
+
+`very_good_analysis` stays within `>=11.0.0 <11.1.0`, with 11.0.0 in the
+committed lockfile. Version 11.1.0 requires Dart 3.14 and is deferred while the
+declared Dart floor remains 3.13. Both the pubspec and lockfile keep that floor;
+the pinned contribution SDK remains Flutter 3.50.1 / Dart 3.14.0.
+
+Dependabot ignores lint version proposals at 11.1.0 and above. When intentionally
+raising the declared SDK floor, review the lint migration, update the version
+range and matching ignore entry together, and run the normal gates. See the
+[patch migration notes](migration/upgrading-this-starter.md#v600-to-v601).
+
 ## Latest stable compatibility
 
 [`latest-stable.yml`](../../.github/workflows/latest-stable.yml) intentionally
