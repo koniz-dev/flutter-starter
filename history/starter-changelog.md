@@ -25,6 +25,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [Remaining P3 findings from the December audit](https://github.com/koniz-dev/flutter-starter/issues/1469):
+  - Bash feature scaffolding refuses dangling lib/test feature links before generating files.
+  - The LazyLoader example is valid, compiled Dart and points deferred libraries to the static-import helper.
+  - forceGC and clearCaches document their actual diagnostic/no-op behavior, retaining compatibility.
+  - AccessibleImage applies an explicit fit with clipping while preserving default sizing and alt/decorative semantics.
+  - endOfDay includes the calendar day's last microsecond for UTC/local and DST days.
+
 - [The renamed project smoke verifies localized titles after stripping](https://github.com/koniz-dev/flutter-starter/issues/1472): the obsolete literal-title grep is replaced by actual app-title tests for all four locales and the localization callback. The post-strip analyzer and full test suite run again.
 
 - [Generated feature state follows the newest load](https://github.com/koniz-dev/flutter-starter/issues/1468): Bash, PowerShell and Mason notifiers reject older successes and failures within a session, so an older completion also cannot end a newer pending load. Generated tests cover overlap, session reset and disposal. Previously generated slices need the request-token guard added to their notifier.
