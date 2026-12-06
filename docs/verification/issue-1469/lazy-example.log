@@ -1,0 +1,3 @@
+$ dart --enable-asserts --packages=/Users/nguyenanhkiet/Playground/flutter-starter/.dart_tool/package_config.json /Users/nguyenanhkiet/Playground/flutter-starter/.git/codex-issue-work/1469/lazy-example.dart
+
+exit: 0

@@ -1,0 +1,98 @@
+$ git diff HEAD^..HEAD -- lib/core/utils/lazy_loader.dart lib/core/utils/memory_helper.dart lib/core/utils/provider_disposal.dart
+diff --git a/lib/core/utils/lazy_loader.dart b/lib/core/utils/lazy_loader.dart
+index dbbb23972eb..7947f70bcf3 100644
+--- a/lib/core/utils/lazy_loader.dart
++++ b/lib/core/utils/lazy_loader.dart
+@@ -1,22 +1,22 @@
+ import 'dart:async';
+
+-/// Utility for lazy loading and deferred imports
++/// Loads resources on demand and optionally caches their values.
+ ///
+-/// This class helps with lazy loading of features and resources,
+-/// reducing initial app startup time and memory footprint.
++/// For Dart libraries declared with a static deferred import, see
++/// [DeferredImportLoader] and its `loadLibrary` example below.
+ ///
+ /// Example:
+ /// ```dart
+-/// final lazyLoader = LazyLoader<String, Widget>(
+-///   loader: (key) async {
+-///     // Load feature module
+-///     final module = await import('package:app/features/$key.dart');
+-///     return module.createWidget();
+-///   },
+-/// );
++/// // compile
++/// import 'package:flutter_starter/core/utils/lazy_loader.dart';
+ ///
+-/// // Load when needed
+-/// final widget = await lazyLoader.load('feature_name');
++/// Future<void> main() async {
++///   final descriptions = LazyLoader<String, String>(
++///     loader: (key) async => 'Description for $key',
++///   );
++///   final description = await descriptions.load('settings');
++///   assert(description == 'Description for settings');
++/// }
+ /// ```
+ class LazyLoader<K, T> {
+   /// Creates a [LazyLoader] with the given [loader] function
+diff --git a/lib/core/utils/memory_helper.dart b/lib/core/utils/memory_helper.dart
+index e844bff02f9..9caf8a017cd 100644
+--- a/lib/core/utils/memory_helper.dart
++++ b/lib/core/utils/memory_helper.dart
+@@ -15,15 +15,13 @@ class MemoryHelper {
+       ..clearLiveImages();
+   }
+
+-  /// Forces garbage collection (debug only)
++  /// Emits a debug-only memory diagnostic; retained for API compatibility.
+   ///
+-  /// Note: This is only available in debug mode and may not work on all
+-  /// platforms
++  /// This method does not request garbage collection. The runtime manages
++  /// collection; owners must dispose their resources when they are finished.
+   static void forceGC() {
+     if (kDebugMode) {
+-      // Note: Dart doesn't provide direct GC control
+-      // This is a placeholder for future implementation
+-      debugPrint('Memory: Attempting to free memory');
++      debugPrint('Memory diagnostic: garbage collection is runtime-managed');
+     }
+   }
+
+@@ -52,9 +50,9 @@ class MemoryHelper {
+     }
+   }
+
+-  /// Disposes of resources properly
++  /// Clears the image cache and emits the debug-only memory diagnostic.
+   ///
+-  /// Call this when the app is being closed or memory is low
++  /// Resource owners remain responsible for their own disposal.
+   static Future<void> disposeResources() async {
+     clearImageCache();
+     forceGC();
+diff --git a/lib/core/utils/provider_disposal.dart b/lib/core/utils/provider_disposal.dart
+index ea296c3ed04..137877cafe1 100644
+--- a/lib/core/utils/provider_disposal.dart
++++ b/lib/core/utils/provider_disposal.dart
+@@ -68,12 +68,10 @@ class ProviderLifecycleManager {
+     }
+   }
+
+-  /// Clear all provider caches
++  /// Compatibility no-op; leaves provider state and resources unchanged.
+   ///
+-  /// This can help free memory in low-memory situations
+-  static void clearCaches(dynamic container) {
+-    // Riverpod doesn't expose cache clearing directly,
+-    // but we can dispose and recreate if needed
+-    // For now, this is a placeholder for future implementation
+-  }
++  /// Invalidate specific providers through their owner's `ref.invalidate`.
++  /// To end a scope, use [disposeContainer] on a container you own; its owner
++  /// controls whether and when to recreate it.
++  static void clearCaches(dynamic container) {}
+ }

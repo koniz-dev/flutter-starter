@@ -1,0 +1,35 @@
+Quality gate	UNKNOWN STEP	2026-12-06T04:16:50.3008355Z No issues found! (ran in 21.6s)
+Quality gate	UNKNOWN STEP	2026-12-06T04:16:51.6120863Z echo "Test order seed: ${seed:-unknown}"
+Quality gate	UNKNOWN STEP	2026-12-06T04:16:51.6121264Z echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:11.4277127Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title reads the active localization
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:11.5037813Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in vi_VN
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:11.5799538Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in ar_SA
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:11.6418365Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in es_ES
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:11.7521291Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in en_US
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:12.8028496Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=false on 2024-2-29
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:12.8055420Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=true on 2025-12-31
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:12.8074648Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=true on 2024-2-29
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:12.8252411Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=false on 2025-12-31
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:12.8374447Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=false on 2024-1-15
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:12.8491253Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=true on 2024-1-15
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:16.2576910Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/extensions/datetime_dst_test.dart: endOfDay includes the last microsecond on 23 and 25 hour DST days
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:50.9991673Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit BoxFit.cover controls actual painted child geometry
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:51.0431253Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fitted image preserves decorative=false semantics
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:51.0701650Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit BoxFit.contain controls actual painted child geometry
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:51.1041698Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fitted image preserves decorative=true semantics
+Quality gate	UNKNOWN STEP	2026-12-06T04:17:51.1494035Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+Quality gate	UNKNOWN STEP	2026-12-06T04:18:29.7303684Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/docs/lib_doc_snippets_test.dart: the extractor reads a marked block and skips unmarked ones
+Quality gate	UNKNOWN STEP	2026-12-06T04:18:30.0369757Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: every // compile doc example in lib/ analyzes with no error or warning
+Quality gate	UNKNOWN STEP	2026-12-06T04:18:30.0395392Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: lib/core/performance/performance_repository_mixin.dart has a compiled example that overrides performanceService
+Quality gate	UNKNOWN STEP	2026-12-06T04:18:30.0411984Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: lib/core/performance/performance_usecase_mixin.dart has a compiled example that overrides performanceService
+Quality gate	UNKNOWN STEP	2026-12-06T04:20:37.9920063Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scaffold_load_order_test.dart: generated provider passes its session and overlapping-load tests
+Quality gate	UNKNOWN STEP	2026-12-06T04:20:37.9991218Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scaffold_load_order_test.dart: provider generation parity: $BASE_DIR/presentation/providers/${FEATURE_NAME}_provider.dart
+Quality gate	UNKNOWN STEP	2026-12-06T04:20:38.0041417Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scaffold_load_order_test.dart: provider generation parity: $TEST_DIR/${FEATURE_NAME}_provider_test.dart
+Quality gate	UNKNOWN STEP	2026-12-06T04:23:02.0299278Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/create_feature_preflight_test.dart: dangling lib feature link is refused before any generation
+Quality gate	UNKNOWN STEP	2026-12-06T04:23:02.0532142Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/create_feature_preflight_test.dart: dangling test feature link is refused before any generation
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.6058394Z 🎉 5160 tests passed, 16 skipped.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7437893Z Test order seed: 580961597
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7484408Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7744042Z   Total lines: 5980
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7744428Z   Covered lines: 5832
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7744822Z   Coverage: 97.52%

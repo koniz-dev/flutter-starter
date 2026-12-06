@@ -1,0 +1,181 @@
+Quality gate	UNKNOWN STEP	﻿2026-12-06T04:15:04.7662298Z Current runner version: '2.338.2'
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7687517Z ##[group]Runner Image Provisioner
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7688323Z Hosted Compute Agent
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7689029Z Version: 20261111.635
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7690076Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7690837Z Build Date: 2026-11-11T01:49:01Z
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7691466Z Worker ID: {2567cf9b-e804-46e8-a9d2-7b91754004c9}
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7692117Z Region: westus3
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7692654Z Cloud: Azure
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7693166Z ##[endgroup]
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7694700Z ##[group]Operating System
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7695407Z Ubuntu
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7695882Z 26.04.1
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7696422Z LTS
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7696909Z ##[endgroup]
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7697400Z ##[group]Runner Image
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7697994Z Image: ubuntu-26.04
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7698568Z Version: 20261129.15.1
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7700238Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7701612Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7702519Z ##[endgroup]
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7703541Z ##[group]GITHUB_TOKEN Permissions
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7705653Z Contents: read
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7706209Z Metadata: read
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7706789Z ##[endgroup]
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7708909Z Secret source: Actions
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7710144Z Cache mode: write
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.7710908Z Prepare workflow directory
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.8046175Z Prepare all required actions
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:04.8123432Z Getting action download info
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.1271019Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.2944976Z Complete job name: Quality gate
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.3999983Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4001065Z with:
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4001487Z   fetch-depth: 0
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4001925Z   repository: koniz-dev/flutter-starter
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4005377Z   token: ***
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4005766Z   ssh-strict: true
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4006164Z   ssh-user: git
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4006575Z   persist-credentials: true
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4007013Z   clean: true
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4007428Z   sparse-checkout-cone-mode: true
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4007905Z   fetch-tags: false
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4008312Z   show-progress: true
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4008713Z   lfs: false
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4009077Z   submodules: false
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4009725Z   set-safe-directory: true
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4010194Z   allow-unsafe-pr-checkout: false
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.4010966Z ##[endgroup]
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6582086Z Syncing repository: koniz-dev/flutter-starter
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6584427Z ##[group]Getting Git version info
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6585297Z Working directory is '/home/runner/work/flutter-starter/flutter-starter'
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6586414Z [command]/usr/bin/git version
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6586914Z git version 2.56.1
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6588457Z ##[endgroup]
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6594131Z Temporarily overriding HOME='/home/runner/work/_temp/4b38d681-515f-4c31-937d-4f74ca2640de' before making global git config changes
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6595620Z Adding repository directory to the temporary git global config as a safe directory
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6597481Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flutter-starter/flutter-starter
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6665830Z Deleting the contents of '/home/runner/work/flutter-starter/flutter-starter'
+Quality gate	UNKNOWN STEP	2026-12-06T04:15:05.6668757Z ##[group]Determining repository object format
+[... 13084 intervening lines omitted; named command/run can reproduce full output ...]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:46.5069475Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel includes disabled state
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:46.5086197Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel includes all states
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:46.5099908Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel includes loading state
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:46.5117894Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel state words follow the supplied locale
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:46.5133801Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getButtonSemanticLabel returns base label when no state provided
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:46.5148792Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers meetsContrastRatioAALarge returns true for black on white
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:46.5166569Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers meetsContrastRatioAALarge allows lower contrast for large text
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:46.5180945Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getAccessibleTextColor returns black for light backgrounds
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:46.5195009Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/accessibility_helpers_test.dart: AccessibilityHelpers getAccessibleTextColor returns white for dark backgrounds
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:47.8779337Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_direction_test.dart: FocusAnnouncer text direction announces right-to-left under ar
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:47.9129004Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_direction_test.dart: FocusAnnouncer text direction announces left-to-right under en
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:47.9460061Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_direction_test.dart: FocusAnnouncer message localization focus and page announcements follow the locale
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:48.7234889Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce focus change
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:48.7556490Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce page change
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:48.7823241Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce with assertiveness
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:48.8055228Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce action result
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:48.8307507Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/core/accessibility/focus_announcer_test.dart: FocusAnnouncer should announce message
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.6050574Z ##[endgroup]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.6050755Z
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.6058394Z 🎉 5160 tests passed, 16 skipped.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7437893Z Test order seed: 580961597
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7480049Z ##[group]Run # Shared with scripts/dev/audit_template.sh --ci.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7480531Z # Shared with scripts/dev/audit_template.sh --ci.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7480939Z # shellcheck source=scripts/test/quality_gate_config.sh
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7481318Z source scripts/test/quality_gate_config.sh
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7481745Z # Actions runs bash with -e: without set +e a failing check exits
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7482182Z # here, before the summary line and the annotation below.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7482520Z set +e
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7482870Z ./scripts/test/test_coverage.sh --no-test --min="$COVERAGE_MIN_TOTAL" \
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7483283Z   | tee "$RUNNER_TEMP/coverage.log"
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7483691Z status=${PIPESTATUS[0]}
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7483958Z set -e
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7484408Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7485055Z echo "- Line coverage: \`${total:-unknown}\` (minimum \`${COVERAGE_MIN_TOTAL}%\`)" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7485543Z if [ "$status" -ne 0 ]; then
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7486299Z   echo "::error title=Coverage below minimum::Line coverage ${total:-unknown} is below ${COVERAGE_MIN_TOTAL}%. Add tests, or lower COVERAGE_MIN_TOTAL in scripts/test/quality_gate_config.sh with a reason."
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7487056Z fi
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7487287Z exit "$status"
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7507224Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7507570Z env:
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7507887Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7508272Z   PUB_CACHE: /home/runner/.pub-cache
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7508541Z ##[endgroup]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7577209Z Skipping tests (using existing coverage data)
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7577719Z
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7577980Z ✓ Tests completed
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7578270Z
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7637421Z Calculating coverage...
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7743521Z Coverage Statistics:
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7744042Z   Total lines: 5980
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7744428Z   Covered lines: 5832
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7744822Z   Coverage: 97.52%
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7745046Z
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7761239Z ✓ Coverage 97.52% meets minimum threshold of 94%
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7761672Z
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7761919Z Coverage report complete!
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7828648Z ##[group]Run dirty=$(git status --porcelain --untracked-files=no)
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7829719Z dirty=$(git status --porcelain --untracked-files=no)
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7830262Z if [ -n "$dirty" ]; then
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7830729Z   echo "$dirty"
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7831105Z   git diff --stat
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7832244Z   echo "::error title=pub get / analyze / test changed tracked files::Run flutter pub get on main with this stable and commit the result (usually pubspec.lock or analysis_options.yaml)."
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7833860Z   echo "- **Tracked files changed by pub get / analyze / test:**" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7834805Z   # sed prefixes every line; ${dirty//...} cannot anchor at each line start.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7835464Z   # shellcheck disable=SC2001
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7836061Z   echo "$dirty" | sed 's/^/  - /' >> "$GITHUB_STEP_SUMMARY"
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7836662Z   exit 1
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7836989Z fi
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7837329Z echo "No tracked file changed."
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7857354Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7857707Z env:
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7858009Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7858386Z   PUB_CACHE: /home/runner/.pub-cache
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7858668Z ##[endgroup]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.7951346Z No tracked file changed.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.8038871Z Post job cleanup.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.8042582Z ##[start-action display=Install tested Flutter;id=__0cd2271b-5f04-428b-8e55-854763351131.__subosito_flutter-action]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.8164496Z Post job cleanup.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.8168147Z ##[start-action display=Cache pub dependencies;id=__0cd2271b-5f04-428b-8e55-854763351131.__subosito_flutter-action.cache-pub]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:49.9834636Z Post job cleanup.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.1146140Z Cache hit occurred on the primary key flutter-pub-linux-stable-3.50.1-x64-ae9b586f34a8443573f82ef57c3bf914a908cbf7-946efd0275169364fc9a0dd104e8e30ca2c09c119a1dde8e85ce83f5c3ad2c2d, not saving cache.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.1196413Z ##[end-action id=__0cd2271b-5f04-428b-8e55-854763351131.__subosito_flutter-action.cache-pub;outcome=success;conclusion=success;duration_ms=302]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.1199510Z ##[start-action display=Cache Flutter;id=__0cd2271b-5f04-428b-8e55-854763351131.__subosito_flutter-action.cache-flutter]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.1236716Z Post job cleanup.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.2653519Z Cache hit occurred on the primary key flutter-linux-stable-3.50.1-x64-ae9b586f34a8443573f82ef57c3bf914a908cbf7, not saving cache.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.2718166Z ##[end-action id=__0cd2271b-5f04-428b-8e55-854763351131.__subosito_flutter-action.cache-flutter;outcome=success;conclusion=success;duration_ms=151]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.2725655Z ##[end-action id=__0cd2271b-5f04-428b-8e55-854763351131.__subosito_flutter-action;outcome=success;conclusion=success;duration_ms=468]
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.2795229Z Post job cleanup.
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.3675481Z [command]/usr/bin/git version
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.3715926Z git version 2.56.1
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.3750330Z Temporarily overriding HOME='/home/runner/work/_temp/67b93035-8aac-4573-92eb-2a83a5388113' before making global git config changes
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.3752084Z Adding repository directory to the temporary git global config as a safe directory
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.3755403Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flutter-starter/flutter-starter
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.3786146Z Removing SSH command configuration
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.3793018Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.3826599Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4075765Z Removing HTTP extra header
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4081545Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4114657Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4387701Z Removing includeIf entries pointing to credentials config files
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4397097Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4418245Z includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4419721Z includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4420978Z includeif.gitdir:/github/workspace/.git.path
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4421836Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4427719Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4448597Z /home/runner/work/_temp/git-credentials-a8705ed9-ec2c-4494-a1d4-4a65f0cc193d.config
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4459420Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a8705ed9\-ec2c\-4494\-a1d4\-4a65f0cc193d\.config
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4542419Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4547888Z /home/runner/work/_temp/git-credentials-a8705ed9-ec2c-4494-a1d4-4a65f0cc193d.config
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4557489Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flutter-starter/flutter-starter/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a8705ed9\-ec2c\-4494\-a1d4\-4a65f0cc193d\.config
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4593794Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4616376Z /github/runner_temp/git-credentials-a8705ed9-ec2c-4494-a1d4-4a65f0cc193d.config
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4624845Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a8705ed9\-ec2c\-4494\-a1d4\-4a65f0cc193d\.config
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4663392Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4683023Z /github/runner_temp/git-credentials-a8705ed9-ec2c-4494-a1d4-4a65f0cc193d.config
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4690045Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a8705ed9\-ec2c\-4494\-a1d4\-4a65f0cc193d\.config
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4718707Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.4952399Z Removing credentials config '/home/runner/work/_temp/git-credentials-a8705ed9-ec2c-4494-a1d4-4a65f0cc193d.config'
+Quality gate	UNKNOWN STEP	2026-12-06T04:29:50.5110812Z Cleaning up orphan processes

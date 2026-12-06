@@ -1,0 +1,239 @@
+{
+  "png_count": 0,
+  "credential_pattern_matches": [],
+  "acceptance_summary": [
+    "09:58",
+    "5161",
+    "14"
+  ],
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 4568,
+      "sha256": "d950dba614c137646b92396dbdecaa59890fbc7394f982a0f48b170da628c924",
+      "json_parsed": false
+    },
+    {
+      "name": "acceptance-status.json",
+      "bytes": 390,
+      "sha256": "1c9ddde09a62c2f66cb91e5e71cf08b039b69559b6c43617bbd396497a05d92c",
+      "json_parsed": true
+    },
+    {
+      "name": "analyze.log",
+      "bytes": 123,
+      "sha256": "663eb83fa55a6816de38b3e6bc0aeb2178d83c50ea55eb995414dd19918d68bd",
+      "json_parsed": false
+    },
+    {
+      "name": "api-docs-diff.log",
+      "bytes": 3868,
+      "sha256": "6470d08443c572356cdb9da9b505a4fd5e440212381ffdbd6f67fe64f7bbb76d",
+      "json_parsed": false
+    },
+    {
+      "name": "audit-status.json",
+      "bytes": 393,
+      "sha256": "e1295ba8d785df3cd1dd9651d88e7fdba73d9fcb94174c8cba7f747f132ec377",
+      "json_parsed": true
+    },
+    {
+      "name": "audit.log",
+      "bytes": 24348,
+      "sha256": "9877c6eafbd85b473c2dd0f36b2d2ee87c756f73da55fc062f1116ed984f9aa6",
+      "json_parsed": false
+    },
+    {
+      "name": "before-lazy-example.log",
+      "bytes": 298,
+      "sha256": "25ba95c3a8041d6570cfd7cff5271c2e7e24165155ddf755e8c58be9e55b37dd",
+      "json_parsed": false
+    },
+    {
+      "name": "before-summary.log",
+      "bytes": 2327,
+      "sha256": "aa15ff91284f7244ef65bf3033883c01e554ab23df24beb970633d67e7936530",
+      "json_parsed": false
+    },
+    {
+      "name": "before.log",
+      "bytes": 16655,
+      "sha256": "c330d9cab08f5b73b9d6d5d35b1f3426d591bbefc74194c3a7cb2a0a86477e95",
+      "json_parsed": false
+    },
+    {
+      "name": "ci-quality-jobs.json",
+      "bytes": 2938,
+      "sha256": "98c98f8edc596fec4883596b06b993f46c1ba3c520e3e7c070c927366d565790",
+      "json_parsed": true
+    },
+    {
+      "name": "ci-quality-results.log",
+      "bytes": 6642,
+      "sha256": "e3aed23c98b51cfa01310e147dd367538c2987b55cbf44f576cb67ccf06c25b1",
+      "json_parsed": false
+    },
+    {
+      "name": "ci-quality.log",
+      "bytes": 21902,
+      "sha256": "82b3651f9a798324de554bd94ebdfe75a8daae2ba0f3ad2d0fa22c8be2003f8e",
+      "json_parsed": false
+    },
+    {
+      "name": "ci-smoke-jobs.json",
+      "bytes": 9570,
+      "sha256": "4c20ffceb3443b0864a9b5eac7e189978a2acd06d6b34dfe6b475a3610e92089",
+      "json_parsed": true
+    },
+    {
+      "name": "ci-smoke-results.log",
+      "bytes": 24920,
+      "sha256": "1c23cf857d8178b06e503331d5cf666d95044cd604d50aaba6972f352507f60e",
+      "json_parsed": false
+    },
+    {
+      "name": "ci-strip-jobs.json",
+      "bytes": 14036,
+      "sha256": "5f67756cc5cbbdd9aa75bee3f95944bd00c6b7f256fdb0a5a632f3496677fe21",
+      "json_parsed": true
+    },
+    {
+      "name": "ci-strip-results.log",
+      "bytes": 35310,
+      "sha256": "a40df35823132ae8b19279b44b89f0f38da3d6b3e978d8f190cdf1d81d08b229",
+      "json_parsed": false
+    },
+    {
+      "name": "commit-provenance.log",
+      "bytes": 1114,
+      "sha256": "7a80a46b6f7f4cd34987673bf1215650010319e9974e90e04630f397e58cafe4",
+      "json_parsed": false
+    },
+    {
+      "name": "commit.log",
+      "bytes": 517,
+      "sha256": "28cc48f9a626fe315dc11a46a89f783146a6f998743a3181fe11861a629e563b",
+      "json_parsed": false
+    },
+    {
+      "name": "deliverable.log",
+      "bytes": 178,
+      "sha256": "c681852760d554ad41dca8ec5e6d2195d221c087b7c2b934b3c0e8b20bf8d1e2",
+      "json_parsed": false
+    },
+    {
+      "name": "docs.log",
+      "bytes": 468,
+      "sha256": "beaf4977e1117ea023164dc3ec76e96e66e824b516c6b5aa56ab2b8c7cdfad25",
+      "json_parsed": false
+    },
+    {
+      "name": "epic-coverage.log",
+      "bytes": 171,
+      "sha256": "2b0cc5f85f690bf59820a1e63798ba4f58654a8d498feebe3eeaeeabfcf7a1c2",
+      "json_parsed": false
+    },
+    {
+      "name": "final-issue-state.json",
+      "bytes": 997,
+      "sha256": "4fcde3bc6c994d15619f0286dae6450fe577e4175dae73720e6778ed2849f512",
+      "json_parsed": true
+    },
+    {
+      "name": "focused.log",
+      "bytes": 16952,
+      "sha256": "28670778e4362632f3b92cd8379056eba4a82ff021dc2dd1a0e2515ca460f622",
+      "json_parsed": false
+    },
+    {
+      "name": "format.log",
+      "bytes": 143,
+      "sha256": "6dcd98cd2f7c3a33abfe88f742613a3b1ba9891d284baf76ea2083a738370e04",
+      "json_parsed": false
+    },
+    {
+      "name": "issue-criteria.json",
+      "bytes": 3789,
+      "sha256": "2178dba39555b540bb59050420266062a3ff7e05e51cfe4fdd428d0c0e719107",
+      "json_parsed": true
+    },
+    {
+      "name": "issue-refs.log",
+      "bytes": 293,
+      "sha256": "0822c90309f2caa2d4cfab6867e3a4c6c92e3291094131d14e7a71473f7ed8ce",
+      "json_parsed": false
+    },
+    {
+      "name": "lazy-example.dart",
+      "bytes": 312,
+      "sha256": "f110ae830532ec264ca9644ab1fc0e4366d4a78031672a690465399c5b871c2e",
+      "json_parsed": false
+    },
+    {
+      "name": "lazy-example.log",
+      "bytes": 216,
+      "sha256": "31cf7fdbc2316b1e1826f6228e1cff48dc38a34f5507dca62293f226817f7071",
+      "json_parsed": false
+    },
+    {
+      "name": "platform-scope.json",
+      "bytes": 651,
+      "sha256": "9a030d6b575a2abed6ff426e2bf64ddbfafc5936ff61f44af8a2396522602ae5",
+      "json_parsed": true
+    },
+    {
+      "name": "pr-checks.json",
+      "bytes": 1108,
+      "sha256": "d29c8b0fe6be494e776e3359b8555f377d279b085abf2939a1dba610b85e02c2",
+      "json_parsed": true
+    },
+    {
+      "name": "pr.json",
+      "bytes": 285,
+      "sha256": "d2e6fde6c94106f27ee403613d7ce84741cdfcead6ff6f6348432436f905f121",
+      "json_parsed": true
+    },
+    {
+      "name": "provenance.json",
+      "bytes": 673,
+      "sha256": "8b2ef03058b3f2ce325cb5d7c4aa2549e80ae9f5cc22a545377b56082f62f33f",
+      "json_parsed": true
+    },
+    {
+      "name": "review.log",
+      "bytes": 6489,
+      "sha256": "fe91fcbdd78c18cae99c65040edd141c066990b99a999dba4680f63254026664",
+      "json_parsed": false
+    },
+    {
+      "name": "security-scope.log",
+      "bytes": 342,
+      "sha256": "cb727abd0cc4b4e62a2a338bfb8c6615227621e5bf21b678632f439d56a7cf9d",
+      "json_parsed": false
+    },
+    {
+      "name": "self-qa.md",
+      "bytes": 1807,
+      "sha256": "5c6502d812c0b0f634ce06ab94e1c642d13824e2f2ff5301816ce8a73c62925d",
+      "json_parsed": false
+    },
+    {
+      "name": "shell-lint.log",
+      "bytes": 110,
+      "sha256": "fb140d14bf0dc00d7f4f012e66225edfea967ae78cdecfbc0b94fb416346362d",
+      "json_parsed": false
+    },
+    {
+      "name": "strip-regressions.log",
+      "bytes": 19702,
+      "sha256": "57c4e879db653c349221869c877bb6b6ad7b2a4e5214c96b0b71d9382a0037c9",
+      "json_parsed": false
+    },
+    {
+      "name": "tests.log",
+      "bytes": 26868,
+      "sha256": "f82b204bc6d04760bc4225ccf0cd7f98ac4b2d9b049da89c6e11647abc184812",
+      "json_parsed": false
+    }
+  ]
+}

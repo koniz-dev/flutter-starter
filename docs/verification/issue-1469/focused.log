@@ -1,0 +1,113 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/create_feature_preflight_test.dart
+00:00 +0: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/create_feature_preflight_test.dart: dangling lib feature link is refused before any generation
+00:00 +1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/create_feature_preflight_test.dart: dangling test feature link is refused before any generation
+00:00 +2: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +3: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +4: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +5: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +6: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +7: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +8: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +9: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +10: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +11: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +12: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +13: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +14: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +15: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +16: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +17: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:01 +18: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +19: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +20: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +21: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +22: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +23: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +24: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +25: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +26: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +27: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +28: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +29: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +30: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit null controls actual painted child geometry
+00:02 +31: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleButton should display button with label
+00:02 +32: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleButton should display button with label
+00:02 +33: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleButton should display button with label
+00:02 +34: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleButton should display button with label
+00:02 +35: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleButton should display button with label
+00:02 +36: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleButton should call onPressed when tapped
+00:03 +37: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleButton should display icon when provided
+00:03 +38: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleButton should show loading indicator when isLoading is true
+00:03 +39: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleButton should disable button when isEnabled is false
+00:03 +40: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:03 +41: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:03 +42: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:03 +43: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:03 +44: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:03 +45: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:04 +46: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:04 +47: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:04 +48: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:04 +49: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:04 +50: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:04 +51: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+00:05 +52: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Asia/Ho_Chi_Minh
+TZ=Asia/Ho_Chi_Minh: 7|true,true,true,true,true,true,true,true,true,true
+
+00:05 +53: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessibility_widgets_test.dart: AccessibleText should apply custom style when provided
+00:05 +54: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +55: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +56: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +57: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +58: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +59: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +60: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +61: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +62: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +62: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: MemoryHelper should force GC in debug mode
+Memory diagnostic: garbage collection is runtime-managed
+00:05 +63: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +64: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +65: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +66: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +67: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +68: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +68: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: MemoryHelper should dispose resources
+Memory diagnostic: garbage collection is runtime-managed
+00:05 +69: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +70: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +70: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: MemoryHelper disposeResources empties a populated image cache
+Memory diagnostic: garbage collection is runtime-managed
+00:05 +71: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +72: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +73: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +74: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +75: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+00:05 +76: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Pacific/Kiritimati
+TZ=Pacific/Kiritimati: 14|true,true,true,true,true,true,true,true,true,true
+
+00:05 +77: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: DisposalTracker should register and dispose disposables
+00:05 +78: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: DisposalTracker should register and dispose disposables
+00:05 +79: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: DisposalTracker should register and dispose disposables
+00:05 +80: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: DisposalTracker should register and dispose disposables
+00:06 +81: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: DisposalTracker should register and dispose disposables
+00:06 +82: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: DisposalTracker should register and dispose disposables
+00:06 +82: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: UTC receiver semantics in Etc/GMT+12
+TZ=Etc/GMT+12: -12|true,true,true,true,true,true,true,true,true,true
+
+00:06 +83: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/memory_helper_test.dart: DisposalTracker should register and dispose disposables
+00:07 +84: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: yesterday and tomorrow are calendar days across a DST change
+00:07 +85: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: yesterday and tomorrow are calendar days across a DST change
+00:08 +86: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: endOfDay includes the last microsecond on 23 and 25 hour DST days
+00:09 +87: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: the getters still answer for the current day
+00:09 +88: /Users/nguyenanhkiet/Playground/flutter-starter/test/core/utils/provider_disposal_test.dart: ProviderDisposal should dispose registered disposables
+00:10 +89: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: every // compile doc example in lib/ analyzes with no error or warning
+00:10 +90: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: every // compile doc example in lib/ analyzes with no error or warning
+00:10 +91: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: every // compile doc example in lib/ analyzes with no error or warning
+00:10 +92: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: every // compile doc example in lib/ analyzes with no error or warning
+00:10 +93: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: every // compile doc example in lib/ analyzes with no error or warning
+00:10 +94: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: every // compile doc example in lib/ analyzes with no error or warning
+00:10 +95: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: lib/core/performance/performance_usecase_mixin.dart has a compiled example that overrides performanceService
+00:10 +96: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: criterion 1: lib/core/performance/performance_repository_mixin.dart has a compiled example that overrides performanceService
+00:10 +97: /Users/nguyenanhkiet/Playground/flutter-starter/test/docs/lib_doc_snippets_test.dart: the extractor reads a marked block and skips unmarked ones
+00:10 +98: All tests passed!

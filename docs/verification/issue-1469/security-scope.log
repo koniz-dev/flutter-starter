@@ -1,0 +1,1 @@
+G3 skipped: diff changes Bash preflight, generic helper API docs/diagnostic, accessible-image fitting and DateTime boundaries plus their tests. No auth/session, network, storage, security runtime, .env or dependency-version change. Fresh independent tooling/shared-helper review found no actionable issue; this is not security certification.

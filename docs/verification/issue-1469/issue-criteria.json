@@ -1,0 +1,40 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "P3 findings from the user-requested 2026-12-05 audit, baseline bf884a04ebd135d644d425253c3746fa33d62a84. Grouped under tooling-ci for three behavioral/tooling items and two API-documentation items. P2 findings are tracked separately. [Baseline report and probes](https://github.com/koniz-dev/flutter-starter/blob/evidence/docs/verification/audit-2026-12-05/README.md).\n\n- [x] **Dangling feature path is detected too late.** scripts/dev/create_feature.sh:31 tests -e only; a dangling test/features/probe link passes and15 lib paths are created before mkdir fails. Evidence: dangling-before.json. Criterion: reject dangling lib/test feature links before any generation, preserve the link and leave the opposite tree absent; inspect PowerShell parity without claiming unrun platform behavior.\n- [x] **LazyLoader example uses unsupported dynamic import syntax.** lib/core/utils/lazy_loader.dart:13 calls await import(...); analyzer reports undefined_function. Evidence: lazy-before.log. Criterion: publish a runnable Dart lazy-resource example and point deferred modules to the existing static deferred-as/loadLibrary helper; analyze the example.\n- [x] **No-op helpers claim effects they do not perform.** MemoryHelper.forceGC (memory_helper.dart:18-28) logs only; ProviderLifecycleManager.clearCaches (provider_disposal.dart:68-78) does nothing. Neither has a production consumer. Criterion: API docs truthfully describe present behavior and the real disposal/invalidation options; no unimplemented cache/GC action is advertised; retain compatibility or document any deliberate API change.\n- [x] **AccessibleImage.fit is ignored.** accessibility_widgets.dart:261,280,289 stores fit but never applies it. Evidence: root-fit.log (contain and cover paint identically). Criterion: explicit fitting changes actual paint geometry while preserving alt/decorative semantics and default sizing; meaningful widget geometry regression, not merely property presence.\n- [x] **endOfDay excludes the final999 microseconds.** datetime_extensions.dart:43-45 ends at .999000; the same day's .999999 compares later. Evidence: date-probe.log; distinct from1283's UTC/local preservation fix. Criterion: last representable microsecond is included for UTC/local calendar days and existing DST/zone semantics remain valid, backed by boundary regressions.\n\n## Acceptance criteria\n\nEvery checkbox is ticked by a merged change or struck through with a specific reason. Promote any item that grows into substantial work to its own linked issue. Required local/current-head PR gates, review for touched surfaces, postmerge acceptance, artifact inspection/self-QA and committed evidence support each verdict. No finding is silently omitted.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3ZZg",
+      "name": "type:task",
+      "description": "Chore, refactor, docs, or tooling work with no new capability",
+      "color": "c5def5"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+      "name": "epic:tooling-ci",
+      "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hBw",
+      "name": "priority:P3",
+      "description": "Nice to have: cosmetic, speculative, or long tail",
+      "color": "0e8a16"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1469,
+  "state": "OPEN",
+  "title": "chore: P3 findings from the 2026-12-05 audit"
+}

@@ -1,0 +1,14 @@
+Canonical old-source run:30PASS/11behaviorFAIL,exit1.
+2dangling link preflights;2paint-geometry fit cases;6UTC/local last-microsecond cases;1DST23/25hour-day case. Default sizing/semantics controls pass. Initial invalid fixture attempts are excluded from this proof.
+
+00:00 +0 -1: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/create_feature_preflight_test.dart: dangling lib feature link is refused before any generation [E]
+00:01 +0 -2: /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/create_feature_preflight_test.dart: dangling test feature link is refused before any generation [E]
+00:05 +11 -3: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=false on 2024-1-15 [E]
+00:05 +11 -4: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=false on 2024-2-29 [E]
+00:05 +11 -5: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=false on 2025-12-31 [E]
+00:05 +11 -6: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=true on 2024-1-15 [E]
+00:05 +11 -7: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=true on 2024-2-29 [E]
+00:05 +11 -8: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_extensions_test.dart: DateTimeExtensions last microsecond is included for UTC=true on 2025-12-31 [E]
+00:05 +23 -9: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit BoxFit.contain controls actual painted child geometry [E]
+00:05 +23 -10: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/accessibility/accessible_image_fit_test.dart: fit BoxFit.cover controls actual painted child geometry [E]
+00:11 +29 -11: /Users/nguyenanhkiet/Playground/flutter-starter/test/shared/extensions/datetime_dst_test.dart: endOfDay includes the last microsecond on 23 and 25 hour DST days [E]

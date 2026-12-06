@@ -1,0 +1,22 @@
+commit 78159305c9a72100aa8d53275ac17798ea850d51
+Author:     Nguyễn Anh Kiệt <84920219+koniz-dev@users.noreply.github.com>
+AuthorDate: Sun Dec 6 18:50:24 2026 +0700
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sun Dec 6 18:50:24 2026 +0700
+
+    fix: resolve remaining P3 audit findings (#1474)
+
+    Refs koniz-dev/flutter-starter#1469
+
+ lib/core/utils/lazy_loader.dart                    |  24 ++---
+ lib/core/utils/memory_helper.dart                  |  14 ++-
+ lib/core/utils/provider_disposal.dart              |  12 +--
+ .../accessibility/accessibility_widgets.dart       |  10 +-
+ lib/shared/extensions/datetime_extensions.dart     |  10 +-
+ scripts/dev/create_feature.sh                      |   4 +-
+ .../accessibility/accessibility_widgets_test.dart  |  21 -----
+ .../accessibility/accessible_image_fit_test.dart   | 101 +++++++++++++++++++++
+ test/shared/extensions/datetime_dst_test.dart      |  33 ++++++-
+ .../extensions/datetime_extensions_test.dart       |  26 +++++-
+ test/tooling/create_feature_preflight_test.dart    |  44 +++++++++
+ 11 files changed, 242 insertions(+), 57 deletions(-)

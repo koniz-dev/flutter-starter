@@ -1,0 +1,6 @@
+{
+  "bash": "GNU bash, version 3.2.57(1)-release (x86_64-apple-darwin24)",
+  "powershell_source_preflight": "$BaseDir = \"lib/features/$FeatureName\"\n$TestDir = \"test/features/$FeatureName\"\n\nif ((Test-Path $BaseDir) -or (Test-Path $TestDir)) {\n    Write-Error \"$BaseDir or $TestDir already exists; refusing to overwrite\"\n    exit 1\n}\n\n",
+  "local_pwsh": null,
+  "scope": "Bash dangling-link cases actually run on this host. PowerShell source inspected and unchanged; no local pwsh, so no dangling-link behavior is asserted for PowerShell. Normal Windows generation parity is verified separately in actual Scripts smoke on the fix head."
+}

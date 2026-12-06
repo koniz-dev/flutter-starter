@@ -1,0 +1,9 @@
+# Self-QA before closing
+
+PASS: all five checklist items and the overall gates have named artifacts in README.md. Owning session inspected the canonical before run (30 passed / 11 behavior failures), after 98 focused passes, exact runnable doc, API-doc diff, geometry/semantics and precise UTC/local/DST assertions. Initial fixture errors are excluded from behavioral proof; canonical before.log contains no compile or semantics-handle fixture error.
+
+PASS: actual six PR checks and all four Scripts smoke jobs succeed on the reviewed head. All 14 new cases pass in all five Strip variants (70 results). Local 5,162/14 seed1469; CI 5,160/16 seed580961597, coverage97.52%. Normal commit hooks passed. Actual Windows normal-generation parity, Mason/manual rename/generated tests and the full post-strip stage run; no PowerShell broken-link behavior is inferred from source inspection.
+
+PASS: merged and reviewed source trees match. G2 refs/deliverable/epic checks pass. Postmerge format/analyzer/tests actual exit0,5,161/14 in09:58,source unchanged. Fresh independent source/PR/remote review inspected, no findings. G3 skipped with explicit generic-helper/UI/date/script scope. Changelogdc8760c7c96 pushed.
+
+PASS: issue reread OPEN,onlykoniz-dev assigned,exactlystatus:in-progress. Five checkboxes ticked only after merge and complete verification; no item omitted or silently deferred. ActualzeroPNGs with--no-goldens, no standing-golden/native-screenreader/real-font screenshot claim. No untried tier3 is used as an excuse for unfinished criteria. All JSON validates; credential-pattern scan0matches in artifact-inspection.json. Evidence must be committed/pushed before closing; unrelated audit folder untouched. Next: final cycle report, without another automatic deep audit because noP0/P1 was confirmed.

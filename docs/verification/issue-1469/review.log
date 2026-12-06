@@ -1,0 +1,36 @@
+Independent adversarial pre-merge review — issue1469
+Reviewer: /root/review_p3_1469
+Base:d51830d9a1a23c702b92ea7892240a6d66af8002
+Reviewed head:0683efd9f8443df21f204c28fc45a0ee54a1fd2a
+Reviewed tree:b65772a54d0e5947bb8367560819e46cb28aa96b
+Scope: complete11file committed diff; actual issue checklist; maintainer process; surrounding generator/PowerShell/brick collision behavior; docs callers; Flutter RenderFittedBox implementation; UTC/local calendar helper and test harnesses.
+
+Result: No actionable findings in the reviewed source diff.
+
+Reasoning inspected:
+- Bash -L covers the broken-symlink case -e misses, before mkdir or emitted output. Existing regular files, directories and live links remain rejected through -e. The multiline || expression uses Bash3.2-compatible syntax. Quoted paths and validated feature names are unchanged; fixture copying preserves the script-relative root behavior, including an adopter/monorepo location. No generated Dart content changed, so this change does not alter normal Bash/PowerShell/Mason emitted-byte parity.
+- Mason already checks collisions with followLinks:false. PowerShell retains its existing Test-Path preflight. The new link regressions are explicitly macOS/Linux tests invoking /bin/bash, not purported Windows/PowerShell link proofs. No unrun PowerShell dangling-link claim is inferred here; actual normal Windows generation is a separate parent-owned smoke gate.
+- The LazyLoader example is a self-contained asynchronous String-resource example, imports the real API and is marked // compile for the existing doc analyzer. It no longer calls nonexistent dynamic import syntax and points to DeferredImportLoader's actual static deferred-import/loadLibrary example. Setup rename walks lib/test, so the snippet's package literal follows existing package rewrite behavior; it does not import removable bricks or sample features.
+- MemoryHelper.forceGC keeps its signature and debug-only logging behavior, with a truthful diagnostic and no GC promise. disposeResources documents its actual image-cache/diagnostic scope. ProviderLifecycleManager.clearCaches keeps its empty compatibility behavior/signature and points callers to explicit provider invalidation/owned-container disposal. No new broad disposal or global cache side effect is introduced.
+- AccessibleImage's null-fit path still sends the original widget directly to the same SizedBox and retains semantics wrappers. Explicit fit uses standard FittedBox paint transforms and hard-edge overflow clipping within the available box. RenderFittedBox source was inspected for finite natural child sizing under tight/loose or unbounded parent axes; as usual, fitting depends on a child with meaningful finite natural dimensions. No demonstrated supported caller regression was found. Existing documented callers omit fit and retain their old layout. No blanket support for infinitely expanding arbitrary child widgets or native screen-reader/OS rendering is claimed by this review.
+- The geometry tests transform the actual child RenderBox rectangle into viewport coordinates, distinguishing contain50x50 and cover100x100 in a100x50 viewport. They preserve the null/default100x50 control. Semantic tests traverse real image nodes and check exactly one alt image or none for decorative content, suppressing inner image announcements. finally disposes the semantics handle before Flutter end-of-test verification. The old presence-only fit test is removed rather than retained as a misleading behavioral assertion.
+- endOfDay takes the next calendar midnight in the receiver's existing UTC/local construction path and subtracts1microsecond. It avoids a fixed24h day assumption and normalizes month/leap/year rollover through DateTime constructors. The six precise UTC/local boundaries and23h/25h New York cases reject the previous .999000 boundary. Existing UTC-zone expectations are updated to .999999; timezone identity and prior yesterday/tomorrow DST behavior remain tested.
+- Source inspection confirms that each behavioral regression rejects the old implementation: old -e-only preflight creates the opposite tree before mkdir fails, old fit leaves the same100x50 child rectangle for contain/cover, and the old endOfDay excludes .999999 and cannot reach next midnight with a1microsecond increment.
+
+Reviewer-executed lightweight checks, all exit0:
+- git diff --check base..head.
+- /bin/bash -n scripts/dev/create_feature.sh.
+- shellcheck -x scripts/dev/create_feature.sh.
+- Python committed-blob assertions for both link predicates before mkdir, null-fit bypass + explicit clipped FittedBox + retained semantics, UTC/local next-calendar-day arithmetic, and compiled valid LazyLoader example/static deferred-helper reference.
+- Independently inspected canonical before.log: actual30PASS/11behaviorFAIL;11[E] records, no Failed-to-load compilation failure and no active-semantics-handle fixture failure counted. The earlier invalid fixture logs are not treated as behavioral proof.
+- git rev-parse HEAD/tree match the reviewed values; git status --short was empty at inspection.
+
+Execution/provenance limits:
+No source edits and no Flutter suite were run by reviewer while the parent's full gate was active. Parent owns focused/doc runtime/full/CI/manual-smoke evidence. No new unrelated defect was reproduced, so none was filed. G3 risk surfaces are not changed by this diff; this is tooling/shared-helper correctness review, not security certification. PR/current-remote provenance remains pending parent follow-up after local gate and push; no overall Actions PASS is asserted here.
+
+PR/current-remote provenance update:
+- PR1474 https://github.com/koniz-dev/flutter-starter/pull/1474 is OPEN with base main at d51830d9a1a23c702b92ea7892240a6d66af8002.
+- gh pr view headRefOid, git ls-remote refs/heads/codex/audit-p3-checklist-1469 and local HEAD all equal0683efd9f8443df21f204c28fc45a0ee54a1fd2a.
+- Local reviewed tree remains b65772a54d0e5947bb8367560819e46cb28aa96b; git status --porcelain is empty.
+- Actual downloaded PR diff matches the full local reviewed base..head diff exactly after normalizing only abbreviated blob hash lengths in index headers. All11 changed files are the reviewed content.
+Final independent pre-merge verdict on actual PR/remote head: no actionable findings. Parent owns the in-flight current-head CI and actual manual smoke gates; no overall Actions PASS is asserted here. No source edits or Flutter suite run during this provenance pass.
