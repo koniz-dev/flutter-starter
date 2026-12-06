@@ -1,0 +1,42 @@
+Independent adversarial tooling/workflow source review — issue 1472
+Reconstructed and independently reread on 2026-12-06 after session interruption.
+Reviewer: /root/review_title_smoke_1472
+Base: 0d525156fe2aef8965cee70ec71e93c86739101e
+Reviewed head: ffd7a6ae8cb749909c7d249e4dcdc8f8cebabd51
+Reviewed tree: 8ce88a6e1684e70888dce8e292e757c498c39ed5
+
+Verdict: no actionable findings in the exact committed three-file diff.
+
+Scope reread: CLAUDE.local.md and applicable maintainer pre-merge process; full base..head diff; the surrounding setup-brick/post-strip and manual-rename workflow; setup hook applyDisplayNameToDart; normal/stripped-golden main callback; strip targets and remaining test-name references. This is an independent source review, not a runtime/full-gate claim.
+
+Reasons assessed:
+- Removing the stale literal-title grep does not omit its purpose. The post-strip step still rejects restored template-name literals, resolves dependencies and analyzes, then explicitly executes title widget/callback tests before its full suite under set -euo pipefail. Failures propagate.
+- The plain-name filter matches the four supported-locale title widget cases plus the active-localization callback probe. Locale cases assert actual MaterialApp.locale, callback presence, and the actual Title widget's renamed display name. A missing callback or a wrong translated title is observable through those assertions.
+- The callback probe captures the real MaterialApp.onGenerateTitle callback, unmounts the app and invokes that callback under a distinct AppLocalizations delegate. Its sentinel equality rejects a callback returning the correct but hardcoded app name. It supplies GlobalWidgetsLocalizations and settles async loading; the restricted show import avoids the material_ui GlobalMaterialLocalizations collision.
+- Setup's existing display-name rewrite walks test/ along with lib/, ARBs and tool/golden; the new expected 'Flutter Starter' literal participates in that mechanism and becomes 'Acme Shop'. The documented manual rename likewise rewrites the test. The sentinel does not contain the template display name and remains distinct. No new hardcoded package namespace is introduced beyond existing imports already covered by setup/manual rewriting.
+- Default strip leaves test/main_test.dart and permanent l10n sources available. The normal and stripped main callbacks use the same localized appTitle mechanism. The probe's English generated subclass is in that existing permanent localization surface; it imports no removable Mason path, so brickless strips remain analyzable.
+- The workflow regression reads the actual setup-brick post-strip step, requires the title command between dependency/analyze and the full suite, and rejects the obsolete literal grep. The old workflow lacks this command, so that assertion fails against the prior block. No other source/docs references require the replaced old main-test name.
+- No production app/runtime, auth/session/storage/network/security implementation changes are present. The test verifies the framework Title value and callback mechanism, not actual OS/browser title presentation or real-font/device behavior.
+
+Lightweight independently executed checks on Dec6, all exit0:
+1. git diff --check 0d525156fe2aef8965cee70ec71e93c86739101e..ffd7a6ae8cb749909c7d249e4dcdc8f8cebabd51
+2. git show <reviewed-head>:.github/workflows/scripts-smoke.yml | actionlint -
+3. Python committed-blob assertions for locale loop/state/callback guards, callback invocation and sentinel, restricted localization import/delegate, display-name substitution and workflow selector/absence of stale grep.
+4. git rev-parse HEAD and HEAD^{tree}: exact reviewed commit/tree above.
+
+Execution/provenance limits:
+- No Flutter suite, source mutation or source edit was run by reviewer. Parent owns regenerated focused/mutation/full/Actions proofs.
+- During this reread, parent was temporarily restoring the baseline workflow in the working tree to recapture its failing proof. Review and committed-workflow lint explicitly used git-show committed blobs, not that transient working-tree file. No current working-tree cleanliness assertion is made here while those probes run.
+- Prior /tmp report is not relied on as an artifact. This durable report is based on the fresh Dec6 reread and checks listed above.
+- PR number/current remote head are pending parent follow-up after local gate and push. No overall PR/Actions PASS is asserted in this source review.
+
+No independently reproduced unrelated/pre-existing defect arose from this reread.
+
+PR/current remote provenance follow-up — 2026-12-06
+- Independently fetched and reread PR1473's actual diff: https://github.com/koniz-dev/flutter-starter/pull/1473 (OPEN).
+- PR baseRefOid:0d525156fe2aef8965cee70ec71e93c86739101e.
+- PR headRefOid:ffd7a6ae8cb749909c7d249e4dcdc8f8cebabd51.
+- git ls-remote origin refs/heads/codex/localized-title-smoke-1472:ffd7a6ae8cb749909c7d249e4dcdc8f8cebabd51.
+- Local committed HEAD:ffd7a6ae8cb749909c7d249e4dcdc8f8cebabd51; tree8ce88a6e1684e70888dce8e292e757c498c39ed5; git status --porcelain produced no output.
+- Downloaded PR diff and local base..review-head diff compare identically after normalizing only GitHub/local abbreviated blob hashes in `index` headers. Full three-file content matches reviewed source.
+Final independent pre-merge verdict on actual PR/current remote head: no actionable findings. Parent owns full local/runtime/Actions/manual-smoke gate evidence; those in-flight checks are not represented as reviewer PASS here. No source edits or Flutter suite run in this follow-up.

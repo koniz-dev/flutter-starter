@@ -1,0 +1,25 @@
+00:00 +0: loading /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/scripts_smoke_title_test.dart
+00:00 +0: post-strip smoke executes localized display-name verification
+00:00 +0 -1: post-strip smoke executes localized display-name verification [E]
+  Expected: contains 'flutter test test/main_test.dart --plain-name \'localized app title\''
+    Actual: 'set -euo pipefail\n'
+              'dart run tool/strip_sample_features.dart --apply --force\n'
+              'grep -n "title: \'Acme Shop\'," lib/main.dart\n'
+              'if grep -rn "\'Flutter Starter\'" lib test --include=\'*.dart\'; then\n'
+              '  echo "the strip put the template title back" >&2\n'
+              '  exit 1\n'
+              'fi\n'
+              'flutter pub get\n'
+              'flutter analyze\n'
+              'flutter test --timeout=5m\n'
+              ''
+     Which: does not contain 'flutter test test/main_test.dart --plain-name \'localized app title\''
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/tooling/scripts_smoke_title_test.dart 23:5     main.<fn>
+
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /Users/nguyenanhkiet/Playground/flutter-starter/test/tooling/scripts_smoke_title_test.dart: post-strip smoke executes localized display-name verification

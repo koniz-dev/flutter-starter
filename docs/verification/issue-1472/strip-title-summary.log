@@ -1,0 +1,44 @@
+Strip both-samples-removed + analyze + test: actual5titlecases +1workflowguard PASS
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:46.9218879Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in en_US
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:46.9822133Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in es_ES
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:47.0303144Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in ar_SA
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:47.1015337Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in vi_VN
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:47.1550992Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title reads the active localization
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:11:05.5030808Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scripts_smoke_title_test.dart: post-strip smoke executes localized display-name verification
+Strip both-samples-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:16:12.9291000Z 🎉 4408 tests passed, 21 skipped.
+
+Strip tasks-removed + analyze + test: actual5titlecases +1workflowguard PASS
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:14:24.7677766Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in en_US
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:14:24.8109544Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in es_ES
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:14:24.8505307Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in ar_SA
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:14:24.8871680Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in vi_VN
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:14:24.9335149Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title reads the active localization
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:13:27.4687113Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scripts_smoke_title_test.dart: post-strip smoke executes localized display-name verification
+Strip tasks-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:14:25.3107213Z 🎉 4664 tests passed, 22 skipped.
+
+Strip keep-samples + analyze + test: actual5titlecases +1workflowguard PASS
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:42.0497522Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in en_US
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:42.1126071Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in es_ES
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:42.1741475Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in ar_SA
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:42.2243322Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in vi_VN
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:42.2820557Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title reads the active localization
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-06T03:10:56.4526902Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scripts_smoke_title_test.dart: post-strip smoke executes localized display-name verification
+Strip keep-samples + analyze + test	Run tests (stripped tree)	2026-12-06T03:16:37.3623800Z 🎉 5034 tests passed, 17 skipped.
+
+Strip feature-flags-removed + analyze + test: actual5titlecases +1workflowguard PASS
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:46.3312747Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in en_US
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:46.3929209Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in es_ES
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:46.4557692Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in ar_SA
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:46.5050764Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in vi_VN
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:09:46.5621416Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title reads the active localization
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:11:04.4150362Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scripts_smoke_title_test.dart: post-strip smoke executes localized display-name verification
+Strip feature-flags-removed + analyze + test	Run tests (stripped tree)	2026-12-06T03:16:45.6323518Z 🎉 4830 tests passed, 21 skipped.
+
+Strip renamed-both + analyze + test: actual5titlecases +1workflowguard PASS
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-12-06T03:10:31.0800023Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in en_US
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-12-06T03:10:31.1319979Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in es_ES
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-12-06T03:10:31.2046148Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in ar_SA
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-12-06T03:10:31.2564939Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in vi_VN
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-12-06T03:10:31.3056261Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title reads the active localization
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-12-06T03:11:49.5492871Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scripts_smoke_title_test.dart: post-strip smoke executes localized display-name verification
+Strip renamed-both + analyze + test	Run tests (stripped tree)	2026-12-06T03:16:24.1171353Z 🎉 4392 tests passed, 34 skipped.

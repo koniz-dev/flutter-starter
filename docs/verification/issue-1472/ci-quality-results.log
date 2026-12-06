@@ -1,0 +1,17 @@
+Quality gate	Analyze code	2026-12-06T03:10:00.5097271Z No issues found! (ran in 20.3s)
+Quality gate	Run tests (random order)	2026-12-06T03:10:02.0133302Z echo "Test order seed: ${seed:-unknown}"
+Quality gate	Run tests (random order)	2026-12-06T03:10:02.0133705Z echo "- Test order seed: \`${seed:-unknown}\`" >> "$GITHUB_STEP_SUMMARY"
+Quality gate	Run tests (random order)	2026-12-06T03:10:22.4981849Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title reads the active localization
+Quality gate	Run tests (random order)	2026-12-06T03:10:22.5725072Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in en_US
+Quality gate	Run tests (random order)	2026-12-06T03:10:22.7210597Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in ar_SA
+Quality gate	Run tests (random order)	2026-12-06T03:10:23.1274024Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in vi_VN
+Quality gate	Run tests (random order)	2026-12-06T03:10:23.1852350Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/main_test.dart: MyApp localized app title uses the display name in es_ES
+Quality gate	Run tests (random order)	2026-12-06T03:14:05.2082005Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scaffold_load_order_test.dart: generated provider passes its session and overlapping-load tests
+Quality gate	Run tests (random order)	2026-12-06T03:14:05.2140436Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scaffold_load_order_test.dart: provider generation parity: $TEST_DIR/${FEATURE_NAME}_provider_test.dart
+Quality gate	Run tests (random order)	2026-12-06T03:14:05.2169033Z ✅ /home/runner/work/flutter-starter/flutter-starter/test/tooling/scaffold_load_order_test.dart: provider generation parity: $BASE_DIR/presentation/providers/${FEATURE_NAME}_provider.dart
+Quality gate	Run tests (random order)	2026-12-06T03:24:02.9322730Z 🎉 5147 tests passed, 16 skipped.
+Quality gate	Run tests (random order)	2026-12-06T03:24:03.1254905Z Test order seed: 150290739
+Quality gate	Enforce minimum coverage	2026-12-06T03:24:03.1311208Z total=$(grep -oE 'Coverage: [0-9.]+%' "$RUNNER_TEMP/coverage.log" | grep -oE '[0-9.]+%' || true)
+Quality gate	Enforce minimum coverage	2026-12-06T03:24:03.1620952Z   Total lines: 5975
+Quality gate	Enforce minimum coverage	2026-12-06T03:24:03.1621493Z   Covered lines: 5826
+Quality gate	Enforce minimum coverage	2026-12-06T03:24:03.1621895Z   Coverage: 97.50%

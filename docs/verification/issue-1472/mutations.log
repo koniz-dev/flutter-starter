@@ -1,0 +1,41 @@
+before: REJECTED exit1
+00:00 +0 -1: post-strip smoke executes localized display-name verification [E]
+  Expected: contains 'flutter test test/main_test.dart --plain-name \'localized app title\''
+    Actual: 'set -euo pipefail\n'
+00:00 +0 -1: Some tests failed.
+
+mutation-missing-callback: REJECTED exit1
+Expected: not null
+  Actual: <null>
+00:01 +0 -1: MyApp localized app title uses the display name in en_US [E]
+Expected: not null
+  Actual: <null>
+00:01 +0 -2: MyApp localized app title uses the display name in es_ES [E]
+Expected: not null
+  Actual: <null>
+00:02 +0 -3: MyApp localized app title uses the display name in ar_SA [E]
+Expected: not null
+  Actual: <null>
+00:02 +0 -4: MyApp localized app title uses the display name in vi_VN [E]
+Expected: not null
+  Actual: <null>
+00:02 +0 -5: MyApp localized app title reads the active localization [E]
+00:02 +0 -5: Some tests failed.
+
+mutation-literal-callback: REJECTED exit1
+Expected: 'Localized title probe'
+  Actual: 'Flutter Starter'
+          Expected: Localized  ...
+            Actual: Flutter St ...
+00:01 +4 -1: MyApp localized app title reads the active localization [E]
+00:01 +4 -1: Some tests failed.
+
+mutation-wrong-localized-title: REJECTED exit1
+Expected: 'Flutter Starter'
+  Actual: 'Wrong title probe'
+          Expected: Flutter St ...
+            Actual: Wrong titl ...
+00:01 +3 -1: MyApp localized app title uses the display name in vi_VN [E]
+00:02 +4 -1: Some tests failed.
+
+All three production/workflow files restored byte-for-byte. SHA256: {'lib/main.dart': '553c3752cd94afaf5ef69746912bb3b5c47503aa6cffbc07e3a903b384754eb9', 'lib/l10n/app_localizations_vi.dart': '73b964094ba9da1b21fc0a1dcfa7152cc8d608c8d24d09bb800b7acdf3eef304', '.github/workflows/scripts-smoke.yml': 'fafac0495079dfc98b14823418940503ff62f973fa7fdc75b23b61eb7761438b'}

@@ -1,0 +1,1 @@
+G3 skipped: merged diff changes only scripts-smoke.yml and localized app-title/workflow tests. No security, storage, network, auth/session runtime, .env or dependency-version change. Independent tooling review applies and passed; no security-runtime verification claim is inferred from app-title tests.

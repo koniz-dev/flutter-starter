@@ -1,0 +1,14 @@
+commit d51830d9a1a23c702b92ea7892240a6d66af8002
+Author:     Nguyễn Anh Kiệt <84920219+koniz-dev@users.noreply.github.com>
+AuthorDate: Sun Dec 6 10:27:15 2026 +0700
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sun Dec 6 10:27:15 2026 +0700
+
+    fix(ci): verify localized title after renamed project strip (#1473)
+
+    Refs koniz-dev/flutter-starter#1472
+
+ .github/workflows/scripts-smoke.yml        |  4 +-
+ test/main_test.dart                        | 94 +++++++++++++++++++++++++++---
+ test/tooling/scripts_smoke_title_test.dart | 38 ++++++++++++
+ 3 files changed, 126 insertions(+), 10 deletions(-)

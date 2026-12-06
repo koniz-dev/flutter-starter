@@ -1,0 +1,2 @@
+Command: actionlint
+No diagnostics. The set -e command sequence proceeded to the complete full audit, whose actual exit0 is captured in audit-status.json.

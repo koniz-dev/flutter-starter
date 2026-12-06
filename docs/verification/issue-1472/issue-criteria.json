@@ -1,0 +1,40 @@
+{
+  "assignees": [
+    {
+      "id": "MDQ6VXNlcjg0OTIwMjE5",
+      "login": "koniz-dev",
+      "name": "Nguy\u1ec5n Anh Ki\u1ec7t",
+      "databaseId": 84920219
+    }
+  ],
+  "body": "## Problem\n\nThe post-rename/post-strip stage in `.github/workflows/scripts-smoke.yml:331` still greps `title: 'Acme Shop',` in lib/main.dart. Baseline bf884a04ebd135d644d425253c3746fa33d62a84 (PR1466, issue1465) deliberately moved main and its stripped golden to `onGenerateTitle: (context) => context.l10n.appTitle`. The supported manual smoke now always exits1 at this obsolete assertion, before post-strip analyzer/tests.\n\nReproduced on [Scripts smoke run47513744702, Mason job](https://github.com/koniz-dev/flutter-starter/actions/runs/47513744702/job/145654589912): renamed suite5103PASS/51SKIP and brick-generated feature analyzer/format/11testsPASS, then strip completes and the title grep exits1. The load-order fix in PR1471 does not touch main, strip goldens or this workflow. This is distinct from1465's intended localized app-title change: the validation path was not updated.\n\n## Acceptance criteria\n\n1. Post-rename/post-strip verification checks the current localized title mechanism and the renamed display-name values, detects a restored template title or lost localized callback, and reaches the remaining analyzer/tests. It must not merely delete the failing assertion.\n2. A meaningful regression rejects the obsolete assertion and exercises the title verification against valid renamed output and wrong title/callback cases. Existing localization and strip/rename behavior remain intact.\n3. Focused/full local/current-head PR checks, workflow lint and independent tooling review pass. Actual Scripts smoke on the fix head completes Windows parity, Mason and manual rename/scaffold paths, including the formerly blocked post-strip analyzer/tests. Postmerge acceptance and committed criterion evidence precede closure.\n\nRefs koniz-dev/flutter-starter#1468 for discovery during its required manual smoke; this is pre-existing and is handled separately from generated load ordering.\n",
+  "labels": [
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3YpA",
+      "name": "type:bug",
+      "description": "Something that is broken relative to documented behavior",
+      "color": "d73a4a"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3fCA",
+      "name": "epic:tooling-ci",
+      "description": ".github, .githooks, scripts/, tool/, bricks/, analyzer and pubspec config",
+      "color": "5319e7"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3gpg",
+      "name": "priority:P2",
+      "description": "Normal queue: real but not blocking",
+      "color": "fbca04"
+    },
+    {
+      "id": "LA_kwDOQVGyw88AAAACxv3hug",
+      "name": "status:in-progress",
+      "description": "Claimed by an assignee and being worked right now",
+      "color": "0052cc"
+    }
+  ],
+  "number": 1472,
+  "state": "OPEN",
+  "title": "fix(ci): verify localized title after renamed project strip"
+}
