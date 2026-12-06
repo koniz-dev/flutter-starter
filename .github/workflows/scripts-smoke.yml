@@ -328,13 +328,15 @@ jobs:
         run: |
           set -euo pipefail
           dart run tool/strip_sample_features.dart --apply --force
-          grep -n "title: 'Acme Shop'," lib/main.dart
           if grep -rn "'Flutter Starter'" lib test --include='*.dart'; then
             echo "the strip put the template title back" >&2
             exit 1
           fi
           flutter pub get
           flutter analyze
+          # Execute the app's title callback and check the renamed display
+          # name in every locale, rather than grepping an obsolete literal.
+          flutter test test/main_test.dart --plain-name 'localized app title'
           flutter test --timeout=5m
 
   manual-rename:
