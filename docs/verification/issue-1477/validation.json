@@ -1,0 +1,30 @@
+{
+  "changed_files": [
+    "agents/implementer.md",
+    "agents/planner.md",
+    "agents/qa.md",
+    "agents/security.md",
+    "issue-workflow.md",
+    "process.md"
+  ],
+  "new_or_changed_relative_links": [
+    {
+      "file": "issue-workflow.md",
+      "link": "process.md#finding-threshold-and-severity",
+      "valid": true
+    },
+    {
+      "file": "issue-workflow.md",
+      "link": "process.md#scope-and-budget",
+      "valid": true
+    }
+  ],
+  "whitespace_check": "PASS",
+  "canonical_priority_order_unchanged": true,
+  "required_policy_clauses_present": true,
+  "main_unchanged_and_clean": true,
+  "main_commit": "9c53c4c31667de115a37f7ff7d18d47af9640011",
+  "release_tag_commit": "9c53c4c31667de115a37f7ff7d18d47af9640011",
+  "flutter_suite": "Not rerun: maintainer Markdown only; no main code/docs or executable gate changes",
+  "review": "Self-review of six-file diff; independent surface review exempt (documentation only)"
+}

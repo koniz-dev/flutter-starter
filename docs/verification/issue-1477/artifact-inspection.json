@@ -1,0 +1,38 @@
+{
+  "png_count": 0,
+  "credential_pattern_matches": 0,
+  "json_valid": true,
+  "self_qa": "Reviewed policy diff, scope limits, role alignment and evidence; no executable/main changes",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 3122,
+      "sha256": "c3a285ea62e419809e7e2a4afbbd57631b3ee56b6cb6b82759e04b60197c4ce7"
+    },
+    {
+      "name": "issue.json",
+      "bytes": 1688,
+      "sha256": "d77bc31d3b3f330560180234b99b467fabbc6347316b7f0fe75e5d1e2ea6ba60"
+    },
+    {
+      "name": "policy.diff",
+      "bytes": 23329,
+      "sha256": "6d7e02ae078b65ddacaefa8ca8c978e70fd2c150e346df217627cdd74c47173f"
+    },
+    {
+      "name": "provenance.json",
+      "bytes": 364,
+      "sha256": "90c36b0d923e0c0b22dc94c037744bb9e5654b63db3b5a5afab705b9c0f0b846"
+    },
+    {
+      "name": "refs.log",
+      "bytes": 179,
+      "sha256": "61334251d5a7bdb2f635ebeb7dfed6401206055965d18dcb1c67da4bb5168493"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 940,
+      "sha256": "d00773ac948ed6f471a890039f4d1768663cf6bfc0c89958bc4e5e920609a337"
+    }
+  ]
+}

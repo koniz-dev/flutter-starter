@@ -1,0 +1,10 @@
+{
+  "maintainer_commit": "b6ad465c02a977bbad6de18fdb99041908cf4291",
+  "maintainer_remote_matches": true,
+  "baseline_maintainer_commit": "f5cfdc48f9218c548d4180eabccd17415c18b23b",
+  "main_and_release_unchanged": "9c53c4c31667de115a37f7ff7d18d47af9640011",
+  "scope": "Six maintainer Markdown files; no main PR or new release",
+  "active_batch": [
+    1477
+  ]
+}
