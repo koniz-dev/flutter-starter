@@ -57,7 +57,7 @@ void main() {
     test('UTC receiver stays inside its UTC calendar boundaries', () {
       final date = DateTime.utc(2024, 1, 15, 20);
       expect(date.startOfDay, DateTime.utc(2024, 1, 15));
-      expect(date.endOfDay, DateTime.utc(2024, 1, 15, 23, 59, 59, 999));
+      expect(date.endOfDay, DateTime.utc(2024, 1, 15, 23, 59, 59, 999, 999));
       expect(date.startOfDay.isUtc, isTrue);
       expect(date.endOfDay.isUtc, isTrue);
       expect(date.isBefore(date.startOfDay), isFalse);
@@ -77,6 +77,30 @@ void main() {
         expect(start.second, 0);
       });
     });
+
+    for (final utc in [false, true]) {
+      for (final (year, month, day) in [
+        (2024, 1, 15),
+        (2024, 2, 29),
+        (2025, 12, 31),
+      ]) {
+        test(
+          'last microsecond is included for UTC=$utc on $year-$month-$day',
+          () {
+            final last = utc
+                ? DateTime.utc(year, month, day, 23, 59, 59, 999, 999)
+                : DateTime(year, month, day, 23, 59, 59, 999, 999);
+            final next = utc
+                ? DateTime.utc(year, month, day + 1)
+                : DateTime(year, month, day + 1);
+            expect(last.endOfDay, last);
+            expect(last.isAfter(last.endOfDay), isFalse);
+            expect(last.endOfDay.add(const Duration(microseconds: 1)), next);
+            expect(last.endOfDay.isUtc, utc);
+          },
+        );
+      }
+    }
 
     group('endOfDay', () {
       test('should return end of day', () {

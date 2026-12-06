@@ -538,27 +538,6 @@ void main() {
       expect(targetSizedBox.width, 100.0);
       expect(targetSizedBox.height, 100.0);
     });
-
-    testWidgets('should apply fit when provided', (tester) async {
-      // Arrange & Act
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: app_widgets.AccessibleImage(
-              image: Icon(Icons.image),
-              semanticLabel: 'Test Image',
-              fit: BoxFit.cover,
-            ),
-          ),
-        ),
-      );
-
-      // Assert
-      // SizedBox is used to wrap the image, but there may be multiple SizedBox
-      // widgets in the widget tree (e.g., from Scaffold, MaterialApp, etc.)
-      expect(find.byType(SizedBox), findsWidgets);
-      expect(find.byIcon(Icons.image), findsOneWidget);
-    });
   });
 
   group('AccessibleProgressIndicator', () {

@@ -276,7 +276,9 @@ class AccessibleImage extends StatelessWidget {
   /// Image height
   final double? height;
 
-  /// Image fit
+  /// Fits [image] as a single widget into the available box when provided.
+  ///
+  /// A null value preserves the image's own layout.
   final BoxFit? fit;
 
   /// Whether the image is decorative
@@ -286,7 +288,11 @@ class AccessibleImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final widget = SizedBox(width: width, height: height, child: image);
+    final fit = this.fit;
+    final fittedImage = fit == null
+        ? image
+        : FittedBox(fit: fit, clipBehavior: Clip.hardEdge, child: image);
+    final widget = SizedBox(width: width, height: height, child: fittedImage);
 
     if (isDecorative) {
       return ExcludeSemantics(child: widget);

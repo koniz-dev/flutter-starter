@@ -28,7 +28,9 @@ cd "$ROOT"
 BASE_DIR="lib/features/$FEATURE_NAME"
 TEST_DIR="test/features/$FEATURE_NAME"
 
-if [ -e "$BASE_DIR" ] || [ -e "$TEST_DIR" ]; then
+# -e follows a link; -L also refuses a dangling link before any writes.
+if [ -e "$BASE_DIR" ] || [ -L "$BASE_DIR" ] ||
+   [ -e "$TEST_DIR" ] || [ -L "$TEST_DIR" ]; then
     echo "Error: $BASE_DIR or $TEST_DIR already exists; refusing to overwrite" >&2
     exit 1
 fi

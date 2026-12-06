@@ -38,7 +38,7 @@ void main() {
     utc.startOfDay.isUtc,
     utc.endOfDay.isUtc,
     utc.startOfDay == DateTime.utc(2024, 1, 15),
-    utc.endOfDay == DateTime.utc(2024, 1, 15, 23, 59, 59, 999),
+    utc.endOfDay == DateTime.utc(2024, 1, 15, 23, 59, 59, 999, 999),
     !utc.isBefore(utc.startOfDay) && !utc.isAfter(utc.endOfDay),
     DateTime.utc(2024, 1, 14).isYesterdayRelativeTo(local),
     DateTime.utc(2024, 1, 16).isTomorrowRelativeTo(local),
@@ -47,6 +47,22 @@ void main() {
     DateTime.now().toUtc().isToday,
   ];
   print('${local.timeZoneOffset.inHours}|' + results.join(','));
+}
+''';
+
+const _endOfDayScript = '''
+import 'package:flutter_starter/shared/extensions/datetime_extensions.dart';
+void main() {
+  for (final day in [DateTime(2025, 3, 9, 12), DateTime(2025, 11, 2, 12)]) {
+    final next = DateTime(day.year, day.month, day.day + 1);
+    final last = DateTime(day.year, day.month, day.day, 23, 59, 59, 999, 999);
+    print([
+      next.difference(day.startOfDay).inHours,
+      last == day.endOfDay,
+      day.endOfDay.add(const Duration(microseconds: 1)) == next,
+      day.endOfDay.isUtc,
+    ].join('|'));
+  }
 }
 ''';
 
@@ -92,6 +108,21 @@ void main() {
 
     expect(result.exitCode, 0, reason: '${result.stderr}');
     expect('${result.stdout}'.trim(), 'true,false,true,false');
+  });
+
+  test('endOfDay includes the last microsecond on 23 and 25 hour DST days', () {
+    final dir = Directory.systemTemp.createTempSync('datetime_end_dst_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final script = File('${dir.path}/end.dart')
+      ..writeAsStringSync(_endOfDayScript);
+    final packages = File('.dart_tool/package_config.json').absolute.path;
+    final result = Process.runSync(
+      'dart',
+      ['--packages=$packages', script.path],
+      environment: {'TZ': 'America/New_York'},
+    );
+    expect(result.exitCode, 0, reason: '${result.stderr}');
+    expect('${result.stdout}'.trim(), '23|true|true|false\n25|true|true|false');
   });
 
   test('the getters still answer for the current day', () {
