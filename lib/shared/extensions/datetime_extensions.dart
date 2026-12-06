@@ -39,10 +39,12 @@ extension DateTimeExtensions on DateTime {
   /// Start of the calendar day, preserving the receiver's UTC or local zone.
   DateTime get startOfDay => _calendarDay(year, month, day);
 
-  /// End of the calendar day, preserving the receiver's UTC or local zone.
-  DateTime get endOfDay => isUtc
-      ? DateTime.utc(year, month, day, 23, 59, 59, 999)
-      : DateTime(year, month, day, 23, 59, 59, 999);
+  /// Last microsecond of the calendar day, preserving the receiver's zone.
+  DateTime get endOfDay => _calendarDay(
+    year,
+    month,
+    day + 1,
+  ).subtract(const Duration(microseconds: 1));
 
   /// Format date to string (yyyy-MM-dd)
   String toDateString() {

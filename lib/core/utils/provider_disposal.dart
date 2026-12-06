@@ -68,12 +68,10 @@ class ProviderLifecycleManager {
     }
   }
 
-  /// Clear all provider caches
+  /// Compatibility no-op; leaves provider state and resources unchanged.
   ///
-  /// This can help free memory in low-memory situations
-  static void clearCaches(dynamic container) {
-    // Riverpod doesn't expose cache clearing directly,
-    // but we can dispose and recreate if needed
-    // For now, this is a placeholder for future implementation
-  }
+  /// Invalidate specific providers through their owner's `ref.invalidate`.
+  /// To end a scope, use [disposeContainer] on a container you own; its owner
+  /// controls whether and when to recreate it.
+  static void clearCaches(dynamic container) {}
 }

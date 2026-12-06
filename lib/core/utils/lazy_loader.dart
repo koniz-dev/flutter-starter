@@ -1,22 +1,22 @@
 import 'dart:async';
 
-/// Utility for lazy loading and deferred imports
+/// Loads resources on demand and optionally caches their values.
 ///
-/// This class helps with lazy loading of features and resources,
-/// reducing initial app startup time and memory footprint.
+/// For Dart libraries declared with a static deferred import, see
+/// [DeferredImportLoader] and its `loadLibrary` example below.
 ///
 /// Example:
 /// ```dart
-/// final lazyLoader = LazyLoader<String, Widget>(
-///   loader: (key) async {
-///     // Load feature module
-///     final module = await import('package:app/features/$key.dart');
-///     return module.createWidget();
-///   },
-/// );
+/// // compile
+/// import 'package:flutter_starter/core/utils/lazy_loader.dart';
 ///
-/// // Load when needed
-/// final widget = await lazyLoader.load('feature_name');
+/// Future<void> main() async {
+///   final descriptions = LazyLoader<String, String>(
+///     loader: (key) async => 'Description for $key',
+///   );
+///   final description = await descriptions.load('settings');
+///   assert(description == 'Description for settings');
+/// }
 /// ```
 class LazyLoader<K, T> {
   /// Creates a [LazyLoader] with the given [loader] function

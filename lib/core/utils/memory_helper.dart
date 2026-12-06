@@ -15,15 +15,13 @@ class MemoryHelper {
       ..clearLiveImages();
   }
 
-  /// Forces garbage collection (debug only)
+  /// Emits a debug-only memory diagnostic; retained for API compatibility.
   ///
-  /// Note: This is only available in debug mode and may not work on all
-  /// platforms
+  /// This method does not request garbage collection. The runtime manages
+  /// collection; owners must dispose their resources when they are finished.
   static void forceGC() {
     if (kDebugMode) {
-      // Note: Dart doesn't provide direct GC control
-      // This is a placeholder for future implementation
-      debugPrint('Memory: Attempting to free memory');
+      debugPrint('Memory diagnostic: garbage collection is runtime-managed');
     }
   }
 
@@ -52,9 +50,9 @@ class MemoryHelper {
     }
   }
 
-  /// Disposes of resources properly
+  /// Clears the image cache and emits the debug-only memory diagnostic.
   ///
-  /// Call this when the app is being closed or memory is low
+  /// Resource owners remain responsible for their own disposal.
   static Future<void> disposeResources() async {
     clearImageCache();
     forceGC();
