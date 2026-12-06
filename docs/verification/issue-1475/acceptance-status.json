@@ -1,0 +1,11 @@
+{
+  "pid": 61715,
+  "started": "2026-12-06T12:39:44.915135+00:00",
+  "head": "9c53c4c31667de115a37f7ff7d18d47af9640011",
+  "tree": "bcabba6ab535cbfe8691e397ea5108e56f224b25",
+  "command": "M/scripts/run_acceptance.sh 1475 --no-goldens",
+  "exit_code": 0,
+  "finished": "2026-12-06T12:49:38.746855+00:00",
+  "final_head": "9c53c4c31667de115a37f7ff7d18d47af9640011",
+  "tracked_status": ""
+}

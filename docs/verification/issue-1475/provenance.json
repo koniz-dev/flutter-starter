@@ -1,0 +1,11 @@
+{
+  "merged_commit": "9c53c4c31667de115a37f7ff7d18d47af9640011",
+  "pr_head": "db228303465c3b238986dfefdb47d0f18a7f7496",
+  "trees": {
+    "merged": "bcabba6ab535cbfe8691e397ea5108e56f224b25",
+    "pr_head": "bcabba6ab535cbfe8691e397ea5108e56f224b25"
+  },
+  "identical_trees": true,
+  "tracked_status": "",
+  "sdk": "Flutter 3.50.1 \u2022 channel [user-branch] \u2022 https://github.com/flutter/flutter.git\nFramework \u2022 revision ae9b586f34 (3 weeks ago) \u2022 2026-11-18 17:01:07 -0800\nEngine \u2022 hash 51379e6df48ea8ee7205623b90fe66491cad8df3 (revision 4d35714800) (18 days ago) \u2022 2026-11-18 01:50:07.000Z\nTools \u2022 Dart 3.14.0 \u2022 DevTools 2.61.0"
+}

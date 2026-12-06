@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "target": "9c53c4c31667de115a37f7ff7d18d47af9640011",
+  "release": "v6.0.0",
+  "notes_match": true,
+  "command": "M/scripts/release_starter.sh v6.0.0 --dry-run 9c53c4c31667de115a37f7ff7d18d47af9640011"
+}

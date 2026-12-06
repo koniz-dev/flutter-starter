@@ -1,0 +1,12 @@
+commit 9c53c4c31667de115a37f7ff7d18d47af9640011
+Author:     Nguyễn Anh Kiệt <84920219+koniz-dev@users.noreply.github.com>
+AuthorDate: Sun Dec 6 19:39:22 2026 +0700
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sun Dec 6 19:39:22 2026 +0700
+
+    docs: prepare starter v6 migration and release marker (#1476)
+
+    Refs koniz-dev/flutter-starter#1475
+
+ docs/guides/migration/upgrading-this-starter.md | 90 ++++++++++++++++++++++++-
+ 1 file changed, 89 insertions(+), 1 deletion(-)

@@ -1,0 +1,7 @@
+{
+  "change_surface": "one Markdown upgrade guide",
+  "independent_review": "exempt: docs-only diff under maintainer process",
+  "G3_security": "not triggered: no auth/session/network/storage/security/dependency implementation changes",
+  "verification": "full local audit and post-merge host acceptance; PR docs-only reader checks; no new device/store/backend verification claimed",
+  "goldens": "--no-goldens: this release documentation has no visual acceptance criterion"
+}
