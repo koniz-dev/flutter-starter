@@ -3,7 +3,7 @@
 This guide helps you upgrade your Flutter starter project to newer versions and
 handle breaking changes.
 
-**Starter version:** v5.0.3
+**Starter version:** v6.0.0
 
 That line records which release of the starter this copy of the template came
 from. It is not your app's version (`version:` in `pubspec.yaml` is yours), and
@@ -112,6 +112,94 @@ flutter analyze
 ```
 
 ## Breaking Changes by Version
+
+### v5.0.3 to v6.0.0
+
+This major release includes API removals and behavior changes. Keep your app's
+`pubspec.yaml` version; the starter marker is independent. Install the exact
+Flutter SDK named by `.github/flutter-version` (3.50.1 for this release), then
+resolve the committed lockfile with `flutter pub get`. Review the upstream tag
+diff before porting changes into a customized app.
+
+#### Removed APIs and storage contracts
+
+- Remove `secureStorageService:` from calls to `ApiClient`. Tokens come from
+  `authInterceptor.tokenStore`.
+- Replace reads or overrides of `iStorageServiceProvider` with
+  `storageServiceProvider` for the concrete default store, or
+  `keyValueStoreProvider` for the preferences contract.
+- `StorageMigrationService.storageService` and `.secureStorageService` now
+  expose `IStorageService`. Keep your own adapter reference for concrete-only
+  methods. For replacement backends, follow the complete initialization and
+  provider recipe in the [storage migration guide](../features/storage-migration-guide.md).
+- Replace `performanceInterceptorProvider` reads with an explicitly constructed
+  `PerformanceInterceptor(performanceService: ref.watch(performanceServiceProvider))`
+  if you need a separate interceptor. For the default client, override
+  `performanceServiceProvider` in `createAppContainer`; the client creates its
+  own interceptor. See the [performance guide](../performance/optimization-guide.md).
+
+#### Stable performance names
+
+Every `State` using `PerformanceScreenMixin` must override `screenName`, for
+example `String get screenName => 'checkout';`. The getter no longer falls back
+to a runtime type that release obfuscation can change. Repository and use case
+mixins now use `performanceErrorType(Failure)`; override that method to give
+custom failures stable names. Avoid personal identifiers in trace attributes.
+
+#### Custom HTTP chains and release configuration
+
+The default `ApiClient` already installs the new cache fallback order. If you
+assemble Dio interceptors yourself, register `cache.staleFallback` after retry,
+logging and performance interceptors, and before `ErrorInterceptor`. A stale
+response now arrives after retries have failed (about 7 to 8.5 seconds with the
+default backoff); a successful retry takes precedence.
+
+Pinned releases reject malformed `API_SSL_FINGERPRINTS` at startup. Supply
+SHA-256 values containing 64 hexadecimal digits after removing optional colons,
+without the `SHA256 Fingerprint=` prefix. Debug and profile behavior is unchanged.
+See the [security implementation guide](../security/implementation.md).
+
+If you replace the Dio transformer, wrap it in `UnreadableBodyTransformer`.
+An unreadable JSON response now reports `UNREADABLE_RESPONSE` with its HTTP
+status; transient refresh errors keep their original cause. Update code that
+previously matched `UNKNOWN_NETWORK_ERROR` for those cases. A rejected refresh
+ends the session even when its response body cannot be parsed.
+
+#### Existing generated features and copied recipes
+
+Updating the generators does not rewrite slices you generated earlier. Compare
+your notifier with a freshly generated slice: watch `sessionEpochProvider` in
+`build()`, invalidate the load token on rebuild, and guard each asynchronous
+completion with `ref.mounted`, the captured session epoch and the request token.
+This prevents a previous session or an older overlapping request from publishing
+state. Port the generated provider tests as well; see
+[adding features](../../api/examples/adding-features.md).
+
+Review copied storage migrations for strict legacy reads and checked write/removal
+results before advancing the schema. Copied UI auth guards must observe session
+state; copied session-timeout trackers must check elapsed time on resume. These
+recipes and other adopter actions are detailed in the
+[release notes](https://github.com/koniz-dev/flutter-starter/releases).
+
+Some unused localization getters were removed. If your app uses one, restore its
+key in every ARB file and regenerate localizations. Locale resolution now retains
+the device region, so compare supported language choices by `languageCode`.
+Tests replacing `OptimizedImage.debugPreloader` must accept its new named `image`
+argument. Review the release notes for the full list of affected getters and
+image helper changes.
+
+#### Verification and coverage configuration
+
+If you customized the total coverage floor in `ci.yml`, move that value to
+`COVERAGE_MIN_TOTAL` in `scripts/test/quality_gate_config.sh`. CI and the local
+full gate read that shared file; an environment override no longer changes the
+floor. The weekly per-layer workflow has its own configuration.
+
+Run `./scripts/dev/check_flutter_version.sh`, then
+`./scripts/dev/audit_template.sh --ci --seed 1475` after porting the changes.
+Also exercise your backend, native signing and any vendor adapters in your app's
+own environment. On macOS, configure signing and Keychain entitlements as
+explained in [getting started](../onboarding/getting-started.md).
 
 ### v4 to v5 (starter v5.0.0)
 
