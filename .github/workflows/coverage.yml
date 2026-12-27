@@ -207,7 +207,7 @@ jobs:
       # PRIVATE REPOSITORY: Upload to Codecov (requires token)
       # Comment out the block below if your repository is PUBLIC
       # - name: Upload to Codecov (Private)
-      #   uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      #   uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
       #   with:
       #     files: ./coverage/lcov.info
       #     flags: unittests
@@ -217,7 +217,7 @@ jobs:
       
       # PUBLIC REPOSITORY: Upload to Codecov (no token needed)
       - name: Upload to Codecov (Public)
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: ./coverage/lcov.info
           flags: unittests
